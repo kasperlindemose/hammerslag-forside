@@ -6,7 +6,7 @@
 <title>Hammerslag</title>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1e3a40;--co:#f47f7c;--co2:#f4566b}
 *{box-sizing:border-box;min-width:0}
@@ -32,13 +32,11 @@ a{color:inherit;text-decoration:none}
 .go:hover{background:#ef6764}
 
 /* Overskrift */
-h1{position:relative;z-index:4;margin:clamp(6px,1.6vh,38px) 0 0;text-align:center;font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:clamp(46px,min(8.4vw,11.5vh),120px);line-height:.98;letter-spacing:-.065em;color:var(--ink)}
+h1{position:relative;z-index:4;margin:clamp(6px,1.6vh,38px) 0 0;text-align:center;font-family:"Bricolage Grotesque","Inter Tight",Inter,sans-serif;font-weight:800;font-size:clamp(46px,min(8.4vw,11.5vh),120px);line-height:.92;letter-spacing:-.045em;color:var(--ink)}
 h1>span{display:block}
-h1 .hl{position:relative;display:inline-block;font-style:normal}
-h1 .hl::after{content:"";position:absolute;left:-.02em;right:-.02em;bottom:-.2em;height:.2em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 6'%3E%3Cpath d='M0 3Q5 0 10 3T20 3' fill='none' stroke='%23f4566b' stroke-width='2.2'/%3E%3C/svg%3E") repeat-x 0 50%/.5em 100%}
-h1 .live{display:inline-flex;align-items:center;gap:.16em;margin-top:.06em;padding:.04em .3em .1em .24em;border-radius:.24em;background:var(--co2);color:#fff;letter-spacing:-.04em;transform:rotate(-4deg);box-shadow:0 .14em .34em rgba(244,86,107,.35)}
-h1 .live i{width:.2em;height:.2em;border-radius:50%;background:#fff;box-shadow:0 0 0 .06em rgba(255,255,255,.35);animation:blink 1.1s ease-in-out infinite}
-@keyframes blink{50%{opacity:.25;transform:scale(.8)}}
+.sub{position:relative;z-index:4;text-align:center;margin-top:clamp(10px,2vh,22px);padding:0 20px}
+.sub p{margin:0;font-size:clamp(15px,2.1vh,18px);color:#555}
+.sub .lead{margin-bottom:4px;font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:700;font-size:clamp(19px,2.8vh,26px);letter-spacing:-.02em;color:var(--ink)}
 
 /* Bund */
 .low{position:relative;z-index:3;flex:1;display:grid;grid-template-columns:1fr 380px 1fr;align-items:end;margin-top:clamp(14px,2.4vh,44px)}
@@ -79,10 +77,7 @@ h1 .ch{display:inline-block}
 @keyframes introOut{to{opacity:0;visibility:hidden}}
 .anim .nav{animation:fadeDown .6s ease 1.3s both}
 .anim h1 .ch{animation:letter .7s cubic-bezier(.25,1.6,.5,1) both;animation-delay:calc(1.35s + var(--i)*28ms)}
-.anim h1 .live{animation:stamp .55s cubic-bezier(.3,1.7,.5,1) 1.75s both}
-.anim h1 .hl::after{animation:draw .8s ease 2.1s both}
-@keyframes stamp{0%{opacity:0;transform:scale(2.4) rotate(-14deg)}60%{opacity:1}100%{opacity:1;transform:rotate(-4deg)}}
-@keyframes draw{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+.anim .sub{animation:fadeUp .7s ease 1.9s both}
 .anim .phone{animation:rise .9s cubic-bezier(.2,.9,.3,1) 1.55s both}
 .anim .av span{animation:pop .55s cubic-bezier(.3,1.8,.5,1) 2.25s both,bob 3s ease-in-out 2.8s infinite}
 .anim .say{animation:fadeUp .6s ease 2.4s both}
@@ -107,9 +102,13 @@ h1 .ch{display:inline-block}
   </nav>
 
   <h1>
-    <span>Byd og <em class="hl">sælg</em></span>
-    <span><b class="live"><i></i>live</b></span>
+    <span>Byd og sælg</span>
+    <span>live.</span>
   </h1>
+  <div class="sub">
+    <p class="lead">Live-auktioner for alle.</p>
+    <p>Find din favorit og giv dine gamle ting et nyt hjem.</p>
+  </div>
 
   <img class="mascot" src="maskot.webp" alt="" aria-hidden="true">
 
