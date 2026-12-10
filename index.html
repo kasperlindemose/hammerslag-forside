@@ -68,11 +68,8 @@ h1 .l2{display:flex;align-items:center;justify-content:center;gap:.24em;transfor
 .say p{margin:12px 0 0;font-size:14px;color:#777}
 
 /* 3D-figurer */
-.buddy{--mw:clamp(300px,min(38vw,66vh),580px);position:absolute;z-index:2;right:calc(var(--mw) * -.1);bottom:calc(var(--mw) * -.6);width:var(--mw);transform:rotate(-16deg);transform-origin:70% 100%;mix-blend-mode:multiply;animation:peek 6s ease-in-out infinite}
-.mascot{position:relative;display:block;width:100%}
-.gavel{position:absolute;z-index:1;left:46%;top:-16%;width:46%;transform:rotate(0deg);transform-origin:82% 82%;animation:bang 5s ease-in-out 1s infinite}
-@keyframes bang{0%,70%,100%{transform:rotate(0deg)}78%{transform:rotate(22deg)}86%{transform:rotate(-34deg)}90%{transform:rotate(-26deg)}94%{transform:rotate(-31deg)}}
-@keyframes peek{50%{transform:rotate(-13deg) translateY(-10px)}}
+.mascot{position:absolute;z-index:2;right:clamp(-10px,1vw,24px);bottom:-24%;width:clamp(230px,min(27vw,48vh),430px);transform:rotate(-6deg);transform-origin:50% 100%;mix-blend-mode:multiply;animation:peek 6s ease-in-out infinite}
+@keyframes peek{50%{transform:rotate(-3deg) translateY(-8px)}}
 .plane{position:absolute;z-index:2;left:3.5%;top:38%;width:clamp(110px,min(14vw,22vh),210px);transform:rotate(-14deg);animation:fly 7s ease-in-out infinite}
 .star{position:absolute;z-index:2;right:-34px;top:13%;width:clamp(80px,9vw,130px);animation:spin 9s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
@@ -80,8 +77,8 @@ h1 .l2{display:flex;align-items:center;justify-content:center;gap:.24em;transfor
 @keyframes spin{50%{transform:rotate(14deg) translateY(-8px)}}
 
 @media(max-width:1100px){.pills{display:none}.right{margin-left:auto}}
-@media(max-width:900px){.low{grid-template-columns:minmax(0,1fr);justify-items:center}.side{padding-bottom:0}.side p{font-size:18px}.apps{margin:22px 0 30px}.apps a{width:76px;height:76px;border-radius:19px}.buddy{--mw:250px}.plane{top:auto;bottom:330px;left:-10px;width:110px}}
-@media(max-width:600px){.nav{padding:14px 14px 14px 16px}.logo{font-size:22px;gap:10px}.logo i{width:40px;height:40px}.login{display:none}.go{height:42px;font-size:14px}h1 .l2{transform:none;gap:.18em}.star{width:70px;right:-24px;top:22%}.phone{height:350px;padding:14px 16px 0}.say h3{font-size:25px}.buddy{--mw:200px}}
+@media(max-width:900px){.low{grid-template-columns:minmax(0,1fr);justify-items:center}.side{padding-bottom:0}.side p{font-size:18px}.apps{margin:22px 0 30px}.apps a{width:76px;height:76px;border-radius:19px}.mascot{width:200px;right:-30px;bottom:-70px}.plane{top:auto;bottom:330px;left:-10px;width:110px}}
+@media(max-width:600px){.nav{padding:14px 14px 14px 16px}.logo{font-size:22px;gap:10px}.logo i{width:40px;height:40px}.login{display:none}.go{height:42px;font-size:14px}h1 .l2{transform:none;gap:.18em}.star{width:70px;right:-24px;top:22%}.phone{height:350px;padding:14px 16px 0}.say h3{font-size:25px}.mascot{width:160px;right:-34px;bottom:-60px}}
 /* Intro-animation */
 h1 .w{display:inline-block;white-space:nowrap}
 h1 .ch{display:inline-block}
@@ -101,8 +98,7 @@ h1 .ch{display:inline-block}
 .anim .say h3 u{animation:line .8s ease 2.9s both}
 .anim .plane{animation:planeIn 1s cubic-bezier(.2,.9,.3,1) 1.9s both,fly 7s ease-in-out 2.9s infinite}
 .anim .star{animation:pop .7s cubic-bezier(.3,1.8,.5,1) 2.1s both,spin 9s ease-in-out 2.8s infinite}
-.anim .buddy{animation:peekIn 1s cubic-bezier(.2,1.2,.4,1) 2.2s both,peek 6s ease-in-out 3.2s infinite}
-.anim .gavel{animation:bang 5s ease-in-out 2.4s infinite}
+.anim .mascot{animation:peekIn 1s cubic-bezier(.2,1.2,.4,1) 2.2s both,peek 6s ease-in-out 3.2s infinite}
 @keyframes letter{0%{opacity:0;transform:translateY(.55em) rotate(10deg)}100%{opacity:1;transform:none}}
 @keyframes pop{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
 @keyframes fadeUp{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:none}}
@@ -110,7 +106,7 @@ h1 .ch{display:inline-block}
 @keyframes rise{0%{transform:translateY(105%)}100%{transform:none}}
 @keyframes line{0%{text-decoration-color:transparent}100%{text-decoration-color:var(--co)}}
 @keyframes planeIn{0%{opacity:0;transform:translate(-160%,40%) rotate(-30deg)}100%{opacity:1;transform:rotate(-14deg)}}
-@keyframes peekIn{0%{transform:translateY(110%) rotate(-16deg)}100%{transform:rotate(-16deg)}}
+@keyframes peekIn{0%{transform:translateY(110%) rotate(-6deg)}100%{transform:rotate(-6deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -137,7 +133,7 @@ h1 .ch{display:inline-block}
 
   <img class="plane" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Airplane/3D/airplane_3d.png" alt="" aria-hidden="true">
   <img class="star" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Star/3D/star_3d.png" alt="" aria-hidden="true">
-  <div class="buddy" aria-hidden="true"><img class="mascot" src="maskot.webp" alt=""><img class="gavel" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Hammer/3D/hammer_3d.png" alt=""></div>
+  <img class="mascot" src="maskot.webp" alt="" aria-hidden="true">
 
   <div class="low">
     <div class="side">
