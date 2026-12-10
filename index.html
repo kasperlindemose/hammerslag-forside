@@ -34,6 +34,11 @@ a{color:inherit;text-decoration:none}
 /* Overskrift */
 h1{position:relative;z-index:4;margin:clamp(6px,1.6vh,38px) 0 0;text-align:center;font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:clamp(46px,min(8.4vw,11.5vh),120px);line-height:.98;letter-spacing:-.065em;color:var(--ink)}
 h1>span{display:block}
+h1 .hl{position:relative;display:inline-block;font-style:normal}
+h1 .hl::after{content:"";position:absolute;left:-.02em;right:-.02em;bottom:-.2em;height:.2em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 6'%3E%3Cpath d='M0 3Q5 0 10 3T20 3' fill='none' stroke='%23f4566b' stroke-width='2.2'/%3E%3C/svg%3E") repeat-x 0 50%/.5em 100%}
+h1 .live{display:inline-flex;align-items:center;gap:.16em;margin-top:.06em;padding:.04em .3em .1em .24em;border-radius:.24em;background:var(--co2);color:#fff;letter-spacing:-.04em;transform:rotate(-4deg);box-shadow:0 .14em .34em rgba(244,86,107,.35)}
+h1 .live i{width:.2em;height:.2em;border-radius:50%;background:#fff;box-shadow:0 0 0 .06em rgba(255,255,255,.35);animation:blink 1.1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25;transform:scale(.8)}}
 
 /* Bund */
 .low{position:relative;z-index:3;flex:1;display:grid;grid-template-columns:1fr 380px 1fr;align-items:end;margin-top:clamp(14px,2.4vh,44px)}
@@ -74,6 +79,10 @@ h1 .ch{display:inline-block}
 @keyframes introOut{to{opacity:0;visibility:hidden}}
 .anim .nav{animation:fadeDown .6s ease 1.3s both}
 .anim h1 .ch{animation:letter .7s cubic-bezier(.25,1.6,.5,1) both;animation-delay:calc(1.35s + var(--i)*28ms)}
+.anim h1 .live{animation:stamp .55s cubic-bezier(.3,1.7,.5,1) 1.75s both}
+.anim h1 .hl::after{animation:draw .8s ease 2.1s both}
+@keyframes stamp{0%{opacity:0;transform:scale(2.4) rotate(-14deg)}60%{opacity:1}100%{opacity:1;transform:rotate(-4deg)}}
+@keyframes draw{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
 .anim .phone{animation:rise .9s cubic-bezier(.2,.9,.3,1) 1.55s both}
 .anim .av span{animation:pop .55s cubic-bezier(.3,1.8,.5,1) 2.25s both,bob 3s ease-in-out 2.8s infinite}
 .anim .say{animation:fadeUp .6s ease 2.4s both}
@@ -98,8 +107,8 @@ h1 .ch{display:inline-block}
   </nav>
 
   <h1>
-    <span>Byd og sælg</span>
-    <span>live</span>
+    <span>Byd og <em class="hl">sælg</em></span>
+    <span><b class="live"><i></i>live</b></span>
   </h1>
 
   <img class="mascot" src="maskot.webp" alt="" aria-hidden="true">
@@ -120,7 +129,7 @@ h1 .ch{display:inline-block}
   </div>
 </div></div>
 <script>
-(function(){var i=0;document.querySelectorAll("h1>span").forEach(function(s){Array.from(s.childNodes).forEach(function(n){if(n.nodeType!==3)return;var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}var w=document.createElement("span");w.className="w";Array.from(p).forEach(function(c){var e=document.createElement("span");e.className="ch";e.style.setProperty("--i",i++);e.textContent=c;w.appendChild(e)});f.appendChild(w)});n.replaceWith(f)})});setTimeout(function(){var o=document.querySelector(".intro");if(o)o.remove()},2200)})();
+(function(){var i=0;var h=document.querySelector("h1");if(!h)return;var tw=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())if(!tw.currentNode.parentNode.closest(".live"))ns.push(tw.currentNode);ns.forEach(function(n){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}var w=document.createElement("span");w.className="w";Array.from(p).forEach(function(c){var e=document.createElement("span");e.className="ch";e.style.setProperty("--i",i++);e.textContent=c;w.appendChild(e)});f.appendChild(w)});n.replaceWith(f)});setTimeout(function(){var o=document.querySelector(".intro");if(o)o.remove()},2200)})();
 </script>
 </body>
 </html>
