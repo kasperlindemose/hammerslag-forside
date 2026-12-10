@@ -80,7 +80,10 @@ h1 .ch{display:inline-block}
 .anim .nav{animation:fadeDown .6s ease 1.3s both}
 .anim h1 .ch{animation:letter .7s cubic-bezier(.25,1.6,.5,1) both;animation-delay:calc(1.35s + var(--i)*28ms)}
 .anim .sub{animation:fadeUp .7s ease 1.9s both}
-.anim .gavel{animation:gavelIn .8s cubic-bezier(.3,1.5,.5,1) 2.3s both,float 7s ease-in-out 3.1s infinite}
+.anim .gavel{transform-origin:18% 82%;animation:slam 1.2s linear 2.1s both,float 7s ease-in-out 3.4s infinite}
+.anim .card{animation:thud .45s ease-out 2.76s both}
+@keyframes slam{0%{opacity:0;scale:.5;rotate:-70deg;animation-timing-function:cubic-bezier(.2,.8,.3,1)}25%{opacity:1;scale:1;rotate:-62deg;animation-timing-function:cubic-bezier(.6,0,1,.6)}55%{rotate:24deg;scale:1.04 .94;animation-timing-function:ease-out}66%{rotate:10deg;scale:1}78%{rotate:16deg}100%{opacity:1;scale:1;rotate:-8deg}}
+@keyframes thud{0%{transform:none}20%{transform:translate(0,6px) rotate(.25deg)}45%{transform:translate(0,-3px) rotate(-.15deg)}70%{transform:translate(0,1px)}100%{transform:none}}
 .anim .heart{animation:gavelIn .8s cubic-bezier(.3,1.5,.5,1) 2.45s both,float 7s ease-in-out 3.3s infinite}
 @keyframes gavelIn{0%{opacity:0;scale:.4}100%{opacity:1;scale:1}}
 .anim .phone{animation:rise .9s cubic-bezier(.2,.9,.3,1) 1.55s both}
