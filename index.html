@@ -58,22 +58,13 @@ h1>span{display:block}
 .say h3 u{text-decoration:underline wavy var(--co) 1.5px;text-underline-offset:5px}
 .say p{margin:12px 0 0;font-size:14px;color:#777}
 
-/* Dekoration */
-.deco{position:absolute;inset:0;z-index:1;pointer-events:none}
-.deco img{position:absolute;display:block;height:auto;filter:drop-shadow(0 18px 22px rgba(80,30,30,.16));animation:float 7s ease-in-out infinite}
-.d-tag{left:6%;top:42%;width:clamp(90px,10vw,150px);rotate:-18deg}
-.d-clock{right:-28px;top:17%;width:clamp(100px,11vw,170px);rotate:14deg;filter:blur(1.5px) drop-shadow(0 18px 22px rgba(80,30,30,.16))!important;animation-delay:-2s!important}
-.d-bear{left:17%;bottom:5%;width:clamp(80px,8.5vw,128px);rotate:-8deg;animation-delay:-4s!important}
-.d-coin{left:19%;top:15%;width:clamp(44px,4.2vw,64px);rotate:20deg;filter:blur(1px) drop-shadow(0 10px 14px rgba(80,30,30,.14))!important;animation-delay:-1s!important}
-@keyframes float{50%{transform:translateY(-12px)}}
-
 /* 3D-figurer */
 .mascot{position:absolute;z-index:2;right:clamp(-10px,1vw,24px);bottom:-24%;width:clamp(230px,min(27vw,48vh),430px);transform:rotate(-6deg);transform-origin:50% 100%;mix-blend-mode:multiply;animation:peek 6s ease-in-out infinite}
 @keyframes peek{50%{transform:rotate(-3deg) translateY(-8px)}}
 @keyframes bob{50%{transform:translateY(-6px)}}
 
 @media(max-width:1100px){.pills{display:none}.right{margin-left:auto}}
-@media(max-width:900px){.deco .d-bear,.deco .d-coin{display:none}.d-tag{left:-14px;top:37%;width:84px}.d-clock{top:36%;width:78px;right:-22px}.low{grid-template-columns:minmax(0,1fr);justify-items:center}.mascot{width:200px;right:-30px;bottom:-70px}}
+@media(max-width:900px){.low{grid-template-columns:minmax(0,1fr);justify-items:center}.mascot{width:200px;right:-30px;bottom:-70px}}
 @media(max-width:600px){.nav{padding:14px 14px 14px 16px}.logo{font-size:22px;gap:10px}.logo i{width:40px;height:40px}.login{display:none}.go{height:42px;font-size:14px}.phone{height:350px;padding:14px 16px 0}.say h3{font-size:25px}.mascot{width:160px;right:-34px;bottom:-60px}}
 /* Intro-animation */
 h1 .w{display:inline-block;white-space:nowrap}
@@ -86,12 +77,6 @@ h1 .ch{display:inline-block}
 .anim .nav{animation:fadeDown .6s ease 1.3s both}
 .anim h1 .ch{animation:letter .7s cubic-bezier(.25,1.6,.5,1) both;animation-delay:calc(1.35s + var(--i)*28ms)}
 .anim .sub{animation:fadeUp .7s ease 1.9s both}
-.anim .deco img{animation:dpop .7s cubic-bezier(.3,1.6,.5,1) both,float 7s ease-in-out infinite}
-.anim .d-tag{animation-delay:2.3s,3s!important}
-.anim .d-clock{animation-delay:2.4s,3s!important}
-.anim .d-coin{animation-delay:2.5s,3s!important}
-.anim .d-bear{animation-delay:2.6s,3s!important}
-@keyframes dpop{0%{opacity:0;scale:0}100%{opacity:1;scale:1}}
 .anim .phone{animation:rise .9s cubic-bezier(.2,.9,.3,1) 1.55s both}
 .anim .av span{animation:pop .55s cubic-bezier(.3,1.8,.5,1) 2.25s both,bob 3s ease-in-out 2.8s infinite}
 .anim .say{animation:fadeUp .6s ease 2.4s both}
@@ -120,13 +105,6 @@ h1 .ch{display:inline-block}
     <span>live.</span>
   </h1>
   <p class="sub">Live-auktioner for alle.<br>Find din favorit og giv dine gamle ting et nyt hjem.</p>
-
-  <div class="deco" aria-hidden="true">
-    <img class="d-tag" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Label/3D/label_3d.png" alt="">
-    <img class="d-clock" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Alarm%20clock/3D/alarm_clock_3d.png" alt="">
-    <img class="d-bear" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Teddy%20bear/3D/teddy_bear_3d.png" alt="">
-    <img class="d-coin" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Coin/3D/coin_3d.png" alt="">
-  </div>
 
   <img class="mascot" src="maskot.webp" alt="" aria-hidden="true">
 
