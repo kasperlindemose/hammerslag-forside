@@ -34,11 +34,6 @@ a{color:inherit;text-decoration:none}
 /* Overskrift */
 h1{position:relative;z-index:4;margin:clamp(6px,1.6vh,38px) 0 0;text-align:center;font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:clamp(46px,min(8.4vw,11.5vh),120px);line-height:.98;letter-spacing:-.065em;color:var(--ink)}
 h1>span{display:block}
-h1 .l2{display:flex;align-items:center;justify-content:center;gap:.24em;transform:translateX(.42em)}
-.flags{display:inline-flex;flex:none}
-.flags b{display:grid;place-items:center;width:.76em;height:.76em;border-radius:50%;background:#fff;border:.045em solid #fff;box-shadow:0 0 0 1px #eee,0 6px 16px rgba(0,0,0,.05);margin-left:-.1em}
-.flags b:first-child{margin-left:0}
-.flags img{width:68%;height:68%}
 
 /* Bund */
 .low{position:relative;z-index:3;flex:1;display:grid;grid-template-columns:1fr 380px 1fr;align-items:end;margin-top:clamp(14px,2.4vh,44px)}
@@ -70,15 +65,11 @@ h1 .l2{display:flex;align-items:center;justify-content:center;gap:.24em;transfor
 /* 3D-figurer */
 .mascot{position:absolute;z-index:2;right:clamp(-10px,1vw,24px);bottom:-24%;width:clamp(230px,min(27vw,48vh),430px);transform:rotate(-6deg);transform-origin:50% 100%;mix-blend-mode:multiply;animation:peek 6s ease-in-out infinite}
 @keyframes peek{50%{transform:rotate(-3deg) translateY(-8px)}}
-.plane{position:absolute;z-index:2;left:3.5%;top:38%;width:clamp(110px,min(14vw,22vh),210px);transform:rotate(-14deg);animation:fly 7s ease-in-out infinite}
-.star{position:absolute;z-index:2;right:-34px;top:13%;width:clamp(80px,9vw,130px);animation:spin 9s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
-@keyframes fly{50%{transform:rotate(-10deg) translate(10px,-14px)}}
-@keyframes spin{50%{transform:rotate(14deg) translateY(-8px)}}
 
 @media(max-width:1100px){.pills{display:none}.right{margin-left:auto}}
-@media(max-width:900px){.low{grid-template-columns:minmax(0,1fr);justify-items:center}.side{padding-bottom:0}.side p{font-size:18px}.apps{margin:22px 0 30px}.apps a{width:76px;height:76px;border-radius:19px}.mascot{width:200px;right:-30px;bottom:-70px}.plane{top:auto;bottom:330px;left:-10px;width:110px}}
-@media(max-width:600px){.nav{padding:14px 14px 14px 16px}.logo{font-size:22px;gap:10px}.logo i{width:40px;height:40px}.login{display:none}.go{height:42px;font-size:14px}h1 .l2{transform:none;gap:.18em}.star{width:70px;right:-24px;top:22%}.phone{height:350px;padding:14px 16px 0}.say h3{font-size:25px}.mascot{width:160px;right:-34px;bottom:-60px}}
+@media(max-width:900px){.low{grid-template-columns:minmax(0,1fr);justify-items:center}.side{padding-bottom:0}.side p{font-size:18px}.apps{margin:22px 0 30px}.apps a{width:76px;height:76px;border-radius:19px}.mascot{width:200px;right:-30px;bottom:-70px}}
+@media(max-width:600px){.nav{padding:14px 14px 14px 16px}.logo{font-size:22px;gap:10px}.logo i{width:40px;height:40px}.login{display:none}.go{height:42px;font-size:14px}.phone{height:350px;padding:14px 16px 0}.say h3{font-size:25px}.mascot{width:160px;right:-34px;bottom:-60px}}
 /* Intro-animation */
 h1 .w{display:inline-block;white-space:nowrap}
 h1 .ch{display:inline-block}
@@ -89,15 +80,11 @@ h1 .ch{display:inline-block}
 @keyframes introOut{to{opacity:0;visibility:hidden}}
 .anim .nav{animation:fadeDown .6s ease 1.3s both}
 .anim h1 .ch{animation:letter .7s cubic-bezier(.25,1.6,.5,1) both;animation-delay:calc(1.35s + var(--i)*28ms)}
-.anim .flags b{animation:pop .5s cubic-bezier(.3,1.8,.5,1) both}
-.anim .flags b:nth-child(1){animation-delay:1.75s}.anim .flags b:nth-child(2){animation-delay:1.85s}.anim .flags b:nth-child(3){animation-delay:1.95s}
 .anim .side{animation:fadeUp .7s ease 2s both}
 .anim .phone{animation:rise .9s cubic-bezier(.2,.9,.3,1) 1.55s both}
 .anim .av span{animation:pop .55s cubic-bezier(.3,1.8,.5,1) 2.25s both,bob 3s ease-in-out 2.8s infinite}
 .anim .say{animation:fadeUp .6s ease 2.4s both}
 .anim .say h3 u{animation:line .8s ease 2.9s both}
-.anim .plane{animation:planeIn 1s cubic-bezier(.2,.9,.3,1) 1.9s both,fly 7s ease-in-out 2.9s infinite}
-.anim .star{animation:pop .7s cubic-bezier(.3,1.8,.5,1) 2.1s both,spin 9s ease-in-out 2.8s infinite}
 .anim .mascot{animation:peekIn 1s cubic-bezier(.2,1.2,.4,1) 2.2s both,peek 6s ease-in-out 3.2s infinite}
 @keyframes letter{0%{opacity:0;transform:translateY(.55em) rotate(10deg)}100%{opacity:1;transform:none}}
 @keyframes pop{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
@@ -105,7 +92,6 @@ h1 .ch{display:inline-block}
 @keyframes fadeDown{0%{opacity:0;transform:translateY(-16px)}100%{opacity:1;transform:none}}
 @keyframes rise{0%{transform:translateY(105%)}100%{transform:none}}
 @keyframes line{0%{text-decoration-color:transparent}100%{text-decoration-color:var(--co)}}
-@keyframes planeIn{0%{opacity:0;transform:translate(-160%,40%) rotate(-30deg)}100%{opacity:1;transform:rotate(-14deg)}}
 @keyframes peekIn{0%{transform:translateY(110%) rotate(-6deg)}100%{transform:rotate(-6deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -123,16 +109,10 @@ h1 .ch{display:inline-block}
 
   <h1>
     <span>Byd på ting</span>
-    <span class="l2"><span class="flags" aria-hidden="true">
-      <b><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Watch/3D/watch_3d.png" alt=""></b>
-      <b><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Joker/3D/joker_3d.png" alt=""></b>
-      <b><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Running%20shoe/3D/running_shoe_3d.png" alt=""></b>
-    </span>du elsker</span>
+    <span>du elsker</span>
     <span>helt live</span>
   </h1>
 
-  <img class="plane" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Airplane/3D/airplane_3d.png" alt="" aria-hidden="true">
-  <img class="star" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Star/3D/star_3d.png" alt="" aria-hidden="true">
   <img class="mascot" src="maskot.webp" alt="" aria-hidden="true">
 
   <div class="low">
