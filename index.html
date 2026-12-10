@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hammerslag</title>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1e3a40;--co:#f47f7c;--co2:#f4566b}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;font:16px/1.45 Inter,system-ui,sans-serif;color:#1d1d1d;background:#f7a99a;overflow-x:clip}
+body{margin:0;font:16px/1.45 Inter,system-ui,sans-serif;color:#1d1d1d;background:#efefef;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 
-/* Pink ramme */
-.frame{min-height:100svh;padding:clamp(12px,min(3.2vw,5vh),48px);background:linear-gradient(180deg,#f4566b 0%,#f5717a 45%,#f8ab9d 100%)}
-.card{position:relative;overflow:hidden;border-radius:clamp(22px,2vw,30px);background:radial-gradient(90% 70% at 50% 35%,#fbfbfb 0%,#f2f2f2 60%,#ededed 100%);min-height:calc(100svh - 2*clamp(12px,min(3.2vw,5vh),48px));display:flex;flex-direction:column}
+/* Side uden ramme */
+.frame{min-height:100svh}
+.card{position:relative;overflow:hidden;background:radial-gradient(90% 70% at 50% 35%,#fbfbfb 0%,#f2f2f2 60%,#ededed 100%);min-height:100svh;display:flex;flex-direction:column}
 .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 /* Menu */
@@ -32,7 +33,7 @@ a{color:inherit;text-decoration:none}
 
 /* Overskrift */
 h1{position:relative;z-index:4;margin:clamp(6px,1.6vh,38px) 0 0;text-align:center;font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:clamp(46px,min(8.4vw,11.5vh),120px);line-height:.98;letter-spacing:-.065em;color:var(--ink)}
-h1 span{display:block}
+h1>span{display:block}
 h1 .l2{display:flex;align-items:center;justify-content:center;gap:.24em;transform:translateX(.42em)}
 .flags{display:inline-flex;flex:none}
 .flags b{display:grid;place-items:center;width:.76em;height:.76em;border-radius:50%;background:#fff;border:.045em solid #fff;box-shadow:0 0 0 1px #eee,0 6px 16px rgba(0,0,0,.05);margin-left:-.1em}
@@ -78,11 +79,40 @@ h1 .l2{display:flex;align-items:center;justify-content:center;gap:.24em;transfor
 @media(max-width:1100px){.pills{display:none}.right{margin-left:auto}}
 @media(max-width:900px){.low{grid-template-columns:minmax(0,1fr);justify-items:center}.side{padding-bottom:0}.side p{font-size:18px}.apps{margin:22px 0 30px}.apps a{width:76px;height:76px;border-radius:19px}.mascot{width:200px;right:-30px;bottom:-70px}.plane{top:auto;bottom:330px;left:-10px;width:110px}}
 @media(max-width:600px){.nav{padding:14px 14px 14px 16px}.logo{font-size:22px;gap:10px}.logo i{width:40px;height:40px}.login{display:none}.go{height:42px;font-size:14px}h1 .l2{transform:none;gap:.18em}.star{width:70px;right:-24px;top:22%}.phone{height:350px;padding:14px 16px 0}.say h3{font-size:25px}.mascot{width:160px;right:-34px;bottom:-60px}}
+/* Intro-animation */
+h1 .w{display:inline-block;white-space:nowrap}
+h1 .ch{display:inline-block}
+.intro{display:none}
+.anim .intro{display:block;position:absolute;inset:0;z-index:20;pointer-events:none;background:radial-gradient(90% 70% at 50% 35%,#fbfbfb 0%,#f2f2f2 60%,#ededed 100%);animation:introOut .6s ease 1.25s forwards}
+.anim .intro img{position:absolute;left:50%;top:50%;width:min(92vw,120vh);mix-blend-mode:multiply;transform:translate(-50%,-30%) scale(1.1);animation:introZoom 1.85s cubic-bezier(.65,0,.25,1) forwards}
+@keyframes introZoom{0%{transform:translate(-50%,-16%) scale(1.25)}40%{transform:translate(-50%,-30%) scale(1.1)}100%{transform:translate(30%,10%) scale(.32)}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+.anim .nav{animation:fadeDown .6s ease 1.3s both}
+.anim h1 .ch{animation:letter .7s cubic-bezier(.25,1.6,.5,1) both;animation-delay:calc(1.35s + var(--i)*28ms)}
+.anim .flags b{animation:pop .5s cubic-bezier(.3,1.8,.5,1) both}
+.anim .flags b:nth-child(1){animation-delay:1.75s}.anim .flags b:nth-child(2){animation-delay:1.85s}.anim .flags b:nth-child(3){animation-delay:1.95s}
+.anim .side{animation:fadeUp .7s ease 2s both}
+.anim .phone{animation:rise .9s cubic-bezier(.2,.9,.3,1) 1.55s both}
+.anim .av span{animation:pop .55s cubic-bezier(.3,1.8,.5,1) 2.25s both,bob 3s ease-in-out 2.8s infinite}
+.anim .say{animation:fadeUp .6s ease 2.4s both}
+.anim .say h3 u{animation:line .8s ease 2.9s both}
+.anim .plane{animation:planeIn 1s cubic-bezier(.2,.9,.3,1) 1.9s both,fly 7s ease-in-out 2.9s infinite}
+.anim .star{animation:pop .7s cubic-bezier(.3,1.8,.5,1) 2.1s both,spin 9s ease-in-out 2.8s infinite}
+.anim .mascot{animation:peekIn 1s cubic-bezier(.2,1.2,.4,1) 2.2s both,peek 6s ease-in-out 3.2s infinite}
+@keyframes letter{0%{opacity:0;transform:translateY(.55em) rotate(10deg)}100%{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:none}}
+@keyframes fadeDown{0%{opacity:0;transform:translateY(-16px)}100%{opacity:1;transform:none}}
+@keyframes rise{0%{transform:translateY(105%)}100%{transform:none}}
+@keyframes line{0%{text-decoration-color:transparent}100%{text-decoration-color:var(--co)}}
+@keyframes planeIn{0%{opacity:0;transform:translate(-160%,40%) rotate(-30deg)}100%{opacity:1;transform:rotate(-14deg)}}
+@keyframes peekIn{0%{transform:translateY(110%) rotate(-6deg)}100%{transform:rotate(-6deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="frame"><div class="card">
+  <div class="intro" aria-hidden="true"><img src="maskot.webp" alt=""></div>
   <svg class="lines" viewBox="0 0 1408 896" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="5"><path d="M370 0C150 90 50 300 160 450 300 640 720 560 760 360 800 160 560 120 470 300"/><path d="M640 896C700 650 900 430 1240 420 1330 418 1380 440 1408 450"/><path d="M1408 300C1300 470 1120 580 930 640"/></g></svg>
 
   <nav class="nav">
@@ -126,5 +156,8 @@ h1 .l2{display:flex;align-items:center;justify-content:center;gap:.24em;transfor
     <div></div>
   </div>
 </div></div>
+<script>
+(function(){var i=0;document.querySelectorAll("h1>span").forEach(function(s){Array.from(s.childNodes).forEach(function(n){if(n.nodeType!==3)return;var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}var w=document.createElement("span");w.className="w";Array.from(p).forEach(function(c){var e=document.createElement("span");e.className="ch";e.style.setProperty("--i",i++);e.textContent=c;w.appendChild(e)});f.appendChild(w)});n.replaceWith(f)})});setTimeout(function(){var o=document.querySelector(".intro");if(o)o.remove()},2200)})();
+</script>
 </body>
 </html>
