@@ -60,11 +60,14 @@ h1>span{display:block}
 
 /* 3D-figurer */
 .mascot{position:absolute;z-index:2;right:clamp(-10px,1vw,24px);bottom:-24%;width:clamp(230px,min(27vw,48vh),430px);transform:rotate(-6deg);transform-origin:50% 100%;mix-blend-mode:multiply;animation:peek 6s ease-in-out infinite}
+.gavel{position:absolute;z-index:1;left:clamp(10px,5vw,90px);top:38%;width:clamp(130px,13vw,220px);mix-blend-mode:multiply;rotate:-8deg;animation:float 7s ease-in-out infinite}
+.heart{position:absolute;z-index:1;right:clamp(-30px,-1vw,0px);top:13%;width:clamp(110px,11vw,190px);mix-blend-mode:multiply;filter:blur(1.5px);rotate:12deg;animation:float 7s ease-in-out -3s infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
 @keyframes peek{50%{transform:rotate(-3deg) translateY(-8px)}}
 @keyframes bob{50%{transform:translateY(-6px)}}
 
 @media(max-width:1100px){.pills{display:none}.right{margin-left:auto}}
-@media(max-width:900px){.low{grid-template-columns:minmax(0,1fr);justify-items:center}.mascot{width:200px;right:-30px;bottom:-70px}}
+@media(max-width:900px){.gavel{left:-18px;top:36%;width:96px}.heart{right:-22px;top:36%;width:80px}.low{grid-template-columns:minmax(0,1fr);justify-items:center}.mascot{width:200px;right:-30px;bottom:-70px}}
 @media(max-width:600px){.nav{padding:14px 14px 14px 16px}.logo{font-size:22px;gap:10px}.logo i{width:40px;height:40px}.login{display:none}.go{height:42px;font-size:14px}.phone{height:350px;padding:14px 16px 0}.say h3{font-size:25px}.mascot{width:160px;right:-34px;bottom:-60px}}
 /* Intro-animation */
 h1 .w{display:inline-block;white-space:nowrap}
@@ -77,6 +80,9 @@ h1 .ch{display:inline-block}
 .anim .nav{animation:fadeDown .6s ease 1.3s both}
 .anim h1 .ch{animation:letter .7s cubic-bezier(.25,1.6,.5,1) both;animation-delay:calc(1.35s + var(--i)*28ms)}
 .anim .sub{animation:fadeUp .7s ease 1.9s both}
+.anim .gavel{animation:gavelIn .8s cubic-bezier(.3,1.5,.5,1) 2.3s both,float 7s ease-in-out 3.1s infinite}
+.anim .heart{animation:gavelIn .8s cubic-bezier(.3,1.5,.5,1) 2.45s both,float 7s ease-in-out 3.3s infinite}
+@keyframes gavelIn{0%{opacity:0;scale:.4}100%{opacity:1;scale:1}}
 .anim .phone{animation:rise .9s cubic-bezier(.2,.9,.3,1) 1.55s both}
 .anim .av span{animation:pop .55s cubic-bezier(.3,1.8,.5,1) 2.25s both,bob 3s ease-in-out 2.8s infinite}
 .anim .say{animation:fadeUp .6s ease 2.4s both}
@@ -106,6 +112,8 @@ h1 .ch{display:inline-block}
   </h1>
   <p class="sub">Live-auktioner for alle.<br>Find din favorit og giv dine gamle ting et nyt hjem.</p>
 
+  <img class="gavel" src="hammer.webp" alt="" aria-hidden="true">
+  <img class="heart" src="hjerte.webp" alt="" aria-hidden="true">
   <img class="mascot" src="maskot.webp" alt="" aria-hidden="true">
 
   <div class="low">
