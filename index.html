@@ -197,32 +197,15 @@ h1 .ch{display:inline-block}
 .ost b{font-size:14.5px;color:#1a1a1a}
 .ost span{font-size:12px;color:#7a7a7a}
 .flow{position:relative;z-index:5;background:#faf6f3;padding:clamp(70px,8vw,110px) 24px clamp(80px,9vw,130px)}
-.fstage{position:relative;max-width:1040px;height:640px;margin:0 auto;display:grid;place-items:center}
-.fcard{position:relative;z-index:2;width:100%;max-width:470px;background:#fff;border-radius:26px;padding:40px 40px 36px;box-shadow:0 24px 70px rgba(30,58,64,.12)}
+.fstage{max-width:1040px;margin:0 auto}
+.fcard{position:relative;width:100%;max-width:470px;margin:0 auto;background:#fff;border-radius:26px;padding:40px 40px 36px;box-shadow:0 24px 70px rgba(30,58,64,.12)}
 .fcard h2{margin:0;font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:36px;line-height:1.05;letter-spacing:-.045em;color:var(--ink)}
 .fcard ol{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:18px}
 .fcard li{display:grid;grid-template-columns:30px 1fr;column-gap:12px}
 .fcard em{grid-row:span 2;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:var(--co2);background:#fde3de}
 .fcard b{font-size:16.5px;color:var(--ink)}
 .fcard span{font-size:14.5px;line-height:1.5;color:#5d7074}
-.hp{position:absolute;margin:0;width:152px;z-index:1;animation:hpBob 4.8s ease-in-out infinite}
-.hp img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:4px solid #fff;box-shadow:10px 10px 0 var(--pc),0 18px 36px rgba(30,58,64,.16);transition:opacity .3s ease,transform .45s cubic-bezier(.3,1.6,.5,1)}
-.hp.swap img{opacity:0;transform:scale(.82) rotate(-8deg)}
-.hp.swap .hchip{opacity:0}
-.sA,.sE,.sC{left:0}.sD,.sB,.sF{left:calc(100% - 162px)}
-.sA{top:0;--pc:#f8c9a8}.sE{top:216px;--pc:#f7a99a;animation-delay:-.8s}.sC{top:432px;--pc:#cfe3d6;animation-delay:-1.6s}
-.sD{top:0;--pc:#f7a99a;animation-delay:-2.4s}.sB{top:216px;--pc:#f8c9a8;animation-delay:-3.2s}.sF{top:432px;--pc:#d6e2ef;animation-delay:-4s}
-.sE img{transition-delay:.06s}.sC img{transition-delay:.12s}.sD img{transition-delay:.03s}.sB img{transition-delay:.09s}.sF img{transition-delay:.15s}
-.hchip{position:absolute;left:10px;bottom:12px;z-index:1;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;background:#fff;font-size:12px;white-space:nowrap;box-shadow:0 12px 30px rgba(30,58,64,.14);transition:opacity .35s ease;color:#1a1a1a}
-.hchip .lvb{font-size:10px;padding:2px 6px}
-.stamp{border:2px solid var(--co2);color:var(--co2);font-weight:900;text-transform:uppercase;font-size:11px;padding:1px 7px;border-radius:6px;transform:rotate(-6deg)}
-.hchip.sent svg{width:16px;color:#1f8a55}
-.hchip.sent>span{display:grid;gap:5px}
-.hchip.sent i{width:56px;height:5px;border-radius:99px;background:linear-gradient(90deg,#1f8a55 70%,#e8e4de 70%)}
-@keyframes hpBob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-1.2deg)}75%{transform:translateY(3px) rotate(1.2deg)}}
-@media(max-width:1023px){.fstage{height:auto;display:block}.fcard{margin:0 auto}.hp{display:none}}
 @media(max-width:600px){.flow{z-index:auto;padding:120px 16px 80px}.fcard{padding:30px 22px 28px}.fcard h2{font-size:29px}}
-@media(prefers-reduced-motion:reduce){.hp{animation:none}}
 </style>
 </head>
 <body>
@@ -286,12 +269,6 @@ h1 .ch{display:inline-block}
 
 <section class="flow" aria-label="Sådan foregår det">
   <div class="fstage">
-    <figure class="hp sA" aria-hidden="true"><img src="billeder/how-live.jpg" alt=""><span class="hchip"><span class="lvb">LIVE</span><b>168 ser med</b></span></figure>
-    <figure class="hp sB" aria-hidden="true"><img src="billeder/how-6347616.jpg" alt=""><span class="hchip"><span class="stamp">Solgt</span><b>115 kr</b></span></figure>
-    <figure class="hp sC" aria-hidden="true"><img src="billeder/how-7668450.jpg" alt=""><span class="hchip sent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span><b>Sendt</b><i></i></span></span></figure>
-    <figure class="hp sD" aria-hidden="true"><img src="billeder/how-solgt.jpg" alt=""></figure>
-    <figure class="hp sE" aria-hidden="true"><img src="billeder/how-12432847.jpg" alt=""></figure>
-    <figure class="hp sF" aria-hidden="true"><img src="billeder/how-6347626.jpg" alt=""></figure>
     <div class="fcard">
       <h2>Sådan foregår det.</h2>
       <ol>
@@ -309,7 +286,6 @@ h1 .ch{display:inline-block}
 <script>
 (function(){var i=0;var h=document.querySelector("h1");if(!h)return;var tw=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())if(!tw.currentNode.parentNode.closest(".live"))ns.push(tw.currentNode);ns.forEach(function(n){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}var w=document.createElement("span");w.className="w";Array.from(p).forEach(function(c){var e=document.createElement("span");e.className="ch";e.style.setProperty("--i",i++);e.textContent=c;w.appendChild(e)});f.appendChild(w)});n.replaceWith(f)});setTimeout(function(){var o=document.querySelector(".intro");if(o)o.remove()},2200)})();
 (function(){var ph=document.querySelector(".phone"),v=document.querySelector(".vid"),cd=document.querySelector(".cd");if(!ph||!v)return;var vis=true;if("IntersectionObserver"in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}).observe(ph);var n=9;setInterval(function(){if(ph.getAttribute("data-s")==="1"||ph.getAttribute("data-s")==="2"){n=9;return}n=n>1?n-1:9;cd.textContent="0:0"+n},1000)})();
-(function(){var t=[].slice.call(document.querySelectorAll(".hp"));if(!t.length||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var I=["how-live","how-6347616","how-7668450","how-solgt","how-12432847","how-6347626","how-12432832","how-7668433","how-6347619","how-6347617","how-12432849","how-6347613","how-6347621","how-6347620","how-12432838","how-6347627","how-7668425","how-6347630","how-6347629","how-12432848","how-6347625","how-7668437"].map(function(n){return"billeder/"+n+".jpg"}),V=["168 ser med","412 ser med","97 ser med"],P=["115 kr","340 kr","60 kr"],s=0;I.forEach(function(i){new Image().src=i});setInterval(function(){if(document.hidden||getComputedStyle(t[0]).display==="none")return;s++;t.forEach(function(e){e.classList.add("swap")});setTimeout(function(){t.forEach(function(e,a){e.querySelector("img").src=I[(s*6+a)%I.length]});t[0].querySelector(".hchip b").textContent=V[s%3];t[1].querySelector(".hchip b").textContent=P[s%3];setTimeout(function(){t.forEach(function(e){e.classList.remove("swap")})},450)},350)},4000)})();
 </script>
 </body>
 </html>
