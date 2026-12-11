@@ -197,11 +197,12 @@ h1 .ch{display:inline-block}
 .ost b{font-size:14.5px;color:#1a1a1a}
 .ost span{font-size:12px;color:#7a7a7a}
 .flow{position:relative;z-index:5;overflow:hidden;background:#faf6f3;padding:clamp(70px,8vw,110px) 24px clamp(80px,9vw,130px)}
-.fstage{position:relative;max-width:1040px;margin:0 auto}.fstage::before{content:"";position:absolute;left:50%;top:50%;width:min(1000px,130%);height:170%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(247,169,154,.6),rgba(248,201,168,.32) 50%,transparent);pointer-events:none}.fmw{position:absolute;z-index:3;mix-blend-mode:multiply;left:calc(50% + 196px);bottom:-18px;width:210px;pointer-events:none;opacity:0;transform:translateY(40px);transition:opacity .5s ease .5s,transform .7s cubic-bezier(.3,1.5,.5,1) .5s}
-.fmw::after{content:"";position:absolute;left:18%;right:18%;bottom:4%;height:16px;border-radius:50%;background:rgba(90,40,40,.16);filter:blur(6px);z-index:-1}
-.fmas{display:block;width:100%;transform:scaleX(-1);transform-origin:50% 100%}
-.fmas.hop{animation:hop .55s cubic-bezier(.3,1.6,.5,1)}
-@keyframes hop{0%{transform:scaleX(-1)}30%{transform:scaleX(-1) translateY(-16px) rotate(4deg)}60%{transform:scaleX(-1) translateY(0) scaleY(.95)}100%{transform:scaleX(-1)}}
+.fstage{position:relative;max-width:1040px;margin:0 auto}.fstage::before{content:"";position:absolute;left:50%;top:50%;width:min(1000px,130%);height:170%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(247,169,154,.6),rgba(248,201,168,.32) 50%,transparent);pointer-events:none}.fmw{position:absolute;z-index:3;left:calc(50% + 178px);bottom:-34px;width:250px;pointer-events:none;opacity:0;transform:translateY(40px);transition:opacity .5s ease .5s,transform .7s cubic-bezier(.3,1.5,.5,1) .5s}
+.fmas{display:block;width:100%;opacity:0;transition:opacity .45s ease}
+.fmas+.fmas{position:absolute;left:0;top:0}
+.fmas.on{opacity:1}
+.fmw.hop{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{0%{transform:none}35%{transform:translateY(-12px)}65%{transform:scaleY(.97)}100%{transform:none}}
 .flow.in .fmw{opacity:1;transform:none}
 .fcard{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .flow.in .fcard{opacity:1;transform:none}
@@ -211,9 +212,9 @@ h1 .ch{display:inline-block}
 .fcard b{transition:color .35s ease}
 .fcard li.on em{background:var(--co2);color:#fff;transform:scale(1.15)}
 .fcard li.on b{color:var(--co2)}
-@media(max-width:900px){.fmw{left:auto;right:-2px;bottom:-108px;width:96px}}
+@media(max-width:900px){.fmw{left:auto;right:-6px;bottom:-112px;width:118px}}
 
-@media(prefers-reduced-motion:reduce){.fmw,.fcard,.fcard li{opacity:1;transform:none;transition:none}.fmas.hop{animation:none}}
+@media(prefers-reduced-motion:reduce){.fmw,.fcard,.fcard li{opacity:1;transform:none;transition:none}.fmw.hop{animation:none}.fmas{transition:none}}
 .fcard{position:relative;z-index:2;width:100%;max-width:470px;margin:0 auto;background:#fff;border-radius:26px;padding:40px 40px 36px;box-shadow:0 24px 70px rgba(30,58,64,.12)}
 .fcard h2{margin:0;font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:36px;line-height:1.05;letter-spacing:-.045em;color:var(--ink)}
 .fcard ol{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:18px}
@@ -285,7 +286,7 @@ h1 .ch{display:inline-block}
 
 <section class="flow" aria-label="Sådan foregår det">
   <div class="fstage">
-    <div class="fmw" aria-hidden="true"><img class="fmas" src="maskot.webp" alt=""></div>
+    <div class="fmw" aria-hidden="true"><img class="fmas on" src="maskot/mas1.webp" alt=""><img class="fmas" src="maskot/mas2.webp" alt=""><img class="fmas" src="maskot/mas3.webp" alt=""><img class="fmas" src="maskot/mas4.webp" alt=""></div>
     <div class="fcard">
       <h2>Sådan foregår det.</h2>
       <ol>
@@ -303,7 +304,7 @@ h1 .ch{display:inline-block}
 <script>
 (function(){var i=0;var h=document.querySelector("h1");if(!h)return;var tw=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())if(!tw.currentNode.parentNode.closest(".live"))ns.push(tw.currentNode);ns.forEach(function(n){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}var w=document.createElement("span");w.className="w";Array.from(p).forEach(function(c){var e=document.createElement("span");e.className="ch";e.style.setProperty("--i",i++);e.textContent=c;w.appendChild(e)});f.appendChild(w)});n.replaceWith(f)});setTimeout(function(){var o=document.querySelector(".intro");if(o)o.remove()},2200)})();
 (function(){var ph=document.querySelector(".phone"),v=document.querySelector(".vid"),cd=document.querySelector(".cd");if(!ph||!v)return;var vis=true;if("IntersectionObserver"in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}).observe(ph);var n=9;setInterval(function(){if(ph.getAttribute("data-s")==="1"||ph.getAttribute("data-s")==="2"){n=9;return}n=n>1?n-1:9;cd.textContent="0:0"+n},1000)})();
-(function(){var f=document.querySelector(".flow");if(!f)return;var L=[].slice.call(f.querySelectorAll(".fcard li")),m=f.querySelector(".fmas"),k=-1,t=null,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;function step(){k=(k+1)%L.length;L.forEach(function(l,i){l.classList.toggle("on",i===k)});if(m&&!rm){m.classList.remove("hop");void m.offsetWidth;m.classList.add("hop")}}if(!("IntersectionObserver"in window)){f.classList.add("in");return}new IntersectionObserver(function(e){if(e[0].isIntersecting){f.classList.add("in");if(!t){setTimeout(step,1100);t=setInterval(step,2200)}}else if(t){clearInterval(t);t=null}},{threshold:.25}).observe(f)})();
+(function(){var f=document.querySelector(".flow");if(!f)return;var L=[].slice.call(f.querySelectorAll(".fcard li")),m=f.querySelector(".fmw"),P=[].slice.call(f.querySelectorAll(".fmas")),k=-1,t=null,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;function step(){k=(k+1)%L.length;L.forEach(function(l,i){l.classList.toggle("on",i===k)});P.forEach(function(p,i){p.classList.toggle("on",i===k)});if(m&&!rm){m.classList.remove("hop");void m.offsetWidth;m.classList.add("hop")}}if(!("IntersectionObserver"in window)){f.classList.add("in");return}new IntersectionObserver(function(e){if(e[0].isIntersecting){f.classList.add("in");if(!t){setTimeout(step,1100);t=setInterval(step,3000)}}else if(t){clearInterval(t);t=null}},{threshold:.25}).observe(f)})();
 </script>
 </body>
 </html>
