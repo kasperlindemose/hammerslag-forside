@@ -105,7 +105,7 @@ h1>span{display:block}
 @keyframes peek{50%{transform:rotate(-3deg) translateY(-8px)}}
 @keyframes bob{50%{transform:translateY(-6px)}}
 
-@media(max-width:900px){.steps{left:20px;right:20px;width:auto;top:max(18px,3vh);margin-top:0;height:170px;text-align:center}.step{top:0;translate:none}.step h2{font-size:30px}.step p{margin-top:10px;font-size:16px}.side,.dots{display:none}.slot{top:calc(100% - var(--ph) + 30px)}}
+@media(max-width:900px){.steps{left:20px;right:20px;width:auto;top:max(18px,3vh);margin-top:0;height:170px;text-align:center}.step{top:0;translate:none}.step h2{font-size:28px}.step h2 br{display:none}.step p{margin-top:8px;font-size:14.5px;line-height:1.4}.side,.dots{display:none}.slot{top:calc(100% - var(--ph) + 30px)}}
 @media(max-width:1100px){.pills{display:none}.right{margin-left:auto}}
 @media(max-width:900px){.mglow{width:340px;right:-120px;bottom:-140px}.gavel{left:-18px;top:36%;width:96px}.heart{right:-22px;top:36%;width:80px}.low{grid-template-columns:minmax(0,1fr);justify-items:center}.mascot{width:200px;right:-30px;bottom:-70px}}
 @media(max-width:600px){.nav{padding:14px 14px 14px 16px}.logo{font-size:22px;gap:10px}.logo i{width:40px;height:40px}.login{display:none}.go{height:42px;font-size:14px}.screen{padding:12px 14px 0}:root{--vis:350px;--ph:min(640px,76vh)}.say h3{font-size:23px}.mascot{width:160px;right:-34px;bottom:-60px}}
@@ -161,7 +161,7 @@ h1 .ch{display:inline-block}
 @keyframes blink{50%{opacity:.25}}
 .item{position:relative;height:64px;border-radius:16px;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .k{transition:opacity .45s ease}
-.item .k{position:absolute;inset:0;padding:10px 12px;display:grid;gap:3px}
+.item .k{position:absolute;opacity:1;inset:0;padding:10px 12px;display:grid;gap:3px}
 .k1,.k2,.phone[data-s="1"] .k0,.phone[data-s="2"] .k0{opacity:0}
 .phone[data-s="1"] .k1,.phone[data-s="2"] .k2{opacity:1}
 .it,.pr{display:flex;justify-content:space-between;align-items:center}
@@ -175,21 +175,40 @@ h1 .ch{display:inline-block}
 .bidbtn .k{position:absolute;inset:0;display:grid;place-items:center}
 .lv::after{content:"";position:absolute;left:50%;bottom:9px;width:118px;height:5px;margin-left:-59px;border-radius:3px;background:rgba(255,255,255,.85)}
 .feed{transition:opacity .4s ease}
-.f1,.phone[data-s="1"] .f0,.phone[data-s="2"] .f0{opacity:0}
-.phone[data-s="1"] .f1{opacity:1}
 .feed li.you{background:var(--co2)}
-.phone[data-s="1"] .bidbtn{animation:press .5s ease .9s both}
 @keyframes press{40%{transform:scale(.94)}100%{transform:none}}
 .lo,.vid{transition:opacity .5s ease,transform .5s ease,filter .6s ease}
-.phone[data-s="2"] .lo{opacity:0;transform:translateY(20px)}
-.phone[data-s="2"] .vid{filter:brightness(.55)}
+.phone[data-s="1"] .lo,.phone[data-s="2"] .lo{opacity:0;transform:translateY(20px)}
+.phone[data-s="1"] .vid,.phone[data-s="2"] .vid{filter:brightness(.55)}
 .sold{position:absolute;left:10px;right:10px;bottom:22px;padding:20px 18px 16px;border-radius:24px;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.3);opacity:0;transform:translateY(110%);transition:transform .6s cubic-bezier(.2,1.2,.4,1),opacity .4s ease}
-.phone[data-s="2"] .sold{opacity:1;transform:none}
+.phone[data-s="1"] .sh1,.phone[data-s="2"] .sh2{opacity:1;transform:none}
 .sk{margin:0;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--co2)}
 .sold h4{margin:6px 0 0;font-family:"Inter Tight",Inter,sans-serif;font-size:28px;font-weight:800;letter-spacing:-.035em;color:#1a1a1a}
 .sr{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:12px;border-top:1px solid #eee;font-size:14px;color:#666}
 .sr b{font-size:18px;color:#1a1a1a}
 .pay{margin-top:14px;height:50px;border-radius:16px;background:var(--co);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
+.sell{position:relative;background:#faf6f3;padding:clamp(70px,10vw,140px) clamp(20px,5vw,72px)}
+.sin{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.sph{margin:0;border-radius:clamp(22px,2vw,30px);overflow:hidden;aspect-ratio:3/4;box-shadow:0 40px 80px -40px rgba(30,58,64,.45)}
+.sph img{display:block;width:100%;height:100%;object-fit:cover}
+.stx h2{margin:12px 0 0;font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:clamp(34px,3.6vw,54px);line-height:1.02;letter-spacing:-.05em;color:var(--ink)}
+.lead{margin:18px 0 0;font-size:18px;font-weight:600;line-height:1.45;color:#4d6266;max-width:30em}
+.sst{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:18px}
+.sst li{position:relative;padding-left:40px;display:grid;gap:2px}
+.sst li::before{position:absolute;left:0;top:1px;content:"";flex:none;width:24px;height:24px;border-radius:50%;background:#fde3de url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3 3 7-7' fill='none' stroke='%23f4566b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.sst b{font-size:17px;color:var(--ink)}
+.sst span{font-size:15.5px;color:#5d7074;line-height:1.45}
+.scta{display:inline-block;margin-top:36px;padding:16px 28px;border-radius:14px;background:var(--co);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 12px 28px -12px rgba(244,86,107,.6)}
+@media(max-width:900px){.sin{grid-template-columns:1fr}.sph{max-width:460px;width:100%;margin:0 auto}.stx{max-width:560px;margin:0 auto}}
+.sr2{margin-top:8px;padding-top:0;border-top:0}
+.sr2 b{font-size:15px;color:#666;font-weight:600}
+.ost{list-style:none;margin:14px 0 2px;padding:0;display:grid;gap:12px}
+.ost li{position:relative;padding-left:34px;display:grid;line-height:1.3}
+.ost li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:#eee}
+.ost li.ok::before{background:#1f8a55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3 3 7-7' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.ost li.now::before{background:#fff;box-shadow:inset 0 0 0 2px var(--co2)}
+.ost b{font-size:14.5px;color:#1a1a1a}
+.ost span{font-size:12px;color:#7a7a7a}
 </style>
 </head>
 <body>
@@ -222,15 +241,12 @@ h1 .ch{display:inline-block}
       <div class="bar"><span>9:41</span><span class="isl"></span><span class="ico"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.5 9a3.5 3.5 0 0 1 5 0zM3.4 6.9a6.5 6.5 0 0 1 9.2 0l-1.4 1.4a4.5 4.5 0 0 0-6.4 0zM1.3 4.8a9.5 9.5 0 0 1 13.4 0l-1.4 1.4a7.5 7.5 0 0 0-10.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.5" y="4" width="2" height="4" rx="1" opacity=".4"/></svg></span></div>
       <div class="host"><span class="hav">S</span><span class="hn"><b>sofie.closet</b><small>1,2k følgere</small></span><span class="lvb">LIVE</span><span class="eye"><svg viewBox="0 0 16 12"><path d="M8 1C4 1 1.3 4 .5 6c.8 2 3.5 5 7.5 5s6.7-3 7.5-5C14.7 4 12 1 8 1zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>128</span></div>
       <div class="lo">
-        <ul class="feed f0"><li><b>Emma</b> den er så fin!</li><li><b>Jonas</b> hvilken str.?</li><li><b>sofie.closet</b> str. S, kun brugt én gang</li><li><b>Laura</b> er den ny?</li></ul>
-        <ul class="feed f1"><li><b>Mads</b> bød 220 kr.</li><li><b>Laura</b> bød 240 kr.</li><li><b>Mads</b> bød 250 kr.</li><li class="you"><b>Du</b> bød 260 kr.</li></ul>
-        <div class="item">
-          <div class="k k0"><div class="it"><span class="nm">Satin midi-nederdel</span><span class="tm">Str. S</span></div><div class="pr"><b>200 kr.</b><span>Startbud</span></div></div>
-          <div class="k k1"><div class="it"><span class="nm">Satin midi-nederdel</span><span class="tm cd">0:09</span></div><div class="pr"><b>260 kr.</b><span class="me">Du fører!</span></div></div>
-        </div>
-        <div class="bidbtn"><span class="k k0">Byd 220 kr.</span><span class="k k1">Byd 280 kr.</span></div>
+        <ul class="feed"><li><b>Mads</b> bød 220 kr.</li><li><b>Laura</b> bød 240 kr.</li><li><b>Mads</b> bød 250 kr.</li><li class="you"><b>Du</b> bød 260 kr.</li></ul>
+        <div class="item"><div class="k"><div class="it"><span class="nm">Satin midi-nederdel</span><span class="tm cd">0:09</span></div><div class="pr"><b>260 kr.</b><span class="me">Du fører!</span></div></div></div>
+        <div class="bidbtn">Byd 280 kr.</div>
       </div>
-      <div class="sold"><p class="sk">HAMMERSLAG</p><h4>Solgt til dig</h4><div class="sr"><span>Satin midi-nederdel</span><b>260 kr.</b></div><div class="pay">Betal 260 kr.</div>
+      <div class="sold sh1"><p class="sk">DU VANDT</p><h4>Betal samlet</h4><div class="sr"><span>Satin midi-nederdel</span><b>260 kr.</b></div><div class="sr sr2"><span>Fragt, én gang pr. show</span><b>39 kr.</b></div><div class="pay">Betal 299 kr.</div></div>
+      <div class="sold sh2"><p class="sk">DIN ORDRE</p><h4>På vej til dig</h4><ul class="ost"><li class="ok"><b>Betalt</b><span>Med kort</span></li><li class="ok"><b>Sælgeren pakker</b><span>Satin midi-nederdel</span></li><li class="now"><b>Sendt</b><span>Trackingnummer, når sælgeren tilføjer det</span></li></ul>
       </div>
     </div></div>
     <div></div>
@@ -241,16 +257,35 @@ h1 .ch{display:inline-block}
   <div class="stage">
     <div class="slot" aria-hidden="true"></div>
     <div class="steps">
-      <div class="step on"><p class="kick">SE MED</p><h2>Se med live.</h2><p>Sælgerne viser deres ting frem live hjemmefra. Du ser alt tæt på, før du byder.</p></div>
-      <div class="step"><p class="kick">BYD</p><h2>Byd med ét tryk.</h2><p>Uret tæller ned, og alle ser buddene komme ind. Tryk, og du er med.</p></div>
-      <div class="step"><p class="kick">HAMMERSLAG</p><h2>Hammerslag! Nu er den din.</h2><p>Når uret rammer nul, er den solgt. Du betaler sikkert i appen, og sælgeren sender den hjem til dig.</p></div>
+      <div class="step on"><p class="kick">LIVE-AUKTION</p><h2>Se varen. Byd. <br>Vind.</h2><p>Sælgeren viser varen frem på video og svarer på spørgsmål i chatten. Du byder med ét tryk, og det højeste bud vinder, når uret er gået.</p></div>
+      <div class="step"><p class="kick">BETALING</p><h2>Du vandt. <br>Betal samlet.</h2><p>Når showet er slut, betaler du for alt, du har vundet hos sælgeren, på én gang.</p></div>
+      <div class="step"><p class="kick">LEVERING</p><h2>Sælgeren pakker <br>og sender.</h2><p>Når du har betalt, kan sælgeren se ordren og din adresse og sende pakken. Du følger den under Aktivitet.</p></div>
     </div>
     <div class="side" aria-hidden="true">
-      <ul class="checks on"><li>Live-shows hele dagen</li><li>Tøj, smykker og vintage</li><li>Spørg sælgeren i chatten</li></ul>
-      <ul class="checks"><li>Byd med ét tryk</li><li>Se andres bud live</li><li>Besked hvis du bliver overbudt</li></ul>
-      <ul class="checks"><li>Sikker betaling</li><li>Levering til døren</li><li>Hjælp hvis noget går galt</li></ul>
+      <ul class="checks on"><li>Gratis at se med og byde</li><li>Byd med ét tryk</li><li>Højeste bud vinder</li><li>Sene bud giver 5 sekunder ekstra</li></ul>
+      <ul class="checks"><li>Betal med kort</li><li>Sikker betaling gennem Stripe</li><li>Fragt kun én gang pr. show</li><li>Du betaler kun, hvis du vinder</li></ul>
+      <ul class="checks"><li>Adressen kommer fra betalingen</li><li>Trackingnummer, når sælgeren tilføjer det</li><li>Alle dine ordrer samlet ét sted</li></ul>
     </div>
     <ol class="dots" aria-hidden="true"><li class="on"></li><li></li><li></li></ol>
+  </div>
+</section>
+
+<section class="sell" aria-label="For sælgere">
+  <div class="sin">
+    <figure class="sph"><img src="saelger.webp" alt="Sælger viser en satin-nederdel frem live foran sin telefon" loading="lazy"></figure>
+    <div class="stx">
+      <p class="kick">FOR SÆLGERE</p>
+      <h2>Sælg dine ting live hjemmefra.</h2>
+      <p class="lead">Hammerslag bygger på tillid. Derfor skal alle sælgere sige ja til disse regler.</p>
+      <ul class="sst">
+        <li><b>Hold dine handler</b><span>Et vundet bud er en aftale. Du må ikke aflyse en auktion, fordi prisen blev lavere end håbet.</span></li>
+        <li><b>Ingen kopivarer</b><span>Sælg kun ægte varer. Er du i tvivl om, hvorvidt en vare er ægte, så lad være med at sælge den.</span></li>
+        <li><b>Beskriv varen ærligt</b><span>Fortæl, hvordan varens stand er, og vis fejl og mangler tydeligt. Lov ikke mere, end varen kan holde.</span></li>
+        <li><b>Send hurtigt og sikkert</b><span>Pak varerne godt ind, og send dem senest 2 hverdage efter, at showet er slut.</span></li>
+        <li><b>Du skal være fyldt 18 år</b><span>Kun voksne kan sælge på Hammerslag.</span></li>
+      </ul>
+      <a class="scta" href="#">Sælg på Hammerslag</a>
+    </div>
   </div>
 </section>
 <script>
@@ -258,7 +293,7 @@ h1 .ch{display:inline-block}
 </script>
 <script>
 (function(){var i=0;var h=document.querySelector("h1");if(!h)return;var tw=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())if(!tw.currentNode.parentNode.closest(".live"))ns.push(tw.currentNode);ns.forEach(function(n){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}var w=document.createElement("span");w.className="w";Array.from(p).forEach(function(c){var e=document.createElement("span");e.className="ch";e.style.setProperty("--i",i++);e.textContent=c;w.appendChild(e)});f.appendChild(w)});n.replaceWith(f)});setTimeout(function(){var o=document.querySelector(".intro");if(o)o.remove()},2200)})();
-(function(){var ph=document.querySelector(".phone"),v=document.querySelector(".vid"),cd=document.querySelector(".cd");if(!ph||!v)return;var vis=true;if("IntersectionObserver"in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}).observe(ph);var n=9;setInterval(function(){if(ph.getAttribute("data-s")!=="1"){n=9;return}n=n>1?n-1:9;cd.textContent="0:0"+n},1000)})();
+(function(){var ph=document.querySelector(".phone"),v=document.querySelector(".vid"),cd=document.querySelector(".cd");if(!ph||!v)return;var vis=true;if("IntersectionObserver"in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}).observe(ph);var n=9;setInterval(function(){if(ph.getAttribute("data-s")==="1"||ph.getAttribute("data-s")==="2"){n=9;return}n=n>1?n-1:9;cd.textContent="0:0"+n},1000)})();
 </script>
 </body>
 </html>
