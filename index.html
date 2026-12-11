@@ -3,216 +3,194 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hammerslag</title>
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim")</script>
+<title>Hammerslag forside skitse</title>
+<meta name="claude:search" content="Skitse af en ny forside til Hammerslag, en dansk live-auktionsplatform. Øverst et blødt solnedgangslandskab med små filt-figurer, en svævende hvid menu og små beskeder, der glider ind. Derunder live-shows, kategorier, sådan foregår det, tryg handel og en boks til sælgere.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1e3a40;--co:#f47f7c;--co2:#f4566b;--ph:min(700px,86vh);--pw:calc(var(--ph)*.487);--vis:clamp(280px,40vh,370px)}
+/* VOICE occasion: legende, varm, tryg
+   IDEA et blødt solnedgangslandskab, hvor små filt-figurer går live, byder og sender pakker
+   PICTURE fuld-bredde scene med klitter, pompom-træer og tre figurer + beskeder der glider ind
+   COLOUR fersken himmel, orange klitter, mørk blæk #1d1410, orange #f2662b, creme #fff7f0
+   TYPE Outfit 800 + Outfit
+   LAYOUT computer: svævende menu, overskrift i himlen, scene under; mobil: samme, figuren i midten */
+:root{color-scheme:light;--bg:#fff7f0;--ink:#1d1410;--mut:#5d5047;--or:#f2662b;--orD:#c2410c;--peach:#ffd9c2;--card:#fff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;font:16px/1.45 Inter,system-ui,sans-serif;color:#1d1d1d;background:#f7a99a;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
-
-/* Pink ramme */
-.frame{min-height:100svh;padding:clamp(12px,min(3.2vw,5vh),48px);background:linear-gradient(180deg,#f4566b 0%,#f5717a 45%,#f8ab9d 100%)}
-.card{position:relative;border-radius:clamp(22px,2vw,30px);background:radial-gradient(90% 70% at 50% 35%,#fbfbfb 0%,#f2f2f2 60%,#ededed 100%);min-height:calc(100svh - 2*clamp(12px,min(3.2vw,5vh),48px));display:flex;flex-direction:column}
-.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-
-/* Menu */
-.nav{position:relative;z-index:6;display:flex;align-items:center;gap:16px;padding:clamp(14px,2.4vh,24px) 30px}
-.logo{display:flex;align-items:center;gap:14px;font-weight:800;font-size:28px;letter-spacing:-.03em;font-family:"Inter Tight",Inter,sans-serif}
-.logo i{display:block;width:48px;height:48px;border-radius:13px;background:#fff;box-shadow:0 0 0 1px #eee;overflow:hidden}
-.logo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 10%;transform:scale(1.5);transform-origin:50% 22%}
-.pills{display:flex;gap:6px;list-style:none;margin:0 auto;padding:0}
-.pills a{display:flex;align-items:center;height:38px;padding:0 18px;background:#fff;border:1px solid #e9e9e9;border-radius:99px;font-size:14px;font-weight:500;transition:border-color .2s}
-.pills a:hover{border-color:#cfcfcf}
-.right{display:flex;align-items:center;gap:22px;margin-left:auto}
-.login{font-weight:600;font-size:16px}
-.go{display:flex;align-items:center;height:46px;padding:0 16px;border-radius:9px;background:var(--co);color:#fff;font-weight:600;font-size:15px;transition:background .2s}
-.go:hover{background:#ef6764}
-
-/* Overskrift */
-h1{position:relative;z-index:4;margin:clamp(6px,1.6vh,38px) 0 0;text-align:center;font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:clamp(46px,min(8.4vw,11.5vh),120px);line-height:.98;letter-spacing:-.065em;color:var(--ink)}
-h1>span{display:block}
-.sub{position:relative;z-index:4;margin:clamp(14px,2.6vh,28px) auto 0;padding:0 20px;max-width:560px;text-align:center;font-size:clamp(17px,2.4vh,21px);font-weight:700;line-height:1.45;color:var(--ink)}
-
-/* Bund */
-.low{position:relative;z-index:3;flex:1;display:grid;grid-template-columns:1fr 380px 1fr;align-items:end;margin-top:clamp(14px,2.4vh,44px)}
-
-
-.phone{--cut:calc(var(--ph) - var(--vis));justify-self:center;width:var(--pw);height:var(--ph);margin-bottom:calc(var(--vis) - var(--ph));clip-path:inset(-60px -60px var(--cut) -60px);border-radius:calc(var(--pw)*.165);background:#050505;padding:calc(var(--pw)*.034);position:relative;box-shadow:inset 0 0 0 1px #2c2c2e,0 0 0 1px #d1d1d6,0 0 0 3px #8e8e93,0 0 0 4px #48484a,0 0 0 5px #1c1c1e,0 50px 90px -30px rgba(30,58,64,.45)}
-.screen{position:relative;height:100%;border-radius:calc(var(--pw)*.135);overflow:hidden;background:#f7f7f7;padding:12px 16px 0}
-.tabs{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:10px 10px 30px;background:#fff;border-top:1px solid #eee}
-.tabs span{display:grid;justify-items:center;gap:4px;font-size:10px;font-weight:600;color:#9aa4a6}
-.tabs span::before{content:"";width:22px;height:22px;border-radius:7px;background:#e6e9ea}
-.tabs span.on{color:var(--co)}.tabs span.on::before{background:var(--co)}
-.tabs::after{content:"";position:absolute;left:50%;bottom:8px;width:120px;height:5px;margin-left:-60px;border-radius:3px;background:#111}
-.screen::before{content:"";position:absolute;left:50%;top:40px;width:340px;height:300px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(244,127,124,.55),rgba(244,127,124,.18) 55%,rgba(244,127,124,0));pointer-events:none}
-.bar{position:relative;display:flex;justify-content:space-between;align-items:center;height:30px;font-weight:600;font-size:15px;padding:0 10px}
-.isl{position:absolute;left:50%;top:1px;width:31%;height:28px;transform:translateX(-50%);border-radius:99px;background:#000}
-.isl::after{content:"";position:absolute;right:9px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2a2f4a,#0a0b12 70%)}
-.ico{display:flex;align-items:center;gap:6px}
-.ico svg{height:11px}
-.av{position:relative;display:grid;place-items:center;height:clamp(92px,13vh,128px)}
-.av span{display:block;width:80px;height:80px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(244,86,107,.25);animation:bob 3s ease-in-out infinite}
-.av img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 10%;transform:scale(1.45);transform-origin:50% 22%}
-.say{position:relative;background:#fff;border-radius:18px;padding:18px 18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.05)}
-.say .t{display:flex;justify-content:space-between;align-items:center}
-.lab{background:var(--co);color:#fff;font-size:10px;font-weight:700;letter-spacing:.04em;border-radius:4px;padding:3px 7px}
-.snd{display:grid;place-items:center;width:20px;height:20px;border-radius:5px;background:#fbe9b8}
-.snd svg{width:12px;height:12px}
-.say h3{margin:14px 0 0;font-family:"Inter Tight",Inter,sans-serif;font-size:26px;font-weight:800;line-height:1.18;letter-spacing:-.035em;color:#1a1a1a}
-.say h3 u{text-decoration:underline wavy var(--co) 1.5px;text-underline-offset:5px}
-.say p{margin:12px 0 0;font-size:14px;color:#777}
-.scr{position:relative}
-.pane{transition:opacity .45s ease}
-.p1,.p2{position:absolute;inset:0 0 auto;opacity:0}
-.phone[data-s="1"] .p0,.phone[data-s="2"] .p0{opacity:0}
-.phone[data-s="1"] .p1,.phone[data-s="2"] .p2{opacity:1}
-.bidrow{position:relative;display:flex;gap:8px;margin-top:14px}
-.bidrow span{flex:1;text-align:center;padding:10px 0;border-radius:12px;background:#fff;font-weight:700;font-size:14px;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.04)}
-.bidbtn{position:relative;margin-top:10px;height:56px;border-radius:16px;background:var(--co);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px}
-
-/* Sådan virker det */
-.how{position:relative;height:330vh;background:#faf6f3}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.stage::before{content:"";position:absolute;left:50%;top:50%;width:min(900px,120vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(244,127,124,.34),rgba(244,127,124,.1) 50%,rgba(244,127,124,0));pointer-events:none}
-.slot{position:absolute;left:50%;top:calc(50% - var(--ph)/2);width:var(--pw);height:var(--ph);margin-left:calc(var(--pw)/-2);visibility:hidden}
-.steps,.side{position:absolute;top:50%;height:300px;margin-top:-150px}
-.steps{left:max(24px,6vw);width:min(380px,calc(50% - 250px))}
-.side{right:max(56px,7vw);width:min(300px,calc(50% - 270px))}
-.step,.checks{position:absolute;left:0;right:0;opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
-.step{top:50%;translate:0 -50%}
-.checks{top:50%;translate:0 -50%}
-.step.on,.checks.on{opacity:1;transform:none}
-.kick{margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--co)}
-.step h2{margin:12px 0 0;font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:clamp(34px,3.2vw,50px);line-height:1.02;letter-spacing:-.05em;color:var(--ink)}
-.step p{margin:16px 0 0;font-size:18px;font-weight:600;line-height:1.45;color:#4d6266}
-.checks{margin:0;padding:0;list-style:none;display:grid;gap:18px}
-.checks li{display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600;color:var(--ink)}
-.checks li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:#fde3de url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3 3 7-7' fill='none' stroke='%23f4566b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
-.dots{position:absolute;right:22px;top:50%;transform:translateY(-50%);margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.dots li{width:7px;height:7px;border-radius:50%;background:#e2d6d3;transition:background .4s,height .4s}
-.dots li.on{height:22px;border-radius:4px;background:var(--co)}
-
-/* 3D-figurer */
-.mascot{position:absolute;z-index:2;right:clamp(-10px,1vw,24px);bottom:-24%;width:clamp(230px,min(27vw,48vh),430px);transform:rotate(-6deg);transform-origin:50% 100%;mix-blend-mode:multiply;animation:peek 6s ease-in-out infinite}
-.gavel{position:absolute;z-index:1;left:clamp(10px,5vw,90px);top:38%;width:clamp(130px,13vw,220px);mix-blend-mode:multiply;rotate:-8deg;animation:float 7s ease-in-out infinite}
-.heart{position:absolute;z-index:1;right:clamp(-30px,-1vw,0px);top:13%;width:clamp(110px,11vw,190px);mix-blend-mode:multiply;rotate:12deg;animation:float 7s ease-in-out -3s infinite}
-.deco{position:absolute;inset:0;z-index:2;overflow:hidden;border-radius:inherit;pointer-events:none;background:radial-gradient(90% 70% at 50% 35%,#fbfbfb 0%,#f2f2f2 60%,#ededed 100%)}
-.mglow{position:absolute;z-index:1;right:-8%;bottom:-38%;width:clamp(420px,min(46vw,82vh),720px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(244,127,124,.42),rgba(244,127,124,.14) 55%,rgba(244,127,124,0));pointer-events:none}
-@keyframes float{50%{transform:translateY(-14px)}}
-@keyframes peek{50%{transform:rotate(-3deg) translateY(-8px)}}
-@keyframes bob{50%{transform:translateY(-6px)}}
-
-@media(max-width:900px){.steps{left:20px;right:20px;width:auto;top:max(18px,3vh);margin-top:0;height:170px;text-align:center}.step{top:0;translate:none}.step h2{font-size:30px}.step p{margin-top:10px;font-size:16px}.side,.dots{display:none}.slot{top:calc(100% - var(--ph) + 30px)}}
-@media(max-width:1100px){.pills{display:none}.right{margin-left:auto}}
-@media(max-width:900px){.mglow{width:340px;right:-120px;bottom:-140px}.gavel{left:-18px;top:36%;width:96px}.heart{right:-22px;top:36%;width:80px}.low{grid-template-columns:minmax(0,1fr);justify-items:center}.mascot{width:200px;right:-30px;bottom:-70px}}
-@media(max-width:600px){.nav{padding:14px 14px 14px 16px}.logo{font-size:22px;gap:10px}.logo i{width:40px;height:40px}.login{display:none}.go{height:42px;font-size:14px}.screen{padding:12px 14px 0}:root{--vis:350px;--ph:min(640px,76vh)}.say h3{font-size:23px}.mascot{width:160px;right:-34px;bottom:-60px}}
-/* Intro-animation */
-h1 .w{display:inline-block;white-space:nowrap}
-h1 .ch{display:inline-block}
-.intro{display:none}
-.anim .intro{display:block;position:absolute;inset:0;z-index:20;overflow:hidden;border-radius:inherit;pointer-events:none;background:radial-gradient(90% 70% at 50% 35%,#fbfbfb 0%,#f2f2f2 60%,#ededed 100%);animation:introOut .6s ease 1.25s forwards}
-.anim .intro img{position:absolute;left:50%;top:50%;width:min(92vw,120vh);mix-blend-mode:multiply;transform:translate(-50%,-30%) scale(1.1);animation:introZoom 1.85s cubic-bezier(.65,0,.25,1) forwards}
-@keyframes introZoom{0%{transform:translate(-50%,-16%) scale(1.25)}40%{transform:translate(-50%,-30%) scale(1.1)}100%{transform:translate(30%,10%) scale(.32)}}
-@keyframes introOut{to{opacity:0;visibility:hidden}}
-.anim .nav{animation:fadeDown .6s ease 1.3s both}
-.anim h1 .ch{animation:letter .7s cubic-bezier(.25,1.6,.5,1) both;animation-delay:calc(1.35s + var(--i)*28ms)}
-.anim .sub{animation:fadeUp .7s ease 1.9s both}
-.anim .gavel{animation:gavelIn .8s cubic-bezier(.3,1.5,.5,1) 2.3s both,float 7s ease-in-out 3.1s infinite}
-.anim .heart{animation:gavelIn .8s cubic-bezier(.3,1.5,.5,1) 2.45s both,float 7s ease-in-out 3.3s infinite}
-@keyframes gavelIn{0%{opacity:0;scale:.4}100%{opacity:1;scale:1}}
-.anim .phone{animation:rise .9s cubic-bezier(.2,.9,.3,1) 1.55s both}
-.anim .av span{animation:pop .55s cubic-bezier(.3,1.8,.5,1) 2.25s both,bob 3s ease-in-out 2.8s infinite}
-.anim .p0 .say{animation:fadeUp .6s ease 2.4s both}
-.anim .say h3 u{animation:line .8s ease 2.9s both}
-.anim .mglow{animation:fadeIn 1s ease 2.3s both}
-@keyframes fadeIn{0%{opacity:0}}
-.anim .mascot{animation:peekIn 1s cubic-bezier(.2,1.2,.4,1) 2.2s both,peek 6s ease-in-out 3.2s infinite}
-@keyframes letter{0%{opacity:0;transform:translateY(.55em) rotate(10deg)}100%{opacity:1;transform:none}}
-@keyframes pop{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
-@keyframes fadeUp{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:none}}
-@keyframes fadeDown{0%{opacity:0;transform:translateY(-16px)}100%{opacity:1;transform:none}}
-@keyframes rise{0%{transform:translateY(105%)}100%{transform:none}}
-@keyframes line{0%{text-decoration-color:transparent}100%{text-decoration-color:var(--co)}}
-@keyframes peekIn{0%{transform:translateY(110%) rotate(-6deg)}100%{transform:rotate(-6deg)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 8px 0 22px;border-radius:14px;font-weight:600;font-size:17px;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark i{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--or);color:#fff;font-style:normal}
+.btn.soft{background:var(--peach);color:var(--ink);padding:0 22px}
+.btn.line{background:transparent;border:2px solid var(--ink);padding:0 22px}
+/* Toppen */
+.hero{position:relative;min-height:min(100svh,920px);background:linear-gradient(180deg,#ffd4bd 0%,#ffe6d6 38%,#fff1e7 60%);overflow:hidden;display:grid;grid-template-rows:auto auto 1fr}
+.nav{position:relative;z-index:5;margin:16px max(2vw,12px) 0;background:#fff;border-radius:22px;display:flex;align-items:center;gap:24px;padding:14px 16px 14px 26px;box-shadow:0 10px 30px rgba(120,60,20,.08)}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.03em;display:flex;align-items:center;gap:6px}
+.logo b{width:10px;height:10px;border-radius:50%;background:var(--or);display:inline-block;margin-top:-12px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 auto 0 20px;padding:0;font-size:17px;font-weight:500}
+.nav .act{display:flex;gap:10px}
+.nav .btn{height:48px;font-size:16px}
+.htxt{position:relative;z-index:4;text-align:center;padding:56px 16px 0}
+.htxt h1{font-size:clamp(44px,7vw,92px);font-weight:800}
+.htxt p{font-size:clamp(17px,1.6vw,21px);color:#3d322b;margin:18px auto 0;max-width:34ch}
+.hbtn{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.scene{position:relative;margin-top:-40px;min-height:420px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;background:#fff;border-radius:99px;padding:8px 18px 8px 8px;font-weight:600;font-size:16px;box-shadow:0 12px 30px rgba(120,60,20,.14);white-space:nowrap;transition:opacity .5s,transform .6s cubic-bezier(.3,1.5,.5,1)}
+.chip i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.chip small{display:block;font-weight:500;color:var(--mut);font-size:13px;line-height:1.2}
+.chip span{line-height:1.25}
+.chip.out{opacity:0;transform:translateY(14px) scale(.9)}
+.c1{left:4%;top:12%}.c2{right:4%;top:30%}.c3{left:58%;bottom:14%}
+.ex{position:absolute;z-index:3;right:16px;bottom:12px;font-size:13px;background:rgba(255,255,255,.75);padding:3px 10px;border-radius:99px}
+/* Sektioner */
+section{padding:clamp(56px,7vw,100px) 0}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sh h2{font-size:clamp(32px,4vw,48px);font-weight:800}
+.sh p{margin:8px 0 0;color:var(--mut);font-size:17px}
+.shows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.sc{background:var(--card);border-radius:22px;padding:8px;box-shadow:0 8px 24px rgba(120,60,20,.07);transition:transform .2s}
+.sc:hover{transform:translateY(-4px) rotate(-.6deg)}
+.sc .ph{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5}
+.sc .ph img{width:100%;height:100%;object-fit:cover}
+.pill{position:absolute;left:10px;top:10px;display:flex;gap:6px;align-items:center;font-size:13px;font-weight:700}
+.pill b{background:#e0201b;color:#fff;border-radius:8px;padding:3px 8px}
+.pill em{font-style:normal;background:rgba(0,0,0,.6);color:#fff;border-radius:8px;padding:3px 8px}
+.pill b.soon{background:#fff;color:var(--ink)}
+.sc .in{padding:12px 8px 6px}
+.sc h3{font-size:18px;font-weight:700}
+.sc .who{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin-top:6px}
+.sc .who i{width:22px;height:22px;border-radius:50%;background:var(--peach);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:11px;color:var(--ink)}
+.sc .pr{margin-top:8px;font-weight:700;font-size:15px;color:var(--orD)}
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.cat{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:var(--peach)}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cat:hover img{transform:scale(1.06)}
+.cat span{position:absolute;left:10px;bottom:10px;background:#fff;border-radius:12px;padding:6px 12px;font-weight:700;font-size:15px}
+.how{background:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.st{background:var(--bg);border-radius:24px;padding:22px 24px 28px}
+.st svg{width:100%;height:150px;display:block;margin-bottom:10px}
+.st h3{font-size:22px;font-weight:700}
+.st p{margin:8px 0 0;color:var(--mut)}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tr{border:2px solid #f3d9c6;border-radius:20px;padding:20px;background:#fff}
+.tr i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#e3f4e8;color:#17663a;font-style:normal;margin-bottom:12px}
+.tr h3{font-size:18px;font-weight:700}
+.tr p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.sell{background:var(--ink);color:#fff;border-radius:32px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;overflow:hidden}
+.sell .t{padding:clamp(32px,5vw,64px)}
+.sell h2{font-size:clamp(32px,4vw,52px);font-weight:800}
+.sell p{color:#e9ddd3;font-size:18px;margin:14px 0 26px;max-width:40ch}
+.sell .btn.dark{background:#fff;color:var(--ink)}
+.sell svg{width:100%;height:100%;min-height:300px;display:block}
+footer{padding:40px 0 50px;color:var(--mut);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid #f0dccd;padding-top:28px}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+@media(max-width:1100px){.nav ul{display:none}.shows{grid-template-columns:repeat(2,minmax(0,1fr))}.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.steps{grid-template-columns:minmax(0,1fr)}.sell{grid-template-columns:minmax(0,1fr)}.sell svg{min-height:220px}.c1{left:4%;top:26%}.c2{right:3%;top:30%}.c3{display:none}.hero{min-height:0}.nav .btn.soft{display:none}.htxt{padding-top:40px}.scene{min-height:360px}}
+@media(max-width:600px){.shows{gap:12px}.trust{grid-template-columns:minmax(0,1fr)}.cats{gap:10px}.nav{padding:10px 10px 10px 18px}.nav .btn{height:42px;font-size:15px}.chip{font-size:14px}.c2{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="frame"><div class="card">
-  <div class="intro" aria-hidden="true"><img src="maskot.webp" alt=""></div>
+<header class="hero">
   <nav class="nav">
-    <a class="logo" href="#">Hammerslag</a>
-    <div class="right"><a class="login" href="#">Log ind</a><a class="go" href="#">Kom i gang</a></div>
+    <a class="logo" href="#">hammerslag<b></b></a>
+    <ul><li><a href="#live">Live nu</a></li><li><a href="#kat">Kategorier</a></li><li><a href="#how">Sådan foregår det</a></li><li><a href="#saelg">Sælg</a></li></ul>
+    <div class="act"><a class="btn soft" href="#">Log ind</a><a class="btn dark" href="#">Opret konto <i>›</i></a></div>
   </nav>
-
-  <h1>
-    <span>Byd og sælg</span>
-    <span>live.</span>
-  </h1>
-  <p class="sub">Live-auktioner for alle.<br>Find din favorit og giv dine gamle ting et nyt hjem.</p>
-
-  <div class="deco">
-  <img class="gavel" src="hammer.webp" alt="" aria-hidden="true">
-  <img class="heart" src="hjerte.webp" alt="" aria-hidden="true">
-  <div class="mglow" aria-hidden="true"></div>
-  <img class="mascot" src="maskot.webp" alt="" aria-hidden="true">
+  <div class="htxt">
+    <h1>Byd og sælg live.</h1>
+    <p>Live-auktioner for alle. Find din favorit og giv dine gamle ting et nyt hjem.</p>
+    <div class="hbtn"><a class="btn dark" href="#live">Se live nu <i>›</i></a><a class="btn line" href="#how">Sådan foregår det</a></div>
   </div>
-
-  <div class="low">
-    <div></div>
-
-    <div class="phone" aria-hidden="true"><div class="screen">
-      <div class="bar"><span>9:41</span><span class="isl"></span><span class="ico"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.5 9a3.5 3.5 0 0 1 5 0zM3.4 6.9a6.5 6.5 0 0 1 9.2 0l-1.4 1.4a4.5 4.5 0 0 0-6.4 0zM1.3 4.8a9.5 9.5 0 0 1 13.4 0l-1.4 1.4a7.5 7.5 0 0 0-10.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.5" y="4" width="2" height="4" rx="1" opacity=".4"/></svg></span></div>
-      <div class="av"><span><img src="maskot.webp" alt=""></span></div>
-      <div class="scr">
-      <div class="pane p0"><div class="say">
-        <div class="t"><span class="lab">LIVE NU</span><span class="snd"><svg viewBox="0 0 12 12" fill="#b07800"><path d="M1 4h2l3-2.5v9L3 8H1z"/><path d="M8 3.5a3.5 3.5 0 0 1 0 5" stroke="#b07800" fill="none"/></svg></span></div>
-        <h3><u>Lommeur</u> fra <u>1950</u>,<br><u>240</u> kr.</h3>
-        <p>Højeste bud · 3 sek. tilbage</p>
-      </div></div>
-      <div class="pane p1"><div class="say">
-        <div class="t"><span class="lab">DU FØRER</span><span class="snd"><svg viewBox="0 0 12 12" fill="#b07800"><path d="M1 4h2l3-2.5v9L3 8H1z"/><path d="M8 3.5a3.5 3.5 0 0 1 0 5" stroke="#b07800" fill="none"/></svg></span></div>
-        <h3><u>Lommeur</u> fra <u>1950</u>,<br><u>260</u> kr.</h3>
-        <p>Dit bud · 2 sek. tilbage</p>
-      </div></div>
-      <div class="pane p2"><div class="say">
-        <div class="t"><span class="lab">HAMMERSLAG</span><span class="snd"><svg viewBox="0 0 12 12" fill="#b07800"><path d="M1 4h2l3-2.5v9L3 8H1z"/><path d="M8 3.5a3.5 3.5 0 0 1 0 5" stroke="#b07800" fill="none"/></svg></span></div>
-        <h3>Solgt til dig<br>for <u>260</u> kr.</h3>
-        <p>Tillykke! Vi sender det hjem til dig.</p>
-      </div></div>
-      </div>
-      <div class="bidrow"><span>+10 kr.</span><span>+20 kr.</span><span>+50 kr.</span></div>
-      <div class="bidbtn">Byd 260 kr.</div>
-      <div class="tabs"><span>Hjem</span><span>Søg</span><span class="on">Live</span><span>Gemt</span><span>Profil</span></div>
-    </div></div>
-    <div></div>
+  <div class="scene" aria-hidden="true">
+    <svg id="scene" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice"></svg>
+    <div class="chip c1" data-s="0"></div>
+    <div class="chip c2" data-s="1"></div>
+    <div class="chip c3" data-s="2"></div>
+    <span class="ex">Eksempler</span>
   </div>
-</div></div>
+</header>
 
-<section class="how" aria-label="Sådan virker det">
-  <div class="stage">
-    <div class="slot" aria-hidden="true"></div>
-    <div class="steps">
-      <div class="step on"><p class="kick">FIND</p><h2>Find noget du kan lide.</h2><p>Gå på opdagelse i auktioner fra folk i hele landet.</p></div>
-      <div class="step"><p class="kick">BYD LIVE</p><h2>Byd live. Med ét tryk.</h2><p>Følg med mens uret tæller ned, og byd når det gælder.</p></div>
-      <div class="step"><p class="kick">HAMMERSLAG</p><h2>Hammerslag! Nu er det dit.</h2><p>Når tiden løber ud, er det dit. Betal sikkert og få det sendt hjem.</p></div>
-    </div>
-    <div class="side" aria-hidden="true">
-      <ul class="checks on"><li>Nye auktioner hver dag</li><li>Fra møbler til vintage</li><li>Gem dine favoritter</li></ul>
-      <ul class="checks"><li>Byd med ét tryk</li><li>Se andres bud live</li><li>Besked hvis du bliver overbudt</li></ul>
-      <ul class="checks"><li>Sikker betaling</li><li>Levering til døren</li><li>Hjælp hvis noget går galt</li></ul>
-    </div>
-    <ol class="dots" aria-hidden="true"><li class="on"></li><li></li><li></li></ol>
+<section id="live"><div class="wrap">
+  <div class="sh"><div><h2>Live lige nu</h2><p>Se med uden at logge ind. Du skal først have en konto, når du byder.</p></div><a class="btn line" href="#">Se alle shows</a></div>
+  <div class="shows" id="shows"></div>
+</div></section>
+
+<section id="kat" style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><h2>Hvad leder du efter?</h2><p>Nye shows hver dag i alle kategorier.</p></div></div>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<section class="how" id="how"><div class="wrap">
+  <div class="sh"><div><h2>Sådan foregår det</h2><p>Det tager et minut at komme i gang.</p></div></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><div><h2>Tryg handel</h2><p>Det her lover vi, og det holder vi.</p></div></div>
+  <div class="trust" id="trust"></div>
+</div></section>
+
+<section id="saelg" style="padding-top:0"><div class="wrap">
+  <div class="sell">
+    <div class="t"><h2>Har du ting, der fortjener et nyt hjem?</h2><p>Gå live fra din mobil, vis dine ting frem, og lad køberne byde. Det er gratis at oprette en butik.</p><a class="btn dark" href="#">Begynd at sælge <i>›</i></a></div>
+    <svg id="sellArt" viewBox="0 0 520 380" preserveAspectRatio="xMidYMax slice"></svg>
   </div>
-</section>
+</div></section>
+
+<footer><div class="wrap"><span class="logo" style="font-size:20px">hammerslag<b></b></span><nav><a href="#">Hjælp</a><a href="#">Kontakt</a><a href="#">Vilkår</a><a href="#">Om os</a></nav><span>Skitse · billeder og shows er eksempler</span></div></footer>
+
 <script>
-(function(){var ph=document.querySelector(".phone"),how=document.querySelector(".how"),slot=document.querySelector(".slot");if(!ph||!how||!slot)return;var steps=[].slice.call(document.querySelectorAll(".step")),dots=[].slice.call(document.querySelectorAll(".dots li,.checks")),base=0,extra=0,hT=0,hH=0,cur=-1,ticking=false;function top(e){var t=0;while(e){t+=e.offsetTop;e=e.offsetParent}return t}function measure(){base=top(ph);extra=-parseFloat(getComputedStyle(ph).marginBottom)||0;hT=top(how);hH=how.offsetHeight;upd()}function upd(){ticking=false;var y=window.scrollY,vh=window.innerHeight,tg=slot.offsetTop,pE=hT+hH-vh,p=Math.min(1,Math.max(0,y/hT)),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,vt=y<=hT?base+(tg-base)*e:(y<=pE?tg:tg-(y-pE));ph.style.translate="0 "+(vt+y-base)+"px";var cf=Math.max(0,1-p*2.5);ph.style.setProperty("--cut",(cf>0?extra*cf:-60)+"px");var k=y<hT?0:Math.min(2,Math.floor((y-hT)/((pE-hT)/3)));if(k!==cur){cur=k;ph.setAttribute("data-s",k);steps.forEach(function(s,i){s.classList.toggle("on",i===k)});dots.forEach(function(d,i){d.classList.toggle("on",i%3===k)})}}addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});addEventListener("resize",measure);addEventListener("load",measure);measure()})();
-</script>
-<script>
-(function(){var i=0;var h=document.querySelector("h1");if(!h)return;var tw=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())if(!tw.currentNode.parentNode.closest(".live"))ns.push(tw.currentNode);ns.forEach(function(n){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}var w=document.createElement("span");w.className="w";Array.from(p).forEach(function(c){var e=document.createElement("span");e.className="ch";e.style.setProperty("--i",i++);e.textContent=c;w.appendChild(e)});f.appendChild(w)});n.replaceWith(f)});setTimeout(function(){var o=document.querySelector(".intro");if(o)o.remove()},2200)})();
+{
+const SHOWS=[['kort-show','Kort-aften: singles og bokser','kortkassen','412','Højeste bud 80 kr',1],['mode-show','Vintage jakker fra 50 kr','genbrugsguld','168','Højeste bud 115 kr',1],['keramik-show','Keramik fra dødsboer','keramikstuen','96','Højeste bud 55 kr',1],['ure-show','Gamle ure og lommeure','tid.og.ting','I aften 20:00','Startbud fra 25 kr',0]];
+document.getElementById('shows').innerHTML=SHOWS.map(s=>`<a class="sc" href="#"><div class="ph"><img src="img/${s[0]}.jpg" alt=""><span class="pill">${s[5]?`<b>LIVE</b><em>${s[3]} ser med</em>`:`<b class="soon">${s[3]}</b>`}</span></div><div class="in"><h3>${s[1]}</h3><div class="who"><i>${s[2][0].toUpperCase()}</i>${s[2]}</div><div class="pr">${s[4]}</div></div></a>`).join('');
+const CATS=[['kort-show','Samlerkort'],['mode-show','Tøj'],['musik-show','Musik'],['keramik-show','Keramik'],['ure-show','Ure'],['vintage-show','Vintage']];
+document.getElementById('cats').innerHTML=CATS.map(c=>`<a class="cat" href="#"><img src="img/${c[0]}.jpg" alt=""><span>${c[1]}</span></a>`).join('');
+
+/* Filt-figur: x,y = fødder, h = højde, c = farve */
+const fig=(x,y,h,c,eye=1)=>{const w=h*.72;return `<g filter="url(#felt)"><ellipse cx="${x}" cy="${y+4}" rx="${w*.55}" ry="${h*.07}" fill="#c4572a" opacity=".25"/><rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" rx="${w/2}" fill="${c}"/><ellipse cx="${x-w*.52}" cy="${y-h*.42}" rx="${w*.13}" ry="${h*.14}" fill="${c}"/><ellipse cx="${x+w*.52}" cy="${y-h*.42}" rx="${w*.13}" ry="${h*.14}" fill="${c}"/><rect x="${x-w*.3}" y="${y-h*.12}" width="${w*.22}" height="${h*.16}" rx="${w*.1}" fill="${c}"/><rect x="${x+w*.08}" y="${y-h*.12}" width="${w*.22}" height="${h*.16}" rx="${w*.1}" fill="${c}"/></g>${eye?`<ellipse cx="${x-w*.17}" cy="${y-h*.68}" rx="${w*.06}" ry="${h*.06}" fill="#2a1a12"/><ellipse cx="${x+w*.17}" cy="${y-h*.68}" rx="${w*.06}" ry="${h*.06}" fill="#2a1a12"/><circle cx="${x-w*.3}" cy="${y-h*.56}" r="${w*.07}" fill="#ff8a6b" opacity=".7"/><circle cx="${x+w*.3}" cy="${y-h*.56}" r="${w*.07}" fill="#ff8a6b" opacity=".7"/><path d="M${x-w*.07} ${y-h*.58} q${w*.07} ${h*.05} ${w*.14} 0" stroke="#2a1a12" stroke-width="3" fill="none" stroke-linecap="round"/>`:''}`};
+const tree=(x,y,s,c)=>`<rect x="${x-4*s}" y="${y-70*s}" width="${8*s}" height="${70*s}" rx="${4*s}" fill="#a0532e"/><g filter="url(#felt)"><circle cx="${x}" cy="${y-88*s}" r="${34*s}" fill="${c}"/><circle cx="${x-22*s}" cy="${y-62*s}" r="${20*s}" fill="${c}"/><circle cx="${x+24*s}" cy="${y-66*s}" r="${22*s}" fill="${c}"/></g>`;
+const phone=(x,y,a)=>`<g transform="rotate(${a} ${x} ${y})"><rect x="${x-14}" y="${y-24}" width="28" height="48" rx="6" fill="#2a1a12"/><rect x="${x-10}" y="${y-19}" width="20" height="36" rx="3" fill="#ffb487"/><circle cx="${x+6}" cy="${y-14}" r="3" fill="#e0201b"/></g>`;
+const box=(x,y,s)=>`<rect x="${x-30*s}" y="${y-44*s}" width="${60*s}" height="${44*s}" rx="${5*s}" fill="#d9a06a"/><rect x="${x-30*s}" y="${y-44*s}" width="${60*s}" height="${12*s}" rx="${4*s}" fill="#c98d58"/><rect x="${x-6*s}" y="${y-44*s}" width="${12*s}" height="${44*s}" fill="#f4d9b0"/>`;
+const DEFS=`<defs><filter id="felt" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="g2"><feFuncA type="linear" slope=".22"/></feComponentTransfer><feComposite in="g2" in2="SourceGraphic" operator="in" result="t"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge></filter><linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc7a3"/><stop offset="1" stop-color="#ffb487"/></linearGradient><linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa576"/><stop offset="1" stop-color="#f58a55"/></linearGradient><radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4d6"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient></defs>`;
+document.getElementById('scene').innerHTML=DEFS+
+ `<circle cx="720" cy="250" r="260" fill="url(#sun)"/>`+
+ `<path d="M0 260 C 260 190 520 250 760 225 S 1220 170 1440 215 V560 H0Z" fill="#ffd6bd"/>`+
+ tree(150,300,1.1,'#ffcf6b')+tree(1300,262,1.25,'#ffb84d')+tree(1390,300,.8,'#ffcf6b')+
+ `<path d="M0 330 C 240 260 480 300 700 330 S 1180 290 1440 310 V560 H0Z" fill="url(#d1)"/>`+
+ `<path d="M0 420 C 160 300 380 300 560 430 L560 560 H0Z" fill="url(#d2)"/>`+
+ `<path d="M820 520 C 1000 320 1260 300 1440 360 V560 H820Z" fill="url(#d2)"/>`+
+ `<path d="M0 500 C 400 450 1040 450 1440 500 V560 H0Z" fill="#f27a43"/>`+
+ /* venstre: sælger går live med mobil på stativ */
+ `<rect x="378" y="250" width="6" height="90" fill="#5a3a26"/><circle cx="381" cy="236" r="26" fill="none" stroke="#fff4e0" stroke-width="7"/>`+phone(381,236,0)+
+ fig(285,345,120,'#fff3e8')+phone(330,280,-15)+
+ /* midten: køber på en stor pude og byder */
+ `<ellipse cx="720" cy="478" rx="120" ry="34" fill="#e0201b" opacity=".9"/><ellipse cx="720" cy="470" rx="112" ry="28" fill="#ff5b4a"/>`+
+ fig(720,474,150,'#ffe9f0')+phone(780,392,12)+
+ /* højre: sælger med pakke */
+ box(1215,356,1.2)+fig(1110,358,118,'#fff8dc')+
+ tree(560,470,.7,'#ffcf6b')+tree(930,476,.6,'#ffb84d');
+
+const MSG=[[['#fde8e6','#e0201b','●'],'Nyt bud: 60 kr','Vintage jakke'],[['#e3f4e8','#17663a','✓'],'Du vandt!','Lommeur fra 1950'],[['#fff1d6','#9a5a00','▣'],'Din pakke er sendt','Hos dig i morgen'],[['#fde8e6','#e0201b','●'],'keramikstuen er live','96 ser med'],[['#fff1d6','#9a5a00','♥'],'Ny følger','Du følger nu kortkassen'],[['#e3f4e8','#17663a','✓'],'Betaling gennemført','Samlet efter showet']];
+const chips=[...document.querySelectorAll('.chip')];let k=0;
+const put=(el,m)=>{el.innerHTML=`<i style="background:${m[0][0]};color:${m[0][1]}">${m[0][2]}</i><span>${m[1]}<small>${m[2]}</small></span>`};
+chips.forEach((c,i)=>put(c,MSG[i]));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const c=chips[k%3];c.classList.add('out');setTimeout(()=>{put(c,MSG[(k+3)%MSG.length]);c.classList.remove('out');k++},600)},2600);
+
+const STEPS=[['Find et show','Vælg en kategori, eller følg de sælgere, du kan lide.',fig(150,140,100,'#fff3e8')+phone(200,90,-12)],['Byd med ét tryk','Hver vare har et kort ur. Det højeste bud vinder.',`<ellipse cx="150" cy="140" rx="80" ry="18" fill="#ff5b4a"/>`+fig(150,138,104,'#ffe9f0')+`<rect x="196" y="46" width="70" height="30" rx="15" fill="#1d1410"/><text x="231" y="66" fill="#fff" font-size="14" font-weight="700" text-anchor="middle" font-family="Outfit">Byd 60</text>`],['Få varen sendt','Du betaler samlet efter showet, og sælgeren sender til dig.',box(205,140,1)+fig(130,142,100,'#fff8dc')]];
+document.getElementById('steps').innerHTML=STEPS.map(s=>`<div class="st"><svg viewBox="0 0 300 150">${DEFS}${s[2]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+const TR=[['Betal efter showet','Du betaler først, når showet er slut, og kun for det, du har vundet.'],['Kortbetaling via Stripe','Dit kort gemmes hos Stripe, ikke hos os.'],['Sælgerne er ID-tjekket','Alle sælgere bekræfter, hvem de er, før de kan gå live.'],['Klare regler for bud','Alle ser samme ur og samme bud. Det højeste bud vinder.']];
+document.getElementById('trust').innerHTML=TR.map(t=>`<div class="tr"><i>✓</i><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+document.getElementById('sellArt').innerHTML=DEFS+`<rect width="520" height="380" fill="#2a1d16"/><circle cx="300" cy="180" r="170" fill="#3b2a20"/><path d="M0 320 C 160 280 360 280 520 310 V380 H0Z" fill="#f27a43"/><rect x="360" y="150" width="6" height="170" fill="#7a5238"/><circle cx="363" cy="136" r="30" fill="none" stroke="#fff4e0" stroke-width="8"/>`+phone(363,136,0)+fig(250,322,170,'#fff3e8')+box(150,322,1.3);
+}
 </script>
 </body>
 </html>
