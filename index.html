@@ -240,21 +240,19 @@ h1 .ch{display:inline-block}
 .flow[data-k="3"] .fstage::before{filter:hue-rotate(-26deg) saturate(1.2)}
 @media(max-width:900px){.fbig span{right:auto;left:5vw;top:auto;bottom:4%;font-size:44vw;transform:translateY(6%) scale(.94)}.flow[data-k="0"] .fbig span:nth-child(1),.flow[data-k="1"] .fbig span:nth-child(2),.flow[data-k="2"] .fbig span:nth-child(3),.flow[data-k="3"] .fbig span:nth-child(4){opacity:.8;transform:none}}
 @media(prefers-reduced-motion:reduce){.fbig span{transition:none}}
-.trust{position:relative;z-index:6;background:var(--ink);color:#fff;padding:clamp(90px,10vw,150px) clamp(20px,5vw,72px);overflow:hidden}
-.trust::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:-420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(244,127,124,.22),transparent);pointer-events:none}
+.trust{position:relative;z-index:6;background:#faf6f3;color:var(--ink);padding:clamp(40px,5vw,80px) clamp(20px,5vw,72px) clamp(90px,10vw,150px)}
 .tin{position:relative;max-width:1180px;margin:0 auto}
 .thead{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
-.thead h2{margin:0;font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:clamp(44px,5.4vw,80px);line-height:.95;letter-spacing:-.055em}
-.thead p{margin:0;max-width:440px;font-size:18px;line-height:1.55;color:rgba(255,255,255,.68)}
-.tlist{list-style:none;margin:clamp(56px,6vw,88px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14)}
-.tlist li{padding:34px 28px 0 0;opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*.1s)}
-.tlist li+li{padding-left:28px;border-left:1px solid rgba(255,255,255,.14)}
+.thead h2{margin:0;font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:clamp(40px,4.6vw,68px);line-height:.98;letter-spacing:-.05em}
+.thead p{margin:0;max-width:440px;font-size:18px;line-height:1.55;color:#5d7074}
+.tlist{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tlist li{padding:30px 26px 32px;background:#fff;border-radius:24px;box-shadow:0 26px 50px -34px rgba(30,58,64,.35);opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*.1s)}
 .trust.in .tlist li{opacity:1;transform:none}
-.tic{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(244,127,124,.14);color:var(--co)}
-.tlist b{display:block;margin:22px 0 10px;font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:21px;letter-spacing:-.02em}
-.tlist p{margin:0;font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.66)}
-@media(max-width:900px){.thead{grid-template-columns:1fr;gap:16px}.tlist{grid-template-columns:1fr 1fr}.tlist li,.tlist li+li{padding:28px 18px 28px 0;border-left:0;border-bottom:1px solid rgba(255,255,255,.14)}.tlist li:nth-child(even){padding-left:18px;border-left:1px solid rgba(255,255,255,.14)}}
-@media(max-width:600px){.tlist{grid-template-columns:1fr}.tlist li,.tlist li+li,.tlist li:nth-child(even){padding:26px 0;border-left:0;display:grid;grid-template-columns:48px 1fr;column-gap:18px}.tic{grid-row:span 2}.tlist b{margin:2px 0 6px;font-size:19px}}
+.tic{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fde8e4;color:var(--co2)}
+.tlist b{display:block;margin:22px 0 10px;font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.tlist p{margin:0;font-size:15.5px;line-height:1.55;color:#5d7074}
+@media(max-width:900px){.thead{grid-template-columns:1fr;gap:16px}.tlist{grid-template-columns:1fr 1fr;gap:12px}}
+@media(max-width:600px){.tlist{grid-template-columns:1fr}.tlist li{padding:22px 20px;display:grid;grid-template-columns:48px 1fr;column-gap:16px;border-radius:20px}.tic{grid-row:span 2}.tlist b{margin:2px 0 6px;font-size:19px}}
 @media(prefers-reduced-motion:reduce){.tlist li{opacity:1;transform:none;transition:none}}
 </style>
 </head>
