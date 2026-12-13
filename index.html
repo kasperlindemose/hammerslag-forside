@@ -300,33 +300,6 @@ h1>span+span{color:var(--co2)}
 .mascot{bottom:calc(clamp(110px,17vh,170px)*.3);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(#000,#000);-webkit-mask-size:100% 14%,100% 86.5%;-webkit-mask-position:bottom,top;-webkit-mask-repeat:no-repeat;mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(#000,#000);mask-size:100% 14%,100% 86.5%;mask-position:bottom,top;mask-repeat:no-repeat}
 .anim .floor{animation:fadeIn 1s ease 1.6s both}
 @media(max-width:900px){.floor{--fh:90px}.mascot{bottom:24px}}
-/* Hjerte-ballon i maskottens hånd */
-.heart{display:none}
-.bal{position:absolute;z-index:2;left:calc(50% + var(--pw)/2 + clamp(24px,3vw,56px));bottom:calc(clamp(110px,17vh,170px)*.3);width:clamp(200px,min(17vw,30vh),270px);aspect-ratio:560/883;transform-origin:50% 95%;animation:breathe 3.6s ease-in-out infinite;pointer-events:none;mix-blend-mode:multiply}
-.bpin{position:absolute;left:91.5%;top:49%;width:0;height:0}
-.bswing{position:absolute;left:0;top:0;transform-origin:0 0;animation:sway 4.6s ease-in-out infinite}
-.bline{position:absolute;z-index:1;left:-10px;top:-150px;width:20px;height:150px;overflow:visible}
-.bheart{position:absolute;width:clamp(110px,10vw,150px);left:calc(clamp(110px,10vw,150px)/-2);top:calc(-150px - clamp(110px,10vw,150px)*1.339*.585);-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);animation:bob 3.2s ease-in-out infinite}
-@keyframes sway{0%,100%{rotate:-4deg}50%{rotate:5deg}}
-@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
-.anim .bal{animation:fadeUp .9s cubic-bezier(.2,.9,.3,1) 2.2s both,breathe 3.6s ease-in-out 3.1s infinite}
-@media(max-width:900px){.bal{left:auto;right:-6px;bottom:24px;width:128px}.bline{top:-90px;height:90px}.bheart{width:80px;left:-40px;top:calc(-90px - 80px*1.339*.585)}}
-@media(max-width:600px){.bal{display:none}.heart{display:block}}
-@media(prefers-reduced-motion:reduce){.bswing,.bheart,.bal{animation:none}}
-/* Maskot med hammer til venstre for telefonen */
-.gavel{display:none}
-.heart{display:block}
-.mascot{left:auto;right:calc(50% + var(--pw)/2 + clamp(18px,2.4vw,40px));width:clamp(180px,min(15.5vw,27vh),240px);-webkit-mask-image:none;mask-image:none;transform-origin:50% 96%;animation:breathe 3.6s ease-in-out infinite,strike 4.4s ease-in-out 1s infinite}
-.anim .mascot{animation:fadeUp .9s cubic-bezier(.2,.9,.3,1) 2.2s both,breathe 3.6s ease-in-out 3.1s infinite,strike 4.4s ease-in-out 3.6s infinite}
-@keyframes strike{0%,80%,100%{rotate:0deg}85%{rotate:4deg}90%{rotate:-8deg}94%{rotate:1.5deg}97%{rotate:-.5deg}}
-.mglow{left:auto;right:calc(50% + var(--pw)/2 - 120px)}
-@media(max-width:900px){.mascot{right:auto;left:-6px;width:120px}.mglow{right:auto;left:-120px}}
-@media(max-width:600px){.gavel{display:block}}
-@media(prefers-reduced-motion:reduce){.mascot{animation:none}}
-/* Maskotten går rundt */
-.mascot,.mglow{translate:var(--wx,0px) var(--wy,0px)}
-.mascot{scale:var(--wf,1) 1}
-.mascot.walk{animation:none}
 </style>
 </head>
 <body>
@@ -349,7 +322,7 @@ h1>span+span{color:var(--co2)}
   <div class="pglow" aria-hidden="true"></div>
   <div class="floor" aria-hidden="true"></div>
   <div class="mglow" aria-hidden="true"></div>
-  <img class="mascot" src="maskot/hammer.png" alt="" aria-hidden="true">
+  <img class="mascot" src="maskot/mas1.webp" alt="" aria-hidden="true">
   </div>
 
   <div class="low">
@@ -457,19 +430,6 @@ addEventListener("touchmove",function(e){if(!lock||ty==null)return;if(used){e.pr
 addEventListener("keydown",function(e){if(!lock)return;var c=e.key,d=(c=="ArrowDown"||c=="PageDown"||c==" ")?1:(c=="ArrowUp"||c=="PageUp")?-1:0;if(d&&go(d))e.preventDefault()});
 onScroll()})();
 (function(){var c=document.querySelector(".trust");if(!c)return;if(!("IntersectionObserver"in window)){c.classList.add("in");return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add("in");o.disconnect()}},{threshold:.2});o.observe(c)})();
-</script>
-<script>
-(function(){var m=document.querySelector(".mascot"),g=document.querySelector(".mglow"),d=document.querySelector(".deco");if(!m||!d)return;
-var mq=matchMedia("(max-width:900px),(prefers-reduced-motion:reduce)"),x=0,tx=0,face=1,ph=0,last=0,wait=performance.now()+4500,walking=false,SP=85;
-function set(){[m,g].forEach(function(e){if(e){e.style.setProperty("--wx",x+"px")}});m.style.setProperty("--wy",(walking?-Math.abs(Math.sin(ph))*7:0)+"px");m.style.setProperty("--wf",face)}
-function pick(){var dr=d.getBoundingClientRect(),r=m.getBoundingClientRect(),base=r.left-x,mn=dr.left+30-base,mx=dr.right-30-r.width-base,t;
-var p=document.querySelector(".phone"),pr=p?p.getBoundingClientRect():{left:0,right:0},i=0;do{t=mn+Math.random()*(mx-mn);i++}while(i<60&&(Math.abs(t-x)<140||(base+t+r.width>pr.left-10&&base+t<pr.right+10)));return t}
-function tick(now){var dt=Math.min(.05,(now-last)/1000||0);last=now;
-if(mq.matches){if(x||walking){x=0;walking=false;face=1;m.classList.remove("walk");set()}requestAnimationFrame(tick);return}
-if(!walking&&now>wait){tx=pick();walking=true;face=tx<x?-1:1;m.classList.add("walk")}
-if(walking){var dir=tx<x?-1:1;x+=dir*SP*dt;ph+=dt*9;if((dir>0&&x>=tx)||(dir<0&&x<=tx)){x=tx;walking=false;ph=0;m.classList.remove("walk");wait=now+3500+Math.random()*4000}}
-set();requestAnimationFrame(tick)}
-requestAnimationFrame(tick)})();
 </script>
 </body>
 </html>
