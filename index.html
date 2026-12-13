@@ -313,6 +313,14 @@ h1>span+span{color:var(--co2)}
 @media(max-width:900px){.bal{left:auto;right:-6px;bottom:24px;width:128px}.bline{top:-90px;height:90px}.bheart{width:80px;left:-40px;top:calc(-90px - 80px*1.339*.585)}}
 @media(max-width:600px){.bal{display:none}.heart{display:block}}
 @media(prefers-reduced-motion:reduce){.bswing,.bheart,.bal{animation:none}}
+/* Maskot læner sig op ad telefonen */
+.lean{position:absolute;inset:0;pointer-events:none}
+.lean .mascot,.lean .bal{--mw:clamp(200px,min(17vw,30vh),270px);width:var(--mw);left:calc(50% + var(--pw)/2 - var(--mw)*.19);rotate:-5deg}
+.lean .mascot{z-index:5;filter:drop-shadow(-8px 6px 10px rgba(30,20,20,.22))}
+.lean .bal{z-index:5}
+@keyframes sway{0%,100%{rotate:4deg}50%{rotate:17deg}}
+.bswing{animation-duration:6.4s}
+@media(max-width:900px){.lean .mascot,.lean .bal{left:auto;right:-6px;width:128px;rotate:none;filter:none}}
 </style>
 </head>
 <body>
@@ -335,8 +343,7 @@ h1>span+span{color:var(--co2)}
   <div class="pglow" aria-hidden="true"></div>
   <div class="floor" aria-hidden="true"></div>
   <div class="mglow" aria-hidden="true"></div>
-  <div class="bal" aria-hidden="true"><div class="bpin"><div class="bswing"><svg class="bline" viewBox="0 0 20 160" preserveAspectRatio="none"><path d="M10 160C5 112 15 58 10 0" fill="none" stroke="#a9555a" stroke-width="1.6" stroke-linecap="round" opacity=".8" vector-effect="non-scaling-stroke"/></svg><img class="bheart" src="hjerte.webp" alt=""></div></div></div>
-  <img class="mascot" src="maskot/mas1.webp" alt="" aria-hidden="true">
+  
   </div>
 
   <div class="low">
@@ -358,6 +365,8 @@ h1>span+span{color:var(--co2)}
     </div></div>
     <div></div>
   </div>
+  <div class="lean"><div class="bal" aria-hidden="true"><div class="bpin"><div class="bswing"><svg class="bline" viewBox="0 0 20 160" preserveAspectRatio="none"><path d="M10 160C5 112 15 58 10 0" fill="none" stroke="#a9555a" stroke-width="1.6" stroke-linecap="round" opacity=".8" vector-effect="non-scaling-stroke"/></svg><img class="bheart" src="hjerte.webp" alt=""></div></div></div>
+  <img class="mascot" src="maskot/mas1.webp" alt="" aria-hidden="true"></div>
 </div></div>
 
 <section class="how" id="saadan" aria-label="Sådan virker det">
