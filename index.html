@@ -300,6 +300,19 @@ h1>span+span{color:var(--co2)}
 .mascot{bottom:calc(clamp(110px,17vh,170px)*.3);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(#000,#000);-webkit-mask-size:100% 14%,100% 86.5%;-webkit-mask-position:bottom,top;-webkit-mask-repeat:no-repeat;mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(#000,#000);mask-size:100% 14%,100% 86.5%;mask-position:bottom,top;mask-repeat:no-repeat}
 .anim .floor{animation:fadeIn 1s ease 1.6s both}
 @media(max-width:900px){.floor{--fh:90px}.mascot{bottom:24px}}
+/* Hjerte-ballon i maskottens hånd */
+.heart{display:none}
+.bal{position:absolute;z-index:2;left:calc(50% + var(--pw)/2 + clamp(24px,3vw,56px));bottom:calc(clamp(110px,17vh,170px)*.3);width:clamp(200px,min(17vw,30vh),270px);aspect-ratio:560/883;transform-origin:50% 95%;animation:breathe 3.6s ease-in-out infinite;pointer-events:none;mix-blend-mode:multiply}
+.bpin{position:absolute;left:91.5%;top:49%;width:0;height:0}
+.bswing{position:absolute;left:0;top:0;transform-origin:0 0;animation:sway 4.6s ease-in-out infinite}
+.bline{position:absolute;z-index:1;left:-10px;top:-150px;width:20px;height:150px;overflow:visible}
+.bheart{position:absolute;width:clamp(110px,10vw,150px);left:calc(clamp(110px,10vw,150px)/-2);top:calc(-150px - clamp(110px,10vw,150px)*1.339*.585);-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);animation:bob 3.2s ease-in-out infinite}
+@keyframes sway{0%,100%{rotate:-4deg}50%{rotate:5deg}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.anim .bal{animation:fadeUp .9s cubic-bezier(.2,.9,.3,1) 2.2s both,breathe 3.6s ease-in-out 3.1s infinite}
+@media(max-width:900px){.bal{left:auto;right:-6px;bottom:24px;width:128px}.bline{top:-90px;height:90px}.bheart{width:80px;left:-40px;top:calc(-90px - 80px*1.339*.585)}}
+@media(max-width:600px){.bal{display:none}.heart{display:block}}
+@media(prefers-reduced-motion:reduce){.bswing,.bheart,.bal{animation:none}}
 </style>
 </head>
 <body>
@@ -322,6 +335,7 @@ h1>span+span{color:var(--co2)}
   <div class="pglow" aria-hidden="true"></div>
   <div class="floor" aria-hidden="true"></div>
   <div class="mglow" aria-hidden="true"></div>
+  <div class="bal" aria-hidden="true"><div class="bpin"><div class="bswing"><svg class="bline" viewBox="0 0 20 160" preserveAspectRatio="none"><path d="M10 160C5 112 15 58 10 0" fill="none" stroke="#a9555a" stroke-width="1.6" stroke-linecap="round" opacity=".8" vector-effect="non-scaling-stroke"/></svg><img class="bheart" src="hjerte.webp" alt=""></div></div></div>
   <img class="mascot" src="maskot/mas1.webp" alt="" aria-hidden="true">
   </div>
 
