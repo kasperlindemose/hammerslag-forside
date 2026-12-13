@@ -294,6 +294,12 @@ h1>span+span{color:var(--co2)}
 .mglow{right:auto;left:calc(50% + var(--pw)/2 - 140px);bottom:-40%}
 @media(max-width:900px){.mascot{left:auto;right:-6px;bottom:-4px;width:128px}.mglow{left:auto;right:-120px}}
 @media(max-width:600px){.mascot,.mglow{display:none}}
+/* Gulv i toppen */
+.floor{--fh:clamp(110px,17vh,170px);position:absolute;z-index:1;left:0;right:0;bottom:0;height:var(--fh);background:linear-gradient(180deg,rgba(228,224,221,0) 0%,rgba(228,224,221,.45) 30%,rgba(226,222,219,.7) 100%);pointer-events:none}
+
+.mascot{bottom:calc(clamp(110px,17vh,170px)*.3);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(#000,#000);-webkit-mask-size:100% 14%,100% 86.5%;-webkit-mask-position:bottom,top;-webkit-mask-repeat:no-repeat;mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(#000,#000);mask-size:100% 14%,100% 86.5%;mask-position:bottom,top;mask-repeat:no-repeat}
+.anim .floor{animation:fadeIn 1s ease 1.6s both}
+@media(max-width:900px){.floor{--fh:90px}.mascot{bottom:24px}}
 </style>
 </head>
 <body>
@@ -314,6 +320,7 @@ h1>span+span{color:var(--co2)}
   <img class="gavel" src="hammer.webp" alt="" aria-hidden="true">
   <img class="heart" src="hjerte.webp" alt="" aria-hidden="true">
   <div class="pglow" aria-hidden="true"></div>
+  <div class="floor" aria-hidden="true"></div>
   <div class="mglow" aria-hidden="true"></div>
   <img class="mascot" src="maskot/mas1.webp" alt="" aria-hidden="true">
   </div>
