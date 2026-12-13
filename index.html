@@ -288,6 +288,12 @@ h1>span+span{color:var(--co2)}
 .anim .pglow{animation:fadeIn 1s ease 1.6s both}
 @media(max-width:900px){.gavel,.heart{width:88px;top:27%}.gavel{right:auto;left:-14px}.heart{left:auto;right:-14px}.pglow{width:560px;bottom:-25%}}
 @media(max-width:600px){.gavel,.heart{width:72px;top:30%}}
+/* Maskot står ved siden af telefonen */
+.mascot{mix-blend-mode:normal;transform:none;rotate:none;left:calc(50% + var(--pw)/2 + clamp(24px,3vw,56px));right:auto;bottom:-4px;width:clamp(200px,min(17vw,30vh),270px);transform-origin:50% 95%;animation:breathe 3.6s ease-in-out infinite}
+.anim .mascot{animation:fadeUp .9s cubic-bezier(.2,.9,.3,1) 2.2s both,breathe 3.6s ease-in-out 3.1s infinite}
+.mglow{right:auto;left:calc(50% + var(--pw)/2 - 140px);bottom:-40%}
+@media(max-width:900px){.mascot{left:auto;right:-6px;bottom:-4px;width:128px}.mglow{left:auto;right:-120px}}
+@media(max-width:600px){.mascot,.mglow{display:none}}
 </style>
 </head>
 <body>
@@ -309,7 +315,7 @@ h1>span+span{color:var(--co2)}
   <img class="heart" src="hjerte.webp" alt="" aria-hidden="true">
   <div class="pglow" aria-hidden="true"></div>
   <div class="mglow" aria-hidden="true"></div>
-  <img class="mascot" src="maskot.webp" alt="" aria-hidden="true">
+  <img class="mascot" src="maskot/mas1.webp" alt="" aria-hidden="true">
   </div>
 
   <div class="low">
