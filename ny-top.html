@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="da" data-t="s">
+<html lang="da" data-t="s"><script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim")</script>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hammerslag</title>
@@ -63,6 +63,38 @@ h1 .c{opacity:0;animation:cin .01s forwards}
 [data-t="o"] .bid{background:#111}
 [data-t="o"] .msg.me{background:#111}
 [data-t="o"] .mas{filter:drop-shadow(0 30px 40px rgba(120,30,0,.35))}
+
+/* ===== Forløb i takt (som referencen) ===== */
+.mas{filter:hue-rotate(28deg) saturate(1.45) brightness(1.02) drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.stats b{font:inherit}
+.anim .phone{animation:up .9s cubic-bezier(.2,.9,.25,1) .15s both}
+@keyframes up{from{transform:translateY(120px);opacity:0}}
+.anim .mas{animation:hop 2.2s cubic-bezier(.3,.7,.3,1) .4s both,br 4s ease-in-out 2.7s infinite}
+@keyframes hop{
+0%{transform:translateY(75%)}
+22%{transform:translateY(42%)}
+40%{transform:translateY(46%) scale(1.04,.94)}
+58%{transform:translateY(-9%) scale(.95,1.07)}
+74%{transform:translateY(2%) scale(1.07,.92)}
+86%{transform:translateY(-1%) scale(.98,1.02)}
+100%{transform:none}}
+.anim h1 .w{display:inline-block;animation:wup .7s cubic-bezier(.2,.9,.25,1) both}
+.anim h1 .w:nth-child(1){animation-delay:1s}.anim h1 .w:nth-child(2){animation-delay:1.08s}.anim h1 .w:nth-child(3){animation-delay:1.16s}
+@keyframes wup{from{opacity:0;transform:translateY(.45em);filter:blur(10px)}}
+.anim h1 .slam{display:inline-block;animation:slam .55s cubic-bezier(.2,1.4,.4,1) 1.98s both;transform-origin:20% 80%}
+@keyframes slam{0%{opacity:0;transform:scale(1.6) rotate(-4deg);filter:blur(8px)}60%{opacity:1;filter:none}100%{transform:none}}
+.anim .hero.land{animation:shake .35s ease}
+@keyframes shake{30%{transform:translateY(3px)}60%{transform:translateY(-2px)}}
+.anim .sub{animation:wup .7s ease 2.25s both}
+.anim .stats{animation:wup .7s ease 2.4s both}
+.anim nav{animation:wup .6s ease .1s both}
+.txt2 .w2{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(8px);transition:.6s cubic-bezier(.2,.9,.25,1)}
+.txt2.on .w2{opacity:1;transform:none;filter:none}
+.txt2.on .w2:nth-child(2){transition-delay:.08s}.txt2.on em.w2{transition-delay:.18s}
+.txt2{opacity:clamp(0,(var(--p,0) - .5)*5,1)!important}
+.mas.pose{rotate:-4deg}
+@media(prefers-reduced-motion:reduce){.anim *{animation:none!important}}
+@media(max-width:900px){.txt2 .w2{opacity:1;transform:none;filter:none}}
 </style>
 </head>
 <body>
@@ -70,11 +102,11 @@ h1 .c{opacity:0;animation:cin .01s forwards}
 <nav><div class="logo"><b></b>Hammerslag</div><div class="links"><a>Sådan virker det</a><a>Sælg</a><a>Tryg handel</a></div><div class="r"><a class="login">Log ind</a><a class="go">Kom i gang</a></div></nav>
 <div class="main">
 <div class="txt">
-<h1>Byd og sælg<br><em>live.</em></h1>
+<h1><span class="w">Byd</span> <span class="w">og</span> <span class="w">sælg</span><br><em class="w slam">live.</em></h1>
 <p class="sub">Live-auktioner for alle. Find din favorit og giv dine gamle ting et nyt hjem.</p>
-<div class="stats"><div>0 kr<span>at kigge med</span></div><div>1 tryk<span>for at byde</span></div><div>20 sek<span>pr. vare under hammeren</span></div></div>
+<div class="stats"><div><b data-n="0">0</b> kr<span>at kigge med</span></div><div><b data-n="1">0</b> tryk<span>for at byde</span></div><div><b data-n="20">0</b> sek<span>pr. vare under hammeren</span></div></div>
 </div>
-<div class="txt2"><h2>Byd med<br><em>ét tryk.</em></h2><p>Sælgeren viser varen frem live. Du byder, mens uret tæller ned – og det højeste bud vinder.</p></div>
+<div class="txt2"><h2><span class="w2">Byd</span> <span class="w2">med</span><br><em class="w2">ét tryk.</em></h2><p>Sælgeren viser varen frem live. Du byder, mens uret tæller ned – og det højeste bud vinder.</p></div>
 <div class="stage">
 <img class="mas" src="maskot/mas1.webp" alt="" aria-hidden="true">
 <div class="phone" aria-hidden="true"><div class="scr"><div class="top"><span>sofie.closet</span><span class="live">LIVE</span></div>
@@ -87,6 +119,9 @@ h1 .c{opacity:0;animation:cin .01s forwards}
 <script>(function(){var r=document.documentElement,tr=document.querySelector('.track'),m=document.querySelector('.mas'),ph=document.querySelector('.phone'),ms=document.querySelectorAll('.msg');
 function meas(){r.style.setProperty('--p',0);var vw=innerWidth,a=ph.getBoundingClientRect(),b=m.getBoundingClientRect();r.style.setProperty('--px',(vw/2-(a.left+a.width/2))+'px');r.style.setProperty('--mx',(vw*.06-b.left)+'px');tick()}
 function tick(){if(innerWidth<=900){ms.forEach(function(x){x.classList.add('on')});return}var h=tr.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,(scrollY-tr.offsetTop)/h));r.style.setProperty('--p',p.toFixed(3));ms.forEach(function(x,i){x.classList.toggle('on',p>.25+i*.15)})}
-addEventListener('scroll',tick,{passive:true});addEventListener('resize',meas);meas();
-var h1=document.querySelector('h1'),n=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var w=document.createTreeWalker(h1,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(function(t){var f=document.createDocumentFragment();t.textContent.split('').forEach(function(ch){var s=document.createElement('span');s.className='c';s.textContent=ch;s.style.animationDelay=(n++*45)+'ms';f.appendChild(s)});t.parentNode.replaceChild(f,t)})}})();</script>
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',meas);meas();})();</script>
+<script>(function(){var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,h=document.querySelector('.hero'),bs=document.querySelectorAll('.stats b[data-n]');
+function count(){bs.forEach(function(b){var n=+b.dataset.n,t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/700);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})}
+if(rm){bs.forEach(function(b){b.textContent=b.dataset.n})}else{setTimeout(function(){h.classList.add('land')},2030);setTimeout(count,2450)}
+var t2=document.querySelector('.txt2'),m=document.querySelector('.mas');addEventListener('scroll',function(){var p=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--p'))||0;t2.classList.toggle('on',p>.55);m.classList.toggle('pose',p>.3)},{passive:true})})();</script>
 </body></html>
