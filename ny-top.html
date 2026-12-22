@@ -106,26 +106,6 @@ h1 .c{opacity:0;animation:cin .01s forwards}
 @media(max-width:600px){.phone{margin-left:-100px}}
 
 
-/* ===== Rigtig telefon ===== */
-.phone{background:#0a0a0a;border:none;padding:0;box-shadow:0 0 0 2px #3a3a3c,0 0 0 4px #1c1c1e,0 40px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08);border-radius:14%/6.6%!important}
-.phone .scr{position:absolute;inset:3.2% 3.6%;border-radius:11%/5.2%!important;background:#222;overflow:hidden}
-.phone .btn{position:absolute;width:3px;background:#2c2c2e;border-radius:2px}
-.phone .b1{left:-5px;top:17%;height:5%}.phone .b2{left:-5px;top:25%;height:9%}.phone .b3{right:-5px;top:22%;height:13%}
-.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ps{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 50%,rgba(0,0,0,.55))}
-.sb{position:absolute;left:0;right:0;top:0;height:7%;display:flex;align-items:center;justify-content:space-between;padding:0 9%;color:#fff;font:600 clamp(9px,1.15vw,13px) Inter}
-.isl{position:absolute;left:50%;top:22%;translate:-50% 0;width:31%;height:52%;background:#000;border-radius:99px}
-.si{display:flex;gap:4px;align-items:center}.si svg{height:.8em;fill:currentColor}
-.host{position:absolute;left:5%;right:5%;top:8.5%;display:flex;align-items:center;gap:6px;color:#fff}
-.hav{width:2.1em;height:2.1em;border-radius:50%;background:#ff5a1f;display:grid;place-items:center;font:700 12px Inter;flex:none}
-.hn{display:flex;flex-direction:column;line-height:1.15;margin-right:auto}.hn b{font:700 12px Inter}.hn small{font:500 10px Inter;opacity:.8}
-.host .live{background:#ff3b30;color:#fff;font:700 10px Inter;padding:3px 7px;border-radius:6px}
-.eye{background:rgba(0,0,0,.45);font:600 10px Inter;padding:3px 7px;border-radius:6px}
-.phone .card{left:4%;right:4%;bottom:3.5%;border-radius:18px;padding:11px 12px}
-.phone .card small{font:600 11px Inter;color:#555}
-.phone .bid{border-radius:12px;padding:10px}
-.phone .feed{bottom:31%;left:4%;right:4%}
-
 /* telefonen glider ind uden at vokse */
 @media(min-width:901px){.phone{translate:calc(var(--p,0)*var(--px,0px)) 0!important;scale:1!important}}
 /* ===== 1:1 med referencen (mål i % af kortet, kun computer) ===== */
@@ -151,26 +131,59 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 .show2 video.mas:not(.m2v){opacity:0}
 @media(max-width:900px){.m2v{display:none}}
 
-/* ===== Telefon som Credit Genie: mørk telefon, hvid app-skærm ===== */
-.phone{background:#16131f!important;padding:0!important;border-radius:16%/7.6%!important;box-shadow:0 0 0 2px #3a3a3c,0 30px 80px rgba(0,0,0,.6)!important}
-.phone::before{display:none!important}
-.phone .scr{position:absolute;inset:3.6% 4%!important;border-radius:13%/6.3%!important;background:#fff!important;overflow:hidden;color:#1d1a17;display:flex;flex-direction:column}
-.phone .sb{position:relative;height:auto;padding:6.5% 9% 0;color:#1d1a17;font:600 clamp(10px,1.1vw,14px) Inter;display:flex;justify-content:space-between;align-items:center}
-.phone .isl{position:static;translate:none;width:34%;height:auto;aspect-ratio:96/28;background:#111;border-radius:99px}
-.phone .app{display:flex;justify-content:center;align-items:center;gap:6px;padding:5% 0 4%;font:800 clamp(13px,1.35vw,18px) "Inter Tight";letter-spacing:-.02em}
-.phone .app b{width:.55em;height:.55em;border-radius:50%;background:#ff5a1f}
-.vc{position:relative;margin:0 5%;flex:1;border-radius:16px;overflow:hidden;background:#3b170c}
-.vc .pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vc .ps{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 25%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6))}
-.lvb{position:absolute;top:10px;left:10px;display:flex;gap:6px;font:700 10px Inter;color:#fff}
-.lvb span{background:rgba(0,0,0,.45);padding:4px 8px;border-radius:99px}.lvb .r{background:#ff3b30}
-.vc .feed{position:absolute;left:8px;right:8px;bottom:52px;display:flex;flex-direction:column;gap:5px}
-.ci{position:absolute;left:12px;right:12px;bottom:10px;color:#fff;display:flex;flex-direction:column;line-height:1.2}
-.ci b{font:700 13px Inter}.ci small{font:500 11px Inter;opacity:.85}
-.bidr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4% 5% 7%;padding:10px 10px 10px 14px;border-radius:16px;background:#f4f2f0}
-.bidr small{display:block;font:600 11px Inter;color:#6b645c}.bidr strong{font:800 clamp(18px,1.7vw,24px) "Inter Tight";letter-spacing:-.03em}
-.bb{background:#ff5a1f;color:#fff;font:700 13px Inter;padding:11px 14px;border-radius:12px;white-space:nowrap}
-.phone .btn{display:none}
+/* ===== Telefon som på den gamle forside (Credit Genie-design) ===== */
+.phone{--co:#ff5a1f;--co2:#ff5a1f;background:#050505!important;padding:calc(var(--ch)*1.3)!important;border-radius:16.5%/8%!important;box-shadow:inset 0 0 0 1px #2c2c2e,0 0 0 1px #d1d1d6,0 0 0 3px #8e8e93,0 0 0 4px #48484a,0 0 0 5px #1c1c1e,0 50px 90px -30px rgba(0,0,0,.6)!important;clip-path:none!important}
+.phone .screen{border-radius:14.5%/6.9%!important;height:100%}
+.phone .screen{position:relative;height:100%;border-radius:calc(var(--pw)*.135);overflow:hidden;background:#f7f7f7;padding:12px 16px 0}
+.phone .screen::before{content:"";position:absolute;left:50%;top:40px;width:340px;height:300px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(244,127,124,.55),rgba(244,127,124,.18) 55%,rgba(244,127,124,0));pointer-events:none}
+.phone .bar{position:relative;display:flex;justify-content:space-between;align-items:center;height:30px;font-weight:600;font-size:15px;padding:0 10px}
+.phone .isl{position:absolute;left:50%;top:1px;width:31%;height:28px;transform:translateX(-50%);border-radius:99px;background:#000}
+.phone .isl::after{content:"";position:absolute;right:9px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2a2f4a,#0a0b12 70%)}
+.phone .ico{display:flex;align-items:center;gap:6px}
+.phone .ico svg{height:11px}
+.phone .bidbtn{position:relative;margin-top:10px;height:56px;border-radius:16px;background:var(--co);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px}
+.phone .lv{padding:0;background:#1b1512}
+.phone .lv::before{display:none}
+.phone .vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.22);transform-origin:52% 12%}
+.phone .shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0) 18%,rgba(0,0,0,0) 46%,rgba(0,0,0,.7) 100%)}
+.phone .lv .bar{color:#fff;padding:12px 22px 0;height:42px}
+.phone .lv .bar svg{fill:#fff}
+.phone .host{position:relative;display:flex;align-items:center;gap:8px;margin:10px 14px 0}
+.phone .hav{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--co);color:#fff;font-weight:700;font-size:14px;box-shadow:0 0 0 2px #fff}
+.phone .hn{display:grid;line-height:1.15;color:#fff;margin-right:auto}
+.phone .hn b{font-size:13px}
+.phone .hn small{font-size:10.5px;opacity:.8}
+.phone .lvb{padding:4px 8px;border-radius:7px;background:var(--co2);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em}
+.phone .lvb::before{content:"";display:inline-block;width:6px;height:6px;margin:0 5px 1px 0;border-radius:50%;background:#fff;animation:blink 1.2s ease-in-out infinite}
+.phone .eye{display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:7px;background:rgba(0,0,0,.38);color:#fff;font-size:11px;font-weight:700}
+.phone .eye svg{width:13px;fill:#fff}
+.phone .lo{position:absolute;left:12px;right:12px;bottom:28px}
+.phone .feed{list-style:none;margin:0 0 10px;padding:0;height:86px;position:relative}
+.phone .feed li{position:absolute;left:0;bottom:0;padding:6px 10px;border-radius:12px;background:rgba(0,0,0,.36);color:#fff;font-size:12.5px;opacity:0;animation:feed 8s linear infinite}
+.phone .feed li b{font-weight:700;margin-right:3px}
+.phone .feed li:nth-child(2){animation-delay:2s}
+.phone .feed li:nth-child(3){animation-delay:4s}
+.phone .feed li:nth-child(4){animation-delay:6s}
+.phone .item{position:relative;height:64px;border-radius:16px;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.phone .k{transition:opacity .45s ease}
+.phone .item .k{position:absolute;opacity:1;inset:0;padding:10px 12px;display:grid;gap:3px}
+.phone .it,.phone .pr{display:flex;justify-content:space-between;align-items:center}
+.phone .nm{font-weight:700;font-size:14px;color:#1a1a1a}
+.phone .tm{padding:2px 7px;border-radius:6px;background:#fdeceb;color:var(--co2);font-weight:700;font-size:12px;font-variant-numeric:tabular-nums}
+.phone .pr b{font-family:"Inter Tight",Inter,sans-serif;font-size:20px;font-weight:800;letter-spacing:-.02em;color:#1a1a1a}
+.phone .pr span{font-size:12px;color:#7a7a7a}
+.phone .pr .me{color:var(--co2);font-weight:700}
+.phone .lv .bidbtn{margin-top:10px;height:50px;font-size:16px}
+.phone .bidbtn .k{position:absolute;inset:0;display:grid;place-items:center}
+.phone .lv::after{content:"";position:absolute;left:50%;bottom:9px;width:118px;height:5px;margin-left:-59px;border-radius:3px;background:rgba(255,255,255,.85)}
+.phone .feed{transition:opacity .4s ease}
+.phone .feed li.you{background:var(--co2)}
+.phone .lo,.phone .vid{transition:opacity .5s ease,transform .5s ease,filter .6s ease}
+@media(max-width:900px){.phone{padding:10px!important}}
+.phone .screen{overflow:hidden;isolation:isolate}
+.phone .it .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:13px;color:#1a1a1a}
+.phone .lvb,.phone .eye,.phone .hav{white-space:nowrap;flex:none}
+@media(max-width:600px){.mas{z-index:1!important;left:-14%!important}.phone{z-index:2}}
 </style>
 </head>
 <body>
@@ -185,15 +198,17 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 <div class="txt2"><h2><span class="w2">Byd</span> <span class="w2">med</span><br><em class="w2">ét tryk.</em></h2><p>Sælgeren viser varen frem live. Du byder, mens uret tæller ned – og det højeste bud vinder.</p></div>
 <div class="stage">
 <video class="mas" src="maskot/klip1.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video><video class="mas m2v" src="maskot/klip2.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-<div class="phone" aria-hidden="true"><div class="scr">
-<div class="sb"><span>9:41</span><span class="isl"></span><span class="si"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/></svg></span></div>
-<div class="app"><b></b>Hammerslag</div>
-<div class="vc"><video class="pv" src="maskot/saelger.mp4" autoplay muted loop playsinline preload="auto"></video><div class="ps"></div>
-<div class="lvb"><span class="r">● LIVE</span><span>128 ser med</span></div>
-<div class="feed"><div class="msg">Laura bød 200 kr</div><div class="msg">Mads bød 220 kr</div><div class="msg me">Du bød 240 kr</div><div class="msg win">Du fører</div></div>
-<div class="ci"><b>sofie.closet</b><small>Satin midi-nederdel</small></div></div>
-<div class="bidr"><div><small>Højeste bud · <span id="t">0:09</span></small><strong id="p">240 kr</strong></div><span class="bb" id="b">Byd 260 kr</span></div>
-</div></div></div>
+<div class="phone" aria-hidden="true"><div class="screen lv">
+      <video class="vid" src="maskot/saelger.mp4" autoplay muted loop playsinline preload="auto"></video>
+      <div class="shade"></div>
+      <div class="bar"><span>9:41</span><span class="isl"></span><span class="ico"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.5 9a3.5 3.5 0 0 1 5 0zM3.4 6.9a6.5 6.5 0 0 1 9.2 0l-1.4 1.4a4.5 4.5 0 0 0-6.4 0zM1.3 4.8a9.5 9.5 0 0 1 13.4 0l-1.4 1.4a7.5 7.5 0 0 0-10.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.5" y="4" width="2" height="4" rx="1" opacity=".4"/></svg></span></div>
+      <div class="host"><span class="hav">S</span><span class="hn"><b>sofie.closet</b><small>1,2k følgere</small></span><span class="lvb">LIVE</span><span class="eye"><svg viewBox="0 0 16 12"><path d="M8 1C4 1 1.3 4 .5 6c.8 2 3.5 5 7.5 5s6.7-3 7.5-5C14.7 4 12 1 8 1zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>128</span></div>
+      <div class="lo">
+        <ul class="feed"><li><b>Mads</b> bød 220 kr.</li><li><b>Laura</b> bød 240 kr.</li><li><b>Mads</b> bød 250 kr.</li><li class="you"><b>Du</b> bød 260 kr.</li></ul>
+        <div class="item"><div class="k"><div class="it"><span class="nm">Satin midi-nederdel</span><span class="tm cd" id="t">0:09</span></div><div class="pr"><b id="p">260 kr.</b><span class="me">Du fører!</span></div></div></div>
+        <div class="bidbtn" id="b">Byd 280 kr.</div>
+      </div>
+      </div></div></div>
 </div>
 </div>
 </section></div></div>
