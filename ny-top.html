@@ -250,6 +250,33 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 @media(max-width:900px){.thead{grid-template-columns:1fr;gap:16px}.tlist{grid-template-columns:1fr 1fr;gap:12px}}
 @media(max-width:600px){.tlist{grid-template-columns:1fr}.tlist li{padding:22px 20px;display:grid;grid-template-columns:48px 1fr;column-gap:16px;border-radius:20px}.tic{grid-row:span 2}.tlist b{margin:2px 0 6px;font-size:19px}}
 @media(prefers-reduced-motion:reduce){.tlist li{opacity:1;transform:none;transition:none}}
+/* ===== Kom i gang + bund (1:1 som den gamle, sorte farver) ===== */
+.end{position:relative;z-index:6;background:#111;padding:0 clamp(16px,4vw,56px) 28px}
+.ebox{position:relative;max-width:1240px;margin:0 auto;border-radius:clamp(28px,3vw,44px);background:radial-gradient(60% 90% at 78% 100%,rgba(255,90,31,.35),rgba(255,90,31,0) 70%),#1b1b1b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);padding:clamp(56px,7vw,110px) clamp(28px,6vw,96px);overflow:hidden;min-height:440px;display:flex;align-items:center}
+.etxt{position:relative;z-index:2;max-width:620px}
+.etxt h2{margin:0;font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:clamp(40px,5.2vw,76px);line-height:.98;letter-spacing:-.055em;color:#fff}
+.etxt h2 span{color:#ff5a1f}
+.ebtn{display:inline-flex;align-items:center;height:58px;margin-top:38px;padding:0 30px;border-radius:14px;background:#ff5a1f;color:#fff;font-weight:700;font-size:17px;transition:transform .2s,background .2s}
+.ebtn:hover{background:#ff7a45;transform:translateY(-2px)}
+.etxt p{margin:16px 0 0;font-size:15px;color:#a8a8a8}
+.emas{position:absolute;right:clamp(24px,7vw,120px);bottom:-6px;width:clamp(220px,24vw,330px);transform-origin:50% 95%;}
+.emas img{display:block;width:100%}
+.foot{max-width:1240px;margin:0 auto;padding:34px 8px 6px;display:flex;align-items:center;gap:32px;flex-wrap:wrap;font-size:15px;color:#a8a8a8}
+.flogo{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.03em;color:#fff}
+.foot nav{display:flex;gap:26px;flex-wrap:wrap}
+.foot nav a:hover,.foot .flogo:hover{color:#ff5a1f}
+.foot small{margin-left:auto;font-size:14px}
+@media(max-width:900px){.ebox{flex-direction:column;align-items:flex-start;padding-bottom:0;min-height:0}.emas{position:relative;right:auto;bottom:-6px;align-self:flex-end;width:190px;margin-top:20px}}
+@media(max-width:600px){.foot{gap:16px 24px}.foot small{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.emas{animation:none}}
+.emas video{display:block;width:100%;aspect-ratio:1080/1540;object-fit:cover;mix-blend-mode:lighten}
+.emas{bottom:-2px}
+.end{padding-top:0}
+
+.end a{color:inherit;text-decoration:none}
+.end .ebtn{color:#fff}
+.foot nav{position:static!important;height:auto!important;padding:0!important;left:auto;right:auto;top:auto;animation:none!important;display:flex;gap:26px;z-index:auto}
+.foot .flogo{color:#fff}
 </style>
 </head>
 <body>
@@ -308,6 +335,20 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
       <li style="--i:3"><span class="tic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg></span><b>Fair auktion</b><p>Serveren afgør, hvem der fører. Sene bud giver 5 sekunder ekstra.</p></li>
     </ul>
   </div>
+</section><section class="end" aria-label="Kom i gang">
+  <div class="ebox">
+    <div class="etxt">
+      <h2>Find din favorit.<br>Sælg dine ting.<br><span>Start i dag.</span></h2>
+      <a class="ebtn" href="#">Opret gratis konto</a>
+      <p>Det er gratis at se med og byde.</p>
+    </div>
+    <div class="emas" aria-hidden="true"><video src="maskot/klip1.mp4" muted playsinline loop autoplay preload="auto"></video></div>
+  </div>
+  <footer class="foot">
+    <a class="flogo" href="#top">Hammerslag</a>
+    <nav><a href="#">Hjælp</a><a href="#">Kontakt</a><a href="#">Vilkår</a><a href="#">Privatliv</a></nav>
+    <small>© 2026 Hammerslag</small>
+  </footer>
 </section>
 <script>(function(){var p=240,t=9,P=document.getElementById('p'),T=document.getElementById('t'),B=document.getElementById('b');setInterval(function(){t--;if(t<0){t=9;p=240}if(t%3==1){p+=20}P.textContent=p+' kr';B.textContent='Byd '+(p+20)+' kr';T.textContent='0:0'+t},1000)})();</script>
 <script>(function(){var r=document.documentElement,tr=document.querySelector('.track'),m=document.querySelector('.mas'),ph=document.querySelector('.phone'),ms=document.querySelectorAll('.msg');
