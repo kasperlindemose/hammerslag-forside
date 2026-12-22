@@ -108,7 +108,7 @@ h1 .c{opacity:0;animation:cin .01s forwards}
 </div>
 <div class="txt2"><h2><span class="w2">Byd</span> <span class="w2">med</span><br><em class="w2">ét tryk.</em></h2><p>Sælgeren viser varen frem live. Du byder, mens uret tæller ned – og det højeste bud vinder.</p></div>
 <div class="stage">
-<img class="mas" src="maskot/mas1.webp" alt="" aria-hidden="true">
+<img class="mas" src="maskot/mas2.webp" alt="" aria-hidden="true"><span hidden><img class="pz" src="maskot/mas1.webp" alt=""><img class="pz" src="maskot/mas2.webp" alt=""><img class="pz" src="maskot/mas3.webp" alt=""><img class="pz" src="maskot/mas4.webp" alt=""></span>
 <div class="phone" aria-hidden="true"><div class="scr"><div class="top"><span>sofie.closet</span><span class="live">LIVE</span></div>
 <div class="feed"><div class="msg">Laura bød 200 kr</div><div class="msg">Mads bød 220 kr</div><div class="msg me">Du bød 240 kr</div><div class="msg win">Du fører · 0:05</div></div><div class="card"><div class="row"><div><small>Højeste bud</small><div class="p" id="p">240 kr</div></div><div class="t" id="t">0:09</div></div><div class="bid" id="b">Byd 260 kr</div></div></div></div>
 </div>
@@ -124,4 +124,9 @@ addEventListener('scroll',tick,{passive:true});addEventListener('resize',meas);m
 function count(){bs.forEach(function(b){var n=+b.dataset.n,t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/700);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})}
 if(rm){bs.forEach(function(b){b.textContent=b.dataset.n})}else{setTimeout(function(){h.classList.add('land')},2030);setTimeout(count,2450)}
 var t2=document.querySelector('.txt2'),m=document.querySelector('.mas');addEventListener('scroll',function(){var p=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--p'))||0;t2.classList.toggle('on',p>.55);m.classList.toggle('pose',p>.3)},{passive:true})})();</script>
+<script>(function(){var m=document.querySelector('.mas'),P=[].map.call(document.querySelectorAll('.pz'),function(i){return i.src}),rm=matchMedia("(prefers-reduced-motion: reduce)").matches,intro=true,cur='';
+function set(i){if(cur!==P[i]){cur=P[i];m.src=P[i]}}
+if(rm){set(0);intro=false}else{set(1);setTimeout(function(){set(3)},1450);setTimeout(function(){set(2)},2050);setTimeout(function(){set(0);intro=false;sc()},3300)}
+function sc(){if(intro)return;var p=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--p'))||0;set(p>.3?1:0)}
+addEventListener('scroll',sc,{passive:true})})();</script>
 </body></html>
