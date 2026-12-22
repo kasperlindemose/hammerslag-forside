@@ -150,6 +150,14 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 .show2 .m2v{opacity:1}
 .show2 video.mas:not(.m2v){opacity:0}
 @media(max-width:900px){.m2v{display:none}}
+
+/* Metalramme så telefonen kan ses på sort */
+.phone{background:linear-gradient(90deg,#d1d1d6 0%,#8e8e93 5%,#5a5a5e 50%,#8e8e93 95%,#d1d1d6 100%)!important;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.18)!important}
+.phone::before{content:"";position:absolute;inset:1.4%;border-radius:13%/6.2%;background:#050505;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.phone .scr{inset:4% 4.6%!important;z-index:1}
+.phone .btn{width:4px!important;background:linear-gradient(90deg,#5a5a5f,#b0b0b5)!important}
+.phone .b1,.phone .b2{left:-4px!important}.phone .b3{right:-4px!important}
+@media(min-width:901px){.phone{right:calc(var(--cw)*5)!important}.mas{right:calc(calc(var(--cw)*6.1) + calc(var(--ch)*26))!important}}
 </style>
 </head>
 <body>
