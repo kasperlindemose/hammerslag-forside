@@ -354,6 +354,30 @@ h1 .bubs b:first-child{margin-left:0}
 .heart{left:auto;right:-2.5%;top:12%;width:clamp(120px,10vw,180px);rotate:16deg}
 @media(max-width:900px){.deco .mascot{z-index:6;right:-12%;bottom:-8%;width:230px}.gavel{left:-8%;bottom:auto;top:30%;width:110px}.heart{right:-6%;top:22%;width:90px}}
 @media(max-width:600px){.deco .mascot{z-index:6;right:-12%;bottom:-3%;width:165px}.gavel{width:80px;left:-8%;top:auto;bottom:calc(var(--vis) + 10px)}.heart{width:64px;right:-5%;top:auto;bottom:calc(var(--vis) + 30px)}}
+
+/* ===== Udgaver at vælge imellem ===== */
+.mh{display:none}
+/* 2: maskotten til venstre, kigger ind mod telefonen */
+[data-v="2"] .deco .mascot{right:auto;left:-5%;scale:-1 1}
+[data-v="2"] .gavel{left:auto;right:-3%;rotate:18deg;scale:-1 1}
+[data-v="2"] .heart{right:auto;left:-2.5%;rotate:-16deg}
+/* 3: auktionarius – maskotten med hammeren i hånden */
+[data-v="3"] .deco .mascot{aspect-ratio:505/535;width:clamp(380px,min(33vw,64vh),620px);bottom:-14%}
+[data-v="3"] .mp{display:none}
+[data-v="3"] .mh{display:block;position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(-18px 10px 30px rgba(180,70,60,.22))}
+[data-v="3"] .gavel{display:none}
+[data-v="3"] .heart{right:auto;left:-2.5%;top:auto;bottom:16%;rotate:-14deg;width:clamp(140px,12vw,210px)}
+/* 4: varm fersken-scene med stor bue og større bobler */
+[data-v="4"] .card,[data-v="4"] .deco,[data-v="4"] .anim .intro{background:radial-gradient(60% 50% at 50% 100%,rgba(244,86,107,.28),rgba(244,86,107,0) 70%),linear-gradient(180deg,#fff3ee 0%,#ffe4dc 100%)}
+[data-v="4"] .deco::before{content:"";position:absolute;left:8%;top:-30%;width:84%;height:130%;border:2px solid rgba(255,255,255,.9);border-radius:50%;rotate:-12deg}
+[data-v="4"] h1 .bubs b{width:1em;height:1em}
+[data-v="4"] .deco .mascot{width:clamp(400px,min(35vw,68vh),680px);right:-8%;bottom:-34%}
+@media(max-width:900px){[data-v="2"] .deco .mascot{left:-12%}[data-v="3"] .deco .mascot{width:240px;bottom:-4%}[data-v="3"] .heart{left:-6%;bottom:auto;top:22%;width:90px}[data-v="4"] .deco .mascot{width:240px;right:-14%;bottom:-8%}}
+@media(max-width:600px){[data-v="2"] .deco .mascot{left:-12%;right:auto}[data-v="2"] .gavel{left:auto;right:-8%}[data-v="2"] .heart{right:auto;left:-5%}[data-v="3"] .deco .mascot{width:175px;right:-10%;bottom:-2%}[data-v="3"] .heart{width:64px;left:-5%;top:auto;bottom:calc(var(--vis) + 30px)}[data-v="4"] .deco .mascot{width:175px;right:-14%;bottom:-3%}}
+.vpick{position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:9999;display:flex;gap:4px;padding:5px;background:#1e3a40;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.25);font:600 14px Inter,sans-serif}
+.vpick button{border:0;background:none;color:#fff;padding:9px 14px;border-radius:99px;cursor:pointer;font:inherit;white-space:nowrap}
+.vpick button[aria-pressed="true"]{background:#fff;color:#1e3a40}
+@media(max-width:600px){.vpick{font-size:12px}.vpick button{padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -374,7 +398,7 @@ h1 .bubs b:first-child{margin-left:0}
   <img class="gavel" src="hammer.webp" alt="" aria-hidden="true">
   <img class="heart" src="hjerte.webp" alt="" aria-hidden="true">
   <div class="pglow" aria-hidden="true"></div>
-  <div class="mascot" aria-hidden="true"><img class="mp on" src="maskot/mas1.webp" alt=""><img class="mp" src="maskot/mas2.webp" alt=""><img class="mp" src="maskot/mas3.webp" alt=""><img class="mp" src="maskot/mas4.webp" alt=""></div>
+  <div class="mascot" aria-hidden="true"><img class="mp on" src="maskot/mas1.webp" alt=""><img class="mp" src="maskot/mas2.webp" alt=""><img class="mp" src="maskot/mas3.webp" alt=""><img class="mp" src="maskot/mas4.webp" alt=""><img class="mh" src="maskot/hammer.png" alt=""></div>
   <div class="floor" aria-hidden="true"></div>
   <div class="mglow" aria-hidden="true"></div>
   <div class="mshadow" aria-hidden="true"></div>
@@ -494,5 +518,7 @@ var start=Date.now();setInterval(function(){if(Date.now()-start<4500)return;var 
 /* 9 = hammeren er lige faldet: han hopper. 3-1 = sidste sekunder: han heppes op. ellers følger han med */
 set(t===9?3:(t<=3?2:1))},250)})();
 </script>
+<div class="vpick" role="group" aria-label="Vælg udgave"><button data-v="1">1 Hjørne</button><button data-v="2">2 Venstre</button><button data-v="3">3 Hammer</button><button data-v="4">4 Fersken</button></div>
+<script>(function(){var r=document.documentElement,bs=document.querySelectorAll(".vpick button");function set(v){r.setAttribute("data-v",v);bs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)});try{localStorage.setItem("hs-v",v)}catch(e){}}var v="1";try{v=localStorage.getItem("hs-v")||"1"}catch(e){}set(v);bs.forEach(function(b){b.onclick=function(){set(b.dataset.v)}})})();</script>
 </body>
 </html>
