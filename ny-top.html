@@ -5,7 +5,7 @@
 <title>Hammerslag</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ff5a1f;--fg:#111;--mut:rgba(17,17,17,.78);--acc:#111;--acc2:#fff;--pill:#111;--pillfg:#fff;--frame:#fff}
+:root{--bg:#ff5a1f;--fg:#111;--mut:rgba(17,17,17,.8);--acc:#111;--acc2:#fff;--pill:#111;--pillfg:#fff;--frame:#111}
 [data-t="s"]{--bg:#111;--fg:#fff;--mut:rgba(255,255,255,.72);--acc:#ff5a1f;--acc2:#ff5a1f;--pill:#fff;--pillfg:#111;--frame:#ff5a1f}
 *{box-sizing:border-box}body{margin:0;background:var(--frame);font:16px/1.45 Inter,system-ui,sans-serif;color:var(--fg)}
 .wrap{padding:14px;min-height:100svh}
@@ -58,6 +58,11 @@ h1 em{font-style:normal;color:var(--acc2)}
 h1 .c{opacity:0;animation:cin .01s forwards}
 @keyframes cin{to{opacity:1}}
 @media(max-width:900px){.track{height:auto}.wrap{position:static}.txt,.mas,.phone{opacity:1;transform:none;translate:none;scale:none}.txt2{display:none}.msg{opacity:1;transform:none}}
+[data-t="o"] .hero{background:radial-gradient(70% 80% at 70% 110%,rgba(255,190,120,.55),rgba(255,190,120,0) 70%),#ff5a1f}
+[data-t="o"] .txt2 h2 em{color:#fff}
+[data-t="o"] .bid{background:#111}
+[data-t="o"] .msg.me{background:#111}
+[data-t="o"] .mas{filter:drop-shadow(0 30px 40px rgba(120,30,0,.35))}
 </style>
 </head>
 <body>
