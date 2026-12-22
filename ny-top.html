@@ -98,7 +98,7 @@ h1 .c{opacity:0;animation:cin .01s forwards}
 /* Maskot som video (klip fra Higgsfield) */
 .stage{--w:clamp(250px,19vw,320px)}
 .phone{width:var(--w)}
-.mas{filter:none!important;mix-blend-mode:lighten;aspect-ratio:1080/1480;--h:calc((var(--w)*2.055 - 40px)/.71);height:var(--h)!important;left:auto!important;right:calc(var(--w) + 10px - var(--h)*.73*.23)!important;bottom:0!important;z-index:1!important}
+.mas{filter:none!important;mix-blend-mode:lighten;aspect-ratio:1080/1540;--h:calc((var(--w)*2.055 - 40px)/.71);height:var(--h)!important;left:auto!important;right:calc(var(--w) + 10px - var(--h)*.73*.23)!important;bottom:0!important;z-index:1!important}
 .anim .mas{animation:none!important}
 @media(max-width:900px){.mas{height:340px!important;right:auto!important;left:-2%!important}}
 @media(max-width:600px){.mas{height:250px!important;left:-8%!important;z-index:3!important}}
@@ -119,10 +119,14 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 .txt{padding:0}
 .phone{position:absolute;width:calc(var(--ch)*38)!important;height:calc(var(--ch)*49);aspect-ratio:auto;right:calc(var(--cw)*2.4);bottom:calc(var(--ch)*3.9);border-radius:calc(var(--ch)*3.6);padding:.calc(var(--ch)*8);z-index:2}
 .scr{border-radius:calc(var(--ch)*2.9)}
-.mas{--h:calc(var(--ch)*71.1);height:var(--h)!important;right:calc(calc(var(--cw)*3.5) + calc(var(--ch)*26.1))!important;bottom:calc(var(--ch)*2.2)!important}
+.mas{--h:calc(var(--ch)*74.3);height:var(--h)!important;right:calc(calc(var(--cw)*3.5) + calc(var(--ch)*26))!important;bottom:calc(var(--ch)*2)!important}
 .txt2{right:calc(var(--cw)*3.7);top:50%}
 .feed{bottom:calc(100% - 52%)}
 }
+.m2v{opacity:0}
+.show2 .m2v{opacity:1}
+.show2 video.mas:not(.m2v){opacity:0}
+@media(max-width:900px){.m2v{display:none}}
 </style>
 </head>
 <body>
@@ -136,7 +140,7 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 </div>
 <div class="txt2"><h2><span class="w2">Byd</span> <span class="w2">med</span><br><em class="w2">ét tryk.</em></h2><p>Sælgeren viser varen frem live. Du byder, mens uret tæller ned – og det højeste bud vinder.</p></div>
 <div class="stage">
-<video class="mas" src="maskot/klip1.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video>
+<video class="mas" src="maskot/klip1.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video><video class="mas m2v" src="maskot/klip2.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
 <div class="phone" aria-hidden="true"><div class="scr"><div class="top"><span>sofie.closet</span><span class="live">LIVE</span></div>
 <div class="feed"><div class="msg">Laura bød 200 kr</div><div class="msg">Mads bød 220 kr</div><div class="msg me">Du bød 240 kr</div><div class="msg win">Du fører · 0:05</div></div><div class="card"><div class="row"><div><small>Højeste bud</small><div class="p" id="p">240 kr</div></div><div class="t" id="t">0:09</div></div><div class="bid" id="b">Byd 260 kr</div></div></div></div>
 </div>
@@ -154,4 +158,7 @@ if(rm){bs.forEach(function(b){b.textContent=b.dataset.n})}else{setTimeout(functi
 var t2=document.querySelector('.txt2'),m=document.querySelector('.mas');addEventListener('scroll',function(){var p=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--p'))||0;t2.classList.toggle('on',p>.55);m.classList.toggle('pose',p>.3)},{passive:true})})();</script>
 <script>(function(){var v=document.querySelector("video.mas");if(!v)return;var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;if(rm){v.currentTime=0;return}setTimeout(function(){v.play().catch(function(){})},400)})();</script>
 <script>(function(){var h=document.querySelector(".hero"),r=document.documentElement;function f(){r.style.setProperty("--cw",h.clientWidth/100+"px");r.style.setProperty("--ch",h.clientHeight/100+"px")}f();addEventListener("resize",f);requestAnimationFrame(function(){dispatchEvent(new Event("resize"))})})();</script>
+<script>(function(){var v1=document.querySelector("video.mas:not(.m2v)"),v2=document.querySelector(".m2v"),r=document.documentElement,done=false;if(!v2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+v2.addEventListener("ended",function(){r.classList.remove("show2");v1.currentTime=0;v1.play().catch(function(){})});
+addEventListener("scroll",function(){if(innerWidth<=900)return;var p=parseFloat(getComputedStyle(r).getPropertyValue("--p"))||0;if(p>.3&&!done){done=true;v2.currentTime=0;r.classList.add("show2");v2.play().catch(function(){})}else if(p<.12&&done){done=false}},{passive:true})})();</script>
 </body></html>
