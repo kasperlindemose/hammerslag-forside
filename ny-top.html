@@ -96,10 +96,12 @@ h1 .c{opacity:0;animation:cin .01s forwards}
 @media(prefers-reduced-motion:reduce){.anim *{animation:none!important}}
 @media(max-width:900px){.txt2 .w2{opacity:1;transform:none;filter:none}}
 /* Maskot som video (klip fra Higgsfield) */
-.mas{filter:none!important;mix-blend-mode:lighten;aspect-ratio:540/740;height:min(78vh,700px)!important;left:4%!important;bottom:0!important}
+.stage{--w:clamp(250px,19vw,320px)}
+.phone{width:var(--w)}
+.mas{filter:none!important;mix-blend-mode:lighten;aspect-ratio:1080/1480;--h:calc((var(--w)*2.055 - 40px)/.71);height:var(--h)!important;left:auto!important;right:calc(var(--w) + 10px - var(--h)*.73*.23)!important;bottom:0!important;z-index:1!important}
 .anim .mas{animation:none!important}
-@media(max-width:900px){.mas{height:340px!important;left:-2%!important}}
-@media(max-width:600px){.mas{height:250px!important;left:-8%!important;z-index:3}}
+@media(max-width:900px){.mas{height:340px!important;right:auto!important;left:-2%!important}}
+@media(max-width:600px){.mas{height:250px!important;left:-8%!important;z-index:3!important}}
 @media(max-width:900px){.phone{right:auto;left:50%;margin-left:-115px}}
 @media(max-width:600px){.phone{margin-left:-100px}}
 </style>
