@@ -79,14 +79,14 @@ h1 .c{opacity:0;animation:cin .01s forwards}
 86%{transform:translateY(-1%) scale(.98,1.02)}
 100%{transform:none}}
 .anim h1 .w{display:inline-block;animation:wup .7s cubic-bezier(.2,.9,.25,1) both}
-.anim h1 .w:nth-child(1){animation-delay:1.35s}.anim h1 .w:nth-child(2){animation-delay:1.45s}.anim h1 .w:nth-child(3){animation-delay:1.55s}
+.anim h1 .w:nth-child(1){animation-delay:.5s}.anim h1 .w:nth-child(2){animation-delay:.6s}.anim h1 .w:nth-child(3){animation-delay:.7s}
 @keyframes wup{from{opacity:0;transform:translateY(.45em);filter:blur(10px)}}
-.anim h1 .slam{display:inline-block;animation:slam .55s cubic-bezier(.2,1.4,.4,1) 2.55s both;transform-origin:20% 80%}
+.anim h1 .slam{display:inline-block;animation:slam .55s cubic-bezier(.2,1.4,.4,1) 1.05s both;transform-origin:20% 80%}
 @keyframes slam{0%{opacity:0;transform:scale(1.6) rotate(-4deg);filter:blur(8px)}60%{opacity:1;filter:none}100%{transform:none}}
 .anim .hero.land{animation:shake .35s ease}
 @keyframes shake{30%{transform:translateY(3px)}60%{transform:translateY(-2px)}}
-.anim .sub{animation:wup .7s ease 3s both}
-.anim .stats{animation:wup .7s ease 3.15s both}
+.anim .sub{animation:wup .7s ease 1.5s both}
+.anim .stats{animation:wup .7s ease 1.65s both}
 .anim nav{animation:wup .6s ease .1s both}
 .txt2 .w2{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(8px);transition:.6s cubic-bezier(.2,.9,.25,1)}
 .txt2.on .w2{opacity:1;transform:none;filter:none}
@@ -136,7 +136,7 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 </div>
 <div class="txt2"><h2><span class="w2">Byd</span> <span class="w2">med</span><br><em class="w2">ét tryk.</em></h2><p>Sælgeren viser varen frem live. Du byder, mens uret tæller ned – og det højeste bud vinder.</p></div>
 <div class="stage">
-<video class="mas" src="maskot/klip1.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+<video class="mas" src="maskot/klip1.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video>
 <div class="phone" aria-hidden="true"><div class="scr"><div class="top"><span>sofie.closet</span><span class="live">LIVE</span></div>
 <div class="feed"><div class="msg">Laura bød 200 kr</div><div class="msg">Mads bød 220 kr</div><div class="msg me">Du bød 240 kr</div><div class="msg win">Du fører · 0:05</div></div><div class="card"><div class="row"><div><small>Højeste bud</small><div class="p" id="p">240 kr</div></div><div class="t" id="t">0:09</div></div><div class="bid" id="b">Byd 260 kr</div></div></div></div>
 </div>
@@ -150,8 +150,8 @@ function tick(){if(innerWidth<=900){ms.forEach(function(x){x.classList.add('on')
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',meas);meas();})();</script>
 <script>(function(){var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,h=document.querySelector('.hero'),bs=document.querySelectorAll('.stats b[data-n]');
 function count(){bs.forEach(function(b){var n=+b.dataset.n,t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/700);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})}
-if(rm){bs.forEach(function(b){b.textContent=b.dataset.n})}else{setTimeout(function(){h.classList.add('land')},2800);setTimeout(count,3250)}
+if(rm){bs.forEach(function(b){b.textContent=b.dataset.n})}else{setTimeout(function(){h.classList.add('land')},1300);setTimeout(count,1750)}
 var t2=document.querySelector('.txt2'),m=document.querySelector('.mas');addEventListener('scroll',function(){var p=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--p'))||0;t2.classList.toggle('on',p>.55);m.classList.toggle('pose',p>.3)},{passive:true})})();</script>
 <script>(function(){var v=document.querySelector("video.mas");if(!v)return;var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;if(rm){v.currentTime=0;return}setTimeout(function(){v.play().catch(function(){})},400)})();</script>
-<script>(function(){var h=document.querySelector(".hero"),r=document.documentElement;function f(){r.style.setProperty("--cw",h.clientWidth/100+"px");r.style.setProperty("--ch",h.clientHeight/100+"px")}f();addEventListener("resize",f)})();</script>
+<script>(function(){var h=document.querySelector(".hero"),r=document.documentElement;function f(){r.style.setProperty("--cw",h.clientWidth/100+"px");r.style.setProperty("--ch",h.clientHeight/100+"px")}f();addEventListener("resize",f);requestAnimationFrame(function(){dispatchEvent(new Event("resize"))})})();</script>
 </body></html>
