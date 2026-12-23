@@ -277,6 +277,9 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 .end .ebtn{color:#fff}
 .foot nav{position:static!important;height:auto!important;padding:0!important;left:auto;right:auto;top:auto;animation:none!important;display:flex;gap:26px;z-index:auto}
 .foot .flogo{color:#fff}
+.fmas{filter:none!important;mix-blend-mode:lighten;aspect-ratio:1080/1540;object-fit:cover}
+.fmw{width:312px;mix-blend-mode:lighten;left:calc(50% + 140px)}
+@media(max-width:900px){.fmw{width:148px;bottom:-112px;left:auto!important;right:-6px}}
 </style>
 </head>
 <body>
@@ -309,7 +312,7 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
  <div class="fpin">
   <div class="fbig" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
   <div class="fstage">
-    <div class="fmw" aria-hidden="true"><div class="fml"><div class="fmb"><div class="fmh"><img class="fmas on" src="maskot/fmas1.webp" alt=""><img class="fmas" src="maskot/fmas2.webp" alt=""><img class="fmas" src="maskot/fmas3.webp" alt=""><img class="fmas" src="maskot/fmas4.webp" alt=""></div></div></div></div>
+    <div class="fmw" aria-hidden="true"><div class="fml"><div class="fmb"><div class="fmh"><video class="fmas on" src="maskot/trin1.mp4" muted playsinline loop preload="auto"></video><video class="fmas" src="maskot/trin2.mp4" muted playsinline loop preload="auto"></video><video class="fmas" src="maskot/trin3.mp4" muted playsinline loop preload="auto"></video><video class="fmas" src="maskot/trin4.mp4" muted playsinline loop preload="auto"></video></div></div></div></div>
     <div class="fcard">
       <h2>Sådan foregår det.</h2>
       <ol>
@@ -380,4 +383,5 @@ addEventListener("touchmove",function(e){if(!lock||ty==null)return;if(used){e.pr
 addEventListener("keydown",function(e){if(!lock)return;var c=e.key,d=(c=="ArrowDown"||c=="PageDown"||c==" ")?1:(c=="ArrowUp"||c=="PageUp")?-1:0;if(d&&go(d))e.preventDefault()});
 onScroll()})();</script>
 <script>(function(){var c=document.querySelector(".trust");if(!c)return;if(!("IntersectionObserver"in window)){c.classList.add("in");return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add("in");o.disconnect()}},{threshold:.2});o.observe(c)})();</script>
+<script>(function(){var V=[].slice.call(document.querySelectorAll("video.fmas"));if(!V.length||matchMedia("(prefers-reduced-motion: reduce)").matches)return;function u(){V.forEach(function(v){if(v.classList.contains("on")){if(v.paused){v.currentTime=0;v.play().catch(function(){})}}else if(!v.paused)v.pause()})}new MutationObserver(u).observe(document.querySelector(".fmh"),{attributes:true,subtree:true,attributeFilter:["class"]});u()})();</script>
 </body></html>
