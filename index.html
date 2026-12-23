@@ -295,7 +295,7 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 <div class="stage">
 <video class="mas" src="maskot/klip1.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video><video class="mas m2v" src="maskot/klip2.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
 <div class="phone" aria-hidden="true"><div class="screen lv">
-      <video class="vid" src="maskot/saelger.mp4" autoplay muted loop playsinline preload="auto"></video>
+      <video class="vid" src="maskot/saelger.mp4" autoplay muted playsinline preload="auto"></video>
       <div class="shade"></div>
       <div class="bar"><span>9:41</span><span class="isl"></span><span class="ico"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.5 9a3.5 3.5 0 0 1 5 0zM3.4 6.9a6.5 6.5 0 0 1 9.2 0l-1.4 1.4a4.5 4.5 0 0 0-6.4 0zM1.3 4.8a9.5 9.5 0 0 1 13.4 0l-1.4 1.4a7.5 7.5 0 0 0-10.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.5" y="4" width="2" height="4" rx="1" opacity=".4"/></svg></span></div>
       <div class="host"><span class="hav">S</span><span class="hn"><b>sofie.closet</b><small>1,2k følgere</small></span><span class="lvb">LIVE</span><span class="eye"><svg viewBox="0 0 16 12"><path d="M8 1C4 1 1.3 4 .5 6c.8 2 3.5 5 7.5 5s6.7-3 7.5-5C14.7 4 12 1 8 1zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>128</span></div>
@@ -353,7 +353,26 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
     <small>© 2026 Hammerslag</small>
   </footer>
 </section>
-<script>(function(){var p=240,t=9,P=document.getElementById('p'),T=document.getElementById('t'),B=document.getElementById('b');setInterval(function(){t--;if(t<0){t=9;p=240}if(t%3==1){p+=20}P.textContent=p+' kr';B.textContent='Byd '+(p+20)+' kr';T.textContent='0:0'+t},1000)})();</script>
+<script>(function(){
+var S=[["maskot/saelger.mp4","sofie.closet","1,2k følgere","Satin midi-nederdel",200,20,128,""],
+["maskot/show1.mp4","keramikstuen","860 følgere","Skål, håndlavet keramik",25,5,64,""],
+["maskot/show2.mp4","genbrugsguld","2,4k følgere","Overskjorte, grøn, str. L",60,10,211,""],
+["maskot/show3.mp4","lerogglasur","540 følgere","Skålsæt, 3 stk., keramik",80,10,47,"scale(1.3) translateY(-11%)"],
+["maskot/show4.mp4","loppefund","1,8k følgere","Taske, hvid læder",100,10,156,"scale(1.2) translateY(-7%)"],
+["maskot/show5.mp4","keramikstuen","860 følgere","Kop med underkop, stentøj",15,5,72,"scale(1.3) translateY(-11%)"]];
+var ph=document.querySelector(".phone"),v=ph.querySelector(".vid"),q=function(x){return ph.querySelector(x)},
+P=document.getElementById("p"),T=document.getElementById("t"),B=document.getElementById("b"),
+nm=q(".nm"),hn=q(".hn b"),fl=q(".hn small"),av=q(".hav"),eye=q(".eye"),fd=[].slice.call(ph.querySelectorAll(".feed li")),
+k=0,p=0,st=10,t=9,names=["Mads","Laura","Mads","Du"];
+function kr(n){return n+" kr."}
+function show(n){var d=S[n];k=n;st=d[5];p=d[4]+st*3;t=9;
+ v.style.transform=d[7];v.style.transformOrigin=d[7]?"50% 50%":"";hn.textContent=d[1];fl.textContent=d[2];av.textContent=d[1][0].toUpperCase();nm.textContent=d[3];
+ if(eye&&eye.lastChild)eye.lastChild.nodeValue=d[6];
+ fd.forEach(function(li,i){li.innerHTML="<b>"+names[i]+"</b> bød "+kr(d[4]+st*i)});
+ P.textContent=kr(p);B.textContent="Byd "+kr(p+st);T.textContent="0:09"}
+function next(){var n=(k+1)%S.length;v.style.opacity=0;setTimeout(function(){v.src=S[n][0];show(n);var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});v.style.opacity=1},280)}
+v.style.transition="opacity .28s ease";v.addEventListener("ended",next);show(0);
+setInterval(function(){t=t>0?t-1:9;if(t%3==1){p+=st;P.textContent=kr(p);B.textContent="Byd "+kr(p+st)}T.textContent="0:0"+t},1000)})();</script>
 <script>(function(){var r=document.documentElement,tr=document.querySelector('.track'),m=document.querySelector('.mas'),ph=document.querySelector('.phone'),ms=document.querySelectorAll('.msg');
 function meas(){r.style.setProperty('--p',0);var vw=innerWidth,a=ph.getBoundingClientRect(),b=m.getBoundingClientRect();r.style.setProperty('--px',(vw/2-(a.left+a.width/2))+'px');r.style.setProperty('--mx',(vw*.06-b.left)+'px');tick()}
 function tick(){if(innerWidth<=900){ms.forEach(function(x){x.classList.add('on')});return}var h=tr.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,(scrollY-tr.offsetTop)/h));r.style.setProperty('--p',p.toFixed(3));ms.forEach(function(x,i){x.classList.toggle('on',p>.25+i*.15)})}
