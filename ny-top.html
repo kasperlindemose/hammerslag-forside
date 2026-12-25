@@ -466,6 +466,17 @@ h1{position:static!important;font-size:clamp(64px,7.2vw,122px)!important;line-he
 .ssub,.thead p{margin:16px auto 0!important;max-width:520px!important;font-size:18px!important;line-height:1.55;color:#bdbdc2!important;text-align:center}
 .thead{display:block!important;text-align:center}
 .trust{padding-top:clamp(60px,7vw,100px)!important}
+
+/* Mindre AI-agtigt: normal bogstavafstand, ikoner uden cirkler */
+h1{letter-spacing:-.035em!important}
+.steps h2,.thead h2,.ebox h2,.end h2{letter-spacing:-.025em!important}
+.tlist b,.fcard b{letter-spacing:-.01em!important}
+.tic{width:auto!important;height:auto!important;background:none!important;border-radius:0!important;justify-content:start;place-items:start!important}
+.tic svg{width:26px;height:26px}
+.tlist li{background:transparent!important;box-shadow:none!important;border-top:1px solid rgba(255,255,255,.14);border-radius:0!important;padding:26px 0 0!important}
+.tlist{gap:32px!important}
+.steps em{box-shadow:0 0 0 8px #111!important}
+@media(max-width:900px){.tlist{gap:26px!important}.tlist li{padding:22px 0 0!important}}
 </style>
 <script>(function(){var u=navigator.userAgent||"";if(!/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(u))return;var url=location.href.replace(/^https?:\/\//,"");
 if(/Android/i.test(u)){location.href="intent://"+url+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(location.href)+";end";return}
@@ -477,7 +488,7 @@ if(/iPhone|iPad|iPod/i.test(u)){document.addEventListener("DOMContentLoaded",fun
 <div class="main">
 <div class="txt">
 <h1><span class="w">Byd</span> <span class="w">og</span> <span class="w">sælg</span><br><em class="w slam">live.</em></h1>
-<p class="sub">Live-auktioner for alle. Find din favorit og giv dine gamle ting et nyt hjem.</p><div class="cta"><a class="cbtn" href="#">Kom i gang</a><a class="cghost" href="#saadan">Se hvordan det virker</a></div>
+<p class="sub">Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p><div class="cta"><a class="cbtn" href="#">Kom i gang</a><a class="cghost" href="#saadan">Se hvordan det virker</a></div>
 
 </div>
 <div class="txt2"><h2><span class="w2">Byd</span> <span class="w2">med</span><br><em class="w2">ét tryk.</em></h2><p>Sælgeren viser varen frem live. Du byder, mens uret tæller ned – og det højeste bud vinder.</p></div>
@@ -496,8 +507,8 @@ if(/iPhone|iPad|iPod/i.test(u)){document.addEventListener("DOMContentLoaded",fun
 </div>
 </section></div></div>
 <section class="steps" id="saadan" aria-label="Sådan foregår det">
-  <h2>Sådan foregår det.</h2>
-  <p class="ssub">Fra konto til pakke i fire trin.</p>
+  <h2>Sådan foregår det</h2>
+  <p class="ssub">Fra du opretter en konto, til pakken ligger i postkassen.</p>
   <ol>
     <li><em>1</em><b>Opret en konto</b><span>Det tager et minut. Du logger ind med en kode på mail.</span></li>
     <li><em>2</em><b>Find et show</b><span>Vælg en kategori, eller følg de sælgere, du kan lide.</span></li>
@@ -508,8 +519,8 @@ if(/iPhone|iPad|iPod/i.test(u)){document.addEventListener("DOMContentLoaded",fun
 <section class="trust" aria-label="Tryg handel">
   <div class="tin">
     <div class="thead">
-      <h2>Tryg handel.</h2>
-      <p>Det skal være lige så trygt at købe fra en fremmed som fra en butik.</p>
+      <h2>Tryg handel</h2>
+      <p>Du handler med private sælgere, så vi holder styr på betalingen.</p>
     </div>
     <ul class="tlist">
       <li style="--i:0"><span class="tic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><b>Sikker betaling</b><p>Du betaler med kort gennem Stripe. Vi ser aldrig dit kortnummer.</p></li>
@@ -521,9 +532,9 @@ if(/iPhone|iPad|iPod/i.test(u)){document.addEventListener("DOMContentLoaded",fun
 </section><section class="end" aria-label="Kom i gang">
   <div class="ebox">
     <div class="etxt">
-      <h2>Find din favorit.<br>Sælg dine ting.<br><span>Start i dag.</span></h2>
+      <h2>Klar til dit første bud?</h2>
       <a class="ebtn" href="#">Opret gratis konto</a>
-      <p>Det er gratis at se med og byde.</p>
+      <p>Det koster ikke noget at se med eller byde.</p>
     </div>
   </div>
   <footer class="foot nf">
