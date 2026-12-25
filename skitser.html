@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.5 Inter,sans-serif;background:#111;color:#fff;overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.v{display:none;position:relative;width:100vw;height:100vh;overflow:hidden}.v.on{display:block}
+.O{--o:#ff5a1f}
+.nav{position:absolute;left:0;right:0;top:0;height:84px;display:flex;align-items:center;gap:32px;padding:0 56px;z-index:20;font-size:15px;font-weight:500}
+.logo{font:800 21px "Inter Tight";letter-spacing:-.02em;display:flex;align-items:center;gap:9px}.logo:before{content:"";width:10px;height:10px;border-radius:50%;background:#ff5a1f}
+.links{display:flex;gap:28px;margin:0 auto;opacity:.8}.nr{display:flex;gap:18px;align-items:center}
+.pill{padding:10px 18px;border-radius:99px;background:#fff;color:#111;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;height:54px;padding:0 26px;border-radius:99px;background:#ff5a1f;color:#fff;font-weight:700;font-size:16px}
+.ghost{display:inline-flex;align-items:center;height:54px;padding:0 24px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);font-weight:600}
+.dark .pill{background:#111;color:#fff}
+.lvd{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;letter-spacing:.02em}.lvd:before{content:"";width:8px;height:8px;border-radius:50%;background:#ff5a1f;animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.3}}
+.ser{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.01em}
+/* telefon */
+.ph{position:absolute;width:290px;height:600px;border-radius:46px;background:#050505;padding:10px;box-shadow:0 0 0 1px #3a3a3e,0 0 0 3px #1a1a1c,0 50px 90px -30px rgba(0,0,0,.75)}
+.ph .sc{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;background:#222}
+.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .isl{position:absolute;top:10px;left:50%;width:88px;height:25px;margin-left:-44px;border-radius:99px;background:#000;z-index:3}
+.ph .sc:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),transparent 20%,transparent 62%,rgba(0,0,0,.6));z-index:1}
+.ph .top{position:absolute;top:46px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:2;font-size:12px;font-weight:700}
+.ph .who{display:flex;align-items:center;gap:7px;background:rgba(0,0,0,.35);padding:4px 10px 4px 4px;border-radius:99px}.ph .who i{width:24px;height:24px;border-radius:50%;background:#ff5a1f;display:grid;place-items:center;font-style:normal}
+.ph .lv{background:#ff5a1f;padding:3px 9px;border-radius:99px}
+.ph .bot{position:absolute;left:10px;right:10px;bottom:12px;z-index:2}
+.ph .card{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:rgba(20,20,22,.72);backdrop-filter:blur(10px);margin-bottom:8px}
+.ph .card img{width:40px;height:40px;border-radius:10px;object-fit:cover}.ph .card small{display:block;font-size:11px;color:#bbb}.ph .card b{font:800 20px "Inter Tight"}
+.ph .card .t{margin-left:auto;background:#ff5a1f;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:700}
+.ph .bb{height:46px;border-radius:99px;background:#ff5a1f;display:grid;place-items:center;font-weight:700}
+.mas{position:absolute}
+
+/* 1 · VIDEO: sælgervideo fylder hele skærmen */
+#v1 .bg{position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover;object-position:50% 25%}
+#v1:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111 0%,#111 42%,rgba(17,17,17,0) 62%)}
+#v1 .txt{position:absolute;left:56px;bottom:90px;width:640px;z-index:5}
+#v1 h1{font:800 112px/.9 "Inter Tight";letter-spacing:-.035em}#v1 h1 em{font-style:normal;color:#ff5a1f}
+#v1 p{font-size:19px;color:#d0d0d4;margin:26px 0 34px;max-width:480px}
+#v1 .tick{position:absolute;right:56px;bottom:90px;z-index:5;width:330px;padding:20px;border-radius:22px;background:rgba(17,17,19,.72);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+#v1 .tick .r{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.08);font-size:14px}#v1 .tick .r:first-of-type{border:0}
+#v1 .tick b{font:800 34px "Inter Tight";display:block;margin:6px 0 10px}
+#v1 .tick .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:8px}#v1 .tick .bar i{display:block;width:34%;height:100%;background:#ff5a1f}
+
+/* 2 · PLAKAT: kæmpe ord nederst (Sybiosme) */
+#v2 .big{position:absolute;left:44px;right:40px;bottom:14px;font:900 212px/.8 "Inter Tight";letter-spacing:-.055em;white-space:nowrap}
+#v2 .big em{font-style:normal;color:#ff5a1f}
+#v2 .l{position:absolute;left:56px;top:150px;width:420px}#v2 .l p{font-size:21px;line-height:1.4;color:#d0d0d4;margin:18px 0 28px}
+#v2 .ph{right:70px;top:96px;transform:rotate(4deg) scale(.8);transform-origin:top right;top:130px}
+#v2 .mas{height:340px;right:300px;top:190px}
+
+/* 3 · ORANGE MED SERIF (Texthyper) */
+#v3{background:#ff5a1f;color:#111}#v3 .logo:before{background:#111}#v3 .pill{background:#111;color:#fff}
+#v3 .c{position:absolute;left:0;right:0;top:130px;text-align:center}
+#v3 h1{font-size:118px;line-height:.92}#v3 h1 i{font-style:italic}
+#v3 p{font-size:20px;margin:24px auto 32px;max-width:520px;color:#2a120a}
+#v3 .btn{background:#111}#v3 .ghost{box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+#v3 .row{position:absolute;left:50%;bottom:-90px;margin-left:-560px;display:flex;gap:20px}
+#v3 .row .tile{width:210px;height:290px;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+#v3 .row .tile img{width:100%;height:100%;object-fit:cover}
+#v3 .row .tile span{position:absolute;left:10px;top:10px;background:#111;color:#fff;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700}
+#v3 .row .tile:nth-child(odd){transform:translateY(40px)}
+
+/* 4 · LYS OG ROLIG (Muesli) */
+#v4{background:#f6f5f2;color:#111}#v4 .pill{background:#111;color:#fff}
+#v4 .c{position:absolute;left:0;right:0;top:140px;text-align:center}
+#v4 h1{font:700 78px/1 "Inter Tight";letter-spacing:-.03em}#v4 h1 em{font-style:normal;color:#ff5a1f}
+#v4 p{font-size:19px;color:#5a5a60;margin:20px auto 30px;max-width:520px}#v4 .ghost{box-shadow:inset 0 0 0 1px #d9d8d3}
+#v4 .app{position:absolute;left:50%;bottom:-60px;width:1040px;height:430px;margin-left:-520px;border-radius:26px 26px 0 0;background:#fff;box-shadow:0 0 0 1px #e7e6e1,0 30px 80px -30px rgba(0,0,0,.25);padding:22px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+#v4 .app .k{position:relative;border-radius:16px;overflow:hidden}#v4 .app .k img{width:100%;height:100%;object-fit:cover}
+#v4 .app .k span{position:absolute;left:10px;top:10px;background:#ff5a1f;color:#fff;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:700}
+#v4 .app .k b{position:absolute;left:10px;bottom:10px;color:#fff;font:800 20px "Inter Tight";text-shadow:0 2px 8px rgba(0,0,0,.4)}
+#v4 .mas{height:300px;right:calc(50% - 650px);bottom:60px;z-index:3}
+
+/* 5 · VARER PÅ BÅND (Northeast Tomato) – ingen telefon/maskot */
+#v5{background:#111}
+#v5 .c{position:absolute;left:0;right:0;top:140px;text-align:center}
+#v5 h1{font:900 128px/.88 "Inter Tight";letter-spacing:-.045em}#v5 h1 em{font-style:normal;color:#ff5a1f}
+#v5 p{font-size:19px;color:#c0c0c5;margin:24px auto 30px;max-width:520px}
+#v5 .belt{position:absolute;left:0;bottom:56px;display:flex;gap:18px;animation:belt 40s linear infinite;width:max-content}
+#v5 .it{width:230px;flex:none;border-radius:20px;background:#1b1b1d;padding:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+#v5 .it .im{position:relative;height:240px;border-radius:14px;overflow:hidden}#v5 .it img{width:100%;height:100%;object-fit:cover}
+#v5 .it .im span{position:absolute;left:8px;top:8px;background:#ff5a1f;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:700}
+#v5 .it .in{display:flex;justify-content:space-between;align-items:end;padding:10px 4px 4px}#v5 .it small{display:block;color:#9a9aa0;font-size:12px}#v5 .it b{font-size:14px}#v5 .it strong{font:800 20px "Inter Tight"}
+@keyframes belt{to{transform:translateX(-50%)}}
+
+/* 6 · MASKOT I FOKUS – ingen telefon */
+#v6{background:#111}
+#v6 .disc{position:absolute;left:62%;top:54%;width:580px;height:580px;margin:-290px 0 0 -290px;border-radius:50%;background:#ff5a1f}
+#v6 .mas{height:620px;left:62%;top:54%;transform:translate(-50%,-50%)}
+#v6 .tl{position:absolute;left:56px;top:150px;width:400px}#v6 h1{font:800 86px/.92 "Inter Tight";letter-spacing:-.035em}
+#v6 .tl p{font-size:18px;color:#c0c0c5;margin:22px 0 30px}
+#v6 .br{position:absolute;left:56px;bottom:70px;width:300px}
+#v6 .br b{display:block;font:800 64px "Inter Tight";letter-spacing:-.03em}#v6 .br span{color:#9a9aa0}
+#v6 .bub{position:absolute;left:calc(62% + 170px);top:190px;background:#fff;color:#111;font:700 20px "Inter Tight";padding:14px 20px;border-radius:22px 22px 22px 4px}
+
+/* 7 · VÆG AF LIVE-SHOWS – ingen maskot */
+#v7 .wall{position:absolute;inset:-40px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;transform:rotate(-8deg) scale(1.18);opacity:.7}
+#v7 .wall div{border-radius:18px;overflow:hidden;aspect-ratio:4/5;position:relative}#v7 .wall img{width:100%;height:100%;object-fit:cover}
+#v7 .wall span{position:absolute;left:8px;top:8px;background:#ff5a1f;border-radius:99px;padding:2px 8px;font-size:10px;font-weight:700}
+#v7:after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,rgba(10,10,10,.9),rgba(10,10,10,.55))}
+#v7 .c{position:absolute;left:0;right:0;top:50%;transform:translateY(-45%);text-align:center;z-index:5}
+#v7 h1{font:800 120px/.9 "Inter Tight";letter-spacing:-.04em}#v7 h1 em{font-style:normal;color:#ff5a1f}
+#v7 p{font-size:20px;color:#d6d6da;margin:24px auto 32px;max-width:540px}
+#v7 .cnt{display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.08);font-weight:600;font-size:14px}
+
+/* 8 · NEDTÆLLING – auktionen som helt */
+#v8 .l{position:absolute;left:56px;top:150px;width:560px}
+#v8 h1{font:800 84px/.92 "Inter Tight";letter-spacing:-.035em}#v8 h1 em{font-style:normal;color:#ff5a1f}
+#v8 .l p{font-size:19px;color:#c0c0c5;margin:24px 0 32px;max-width:460px}
+#v8 .clock{position:absolute;right:56px;top:120px;width:620px;height:640px;border-radius:32px;background:#1b1b1d;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+#v8 .clock video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+#v8 .clock .t{position:absolute;left:32px;bottom:110px;font:900 220px/.8 "Inter Tight";letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#v8 .clock .t em{font-style:normal;color:#ff5a1f}
+#v8 .clock .meta{position:absolute;left:32px;right:32px;bottom:32px;display:flex;justify-content:space-between;align-items:center}
+#v8 .clock .meta b{font:800 28px "Inter Tight"}#v8 .clock .meta small{display:block;color:#bbb;font-size:13px}
+#v8 .clock .top{position:absolute;left:32px;top:28px}
+#v8 .mas{height:300px;left:520px;bottom:-20px}
+
+/* 9 · REDAKTIONEL SERIF, mørk */
+#v9 .c{position:absolute;left:56px;right:56px;top:140px}
+#v9 h1{font-size:150px;line-height:.9;max-width:1100px}#v9 h1 i{color:#ff5a1f}
+#v9 .bot{position:absolute;left:56px;right:56px;bottom:56px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+#v9 .bot p{font-size:18px;color:#c0c0c5;max-width:380px;margin-bottom:22px}
+#v9 .ph{right:56px;top:120px;transform:none}
+#v9 .stats{display:flex;gap:48px}#v9 .stats b{display:block;font-size:44px;line-height:1}#v9 .stats span{color:#9a9aa0;font-size:14px}
+
+/* 10 · TO SIDER: Køb / Sælg */
+#v10 .half{position:absolute;top:0;bottom:0;width:50%;padding:150px 56px 56px;overflow:hidden}
+#v10 .a{left:0;background:#111}#v10 .b{right:0;background:#ff5a1f;color:#111}
+#v10 small{font-weight:700;letter-spacing:.08em;font-size:13px;text-transform:uppercase;opacity:.7}
+#v10 h2{font:800 96px/.9 "Inter Tight";letter-spacing:-.04em;margin:14px 0 22px}
+#v10 p{font-size:18px;max-width:400px;margin-bottom:30px;opacity:.85}
+#v10 .b .btn{background:#111}
+#v10 .ph{left:calc(50% - 145px);bottom:-150px}
+#v10 .mas{height:420px;right:40px;bottom:-10px}
+
+#v8 .clock .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+/* 11 · PRODUKT-BENTO */
+#v11 .l{position:absolute;left:56px;top:140px;width:470px}
+#v11 h1{font:800 88px/.92 "Inter Tight";letter-spacing:-.035em}#v11 h1 em{font-style:normal;color:#ff5a1f}
+#v11 .l p{font-size:19px;color:#c0c0c5;margin:24px 0 32px}
+#v11 .g{position:absolute;right:56px;top:110px;bottom:40px;width:780px;display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
+#v11 .t{position:relative;border-radius:24px;overflow:hidden;background:#1b1b1d}#v11 .t img{width:100%;height:100%;object-fit:cover}
+#v11 .t.big{grid-row:span 2}
+#v11 .t .tag{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(17,17,19,.7);backdrop-filter:blur(10px);font-size:13px}
+#v11 .t .tag b{font:800 18px "Inter Tight"}#v11 .t .tag i{font-style:normal;background:#ff5a1f;border-radius:99px;padding:2px 8px;font-weight:700;font-size:12px}
+#v11 .t .lv{position:absolute;left:12px;top:12px}
+/* 12 · ÉT PRODUKT I FOKUS */
+#v12{background:#0c0c0c}
+#v12 .pic{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover}
+#v12:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0c0c 40%,rgba(12,12,12,0) 62%)}
+#v12 .l{position:absolute;left:56px;top:50%;transform:translateY(-46%);width:560px;z-index:5}
+#v12 h1{font:800 104px/.9 "Inter Tight";letter-spacing:-.04em}#v12 h1 em{font-style:normal;color:#ff5a1f}
+#v12 .l p{font-size:19px;color:#c0c0c5;margin:24px 0 32px;max-width:460px}
+#v12 .bid{position:absolute;right:56px;bottom:56px;z-index:5;width:340px;padding:22px;border-radius:24px;background:rgba(15,15,17,.75);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+#v12 .bid .row{display:flex;justify-content:space-between;align-items:end;margin:12px 0 16px}#v12 .bid b{font:800 44px/1 "Inter Tight"}#v12 .bid .tm{font:800 30px "Inter Tight";color:#ff5a1f}
+#v12 .bid small{color:#aaa;font-size:13px}#v12 .bid .btn{width:100%;justify-content:center}
+/* 13 · LYS KATALOG */
+#v13{background:#f4f3ef;color:#111}#v13 .pill{background:#111;color:#fff}
+#v13 .c{position:absolute;left:0;right:0;top:128px;text-align:center}
+#v13 h1{font:800 96px/.92 "Inter Tight";letter-spacing:-.04em}#v13 h1 em{font-style:normal;color:#ff5a1f}
+#v13 p{font-size:19px;color:#5a5a60;margin:20px auto 28px;max-width:520px}#v13 .ghost{box-shadow:inset 0 0 0 1px #d6d5d0}
+#v13 .row{position:absolute;left:50%;bottom:-30px;margin-left:-660px;display:flex;gap:16px;align-items:flex-end}
+#v13 .row div{width:250px;border-radius:22px;overflow:hidden;position:relative;background:#fff;box-shadow:0 20px 50px -25px rgba(0,0,0,.35)}
+#v13 .row img{width:100%;height:100%;object-fit:cover;display:block}
+#v13 .row span{position:absolute;left:10px;bottom:10px;background:#fff;color:#111;border-radius:99px;padding:5px 11px;font-weight:700;font-size:13px}
+#v13 .row div:nth-child(1){height:260px}#v13 .row div:nth-child(2){height:320px}#v13 .row div:nth-child(3){height:360px}#v13 .row div:nth-child(4){height:320px}#v13 .row div:nth-child(5){height:260px}
+/* 14 · KATEGORI-TAVLE */
+#v14 .c{position:absolute;left:56px;top:136px;width:600px}
+#v14 h1{font:800 92px/.9 "Inter Tight";letter-spacing:-.04em}#v14 h1 em{font-style:normal;color:#ff5a1f}
+#v14 .c p{font-size:19px;color:#c0c0c5;margin:22px 0 30px;max-width:460px}
+#v14 .list{position:absolute;left:56px;right:56px;bottom:44px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+#v14 .cat{position:relative;height:300px;border-radius:22px;overflow:hidden}#v14 .cat img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+#v14 .cat:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.75))}
+#v14 .cat div{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;display:flex;justify-content:space-between;align-items:end}
+#v14 .cat b{font:800 24px "Inter Tight"}#v14 .cat small{font-size:13px;color:#ddd}
+#v14 .cat .lv{position:absolute;left:14px;top:14px;z-index:2;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:99px}
+#v14 .side{position:absolute;right:56px;top:150px;width:400px;font-size:16px;color:#c0c0c5}
+
+#v3 .row{bottom:-30px!important}#v3 .row .tile{height:300px}
+#v13 .row{bottom:20px}#v13 .c{top:118px}
+#v5 .it .in{gap:8px}#v5 .it strong{white-space:nowrap}#v5 .it b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+#v4 .mas{right:calc(50% - 700px)!important;height:260px!important}
+#v5 .c{top:112px!important}#v5 h1{font-size:112px!important}#v5 .it .im{height:190px!important}#v5 .belt{bottom:36px!important}
+
+/* 15 · TO KOLONNER DER GLIDER */
+#v15 .l{position:absolute;left:56px;top:50%;transform:translateY(-44%);width:560px}
+#v15 h1{font:800 100px/.9 "Inter Tight";letter-spacing:-.04em}#v15 h1 em{font-style:normal;color:#ff5a1f}
+#v15 .l p{font-size:19px;color:#c0c0c5;margin:24px 0 32px;max-width:460px}
+#v15 .cols{position:absolute;right:56px;top:0;bottom:0;width:640px;display:grid;grid-template-columns:1fr 1fr;gap:16px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+#v15 .col{display:flex;flex-direction:column;gap:16px;animation:up 30s linear infinite}#v15 .col.dn{animation-name:dn}
+#v15 .cd{position:relative;border-radius:22px;overflow:hidden;height:340px;flex:none}#v15 .cd img{width:100%;height:100%;object-fit:cover}
+#v15 .cd div{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(17,17,19,.7);backdrop-filter:blur(10px);font-size:13px}
+#v15 .cd b{font:800 18px "Inter Tight"}
+@keyframes up{to{transform:translateY(-50%)}}@keyframes dn{from{transform:translateY(-50%)}to{transform:none}}
+/* 16 · MAGASINFORSIDE */
+#v16 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+#v16:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.1) 40%,rgba(0,0,0,.85))}
+#v16 .c{position:absolute;left:56px;right:56px;bottom:56px;z-index:5;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+#v16 h1{font-size:168px;line-height:.85}#v16 h1 i{color:#ff5a1f}
+#v16 .r{width:380px}#v16 .r p{font-size:18px;color:#e2e2e6;margin-bottom:24px}
+#v16 .tagp{position:absolute;right:22%;top:34%;z-index:5;background:#fff;color:#111;border-radius:16px;padding:12px 16px;font-size:13px;box-shadow:0 20px 40px -10px rgba(0,0,0,.5)}#v16 .tagp b{display:block;font:800 22px "Inter Tight"}
+/* 17 · SOLGT-BÅND */
+#v17 .tick{position:absolute;left:0;right:0;top:96px;height:52px;border-top:1px solid #262628;border-bottom:1px solid #262628;overflow:hidden}
+#v17 .tick div{display:flex;gap:44px;width:max-content;animation:belt 50s linear infinite;line-height:52px;font-size:15px;color:#aaa}
+#v17 .tick b{color:#fff}#v17 .tick em{font-style:normal;color:#ff5a1f;font-weight:700}
+#v17 .c{position:absolute;left:0;right:0;top:200px;text-align:center}
+#v17 h1{font:800 112px/.9 "Inter Tight";letter-spacing:-.045em}#v17 h1 em{font-style:normal;color:#ff5a1f}
+#v17 p{font-size:19px;color:#c0c0c5;margin:24px auto 30px;max-width:520px}
+#v17 .pr{position:absolute;left:50%;bottom:-70px;margin-left:-480px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:960px}
+#v17 .pr div{height:250px;border-radius:22px;overflow:hidden;position:relative}#v17 .pr img{width:100%;height:100%;object-fit:cover}
+#v17 .pr span{position:absolute;left:12px;top:12px;background:#111;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700}
+#v17 .pr span.s{background:#ff5a1f}
+/* 18 · APP-UI I MIDTEN */
+#v18 .l{position:absolute;left:56px;top:160px;width:400px}
+#v18 h1{font:800 78px/.92 "Inter Tight";letter-spacing:-.035em}#v18 h1 em{font-style:normal;color:#ff5a1f}
+#v18 .l p{font-size:18px;color:#c0c0c5;margin:22px 0 30px}
+#v18 .ui{position:absolute;left:50%;top:120px;bottom:40px;width:420px;margin-left:-110px;border-radius:30px;overflow:hidden;background:#1b1b1d}
+#v18 .ui img{width:100%;height:100%;object-fit:cover}
+#v18 .ui .tp{position:absolute;left:16px;right:16px;top:16px;display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+#v18 .ui .tp span{background:rgba(0,0,0,.45);padding:5px 11px;border-radius:99px}#v18 .ui .tp .o{background:#ff5a1f}
+#v18 .ui .bt{position:absolute;left:14px;right:14px;bottom:14px;padding:16px;border-radius:20px;background:rgba(17,17,19,.78);backdrop-filter:blur(12px)}
+#v18 .ui .bt .rw{display:flex;justify-content:space-between;align-items:end;margin-bottom:12px}#v18 .ui .bt b{font:800 34px/1 "Inter Tight"}#v18 .ui .bt .t{font:800 24px "Inter Tight";color:#ff5a1f}
+#v18 .ui .bt small{color:#aaa;font-size:12px}#v18 .ui .bt .btn{width:100%;justify-content:center;height:50px}
+#v18 .feed{position:absolute;right:56px;top:180px;width:300px}
+#v18 .feed h4{font-size:13px;color:#888;letter-spacing:.06em;margin-bottom:14px;font-weight:600}
+#v18 .feed .f{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #222;font-size:15px}
+#v18 .feed .f i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+#v18 .feed .f b{margin-left:auto;font:800 18px "Inter Tight"}#v18 .feed .f.me b{color:#ff5a1f}
+/* 19 · STORT TAL */
+#v19 .c{position:absolute;left:56px;top:130px;right:56px}
+#v19 .num{font:900 260px/.8 "Inter Tight";letter-spacing:-.06em;font-variant-numeric:tabular-nums}#v19 .num em{font-style:normal;color:#ff5a1f}
+#v19 .c h2{font:700 36px "Inter Tight";letter-spacing:-.02em;margin:22px 0 10px}
+#v19 .c p{font-size:18px;color:#c0c0c5;max-width:460px;margin-bottom:28px}
+#v19 .stack{position:absolute;right:90px;top:170px;width:440px;height:560px}
+#v19 .stack div{position:absolute;width:300px;height:400px;border-radius:24px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(0,0,0,.8)}
+#v19 .stack img{width:100%;height:100%;object-fit:cover}
+#v19 .stack div:nth-child(1){left:0;top:60px;transform:rotate(-9deg)}#v19 .stack div:nth-child(2){left:140px;top:120px;transform:rotate(7deg)}#v19 .stack div:nth-child(3){left:70px;top:0;transform:rotate(-1deg)}
+#v19 .stack span{position:absolute;left:12px;bottom:12px;background:#fff;color:#111;border-radius:99px;padding:5px 11px;font-weight:700;font-size:13px}
+/* 20 · ORANGE/SORT DIAGONAL */
+#v20{background:#ff5a1f;color:#111}#v20 .logo:before{background:#111}#v20 .pill{background:#111;color:#fff}
+#v20 .blk{position:absolute;right:-10%;top:-10%;width:62%;height:130%;background:#111;transform:skewX(-12deg)}
+#v20 .l{position:absolute;left:56px;top:50%;transform:translateY(-44%);width:560px}
+#v20 h1{font:900 112px/.88 "Inter Tight";letter-spacing:-.045em}
+#v20 .l p{font-size:19px;margin:24px 0 32px;max-width:440px;color:#2b130a}#v20 .btn{background:#111}#v20 .ghost{box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+#v20 .pic{position:absolute;right:120px;top:140px;width:420px;height:560px;border-radius:28px;overflow:hidden;box-shadow:0 50px 90px -30px rgba(0,0,0,.9)}#v20 .pic img{width:100%;height:100%;object-fit:cover}
+#v20 .sold{position:absolute;right:470px;top:520px;background:#fff;border-radius:18px;padding:14px 18px;font-size:13px;box-shadow:0 20px 40px -10px rgba(0,0,0,.5);z-index:3}#v20 .sold b{display:block;font:800 24px "Inter Tight"}
+#v15 .cols{top:92px!important}
+#v17 .pr{bottom:-10px!important}#v17 .c{top:180px!important}
+
+/* 21 · LOT (auktionshus, mørk) */
+#v21{background:#0b0b0b}
+#v21 .pic{position:absolute;right:0;top:0;width:66%;height:100%;object-fit:cover}
+#v21:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0b 33%,rgba(11,11,11,.0) 60%),linear-gradient(transparent 70%,rgba(11,11,11,.7))}
+#v21 .l{position:absolute;left:56px;top:150px;width:470px;z-index:5}
+#v21 .kick{font-size:12px;letter-spacing:.24em;color:#9a9aa0;font-weight:600}
+#v21 h1{font:300 92px/.95 "Inter Tight";letter-spacing:-.02em;margin:14px 0 6px}#v21 h1 b{font-weight:800}
+#v21 .sub2{font-size:13px;letter-spacing:.2em;color:#9a9aa0}
+#v21 .l p{font-size:17px;color:#c9c9ce;margin:26px 0 30px;max-width:380px}
+#v21 .meta{display:flex;gap:36px;margin-bottom:34px;font-size:12px;letter-spacing:.14em;color:#8a8a90}#v21 .meta b{display:block;color:#fff;font:700 22px "Inter Tight";letter-spacing:-.01em;margin-top:6px}
+#v21 .meta b.o{color:#ff5a1f}
+#v21 .acts{display:flex;align-items:center;gap:14px}#v21 .acts .btn{height:56px;padding:0 30px}
+#v21 .acts .bk{width:56px;height:56px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);display:grid;place-items:center}
+#v21 .live{position:absolute;left:56px;bottom:56px;z-index:5;font-size:13px;color:#aaa;display:flex;gap:26px}#v21 .live b{color:#fff}
+#v21 .th{position:absolute;right:56px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:12px}
+#v21 .th div{width:86px;height:86px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.15);opacity:.65}#v21 .th div.on{opacity:1;box-shadow:0 0 0 2px #ff5a1f}
+#v21 .th img{width:100%;height:100%;object-fit:cover}
+#v21 .pg{position:absolute;right:56px;bottom:56px;z-index:5;font-size:13px;letter-spacing:.14em;color:#aaa}#v21 .pg b{color:#fff}
+/* 22 · LOT (lys) */
+#v22{background:#efede8;color:#111}#v22 .pill{background:#111;color:#fff}
+#v22 .frame{position:absolute;right:56px;top:100px;bottom:56px;width:56%;border-radius:28px;overflow:hidden;background:#fff}
+#v22 .frame img{width:100%;height:100%;object-fit:cover}
+#v22 .l{position:absolute;left:56px;top:150px;width:470px}
+#v22 .kick{font-size:12px;letter-spacing:.24em;color:#7a7a80;font-weight:600}
+#v22 h1{font:800 100px/.9 "Inter Tight";letter-spacing:-.045em;margin:16px 0 0}#v22 h1 em{font-style:normal;color:#ff5a1f}
+#v22 .l p{font-size:18px;color:#55555a;margin:24px 0 30px;max-width:400px}#v22 .ghost{box-shadow:inset 0 0 0 1px #cfcdc7}
+#v22 .card{position:absolute;right:88px;bottom:88px;width:330px;padding:20px;border-radius:22px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);box-shadow:0 30px 60px -25px rgba(0,0,0,.35)}
+#v22 .card .rw{display:flex;justify-content:space-between;align-items:end;margin:8px 0 14px}#v22 .card b{font:800 40px/1 "Inter Tight"}#v22 .card .t{font:800 26px "Inter Tight";color:#ff5a1f}
+#v22 .card small{color:#77777c;font-size:13px}#v22 .card .btn{width:100%;justify-content:center}
+#v22 .lot{position:absolute;left:calc(44% - 40px);top:120px;font:800 14px "Inter Tight";letter-spacing:.2em;background:#111;color:#fff;padding:8px 14px;border-radius:99px;z-index:3}
+#v17 .pr{bottom:40px!important}#v17 .pr div{height:240px!important}#v17 .c{top:205px!important}#v17 h1{font-size:100px!important}
+
+/* 23 · KÆMPE ORD OVER VAREN */
+#v23 .pic{position:absolute;left:50%;top:120px;width:520px;height:660px;margin-left:-260px;border-radius:30px;overflow:hidden}#v23 .pic img{width:100%;height:100%;object-fit:cover}
+#v23 .w{position:absolute;left:0;right:0;top:330px;text-align:center;font:900 250px/.8 "Inter Tight";letter-spacing:-.06em;z-index:3;color:#fff;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.35)}
+#v23 .w2{position:absolute;left:0;right:0;top:330px;text-align:center;font:900 250px/.8 "Inter Tight";letter-spacing:-.06em;z-index:2;color:transparent;-webkit-text-stroke:0}
+#v23 .bl{position:absolute;left:56px;bottom:56px;width:340px;z-index:4}#v23 .bl p{font-size:17px;color:#c0c0c5;margin-bottom:22px}
+#v23 .br{position:absolute;right:56px;bottom:56px;z-index:4;width:300px;padding:18px;border-radius:20px;background:rgba(20,20,22,.8);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+#v23 .br .rw{display:flex;justify-content:space-between;align-items:end;margin-top:8px}#v23 .br b{font:800 34px/1 "Inter Tight"}#v23 .br .t{font:800 24px "Inter Tight";color:#ff5a1f}#v23 .br small{color:#aaa;font-size:12px}
+/* 24 · PIEDESTAL */
+#v24{background:radial-gradient(50% 60% at 50% 55%,#2a2a2c,#0b0b0b 70%)}
+#v24 .pic{position:absolute;left:50%;top:110px;bottom:0;width:560px;margin-left:-280px;overflow:hidden;-webkit-mask:radial-gradient(60% 55% at 50% 50%,#000 55%,transparent 72%)}#v24 .pic img{width:100%;height:100%;object-fit:cover}
+#v24 .l{position:absolute;left:56px;top:50%;transform:translateY(-40%);width:380px}
+#v24 h1{font:800 84px/.92 "Inter Tight";letter-spacing:-.04em}#v24 h1 em{font-style:normal;color:#ff5a1f}#v24 .l p{font-size:17px;color:#c0c0c5;margin:22px 0 30px}
+#v24 .r{position:absolute;right:56px;top:50%;transform:translateY(-40%);width:300px}
+#v24 .r .lot{font:800 13px "Inter Tight";letter-spacing:.22em;color:#9a9aa0}#v24 .r h3{font:700 30px "Inter Tight";margin:10px 0 22px;letter-spacing:-.02em}
+#v24 .r .row{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #2a2a2c;font-size:14px;color:#aaa}#v24 .r .row b{color:#fff}#v24 .r .row b.o{color:#ff5a1f}
+#v24 .r .btn{width:100%;justify-content:center;margin-top:20px}
+/* 25 · LIVE-SHOW SOM BILLEDE */
+#v25 .c{position:absolute;left:56px;top:120px;width:470px}
+#v25 h1{font:800 84px/.92 "Inter Tight";letter-spacing:-.04em}#v25 h1 em{font-style:normal;color:#ff5a1f}#v25 .c p{font-size:18px;color:#c0c0c5;margin:22px 0 30px}
+#v25 .pl{position:absolute;right:56px;top:110px;width:820px;height:560px;border-radius:26px;overflow:hidden;background:#1b1b1d;display:grid;grid-template-columns:1fr 270px}
+#v25 .vd{position:relative;overflow:hidden}#v25 .vd video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#v25 .vd .tp{position:absolute;left:16px;top:16px;display:flex;gap:8px;font-size:12px;font-weight:700}#v25 .vd .tp span{background:rgba(0,0,0,.5);padding:5px 10px;border-radius:99px}#v25 .vd .tp .o{background:#ff5a1f}
+#v25 .vd .bt{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:rgba(17,17,19,.78);backdrop-filter:blur(10px)}
+#v25 .vd .bt img{width:52px;height:52px;border-radius:12px;object-fit:cover}#v25 .vd .bt b{font:800 24px "Inter Tight"}#v25 .vd .bt small{display:block;color:#aaa;font-size:12px}#v25 .vd .bt .btn{margin-left:auto;height:46px}
+#v25 .ch{padding:16px;display:flex;flex-direction:column;gap:12px;font-size:13px;border-left:1px solid #2a2a2c}#v25 .ch h4{font-size:12px;color:#888;letter-spacing:.08em;font-weight:600}
+#v25 .ch .m{display:flex;gap:8px;align-items:flex-start;color:#ccc}#v25 .ch .m i{width:22px;height:22px;flex:none;border-radius:50%;font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center;color:#fff}
+#v25 .ch .m b{color:#fff}#v25 .ch .m.bid{color:#ff5a1f;font-weight:700}
+#v25 .nx{position:absolute;right:56px;bottom:56px;width:820px;display:flex;gap:12px;align-items:center}#v25 .nx span{font-size:13px;color:#888;margin-right:8px;white-space:nowrap}
+#v25 .nx div{flex:1;height:110px;border-radius:16px;overflow:hidden;position:relative}#v25 .nx img{width:100%;height:100%;object-fit:cover}#v25 .nx em{position:absolute;left:8px;bottom:8px;font-style:normal;background:#111;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:700}
+/* 26 · REDAKTIONEL MODE */
+#v26{background:#f2f0eb;color:#111}#v26 .pill{background:#111;color:#fff}
+#v26 .pic{position:absolute;left:56px;top:100px;bottom:56px;width:44%;border-radius:4px;overflow:hidden}#v26 .pic img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+#v26 .pic .tg{position:absolute;left:16px;top:16px;background:#ff5a1f;color:#fff;font:800 13px "Inter Tight";letter-spacing:.12em;padding:7px 12px}
+#v26 .r{position:absolute;left:calc(44% + 100px);right:56px;top:110px}
+#v26 h1{font:900 118px/.86 "Inter Tight";letter-spacing:-.05em;text-transform:uppercase}#v26 h1 em{font-style:normal;color:#ff5a1f}
+#v26 .r p{font-size:18px;color:#55555a;margin:28px 0 30px;max-width:420px}#v26 .ghost{box-shadow:inset 0 0 0 1px #cfcdc7}
+#v26 .ft{position:absolute;left:calc(44% + 100px);right:56px;bottom:56px;display:flex;gap:40px;border-top:1px solid #d6d4ce;padding-top:18px;font-size:13px;color:#77777c}#v26 .ft b{display:block;color:#111;font:800 26px "Inter Tight"}
+/* 27 · LOT-KARRUSEL */
+#v27 .c{position:absolute;left:0;right:0;top:118px;text-align:center}
+#v27 h1{font:800 86px/.92 "Inter Tight";letter-spacing:-.04em}#v27 h1 em{font-style:normal;color:#ff5a1f}#v27 .c p{font-size:18px;color:#c0c0c5;margin:16px auto 0;max-width:520px}
+#v27 .car{position:absolute;left:0;right:0;bottom:56px;height:440px}
+#v27 .car .k{position:absolute;left:50%;bottom:0;width:300px;height:380px;margin-left:-150px;border-radius:26px;overflow:hidden;transition:.5s;box-shadow:0 40px 70px -30px rgba(0,0,0,.8)}
+#v27 .car .k img{width:100%;height:100%;object-fit:cover}
+#v27 .car .k .n{position:absolute;left:14px;top:14px;font:800 12px "Inter Tight";letter-spacing:.18em;background:rgba(0,0,0,.5);padding:5px 10px;border-radius:99px}
+#v27 .car .k .b{position:absolute;left:12px;right:12px;bottom:12px;padding:12px;border-radius:16px;background:rgba(17,17,19,.78);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;font-size:13px}#v27 .car .k .b b{font:800 20px "Inter Tight"}
+#v27 .car .k.m{width:340px;height:440px;margin-left:-170px;z-index:5}#v27 .car .k.m .b{background:#ff5a1f}
+#v27 .car .k.a{transform:translateX(-340px) scale(.86);opacity:.75;z-index:4}#v27 .car .k.b2{transform:translateX(340px) scale(.86);opacity:.75;z-index:4}
+#v27 .car .k.aa{transform:translateX(-620px) scale(.72);opacity:.4;z-index:3}#v27 .car .k.bb{transform:translateX(620px) scale(.72);opacity:.4;z-index:3}
+/* 28 · LYS, STOR VERSAL (Dribbble: old-tech auctions) */
+#v28{background:#e9e9e6;color:#111}#v28 .pill{background:#111;color:#fff}
+#v28 .l{position:absolute;left:56px;top:150px;width:620px}
+#v28 h1{font:800 104px/.9 "Inter Tight";letter-spacing:-.045em;text-transform:uppercase}#v28 h1 em{font-style:normal;color:#ff5a1f}
+#v28 .l p{font-size:18px;color:#55555a;margin:24px 0 30px;max-width:440px}#v28 .ghost{box-shadow:inset 0 0 0 1px #c9c9c4}
+#v28 .pic{position:absolute;right:56px;top:110px;width:560px;height:620px;border-radius:30px;overflow:hidden}#v28 .pic img{width:100%;height:100%;object-fit:cover}
+#v28 .mini{position:absolute;right:560px;bottom:70px;display:flex;gap:10px;z-index:3}#v28 .mini div{width:110px;height:110px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 4px #e9e9e6}#v28 .mini img{width:100%;height:100%;object-fit:cover}
+#v28 .st{position:absolute;left:56px;bottom:56px;display:flex;gap:44px}#v28 .st b{display:block;font:800 36px "Inter Tight";letter-spacing:-.02em}#v28 .st span{color:#77777c;font-size:14px}
+#v28 .chip{position:absolute;right:86px;top:140px;z-index:3;background:#111;color:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700}
+#v24 .pic{top:130px!important;bottom:auto!important;height:640px;width:480px!important;margin-left:-240px!important;border-radius:30px;-webkit-mask:none!important;box-shadow:0 60px 120px -40px rgba(255,90,31,.0),0 50px 90px -30px rgba(0,0,0,.9)}
+#v23 .pic img{object-position:50% 80%}#v23 .pic{width:560px;margin-left:-280px}
+
+/* 29-31 · ORANGE FELT MED SKRÅ KANT (bruger-reference) */
+.vx{background:#ffb48f!important;padding:56px 64px}
+.vx .card{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;background:#111}
+.vx .card>video,.vx .card>img.ph2{position:absolute;right:0;top:0;width:80%;height:100%;object-fit:cover;object-position:60% 12%}
+.vx .panel{position:absolute;inset:0;background:#ff5a1f;clip-path:polygon(0 0,26% 0,24% 27%,57% 27%,59% 29%,38% 100%,0 100%)}
+.vx .brand{position:absolute;left:56px;top:38px;font:800 30px "Inter Tight";letter-spacing:-.03em;color:#111;z-index:4;display:flex;align-items:center;gap:10px}
+.vx .brand i{width:14px;height:14px;border-radius:50%;background:#111}
+.vx .np{position:absolute;right:44px;top:30px;z-index:4;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 22px;border-radius:99px;background:rgba(255,255,255,.28);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);font-size:15px;color:#fff;font-weight:500}
+.vx .np a{padding:10px 14px}.vx .np .q{background:#111;color:#fff;border-radius:99px;padding:11px 20px;font-weight:700;margin-left:6px}
+.vx .tx{position:absolute;left:56px;top:41%;z-index:4;width:44%;color:#111}
+.vx h1{font:700 76px/1.02 "Inter Tight";letter-spacing:-.035em}
+.vx .tx p{font-size:17px;line-height:1.55;max-width:420px;margin:22px 0 34px;color:#2a1209}
+.vx .cta{display:inline-flex;align-items:center;gap:14px;height:56px;padding:0 8px 0 26px;border-radius:99px;background:#111;color:#fff;font-weight:700;font-size:16px}
+.vx .cta i{width:40px;height:40px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-style:normal;font-size:18px}
+.vx .sc2{position:absolute;left:38%;bottom:12%;z-index:4;width:250px;padding:20px 22px;border-radius:22px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px);box-shadow:0 20px 50px -20px rgba(0,0,0,.35);color:#111}
+.vx .sc2 b{display:block;font:700 34px "Inter Tight";letter-spacing:-.02em}
+.vx .sc2 .av{display:flex;align-items:center;margin:12px 0 10px}.vx .sc2 .av img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin-right:-12px}
+.vx .sc2 .av span{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 18px "Inter Tight";margin-left:4px}
+.vx .sc2 small{font-size:15px;color:#333}
+.vx .bidc{position:absolute;right:44px;bottom:40px;z-index:4;width:300px;padding:16px;border-radius:20px;background:rgba(17,17,19,.72);backdrop-filter:blur(12px);color:#fff}
+.vx .bidc .rw{display:flex;justify-content:space-between;align-items:end;margin:8px 0 12px}.vx .bidc b{font:800 32px/1 "Inter Tight"}.vx .bidc .t{font:800 22px "Inter Tight";color:#ff5a1f}.vx .bidc small{color:#bbb;font-size:12px}
+.vx .bidc .btn{width:100%;justify-content:center;height:48px}
+#v31 .panel{background:#111;clip-path:polygon(0 0,26% 0,24% 27%,57% 27%,59% 29%,38% 100%,0 100%)}#v31 .tx,#v31 .brand{color:#fff}#v31 .brand i{background:#ff5a1f}#v31 .tx p{color:#c9c9ce}
+#v31 h1 em{font-style:normal;color:#ff5a1f}#v31 .cta{background:#ff5a1f}
+#v31.vx{background:#ff5a1f!important}
+#v31 .card>video{object-position:50% 62%!important}.vx .np{background:rgba(20,20,22,.32)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)!important}
+
+/* 32-33 · HELT ORANGE */
+.vo .card{background:#ff5a1f!important}
+.vo .np{background:rgba(255,255,255,.22)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)!important;color:#111!important}
+.vo .np .q{background:#111;color:#fff}
+.vo .tx{top:36%!important;width:46%!important}.vo h1{font-size:84px!important}
+.vo .stage{position:absolute;right:56px;top:120px;bottom:48px;width:46%}
+.vo .p1,.vo .p2,.vo .p3{position:absolute;border-radius:26px;overflow:hidden;box-shadow:0 40px 70px -25px rgba(80,20,0,.55)}
+.vo .p1 img,.vo .p2 img,.vo .p3 img{width:100%;height:100%;object-fit:cover}
+.vo .p1{left:4%;top:16%;width:42%;height:62%;transform:rotate(-6deg)}
+.vo .p2{left:32%;top:4%;width:44%;height:74%;z-index:2}
+.vo .p3{right:0;top:22%;width:36%;height:52%;transform:rotate(7deg)}
+.vo .tg{position:absolute;left:12px;top:12px;background:#111;color:#fff;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700}
+.vo .bidc{right:24px!important;bottom:28px!important;z-index:5}
+.vo .sc2{left:auto!important;right:calc(46% - 40px)!important;bottom:9%!important;z-index:5}
+#v33 .mas2{position:absolute;right:21%;bottom:0;height:88%;z-index:3}
+#v33 .ring{position:absolute;right:12%;top:50%;width:560px;height:560px;margin-top:-250px;border-radius:50%;background:#ff7a45}
+#v33 .bidc{right:40px!important}
+#v33 .chip{position:absolute;z-index:5;background:#fff;color:#111;border-radius:16px;padding:10px 14px;font-size:13px;box-shadow:0 20px 40px -15px rgba(80,20,0,.5)}#v33 .chip b{display:block;font:800 20px "Inter Tight"}
+#v33 .mas2{height:600px!important;width:auto;max-width:none;right:19%!important;bottom:20px!important}#v33 .ring{background:#111!important;width:520px!important;height:520px!important;right:14%!important;margin-top:-230px!important}
+#v33 .ring{right:7%!important;width:480px!important;height:480px!important;margin-top:-210px!important}#v33 .mas2{right:12%!important;height:560px!important}#v33 h1{font-size:76px!important}
+</style></head><body>
+
+<template id="nav"><div class="nav"><span class="logo">Hammerslag</span><span class="links"><a>Sådan virker det</a><a>Sælg</a><a>Tryg handel</a></span><span class="nr"><a>Log ind</a><a class="pill">Kom i gang</a></span></div></template>
+<template id="phone"><div class="ph"><div class="sc"><span class="isl"></span><video src="maskot/show6.mp4" autoplay muted loop playsinline></video><div class="top"><span class="who"><i>S</i>skincarebyline</span><span class="lv">LIVE · 173</span></div><div class="bot"><div class="card"><img src="maskot/t-show6.jpg" alt=""><div><small>Ansigtsrens, ny</small><b>60 kr.</b></div><span class="t">0:05</span></div><div class="bb">Byd 65 kr.</div></div></div></div></template>
+<template id="mas"><video class="mas" src="maskot/klip1.webm" autoplay muted loop playsinline></video></template>
+
+<section class="v" id="v1"><video class="bg" src="maskot/show6.mp4" autoplay muted loop playsinline></video>
+ <div class="txt"><span class="lvd">LIVE NU · 1.284 SER MED</span><h1 style="margin-top:18px">Byd og sælg<br><em>live.</em></h1><p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div>
+ <div class="tick"><span class="lvd">skincarebyline · Ansigtsrens</span><b>60 kr.</b><div class="bar"><i></i></div><div class="r"><span>Freja bød</span><strong>60 kr.</strong></div><div class="r"><span>Oskar bød</span><strong>55 kr.</strong></div><div class="r"><span>Mads bød</span><strong>50 kr.</strong></div></div>
+</section>
+
+<section class="v" id="v2" data-ph data-mas><div class="l"><span class="lvd">LIVE-AUKTIONER I DANMARK</span><p>Sælgere viser deres ting frem på video, og du byder imens. Højeste bud, når uret rammer nul, vinder.</p><a class="btn">Kom i gang</a></div>
+ <div class="big">Hammer<em>slag</em></div></section>
+
+<section class="v" id="v3"><div class="c"><h1 class="ser">Byd på det, du kan lide.<br><i>Live.</i></h1><p>Sælgere viser deres ting frem på video. Du byder med ét tryk, og højeste bud vinder.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div>
+ <div class="row"><div class="tile"><img src="prod/poke1.jpg"><span>320 kr.</span></div><div class="tile"><img src="prod/sko6.jpg"><span>450 kr.</span></div><div class="tile"><img src="prod/taske3.jpg"><span>380 kr.</span></div><div class="tile"><img src="prod/ur1.jpg"><span>900 kr.</span></div><div class="tile"><img src="prod/jakke3.jpg"><span>210 kr.</span></div></div></section>
+
+<section class="v dark" id="v4" data-mas><div class="c"><span class="lvd" style="color:#111">5 shows live lige nu</span><h1 style="margin-top:16px">Byd og sælg <em>live</em></h1><p>Sælgere viser deres ting frem på video, og du byder imens. Højeste bud vinder.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div>
+ <div class="app"><div class="k"><img src="prod/sko1.jpg"><span>0:07</span><b>450 kr.</b></div><div class="k"><img src="prod/poke4.jpg"><span>0:04</span><b>320 kr.</b></div><div class="k"><img src="prod/taske1.jpg"><span>0:12</span><b>380 kr.</b></div><div class="k"><img src="prod/kam4.jpg"><span>0:09</span><b>650 kr.</b></div><div class="k"><img src="prod/guld3.jpg"><span>0:05</span><b>1.200 kr.</b></div></div></section>
+
+<section class="v" id="v5"><div class="c"><span class="lvd">LIVE NU</span><h1 style="margin-top:16px">Alt kommer<br>under <em>hammeren</em></h1><p>Sælgere viser deres ting frem på video. Du byder med ét tryk, og højeste bud vinder.</p><a class="btn">Kom i gang</a></div>
+ <div class="belt" id="belt"></div></section>
+
+<section class="v" id="v6" data-mas><div class="disc"></div><div class="tl"><h1>Byd og<br>sælg live</h1><p>Sælgere viser deres ting frem på video, og du byder imens.</p><a class="btn" style="background:#fff;color:#111">Kom i gang</a></div>
+ <div class="bub">Solgt for 300 kr.!</div><div class="br"><b>0 kr.</b><span>at se med og byde. Du betaler kun, når du vinder.</span></div></section>
+
+<section class="v" id="v7"><div class="wall" id="wall"></div><div class="c"><span class="cnt"><span class="lvd"></span>24 shows live lige nu</span><h1>Byd og sælg <em>live</em></h1><p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div></section>
+
+<section class="v" id="v8"><div class="l"><h1>Fem sekunder<br>til <em>hammerslag</em></h1><p>Hver vare har et kort ur. Byd med ét tryk, og kommer der et sent bud, får alle fem sekunder ekstra.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div>
+ <div class="clock"><img class="pimg" src="prod/sko2.jpg" alt=""><span class="top lvd">sneakerbasen · Sneakers, str. 43</span><div class="t">0:0<em>5</em></div><div class="meta"><div><small>Højeste bud</small><b>450 kr.</b></div><a class="btn">Byd 475 kr.</a></div></div></section>
+
+<section class="v" id="v9" data-ph><div class="c"><h1 class="ser">Det næste bud<br>kan være <i>dit.</i></h1></div>
+ <div class="bot"><div><p>Sælgere viser deres ting frem på video, og du byder imens. Højeste bud vinder.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div><div class="stats ser"><span><b>0 kr.</b><span>at byde</span></span><span><b>1 tryk</b><span>pr. bud</span></span><span><b>5 sek.</b><span>ekstra ved sene bud</span></span></div></div></section>
+
+<section class="v" id="v10"><div class="half a"><small>Til købere</small><h2>Byd<br>live</h2><p>Se sælgere vise deres ting frem, og byd med ét tryk.</p><a class="btn">Find et show</a></div>
+ <div class="half b"><small>Til sælgere</small><h2>Sælg<br>live</h2><p>Gå live fra telefonen, og lad køberne byde hinanden op.</p><a class="btn">Gå live</a></div></section>
+
+<section class="v" id="v11"><div class="l"><span class="lvd">LIVE NU · 1.284 SER MED</span><h1 style="margin-top:18px">Find det.<br>Byd på det.<br><em>Vind det.</em></h1><p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div>
+ <div class="g"><div class="t big"><img src="prod/poke1.jpg"><span class="lv lvd">LIVE · 412</span><div class="tag"><span>Pokémon-bunke</span><b>320 kr.</b><i>0:04</i></div></div><div class="t"><img src="prod/sko1.jpg"><div class="tag"><span>Sneakers</span><b>450 kr.</b></div></div><div class="t"><img src="prod/ur3.jpg"><div class="tag"><span>Lommeur</span><b>900 kr.</b></div></div><div class="t"><img src="prod/taske4.jpg"><div class="tag"><span>Lædertaske</span><b>380 kr.</b></div></div><div class="t"><img src="prod/vinyl2.jpg"><div class="tag"><span>Pladespiller</span><b>650 kr.</b></div></div></div></section>
+
+<section class="v" id="v12"><img class="pic" src="prod/poke2.jpg" alt=""><div class="l"><span class="lvd">UNDER HAMMEREN NU</span><h1 style="margin-top:18px">Byd og sælg<br><em>live.</em></h1><p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div>
+ <div class="bid"><span class="lvd">kortkongen · 412 ser med</span><div class="row"><div><small>Charizard-kort i case</small><br><b>1.450 kr.</b></div><span class="tm">0:04</span></div><a class="btn">Byd 1.500 kr.</a></div></section>
+
+<section class="v dark" id="v13"><div class="c"><span class="lvd" style="color:#111">24 shows live lige nu</span><h1 style="margin-top:16px">Gode fund.<br>Byd <em>live.</em></h1><p>Kort, sko, tasker og vintage. Sælgerne viser det frem, og du byder imens.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div>
+ <div class="row"><div><img src="prod/taske6.jpg"><span>260 kr.</span></div><div><img src="prod/sko6.jpg"><span>450 kr.</span></div><div><img src="prod/poke4.jpg"><span>320 kr.</span></div><div><img src="prod/kam3.jpg"><span>340 kr.</span></div><div><img src="prod/guld3.jpg"><span>1.200 kr.</span></div></div></section>
+
+<section class="v" id="v14"><div class="c"><h1>Byd og sælg <em>live</em></h1><p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div>
+ <div class="list"><div class="cat"><img src="prod/poke4.jpg"><span class="lv lvd">8 live</span><div><b>Samlerkort</b><small>412 ser med</small></div></div><div class="cat"><img src="prod/sko5.jpg"><span class="lv lvd">5 live</span><div><b>Sneakers</b><small>236 ser med</small></div></div><div class="cat"><img src="prod/taske1.jpg"><span class="lv lvd">4 live</span><div><b>Tasker</b><small>173 ser med</small></div></div><div class="cat"><img src="prod/jakke3.jpg"><span class="lv lvd">6 live</span><div><b>Vintage</b><small>142 ser med</small></div></div><div class="cat"><img src="prod/ur2.jpg"><span class="lv lvd">3 live</span><div><b>Ure og smykker</b><small>96 ser med</small></div></div></div></section>
+
+<section class="v" id="v15"><div class="l"><span class="lvd">LIVE NU · 24 SHOWS</span><h1 style="margin-top:18px">Byd og sælg<br><em>live.</em></h1><p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div>
+ <div class="cols"><div class="col"><div class="cd"><img src="prod/poke1.jpg"><div><span>Pokémon-bunke</span><b>320 kr.</b></div></div><div class="cd"><img src="prod/taske3.jpg"><div><span>Lædertaske</span><b>380 kr.</b></div></div><div class="cd"><img src="prod/ur3.jpg"><div><span>Lommeur</span><b>900 kr.</b></div></div><div class="cd"><img src="prod/vinyl2.jpg"><div><span>Pladespiller</span><b>650 kr.</b></div></div><div class="cd"><img src="prod/poke1.jpg"><div><span>Pokémon-bunke</span><b>320 kr.</b></div></div><div class="cd"><img src="prod/taske3.jpg"><div><span>Lædertaske</span><b>380 kr.</b></div></div><div class="cd"><img src="prod/ur3.jpg"><div><span>Lommeur</span><b>900 kr.</b></div></div><div class="cd"><img src="prod/vinyl2.jpg"><div><span>Pladespiller</span><b>650 kr.</b></div></div></div><div class="col dn"><div class="cd"><img src="prod/sko6.jpg"><div><span>Sneakers</span><b>450 kr.</b></div></div><div class="cd"><img src="prod/guld3.jpg"><div><span>Guldring</span><b>1.200 kr.</b></div></div><div class="cd"><img src="prod/jakke1.jpg"><div><span>Jeansjakke</span><b>210 kr.</b></div></div><div class="cd"><img src="prod/kam1.jpg"><div><span>Kamera</span><b>340 kr.</b></div></div><div class="cd"><img src="prod/sko6.jpg"><div><span>Sneakers</span><b>450 kr.</b></div></div><div class="cd"><img src="prod/guld3.jpg"><div><span>Guldring</span><b>1.200 kr.</b></div></div><div class="cd"><img src="prod/jakke1.jpg"><div><span>Jeansjakke</span><b>210 kr.</b></div></div><div class="cd"><img src="prod/kam1.jpg"><div><span>Kamera</span><b>340 kr.</b></div></div></div></div></section>
+
+<section class="v" id="v16"><img class="bg" src="prod/vinyl2.jpg" alt=""><div class="tagp"><span class="lvd">vinylvagten · LIVE</span><b>650 kr.</b>Pladespiller, 70'er</div>
+ <div class="c"><h1 class="ser">Gode fund<br>går <i>live.</i></h1><div class="r"><p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan</a></div></div></section>
+
+<section class="v" id="v17"><div class="tick"><div id="tk"></div></div><div class="c"><h1>Byd og sælg <em>live</em></h1><p>Sælgere viser deres ting frem på video, og du byder imens. Højeste bud, når uret rammer nul, vinder.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div>
+ <div class="pr"><div><img src="prod/poke2.jpg"><span class="s">Solgt · 1.450 kr.</span></div><div><img src="prod/sko1.jpg"><span>LIVE · 450 kr.</span></div><div><img src="prod/taske1.jpg"><span class="s">Solgt · 380 kr.</span></div><div><img src="prod/ur1.jpg"><span>LIVE · 750 kr.</span></div></div></section>
+
+<section class="v" id="v18"><div class="l"><h1>Se det.<br>Byd.<br><em>Vind.</em></h1><p>Sælgere viser deres ting frem på video. Du byder med ét tryk, og højeste bud vinder.</p><a class="btn">Kom i gang</a></div>
+ <div class="ui"><img src="prod/sko2.jpg"><div class="tp"><span>sneakerbasen</span><span class="o">LIVE · 236</span></div><div class="bt"><div class="rw"><div><small>Sneakers, str. 43 · Højeste bud</small><br><b>450 kr.</b></div><span class="t">0:05</span></div><a class="btn">Byd 475 kr.</a></div></div>
+ <div class="feed"><h4>BUD LIGE NU</h4><div class="f me"><i style="background:#ff5a1f">D</i>Du<b>450 kr.</b></div><div class="f"><i style="background:#3b82f6">F</i>Freja<b>425 kr.</b></div><div class="f"><i style="background:#10b981">O</i>Oskar<b>400 kr.</b></div><div class="f"><i style="background:#a855f7">M</i>Mads<b>375 kr.</b></div><div class="f"><i style="background:#eab308">L</i>Laura<b>350 kr.</b></div></div></section>
+
+<section class="v" id="v19"><div class="c"><span class="lvd">SER MED LIGE NU</span><div class="num" style="margin-top:16px">1.28<em>4</em></div><h2>danskere byder live lige nu</h2><p>Sælgere viser deres ting frem på video, og du byder imens. Højeste bud vinder.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div>
+ <div class="stack"><div><img src="prod/taske4.jpg"><span>380 kr.</span></div><div><img src="prod/ur2.jpg"><span>750 kr.</span></div><div><img src="prod/poke4.jpg"><span>320 kr.</span></div></div></section>
+
+<section class="v" id="v20"><div class="blk"></div><div class="l"><h1>Byd og<br>sælg live</h1><p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div>
+ <div class="pic"><img src="prod/guld1.jpg"></div><div class="sold"><span class="lvd">Hammerslag!</span><b>Solgt for 1.200 kr.</b>Guldhalskæde</div></section>
+
+<section class="v" id="v21"><img class="pic" src="prod/ur5.jpg" alt="">
+ <div class="l"><div class="kick">LIVE-AUKTION · NU</div><h1><b>LOT</b> 024</h1><div class="sub2">SKELETUR · AUTOMATISK · 1998</div><p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p>
+ <div class="meta"><span>HØJESTE BUD<b>1.850 kr.</b></span><span>BUD<b>14</b></span><span>SLUTTER OM<b class="o">0:07</b></span></div>
+ <div class="acts"><a class="btn">Byd 1.900 kr. →</a><span class="bk">♡</span></div></div>
+ <div class="th"><div class="on"><img src="prod/ur5.jpg"></div><div><img src="prod/guld3.jpg"></div><div><img src="prod/kam4.jpg"></div><div><img src="prod/poke2.jpg"></div></div>
+ <div class="live"><span class="lvd">tidløs.dk er live</span><span><b>236</b> ser med</span></div><div class="pg"><b>01</b> / 24</div></section>
+
+<section class="v dark" id="v22"><div class="frame"><img src="prod/sko1.jpg" alt=""></div><span class="lot">LOT 112</span>
+ <div class="l"><div class="kick">LIVE-AUKTIONER I DANMARK</div><h1>Byd og sælg<br><em>live.</em></h1><p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div>
+ <div class="card"><span class="lvd">sneakerbasen · 236 ser med</span><div class="rw"><div><small>Sneakers, str. 43</small><br><b>450 kr.</b></div><span class="t">0:05</span></div><a class="btn">Byd 475 kr.</a></div></section>
+
+<section class="v" id="v23"><div class="pic"><img src="prod/poke1.jpg"></div><div class="w" style="word-spacing:.12em">BYD LIVE</div>
+ <div class="bl"><p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan</a></div>
+ <div class="br"><span class="lvd">kortkongen · 412 ser med</span><div class="rw"><div><small>Pokémon-bunke</small><br><b>320 kr.</b></div><span class="t">0:04</span></div></div></section>
+
+<section class="v" id="v24"><div class="pic"><img src="prod/sko6.jpg"></div>
+ <div class="l"><span class="lvd">LIVE NU</span><h1 style="margin-top:16px">Byd og<br>sælg <em>live</em></h1><p>Sælgere viser deres ting frem på video, og du byder imens. Højeste bud vinder.</p><a class="btn">Kom i gang</a></div>
+ <div class="r"><div class="lot">LOT 087 · SNEAKERBASEN</div><h3>Sneakers, hvide, str. 43</h3><div class="row"><span>Højeste bud</span><b>450 kr.</b></div><div class="row"><span>Antal bud</span><b>9</b></div><div class="row"><span>Slutter om</span><b class="o">0:05</b></div><a class="btn">Byd 475 kr.</a></div></section>
+
+<section class="v" id="v25"><div class="c"><span class="lvd">LIVE NU · 24 SHOWS</span><h1 style="margin-top:16px">Se med.<br>Byd <em>live.</em></h1><p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div>
+ <div class="pl"><div class="vd"><video src="maskot/show6.mp4" autoplay muted loop playsinline></video><div class="tp"><span>skincarebyline</span><span class="o">LIVE · 173</span></div><div class="bt"><img src="maskot/t-show6.jpg"><div><small>Ansigtsrens, ny · 0:05</small><b>60 kr.</b></div><a class="btn">Byd 65 kr.</a></div></div>
+ <div class="ch"><h4>CHAT</h4><div class="m"><i style="background:#3b82f6">F</i><span><b>Freja</b> er den ny?</span></div><div class="m"><i style="background:#10b981">O</i><span><b>Oskar</b> fed farve 🔥</span></div><div class="m bid"><i style="background:#ff5a1f">L</i><span>Laura bød 55 kr.</span></div><div class="m"><i style="background:#a855f7">M</i><span><b>Mads</b> kommer der flere?</span></div><div class="m bid"><i style="background:#ff5a1f">D</i><span>Du bød 60 kr.</span></div><div class="m"><i style="background:#eab308">S</i><span><b>Sara</b> held og lykke!</span></div></div></div>
+ <div class="nx"><span>Næste live:</span><div><img src="prod/poke4.jpg"><em>Kort</em></div><div><img src="prod/sko5.jpg"><em>Sneakers</em></div><div><img src="prod/taske1.jpg"><em>Tasker</em></div><div><img src="prod/ur2.jpg"><em>Ure</em></div></div></section>
+
+<section class="v dark" id="v26"><div class="pic"><img src="prod/jakke1.jpg"><span class="tg">LIVE NU</span></div>
+ <div class="r"><h1>Byd.<br>Vind.<br><em>Bær det.</em></h1><p>Vintage, sneakers og samlerobjekter. Sælgerne viser det frem på video, og du byder imens.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div>
+ <div class="ft"><span><b>0 kr.</b>at byde</span><span><b>1 tryk</b>pr. bud</span><span><b>Stripe</b>sikker betaling</span></div></section>
+
+<section class="v" id="v27"><div class="c"><h1>Under hammeren <em>nu</em></h1><p>Sælgere viser deres ting frem på video, og du byder imens.</p><div style="margin-top:26px"><a class="btn">Kom i gang</a></div></div>
+ <div class="car"><div class="k aa"><img src="prod/vinyl2.jpg"><span class="n">LOT 05</span></div><div class="k a"><img src="prod/taske3.jpg"><span class="n">LOT 06</span><div class="b"><span>Lædertaske</span><b>380 kr.</b></div></div><div class="k m"><img src="prod/poke2.jpg"><span class="n">LOT 07 · LIVE</span><div class="b"><span>Charizard · 0:04</span><b>1.450 kr.</b></div></div><div class="k b2"><img src="prod/sko1.jpg"><span class="n">LOT 08</span><div class="b"><span>Sneakers</span><b>450 kr.</b></div></div><div class="k bb"><img src="prod/ur3.jpg"><span class="n">LOT 09</span></div></div></section>
+
+<section class="v dark" id="v28"><div class="l"><span class="lvd" style="color:#111">LIVE-AUKTIONER</span><h1 style="margin-top:16px">Gode fund<br>går under<br><em>hammeren</em></h1><p>Sælgere viser deres ting frem på video, og du byder imens. Højeste bud vinder.</p><a class="btn">Kom i gang</a> <a class="ghost">Se hvordan det virker</a></div>
+ <div class="pic"><img src="prod/kam4.jpg"></div><span class="chip">LIVE · 0:05 · 650 kr.</span><div class="mini"><div><img src="prod/vinyl1.jpg"></div><div><img src="prod/ur1.jpg"></div></div>
+ <div class="st"></div></section>
+
+<section class="v vx" id="v29" data-nonav><div class="card"><video src="maskot/show6.mp4" autoplay muted loop playsinline></video><div class="panel"></div>
+ <div class="brand"><i></i>Hammerslag</div><div class="np"><a>Sådan virker det</a><a>Sælg</a><a>Tryg handel</a><a>Log ind</a><a class="q">Kom i gang</a></div>
+ <div class="tx"><h1>Byd live.<br>Vind gode fund.</h1><p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p><a class="cta">Find et live-show <i>↗</i></a></div>
+ <div class="sc2"><b>24 shows live</b><div class="av"><img src="ind/p-show2.jpg"><img src="ind/p-show4.jpg"><img src="ind/p-show6.jpg"><span>1k+</span></div><small>ser med lige nu</small></div><div class="bidc"><span class="lvd">skincarebyline · LIVE</span><div class="rw"><div><small>Ansigtsrens, ny</small><br><b>60 kr.</b></div><span class="t">0:05</span></div><a class="btn">Byd 65 kr.</a></div></div></section>
+<section class="v vx" id="v30" data-nonav><div class="card"><img class="ph2" src="prod/poke2.jpg" alt=""><div class="panel"></div>
+ <div class="brand"><i></i>Hammerslag</div><div class="np"><a>Sådan virker det</a><a>Sælg</a><a>Tryg handel</a><a>Log ind</a><a class="q">Kom i gang</a></div>
+ <div class="tx"><h1>Byd live.<br>Vind gode fund.</h1><p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p><a class="cta">Find et live-show <i>↗</i></a></div>
+ <div class="sc2"><b>24 shows live</b><div class="av"><img src="ind/p-show2.jpg"><img src="ind/p-show4.jpg"><img src="ind/p-show6.jpg"><span>1k+</span></div><small>ser med lige nu</small></div><div class="bidc"><span class="lvd">kortkongen · LIVE</span><div class="rw"><div><small>Charizard-kort i case</small><br><b>1.450 kr.</b></div><span class="t">0:04</span></div><a class="btn">Byd 1.500 kr.</a></div></div></section>
+<section class="v vx" id="v31" data-nonav><div class="card"><video src="maskot/show2.mp4" autoplay muted loop playsinline></video><div class="panel"></div>
+ <div class="brand"><i></i>Hammerslag</div><div class="np"><a>Sådan virker det</a><a>Sælg</a><a>Tryg handel</a><a>Log ind</a><a class="q">Kom i gang</a></div>
+ <div class="tx"><h1>Byd live.<br><em>Vind gode fund.</em></h1><p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p><a class="cta">Find et live-show <i>↗</i></a></div>
+ <div class="sc2"><b>24 shows live</b><div class="av"><img src="ind/p-show2.jpg"><img src="ind/p-show4.jpg"><img src="ind/p-show6.jpg"><span>1k+</span></div><small>ser med lige nu</small></div><div class="bidc"><span class="lvd">glowbyamina · LIVE</span><div class="rw"><div><small>Makeup-pakke</small><br><b>120 kr.</b></div><span class="t">0:06</span></div><a class="btn">Byd 130 kr.</a></div></div></section>
+
+<section class="v vx vo" id="v32" data-nonav><div class="card"><div class="brand"><i></i>Hammerslag</div><div class="np"><a>Sådan virker det</a><a>Sælg</a><a>Tryg handel</a><a>Log ind</a><a class="q">Kom i gang</a></div>
+ <div class="tx"><h1>Byd live.<br>Vind gode fund.</h1><p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p><a class="cta">Find et live-show <i>↗</i></a></div>
+ <div class="stage"><div class="p1"><img src="prod/sko1.jpg"><span class="tg">450 kr.</span></div><div class="p2"><img src="prod/poke2.jpg"><span class="tg">LIVE · 412</span></div><div class="p3"><img src="prod/taske3.jpg"><span class="tg">380 kr.</span></div></div>
+ <div class="sc2"><b>24 shows live</b><div class="av"><img src="ind/p-show2.jpg"><img src="ind/p-show4.jpg"><img src="ind/p-show6.jpg"><span>1k+</span></div><small>ser med lige nu</small></div>
+ <div class="bidc"><span class="lvd">kortkongen · LIVE</span><div class="rw"><div><small>Charizard-kort i case</small><br><b>1.450 kr.</b></div><span class="t">0:04</span></div><a class="btn">Byd 1.500 kr.</a></div></div></section>
+
+<section class="v vx vo" id="v33" data-nonav><div class="card"><div class="brand"><i></i>Hammerslag</div><div class="np"><a>Sådan virker det</a><a>Sælg</a><a>Tryg handel</a><a>Log ind</a><a class="q">Kom i gang</a></div>
+ <div class="tx"><h1>Byd live.<br>Vind gode fund.</h1><p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p><a class="cta">Find et live-show <i>↗</i></a></div>
+ <div class="ring"></div><video class="mas2" src="maskot/klip1.webm" autoplay muted loop playsinline></video>
+ <div class="chip" style="right:38%;top:62%"><span class="lvd">Laura bød</span><b>220 kr.</b></div><div class="chip" style="right:9%;top:22%"><span class="lvd">Hammerslag!</span><b>Solgt for 300 kr.</b></div>
+ <div class="bidc"><span class="lvd">sneakerbasen · LIVE</span><div class="rw"><div><small>Sneakers, str. 43</small><br><b>450 kr.</b></div><span class="t">0:05</span></div><a class="btn">Byd 475 kr.</a></div></div></section>
+
+<script>
+var id=(location.hash||"#v1").slice(1),el=document.getElementById(id);el.classList.add("on");
+if(!el.hasAttribute("data-nonav"))el.insertAdjacentHTML("afterbegin",document.getElementById("nav").innerHTML);
+if(el.hasAttribute("data-ph"))el.insertAdjacentHTML("beforeend",document.getElementById("phone").innerHTML);
+if(id==="v10")el.insertAdjacentHTML("beforeend",document.getElementById("phone").innerHTML);
+if(el.hasAttribute("data-mas"))el.insertAdjacentHTML("beforeend",document.getElementById("mas").innerHTML);
+var I=[["poke2","Charizard-kort i case","kortkongen","1.450"],["sko6","Sneakers, str. 43","sneakerbasen","450"],["taske3","Lædertaske, cognac","retro.rikke","380"],["ur3","Lommeur, messing","tidløs.dk","900"],["vinyl2","Pladespiller, 70er","vinylvagten","650"],["jakke3","Jeansjakke, vintage","kjolekassen","210"],["guld1","Guldhalskæde","guldfund","1.200"],["kam1","Kompaktkamera","analogt.kbh","340"],["poke4","Pokémon-bunke","kortkongen","320"],["sko5","Skatersko, str. 42","sneakerbasen","300"],["taske6","Mulepose, læder","bybag","260"],["ur1","Armbåndsur","tidløs.dk","750"]];
+var b=document.getElementById("belt");if(b){var h=I.map(function(x,i){return '<div class="it"><div class="im"><img src="prod/'+x[0]+'.jpg"><span>0:0'+(3+i%6)+'</span></div><div class="in"><div><small>'+x[2]+'</small><b>'+x[1]+'</b></div><strong>'+x[3]+' kr.</strong></div></div>'}).join("");b.innerHTML=h+h}
+var w=document.getElementById("wall");if(w){var s="";for(var i=0;i<30;i++){var x=I[i%I.length];s+='<div><img src="prod/'+x[0]+'.jpg"><span>'+x[3]+' kr.</span></div>'}w.innerHTML=s}
+var tk=document.getElementById("tk");if(tk){var T=[["Freja","Sneakers","450"],["Oskar","Charizard-kort","1.450"],["Laura","Lædertaske","380"],["Mads","Lommeur","900"],["Sara","Pladespiller","650"],["Emil","Guldring","1.200"],["Ida","Jeansjakke","210"]];var h=T.map(function(x){return '<span><b>'+x[0]+'</b> vandt '+x[1]+' for <em>'+x[2]+' kr.</em></span>'}).join("");tk.innerHTML=h+h+h}
+</script>
+</body></html>
