@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#ff5a1f;--bg:#0e0e0f;--p:#171719;--p2:#1f1f22;--l:rgba(255,255,255,.08);--m:rgba(255,255,255,.62)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:#fff;font:14px/1.4 Inter,sans-serif;height:100vh;overflow:hidden}
+b,h1,h2,h3{font-weight:700}
+.top{height:56px;display:flex;align-items:center;gap:18px;padding:0 20px;border-bottom:1px solid var(--l)}
+.logo{font:800 20px "Inter Tight";letter-spacing:-.03em;display:flex;align-items:center;gap:8px}.logo:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--o)}
+.srch{flex:1;max-width:420px;margin:0 auto;height:36px;border-radius:99px;background:var(--p2);color:var(--m);display:flex;align-items:center;padding:0 16px;font-size:13px}
+.tbtn{height:34px;padding:0 14px;border-radius:99px;background:#fff;color:#111;font-weight:700;display:grid;place-items:center;font-size:13px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--o);display:grid;place-items:center;font-weight:800;flex:none}
+.pill{padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800}
+.live{background:var(--o)}.live:before{content:"● ";font-size:9px}
+.eye{background:rgba(255,255,255,.12)}
+.vid{position:relative;overflow:hidden;background:#000}
+.vid .bgblur{position:absolute;inset:-40px;background:url(v.jpg) center/cover;filter:blur(40px) brightness(.45)}
+.vid .fg{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:9/16;background:url(v.jpg) center/cover}
+.btn{height:48px;border-radius:14px;background:var(--o);display:grid;place-items:center;font-weight:800;font-size:16px;box-shadow:0 10px 24px -10px rgba(255,90,31,.8)}
+.ghost{height:40px;border-radius:12px;background:var(--p2);display:grid;place-items:center;font-weight:700}
+.chat{display:flex;flex-direction:column;background:var(--p);border-left:1px solid var(--l)}
+.chat h3{padding:14px 16px;border-bottom:1px solid var(--l);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--m)}
+.msgs{flex:1;padding:12px 16px;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;font-size:13px}
+.msgs p b{margin-right:6px}.msgs .bid{color:#ffb08f}.msgs .sys{color:var(--m);font-size:12px}
+.say{margin:12px;height:40px;border-radius:12px;background:var(--p2);color:var(--m);display:flex;align-items:center;padding:0 14px;font-size:13px}
+.n1{color:#7aa2ff}.n2{color:#5fd3a0}.n3{color:#e6b84a}.n4{color:#ff7fa8}.n5{color:#c08cff}
+.timer{font:800 15px Inter;color:var(--o);font-variant-numeric:tabular-nums}
+.price{font:800 30px "Inter Tight";letter-spacing:-.02em}
+.small{font-size:12px;color:var(--m)}
+.item{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px}
+.item i{width:46px;height:46px;border-radius:10px;background:center/cover;flex:none}
+.item.on{background:rgba(255,90,31,.12);box-shadow:inset 0 0 0 1px rgba(255,90,31,.4)}
+.tag{margin-left:auto;font-size:11px;color:var(--m)}
+.lbl{position:fixed;left:16px;bottom:14px;background:#fff;color:#111;font:800 15px Inter;padding:8px 14px;border-radius:10px;z-index:9}
+
+/* A: Twitch-stil */
+.A{display:grid;grid-template-columns:1fr 340px;height:calc(100vh - 56px)}
+.A .main{display:flex;flex-direction:column;min-width:0}
+.A .vid{flex:1;min-height:0}
+.A .bar{display:flex;align-items:center;gap:18px;padding:14px 22px;background:var(--p);border-top:1px solid var(--l)}
+.A .bar .item{padding:0}.A .bar .btn{width:200px;margin-left:auto}
+.A .info{display:flex;align-items:center;gap:12px;padding:14px 22px}
+.A .upn{display:flex;gap:10px;padding:0 22px 16px}.A .upn .item{background:var(--p);flex:1}
+
+/* B: Tre kolonner */
+.B{display:grid;grid-template-columns:300px 1fr 340px;height:calc(100vh - 56px)}
+.B .shop{background:var(--p);border-right:1px solid var(--l);padding:16px;display:flex;flex-direction:column;gap:6px}
+.B .shop h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--m);margin-bottom:6px}
+.B .stage{position:relative;padding:18px;display:flex;justify-content:center}
+.B .vid{height:100%;aspect-ratio:9/16;border-radius:22px}
+.B .vid .fg{left:0;right:0;transform:none;aspect-ratio:auto}
+.ov{position:absolute;left:0;right:0}
+.B .host{top:14px;display:flex;align-items:center;gap:8px;padding:0 14px}
+.B .card{bottom:14px;padding:0 14px}
+.glass{background:rgba(18,18,20,.62);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px}
+.B .card .row{display:flex;align-items:center;gap:10px}.B .card .btn{margin-top:10px}
+
+/* C: Auktion først */
+.C{display:grid;grid-template-columns:1fr 400px;height:calc(100vh - 56px)}
+.C .stage{position:relative}.C .vid{height:100%}
+.C .host{top:16px;display:flex;align-items:center;gap:8px;padding:0 20px}
+.C .feed{bottom:20px;left:20px;right:auto;width:300px;display:flex;flex-direction:column;gap:6px;font-size:13px;-webkit-mask:linear-gradient(transparent,#000 40%)}
+.C .feed p{text-shadow:0 1px 3px #000}
+.C .panel{background:var(--p);border-left:1px solid var(--l);padding:22px;display:flex;flex-direction:column;gap:16px}
+.ring{width:130px;height:130px;border-radius:50%;background:conic-gradient(var(--o) 0 62%,rgba(255,255,255,.08) 0);display:grid;place-items:center;margin:0 auto}
+.ring div{width:112px;height:112px;border-radius:50%;background:var(--p);display:grid;place-items:center;text-align:center}
+.ring b{font:800 34px "Inter Tight"}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hist p{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--l);font-size:13px}
+
+/* Mobil */
+.M{display:flex;gap:26px;justify-content:center;align-items:center;height:100vh;background:#0b0b0c}
+.ph{width:330px;height:714px;border-radius:52px;padding:11px;background:#1b1b1d;box-shadow:inset 0 0 0 2px #3a3a3e,0 40px 80px -30px #000}
+.ph .scr{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:url(v.jpg) center/cover}
+.ph .scr:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 20%,transparent 45%,rgba(0,0,0,.8))}
+.ph .ov{z-index:2}
+.ph .host{top:48px;display:flex;align-items:center;gap:7px;padding:0 12px}
+.ph .rail{position:absolute;right:10px;bottom:250px;z-index:2;display:flex;flex-direction:column;gap:14px;align-items:center;font-size:10px;font-weight:700}
+.ph .rail i{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center;font-style:normal;font-size:17px}
+.ph .feed{bottom:200px;left:12px;right:70px;display:flex;flex-direction:column;gap:5px;font-size:12px}
+.ph .feed p{text-shadow:0 1px 3px #000}
+.ph .card{bottom:16px;padding:0 12px}
+.cap{text-align:center;color:var(--m);font-size:13px;margin-top:12px}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:3;background:var(--p);border-radius:22px 22px 0 0;padding:10px 14px 18px}
+.sheet:before{content:"";display:block;width:40px;height:4px;border-radius:9px;background:#444;margin:0 auto 12px}
+</style></head><body>
+<div id="root"></div>
+<script>
+const v=new URLSearchParams(location.search).get('v')||'A';
+const TOPB=`<div class="top"><div class="logo">Hammerslag</div><div class="srch">Søg efter shows, sælgere og varer</div><div class="tbtn">Sælg</div><div class="av" style="width:30px;height:30px;font-size:12px">K</div></div>`;
+const chat=`<div class="chat"><h3>Chat</h3><div class="msgs">
+<p class="sys">Velkommen! Vær sød i chatten 🧡</p><p><b class="n1">Mads</b>Hvilken str. er den?</p><p><b>sofie.closet</b>Den er str. S, passer også M</p>
+<p><b class="n4">Freja</b>Den er så fin 😍</p><p class="bid"><b class="n2">Laura</b>bød 240 kr.</p><p><b class="n3">Oskar</b>Sender du til Aarhus?</p>
+<p class="bid"><b class="n1">Mads</b>bød 260 kr.</p><p class="bid"><b style="color:var(--o)">Du</b>bød 280 kr.</p></div><div class="say">Skriv noget …</div></div>`;
+const host=(big)=>`<div class="av" ${big?'':'style="width:30px;height:30px;font-size:12px;box-shadow:0 0 0 2px #fff"'}>S</div><div style="line-height:1.15"><b>sofie.closet</b><div class="small">1,2k følgere</div></div>`;
+const items=`<div class="item on"><i style="background-image:url(t0.jpg)"></i><div><b>Satin midi-nederdel</b><div class="small">Byd nu · 280 kr.</div></div></div>
+<div class="item"><i style="background-image:url(c.jpg)"></i><div><b>Top, rød, str. S</b><div class="small">Næste · start 50 kr.</div></div></div>
+<div class="item"><i style="background-image:url(a.jpg)"></i><div><b>Makeup-pakke</b><div class="small">Start 80 kr.</div></div></div>
+<div class="item"><i style="background-image:url(d.jpg)"></i><div><b>Ansigtsrens 150 ml</b><div class="small">Start 40 kr.</div></div></div>
+<div class="item"><i style="background-image:url(b.jpg)"></i><div><b>Ring, 14 karat</b><div class="small">Køb nu · 650 kr.</div></div></div>`;
+const L={
+A:`${TOPB}<div class="A"><div class="main"><div class="vid"><div class="bgblur"></div><div class="fg"></div></div>
+<div class="bar"><div class="item"><i style="background-image:url(t0.jpg)"></i><div><b>Satin midi-nederdel</b><div class="small">Højeste bud · <span style="color:#ff7a45">Du fører</span></div></div></div>
+<div><div class="small">Pris</div><div class="price">280 kr.</div></div><div><div class="small">Tid tilbage</div><div class="timer" style="font-size:22px">0:07</div></div><div class="btn">Byd 300 kr.</div></div>
+<div class="info">${host(1)}<span class="pill live">LIVE</span><span class="pill eye">128 ser med</span><span class="small" style="margin-left:6px">Vintage tøj og tasker · fredagsshow</span><div class="tbtn" style="margin-left:auto;background:var(--o);color:#fff">Følg</div></div></div>${chat}</div>`,
+B:`${TOPB}<div class="B"><div class="shop"><h3>Varer i showet</h3>${items}</div>
+<div class="stage"><div class="vid"><div class="fg"></div>
+<div class="ov host">${host()}<div class="tbtn" style="height:28px;font-size:11px;background:var(--o);color:#fff">Følg</div><span style="margin-left:auto" class="pill live">LIVE</span><span class="pill eye">128</span></div>
+<div class="ov card"><div class="glass"><div class="row"><div class="item" style="padding:0"><i style="background-image:url(t0.jpg)"></i></div><div style="flex:1"><b>Satin midi-nederdel</b><div class="small">Højeste bud · <span style="color:#ff7a45">Du fører</span></div><div class="price" style="font-size:24px">280 kr.</div></div><div class="timer">⏱ 0:07</div></div><div class="btn">Byd 300 kr.</div></div></div></div></div>${chat}</div>`,
+C:`${TOPB}<div class="C"><div class="stage"><div class="vid"><div class="bgblur"></div><div class="fg"></div></div>
+<div class="ov host">${host()}<span class="pill live">LIVE</span><span class="pill eye">128</span></div>
+<div class="ov feed"><p><b class="n1">Mads</b> Hvilken str. er den?</p><p><b class="n4">Freja</b> Den er så fin 😍</p><p><b class="n3">Oskar</b> Sender du til Aarhus?</p><p><b>sofie.closet</b> Ja, med GLS 🙌</p></div></div>
+<div class="panel"><div class="item" style="padding:0"><i style="background-image:url(t0.jpg);width:60px;height:60px"></i><div><div class="small">Vare 4 af 12</div><b style="font-size:17px">Satin midi-nederdel</b><div class="small">Str. S · Brugt, som ny</div></div></div>
+<div class="ring"><div><span><b>7</b><div class="small">sek</div></span></div></div>
+<div style="text-align:center"><div class="small">Højeste bud · <span style="color:#ff7a45;font-weight:700">Du fører</span></div><div class="price" style="font-size:44px">280 kr.</div></div>
+<div class="btn" style="height:56px;font-size:18px">Byd 300 kr.</div><div class="quick"><div class="ghost">+20</div><div class="ghost">+50</div><div class="ghost">Eget bud</div></div>
+<div class="hist"><div class="small" style="margin-bottom:4px">Bud</div><p><span><b style="color:var(--o)">Du</b></span><b>280 kr.</b></p><p><span class="n1">Mads</span><span>260 kr.</span></p><p><span class="n2">Laura</span><span>240 kr.</span></p></div>
+<div class="small" style="margin-top:auto">Næste: <b style="color:#fff">Top, rød, str. S</b> · start 50 kr.</div></div></div>`,
+M:`<div class="M"><div><div class="ph"><div class="scr">
+<div class="ov host">${host()}<div class="tbtn" style="height:26px;font-size:11px;padding:0 10px;background:var(--o);color:#fff">Følg</div><span style="margin-left:auto" class="pill live">LIVE</span><span class="pill eye">128</span></div>
+<div class="rail"><span><i>🧡</i>2,4k</span><span><i>🛍</i>Varer</span><span><i>↗</i>Del</span></div>
+<div class="ov feed"><p><b class="n1">Mads</b> Hvilken str.?</p><p><b class="n4">Freja</b> Den er så fin 😍</p><p class="bid" style="color:#ffb08f"><b class="n2">Laura</b> bød 260 kr.</p><p style="color:#ffb08f"><b style="color:var(--o)">Du</b> bød 280 kr.</p></div>
+<div class="ov card"><div class="glass"><div style="display:flex;align-items:center;gap:10px"><div class="item" style="padding:0"><i style="background-image:url(t0.jpg);width:40px;height:40px"></i></div><div style="flex:1"><b style="font-size:13px">Satin midi-nederdel</b><div class="price" style="font-size:21px">280 kr.</div></div><div class="timer">⏱ 0:07</div></div><div class="btn" style="margin-top:9px;border-radius:99px">Byd 300 kr.</div><div style="text-align:center;font-size:11px;color:var(--m);margin-top:6px">Swipe op for næste show</div></div></div>
+</div></div><div class="cap">Se showet</div></div>
+<div><div class="ph"><div class="scr">
+<div class="ov host">${host()}<span style="margin-left:auto" class="pill live">LIVE</span></div>
+<div class="sheet"><b style="font-size:16px">Varer i showet</b><div style="margin-top:8px;display:flex;flex-direction:column;gap:2px">${items}</div></div>
+</div></div><div class="cap">Tryk 🛍 → se alle varer</div></div></div>`};
+document.getElementById('root').innerHTML=L[v]+`<div class="lbl">${{A:'Idé 1 · Twitch-stil',B:'Idé 2 · Tre kolonner',C:'Idé 3 · Auktionen i fokus',M:'Mobil (alle idéer)'}[v]}</div>`;
+</script></body></html>
