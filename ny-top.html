@@ -323,6 +323,8 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 html{scroll-behavior:smooth}
 /* Mere luft om maskotten */
 @media(min-width:901px){.mas{right:calc(calc(var(--cw)*3.5) + calc(var(--ch)*31))!important}.fmw{left:calc(50% + 205px)!important}}
+/* Gennemsigtige maskot-videoer: ingen blend nødvendig */
+html.alpha video.mas,html.alpha .fmas,html.alpha .fmw,html.alpha .emas video{mix-blend-mode:normal!important}
 </style>
 </head>
 <body>
@@ -336,7 +338,7 @@ html{scroll-behavior:smooth}
 </div>
 <div class="txt2"><h2><span class="w2">Byd</span> <span class="w2">med</span><br><em class="w2">ét tryk.</em></h2><p>Sælgeren viser varen frem live. Du byder, mens uret tæller ned – og det højeste bud vinder.</p></div>
 <div class="stage">
-<video class="mas" src="maskot/klip1.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video><video class="mas m2v" src="maskot/klip2.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+<video class="mas" src="maskot/klip1.webm" data-mp4="maskot/klip1.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video><video class="mas m2v" src="maskot/klip2.webm" data-mp4="maskot/klip2.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
 <div class="phone" aria-hidden="true"><i class="pbtn pb1"></i><i class="pbtn pb2"></i><i class="pbtn pb3"></i><i class="pbtn pb4"></i><div class="screen lv">
       <video class="vid" src="maskot/saelger.mp4" autoplay muted playsinline preload="auto"></video>
       <div class="shade"></div>
@@ -355,7 +357,7 @@ html{scroll-behavior:smooth}
  <div class="fpin">
   <div class="fbig" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
   <div class="fstage">
-    <div class="fmw" aria-hidden="true"><div class="fml"><div class="fmb"><div class="fmh"><video class="fmas on" src="maskot/trin1.mp4" muted playsinline loop preload="auto"></video><video class="fmas" src="maskot/trin2.mp4" muted playsinline loop preload="auto"></video><video class="fmas" src="maskot/trin3.mp4" muted playsinline loop preload="auto"></video><video class="fmas" src="maskot/trin4.mp4" muted playsinline loop preload="auto"></video></div></div></div></div>
+    <div class="fmw" aria-hidden="true"><div class="fml"><div class="fmb"><div class="fmh"><video class="fmas on" src="maskot/trin1.webm" data-mp4="maskot/trin1.mp4" muted playsinline loop preload="auto"></video><video class="fmas" src="maskot/trin2.webm" data-mp4="maskot/trin2.mp4" muted playsinline loop preload="auto"></video><video class="fmas" src="maskot/trin3.webm" data-mp4="maskot/trin3.mp4" muted playsinline loop preload="auto"></video><video class="fmas" src="maskot/trin4.webm" data-mp4="maskot/trin4.mp4" muted playsinline loop preload="auto"></video></div></div></div></div>
     <div class="fcard">
       <h2>Sådan foregår det.</h2>
       <ol>
@@ -388,7 +390,7 @@ html{scroll-behavior:smooth}
       <a class="ebtn" href="#">Opret gratis konto</a>
       <p>Det er gratis at se med og byde.</p>
     </div>
-    <div class="emas" aria-hidden="true"><video src="maskot/klip1.mp4" muted playsinline loop autoplay preload="auto"></video></div>
+    <div class="emas" aria-hidden="true"><video src="maskot/klip1.webm" data-mp4="maskot/klip1.mp4" muted playsinline loop autoplay preload="auto"></video></div>
   </div>
   <footer class="foot">
     <a class="flogo" href="#top">Hammerslag</a>
@@ -445,4 +447,5 @@ addEventListener("keydown",function(e){if(!lock)return;var c=e.key,d=(c=="ArrowD
 onScroll()})();</script>
 <script>(function(){var c=document.querySelector(".trust");if(!c)return;if(!("IntersectionObserver"in window)){c.classList.add("in");return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add("in");o.disconnect()}},{threshold:.2});o.observe(c)})();</script>
 <script>(function(){var V=[].slice.call(document.querySelectorAll("video.fmas"));if(!V.length||matchMedia("(prefers-reduced-motion: reduce)").matches)return;function u(){V.forEach(function(v){if(v.classList.contains("on")){if(v.paused)v.play().catch(function(){})}else if(!v.paused||v.currentTime>0){v.pause();v.currentTime=0}})}new MutationObserver(u).observe(document.querySelector(".fmh"),{attributes:true,subtree:true,attributeFilter:["class"]});u()})();</script>
+<script>(function(){var sf=/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);if(!sf){document.documentElement.classList.add("alpha");return}document.querySelectorAll("video[data-mp4]").forEach(function(v){v.src=v.getAttribute("data-mp4");v.load()})})()</script>
 </body></html>
