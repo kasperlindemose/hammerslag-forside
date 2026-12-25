@@ -11,3 +11,8 @@
 - Toppen i `ny-top.html` er færdig på computer: opstilling 1:1 med Smug-referencen (mål i % af kortet, JS sætter `--cw`/`--ch`), maskot lige så stor som ræven og tæt ved telefonen.
 - Maskot-klip fra Higgsfield (Kling 4.0, 9:16, 1080p, samme orange startbillede fra Nano Banana Pro som start og slut): `maskot/klip1.mp4` (peger, blinker, griner, tommel op, i ring) og `maskot/klip2.mp4` (hop af glæde, spilles én gang når man ruller). Skåret 1080×1540 fra toppen, baggrunden mørkere 2 trin, så den passer til #111; `mix-blend-mode:lighten`.
 - Mangler: få Kaspers ok til at lægge den på den rigtige forside (`index.html`). Mobil har kun klip 1.
+
+## Fast regel fra Kasper (25. dec.)
+- ALT vi laver skal også se godt ud på mobil. Tjek altid mobil (iPhone-størrelse, 390 px bred, swipe hele siden igennem) før noget meldes klar.
+- Meld først "klar", når det er set på det live link.
+- Maskot-videoer: WebM med gennemsigtig baggrund til Chrome/Firefox, mp4 (baggrund #111) til Safari.
