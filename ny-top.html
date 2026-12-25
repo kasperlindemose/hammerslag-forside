@@ -567,6 +567,24 @@ h1{letter-spacing:-.035em!important}
 @media(max-width:900px){.wst{position:relative;right:auto;width:100%;height:520px;transform:none;margin:20px 0 10px}
 .wph{left:50%;margin-left:-125px;width:250px;height:500px;top:10px}.wsd{width:150px;height:270px;top:110px;font-size:9px}.wsd.wa{left:-14px}.wsd.wb{left:auto;right:-14px}
 .wit img{width:36px;height:36px}.wgr div{height:66px}.nhero{min-height:0!important}}
+/* Shoppingpose med varer */
+.wbag{position:absolute;right:-110px;bottom:-30px;width:340px;height:380px;z-index:4;transform:rotate(-6deg)}
+.wbi{position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 20px 40px -15px rgba(0,0,0,.7)}.wbi img{width:100%;height:100%;object-fit:cover;display:block}
+.wbi.i1{width:150px;height:110px;left:28px;top:40px;transform:rotate(-18deg)}
+.wbi.i2{width:120px;height:170px;left:110px;top:0;transform:rotate(-4deg)}
+.wbi.i3{width:140px;height:140px;left:180px;top:46px;transform:rotate(14deg)}
+.wbi.i4{width:110px;height:110px;left:70px;top:90px;transform:rotate(8deg)}
+.wbh{position:absolute;left:20px;top:58px;width:300px;height:120px;z-index:1}
+.wbb2{position:absolute;left:0;right:0;bottom:0;height:220px;background:linear-gradient(160deg,#ff6a30,#ff5a1f 55%,#e24a12);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);border-radius:6px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:inset 0 -20px 40px rgba(0,0,0,.15)}
+.wbb2:before{content:"";position:absolute;left:4%;right:4%;top:0;height:16px;background:rgba(0,0,0,.12)}
+.wbb2 span{width:64px;height:64px;background:#111;color:#ff5a1f;display:grid;place-items:center;font:800 36px "Inter Tight"}
+.wbb2 small{font:800 13px "Inter Tight";letter-spacing:.2em;color:#111}
+.anim .wbag{animation:wbagin .9s cubic-bezier(.2,.8,.2,1) .7s both}@keyframes wbagin{from{opacity:0;transform:rotate(-6deg) translateY(60px)}}
+@media(max-width:900px){.wbag{right:-80px;bottom:-40px;transform:rotate(-6deg) scale(.6);transform-origin:bottom right}.anim .wbag{animation:none}}
+.wbag{right:-230px!important;bottom:-70px!important}
+@media(max-width:1100px){.wbag{right:-280px!important}}
+@media(max-width:900px){.wbag{right:-110px!important;bottom:-30px!important;transform:rotate(-6deg) scale(.5)!important}}
+@media(min-width:1101px){.wst{right:110px!important}.wbag{right:-200px!important}}
 </style>
 <script>(function(){var u=navigator.userAgent||"";if(!/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(u))return;var url=location.href.replace(/^https?:\/\//,"");
 if(/Android/i.test(u)){location.href="intent://"+url+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(location.href)+";end";return}
@@ -583,6 +601,9 @@ if(/iPhone|iPad|iPod/i.test(u)){document.addEventListener("DOMContentLoaded",fun
 <div class="wst" aria-hidden="true">
 <div class="wsd wa"><div class="wtb"><b>Live nu</b><span>Kommende</span></div><h5>Dagens shows</h5><div class="wit"><img src="prod/poke4.jpg" alt=""><div><strong>Pokémon-aften</strong><span>kortkongen</span></div><em>LIVE</em></div><div class="wit"><img src="prod/jakke3.jpg" alt=""><div><strong>Vintage-fredag</strong><span>retro.rikke</span></div><em>LIVE</em></div><div class="wit"><img src="prod/ur3.jpg" alt=""><div><strong>Ure og ting</strong><span>tidløs.dk</span></div><em class="g">19:00</em></div><div class="wit"><img src="prod/vinyl2.jpg" alt=""><div><strong>Vinyl-auktion</strong><span>vinylvagten</span></div><em class="g">20:00</em></div></div>
 <div class="wsd wb"><div class="wtb"><b>Varer</b><span>Shows</span><span>Sælgere</span></div><div class="wgr"><div><img src="prod/sko1.jpg" alt=""><span>450 kr.</span></div><div><img src="prod/taske3.jpg" alt=""><span>380 kr.</span></div><div><img src="prod/guld3.jpg" alt=""><span>1.200 kr.</span></div><div><img src="prod/kam1.jpg" alt=""><span>340 kr.</span></div><div><img src="prod/sko5.jpg" alt=""><span>300 kr.</span></div><div><img src="prod/ur1.jpg" alt=""><span>750 kr.</span></div></div></div>
+<div class="wbag" aria-hidden="true"><div class="wbi i1"><img src="prod/poke2.jpg" alt=""></div><div class="wbi i2"><img src="prod/jakke1.jpg" alt=""></div><div class="wbi i3"><img src="prod/sko1.jpg" alt=""></div><div class="wbi i4"><img src="prod/taske6.jpg" alt=""></div>
+<svg class="wbh" viewBox="0 0 300 120"><path d="M70 120 C70 20 130 10 150 10 C170 10 230 20 230 120" fill="none" stroke="#111" stroke-width="14" stroke-linecap="round"/></svg>
+<div class="wbb2"><span>H</span><small>HAMMERSLAG</small></div></div>
 <div class="wph"><div class="wsc"><span class="wis"></span><video src="maskot/show6.mp4" autoplay muted loop playsinline></video><div class="wtop"><span class="who"><i>S</i>skincarebyline</span><span class="lv">LIVE · 173</span></div><div class="wbot"><div class="wcard"><img src="maskot/t-show6.jpg" alt=""><div><small>Ansigtsrens, ny</small><b>60 kr.</b></div><span class="t">0:05</span></div><div class="wbb">Byd 65 kr.</div></div></div></div>
 </div>
 </div>
