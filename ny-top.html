@@ -301,6 +301,16 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 .etxt p{font-size:16px!important}
 .foot,.foot nav a{color:#cfcfcf}
 @media(max-width:600px){.stats span{font-size:14px!important;max-width:110px!important}}
+/* Værdier i toppens hjørne */
+.stats.vp{gap:0!important;align-items:stretch}
+.stats.vp>div{display:flex;align-items:flex-start;gap:12px;padding:0 calc(var(--cw)*2.2) 0 0;margin-right:calc(var(--cw)*2.2);border-right:1px solid rgba(255,255,255,.14);font:inherit!important;letter-spacing:0!important}
+.stats.vp>div:last-child{border-right:0;margin-right:0;padding-right:0}
+.stats.vp i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(255,90,31,.14);color:#ff5a1f}
+.stats.vp p{margin:0;display:flex;flex-direction:column;gap:3px}
+.stats.vp b{font:700 16px/1.2 Inter!important;color:#fff;letter-spacing:-.01em}
+.stats.vp span{margin:0!important;font:500 14px/1.35 Inter!important;color:rgba(255,255,255,.7)!important;max-width:none!important}
+@media(max-width:900px){.stats.vp{flex-direction:column;gap:14px!important}.stats.vp>div{border:0;padding:0;margin:0}}
+@media(min-width:901px) and (max-width:1440px){.stats.vp>div{padding-right:calc(var(--cw)*1.4);margin-right:calc(var(--cw)*1.4);gap:10px}.stats.vp i{width:34px;height:34px}.stats.vp b{font-size:15px!important}.stats.vp span{font-size:13px!important}}
 </style>
 </head>
 <body>
@@ -310,7 +320,7 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 <div class="txt">
 <h1><span class="w">Byd</span> <span class="w">og</span> <span class="w">sælg</span><br><em class="w slam">live.</em></h1>
 <p class="sub">Live-auktioner for alle. Find din favorit og giv dine gamle ting et nyt hjem.</p>
-<div class="stats"><div><b data-n="0">0</b> kr<span>at se med og byde</span></div><div><b data-n="1">0</b> tryk<span>så er dit bud inde</span></div><div><b data-n="5">0</b> sek<span>ekstra ved sene bud</span></div></div>
+<div class="stats vp"><div><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></i><p><b>Gratis at byde</b><span>Du betaler kun, når du vinder</span></p></div><div><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></i><p><b>Sikker betaling</b><span>Med kort gennem Stripe</span></p></div><div><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16h6V9l-3-4h-3"/><path d="M2 5h14v11H2z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></i><p><b>Sendt til din dør</b><span>Følg pakken i appen</span></p></div></div>
 </div>
 <div class="txt2"><h2><span class="w2">Byd</span> <span class="w2">med</span><br><em class="w2">ét tryk.</em></h2><p>Sælgeren viser varen frem live. Du byder, mens uret tæller ned – og det højeste bud vinder.</p></div>
 <div class="stage">
