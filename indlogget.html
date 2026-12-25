@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hammerslag · Til dig</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#ff5a1f;--o2:#ff7a45;--bg:#f5f5f6;--p:#fff;--p2:#efeff1;--t:#141416;--m:#6b6b73;--l:#e5e5e8;--side:248px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:14px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--t)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Topbjælke */
+.top{position:sticky;top:0;z-index:20;height:60px;display:flex;align-items:center;gap:14px;padding:0 18px;background:var(--p);border-bottom:1px solid var(--l)}
+.burger{width:38px;height:38px;border-radius:10px;display:grid;place-items:center}.burger:hover{background:var(--p2)}
+.logo{display:flex;align-items:center;gap:8px;font:800 21px "Inter Tight",Inter,sans-serif;letter-spacing:-.03em}
+.logo:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--o)}
+.tnav{display:flex;gap:4px;margin-left:18px}
+.tnav a{padding:8px 12px;border-radius:10px;font-weight:600;color:var(--m)}.tnav a.on{color:var(--t)}.tnav a:hover{background:var(--p2)}
+.srch{flex:1;max-width:440px;margin:0 auto;height:40px;display:flex;align-items:center;gap:10px;padding:0 16px;border-radius:99px;background:var(--p2);color:var(--m);border:1px solid transparent}
+.srch:focus-within{background:#fff;border-color:var(--o)}
+.srch input{flex:1;border:0;background:none;font:inherit;color:var(--t);outline:0;min-width:0}
+.tr{display:flex;align-items:center;gap:8px}
+.iconbtn{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.iconbtn:hover{background:var(--p2)}
+.dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--o);box-shadow:0 0 0 2px #fff}
+.golive{height:38px;padding:0 16px;border-radius:99px;background:var(--o);color:#fff;font-weight:700;display:flex;align-items:center;gap:7px}
+.golive:hover{background:var(--o2)}
+.me{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#ff8a5c,#ff5a1f);color:#fff;display:grid;place-items:center;font-weight:800}
+
+/* Layout */
+.wrap{display:grid;grid-template-columns:var(--side) minmax(0,1fr);transition:grid-template-columns .25s ease}
+body.mini{--side:64px}
+.side{position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;background:var(--p);border-right:1px solid var(--l);padding:12px 10px 20px}
+.side h4{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--m);margin:16px 10px 6px}
+.ch{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px}
+.ch:hover{background:var(--p2)}
+.ch img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+.ch.on img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--o)}
+.ch.off img{filter:grayscale(1);opacity:.55}
+.ch .tx{min-width:0;flex:1;line-height:1.2}
+.ch b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch small{display:block;font-size:12px;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch .vw{font-size:12px;color:var(--m);display:flex;align-items:center;gap:5px;flex:none}
+.ch .vw:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--o)}
+.ch.off .vw{display:none}
+.ch .offl{font-size:11px;color:var(--m);flex:none}
+body.mini .side h4,body.mini .ch .tx,body.mini .ch .vw,body.mini .ch .offl{display:none}
+body.mini .ch{justify-content:center;padding:7px 0}
+.main{min-width:0;padding:22px 30px 60px}
+
+/* Udvalgt show (karrusel) */
+.hero{position:relative;height:420px;display:flex;align-items:center;justify-content:center;margin-bottom:34px}
+.slide{position:absolute;height:100%;display:flex;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 20px 50px -20px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.3,.8,.3,1),opacity .5s,filter .5s;cursor:pointer}
+.slide .vbox{position:relative;height:100%;aspect-ratio:9/16;background:#000}
+.slide video,.slide .vbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .inf{width:360px;padding:26px;background:var(--p);display:flex;flex-direction:column;gap:12px}
+.slide.c{z-index:3}
+.slide.l,.slide.r{z-index:2;opacity:.75;filter:brightness(.8)}
+.slide.l{transform:translateX(-410px) scale(.82)}.slide.r{transform:translateX(410px) scale(.82)}
+.slide.h{opacity:0;transform:scale(.7);pointer-events:none}
+.slide:not(.c) .inf{display:none}
+.harrow{position:absolute;top:50%;z-index:5;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.15);display:grid;place-items:center}
+.harrow.pv{left:0}.harrow.nx{right:0}
+.badges{position:absolute;top:12px;left:12px;display:flex;gap:6px;z-index:1}
+.pill{padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;color:#fff;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.live{background:var(--o)}.live:before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:bl 1.2s ease-in-out infinite}
+@keyframes bl{50%{opacity:.3}}
+.eye{background:rgba(0,0,0,.55)}
+.inf .who{display:flex;align-items:center;gap:10px}
+.inf .who img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--o)}
+.inf .who b{font-size:16px;display:block}.inf .who small{color:var(--m)}
+.inf h3{font:800 22px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:4px 10px;border-radius:99px;background:var(--p2);font-size:12px;font-weight:600;color:#3a3a40}
+.nowbid{margin-top:auto;padding:12px;border-radius:14px;background:#fff4ef;border:1px solid #ffd9c9;display:flex;align-items:center;gap:10px}
+.nowbid img{width:46px;height:46px;border-radius:10px;object-fit:cover}
+.nowbid small{display:block;font-size:11px;color:var(--m)}.nowbid b{font:800 18px "Inter Tight"}
+.nowbid .tm{margin-left:auto;font-weight:800;color:var(--o);font-variant-numeric:tabular-nums}
+.watch{height:46px;border-radius:12px;background:var(--o);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}
+.watch:hover{background:var(--o2)}
+
+/* Rækker */
+.row{margin-bottom:34px}
+.rh{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.rh h2{font:800 20px "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+.rh h2 span{color:var(--o)}
+.rh a{margin-left:auto;font-size:13px;font-weight:600;color:var(--m)}.rh a:hover{color:var(--o)}
+.chips{display:flex;gap:8px;margin:0 0 24px;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;padding:8px 15px;border-radius:99px;background:var(--p);border:1px solid var(--l);font-weight:600;font-size:13px}
+.chip.on{background:var(--t);color:#fff;border-color:var(--t)}
+.chip:hover:not(.on){border-color:#c9c9ce}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px 16px}
+.card{display:block}
+.th{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#ddd;transition:transform .2s,box-shadow .2s}
+.card:hover .th{transform:translate(4px,-4px);box-shadow:-6px 6px 0 var(--o)}
+.th img,.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th video{opacity:0;transition:opacity .3s}.card.play .th video{opacity:1}
+.th:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 58%,rgba(0,0,0,.62))}
+.th .vwr{position:absolute;left:10px;bottom:10px;z-index:1;font-size:12px;font-weight:700;color:#fff;display:flex;align-items:center;gap:5px}
+.th .vwr:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--o)}
+.th .bid{position:absolute;right:10px;bottom:9px;z-index:1;padding:4px 9px;border-radius:99px;background:#fff;color:var(--t);font-size:12px;font-weight:800}
+.meta{display:flex;gap:10px;margin-top:10px}
+.meta img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
+.meta .tx{min-width:0}
+.meta h3{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta small{display:block;font-size:13px;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta .tags{margin-top:6px}.meta .tag{font-size:11px;padding:3px 8px}
+
+/* Kategorier */
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.cat .ci{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.cat:hover .ci{transform:translate(4px,-4px);box-shadow:-6px 6px 0 var(--o)}
+.cat img{width:100%;height:100%;object-fit:cover}
+.cat .ci span{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font:800 18px "Inter Tight";letter-spacing:-.02em}
+.cat .ci.col{display:grid;place-items:center;font-size:46px}
+.cat b{display:block;margin-top:8px;font-size:14px}.cat small{color:var(--m);font-size:13px}
+
+/* Starter snart */
+.soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.sc{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--p);border:1px solid var(--l)}
+.sc img{width:58px;height:58px;border-radius:12px;object-fit:cover;flex:none}
+.sc .tx{min-width:0;flex:1}.sc b{display:block;font-size:14px}.sc small{display:block;color:var(--m);font-size:12.5px}
+.sc .when{color:var(--o);font-weight:700}
+.rem{flex:none;padding:7px 12px;border-radius:99px;border:1.5px solid var(--o);color:var(--o);font-weight:700;font-size:12.5px}
+.rem.set{background:var(--o);color:#fff}
+
+/* Mobil */
+.tabs{display:none}
+.slide.h.l2{opacity:.35;transform:translateX(-620px) scale(.66);filter:brightness(.7)}
+@media(max-width:1100px){.slide .inf{width:300px}.slide.l{transform:translateX(-350px) scale(.8)}.slide.r{transform:translateX(350px) scale(.8)}.tnav{display:none}}
+@media(max-width:900px){
+ .wrap{grid-template-columns:minmax(0,1fr)}.side,.burger,.golive span{display:none}
+ .golive{width:38px;padding:0;justify-content:center}
+ .main{padding:16px 16px 96px}
+ .hero{height:auto;display:block;margin-bottom:26px}
+ .slide{position:relative;display:none;height:auto;flex-direction:column;transform:none!important;opacity:1!important;filter:none!important}
+ .slide.c{display:flex}
+ .slide .vbox{width:100%;height:auto;aspect-ratio:5/4}
+ .iconbtn[aria-label=Beskeder]{display:none}
+ .slide .inf{width:100%;padding:16px;gap:10px}
+ .slide .inf .tags,.slide .inf .watch{display:none}
+ .harrow{display:none}
+ .hdots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+ .hdots i{width:7px;height:7px;border-radius:9px;background:#d4d4d8;transition:width .3s}.hdots i.on{width:20px;background:var(--o)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+ .meta img{display:none}.meta .tags{display:none}
+ .cats{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.cat{flex:0 0 128px}
+ .tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;height:68px;padding-bottom:env(safe-area-inset-bottom);background:var(--p);border-top:1px solid var(--l);justify-content:space-around;align-items:center}
+ .tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--m)}
+ .tabs a.on{color:var(--t)}
+ .tabs .plus{width:48px;height:48px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(255,90,31,.7)}
+}
+@media(min-width:901px){.hdots{display:none}}
+@media(max-width:600px){.srch{display:none}.tr{margin-left:auto}.top{padding:0 14px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+ <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6A8 8 0 1 1 21 12z"/></symbol>
+ <symbol id="i-cam" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<header class="top">
+ <button class="burger" id="burger" aria-label="Skjul eller vis menuen"><svg class="ic"><use href="#i-menu"/></svg></button>
+ <a class="logo" href="#">Hammerslag</a>
+ <nav class="tnav"><a class="on" href="#">Til dig</a><a href="#">Gennemse</a><a href="#">Følger</a></nav>
+ <label class="srch"><svg class="ic"><use href="#i-search"/></svg><input placeholder="Søg efter shows, sælgere og varer" aria-label="Søg"></label>
+ <div class="tr">
+  <button class="iconbtn" aria-label="Beskeder"><svg class="ic"><use href="#i-msg"/></svg></button>
+  <button class="iconbtn" aria-label="Notifikationer"><svg class="ic"><use href="#i-bell"/></svg><i class="dot"></i></button>
+  <a class="golive" href="#"><svg class="ic" style="width:18px;height:18px"><use href="#i-cam"/></svg><span>Gå live</span></a>
+  <a class="me" href="#" aria-label="Min profil">K</a>
+ </div>
+</header>
+
+<div class="wrap">
+ <aside class="side" aria-label="Sælgere du følger">
+  <h4>Du følger</h4><div id="fol"></div>
+  <h4>Anbefalet til dig</h4><div id="rec"></div>
+ </aside>
+
+ <main class="main">
+  <section class="hero" id="hero" aria-label="Udvalgte shows">
+   <button class="harrow pv" id="pv" aria-label="Forrige"><svg class="ic"><use href="#i-left"/></svg></button>
+   <button class="harrow nx" id="nx" aria-label="Næste"><svg class="ic"><use href="#i-right"/></svg></button>
+  </section>
+  <div class="hdots" id="hdots"></div>
+
+  <div class="chips" id="chips"></div>
+
+  <section class="row"><div class="rh"><h2><span>Live nu</span> · som vi tror du kan lide</h2><a href="#">Se alle</a></div><div class="grid" id="live"></div></section>
+
+  <section class="row"><div class="rh"><h2>Kategorier</h2><a href="#">Se alle</a></div><div class="cats" id="cats"></div></section>
+
+  <section class="row"><div class="rh"><h2>Starter snart</h2><a href="#">Se alle</a></div><div class="soon" id="soon"></div></section>
+
+  <section class="row"><div class="rh"><h2>Mere fra <span>Vintage tøj</span></h2><a href="#">Se alle</a></div><div class="grid" id="more"></div></section>
+ </main>
+</div>
+
+<nav class="tabs" aria-label="Menu">
+ <a class="on" href="#"><svg class="ic"><use href="#i-home"/></svg>Til dig</a>
+ <a href="#"><svg class="ic"><use href="#i-search"/></svg>Søg</a>
+ <a class="plus" href="#" aria-label="Gå live"><svg class="ic"><use href="#i-plus"/></svg></a>
+ <a href="#"><svg class="ic"><use href="#i-box"/></svg>Ordrer</a>
+ <a href="#"><svg class="ic"><use href="#i-user"/></svg>Profil</a>
+</nav>
+
+<script>
+(function(){
+var SH=[
+ {id:"saelger",who:"sofie.closet",title:"Fredags-vintage: nederdele og kjoler",cat:"Vintage tøj",tags:["Str. S–M","Silke","Vintage"],v:128,item:"Satin midi-nederdel",price:280},
+ {id:"show6",who:"skincarebyline",title:"Hudpleje-aften: alt skal ud",cat:"Skønhed",tags:["Ubrugt","Hudpleje"],v:173,item:"Ansigtsrens, 150 ml",price:60},
+ {id:"show2",who:"glowbyamina",title:"Makeup fra 1 kr.",cat:"Skønhed",tags:["Makeup","1 kr. start"],v:236,item:"Makeup-pakke",price:120},
+ {id:"show4",who:"vintage.vibes",title:"Toppe og jeans fra 90'erne",cat:"Vintage tøj",tags:["90'erne","Str. S"],v:142,item:"Top, rød, str. S",price:70},
+ {id:"show5",who:"guldfund",title:"Guld og sølv: ringe og kæder",cat:"Smykker",tags:["14 karat","Ægte"],v:58,item:"Ring, 14 karat guld",price:500}
+];
+function img(id){return "ind/p-"+id+".jpg"}
+function vid(id){return "maskot/"+id+".mp4"}
+function kr(n){return n+" kr."}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+// Menu i siden
+var F=[SH[0],SH[4],SH[3]],OFF=[{who:"lerogglasur",cat:"Keramik",id:"show2",ago:"I går"},{who:"loppefund",cat:"Tasker",id:"show4",ago:"3 dage"}];
+function ch(s,on){return '<a class="ch '+(on?'on':'off')+'" href="#" title="'+esc(s.who)+'"><img src="'+img(s.id)+'" alt=""><span class="tx"><b>'+esc(s.who)+'</b><small>'+esc(s.cat)+'</small></span>'+(on?'<span class="vw">'+s.v+'</span>':'<span class="offl">'+(s.ago||'')+'</span>')+'</a>'}
+document.getElementById("fol").innerHTML=F.map(function(s){return ch(s,1)}).join("")+OFF.map(function(s){return ch(s,0)}).join("");
+document.getElementById("rec").innerHTML=[SH[1],SH[2]].map(function(s){return ch(s,1)}).join("");
+var mq=matchMedia("(max-width:900px)");
+document.getElementById("burger").onclick=function(){document.body.classList.toggle("mini")};
+
+// Udvalgte shows
+var hero=document.getElementById("hero"),HS=[SH[0],SH[2],SH[1],SH[4]],hi=0,slides=[];
+HS.forEach(function(s,i){var d=document.createElement("div");d.className="slide";
+ d.innerHTML='<div class="vbox"><img src="'+img(s.id)+'" alt=""><video muted playsinline loop preload="none" data-src="'+vid(s.id)+'"></video><div class="badges"><span class="pill live">LIVE</span><span class="pill eye">'+s.v+' ser med</span></div></div>'+
+ '<div class="inf"><div class="who"><img src="'+img(s.id)+'" alt=""><div><b>'+esc(s.who)+'</b><small>'+esc(s.cat)+'</small></div></div><h3>'+esc(s.title)+'</h3><div class="tags">'+s.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join("")+'</div>'+
+ '<div class="nowbid"><img src="'+img(s.id)+'" alt=""><div><small>Byd nu på '+esc(s.item)+'</small><b class="hp">'+kr(s.price)+'</b></div><span class="tm">0:12</span></div><a class="watch" href="#">Se med</a></div>';
+ d.onclick=function(e){var k=slides.indexOf(d);if(k!==hi){e.preventDefault();go(k)}};
+ hero.appendChild(d);slides.push(d)});
+var dots=document.getElementById("hdots");dots.innerHTML=HS.map(function(){return "<i></i>"}).join("");
+function go(n){hi=(n+HS.length)%HS.length;slides.forEach(function(d,i){var r=(i-hi+HS.length)%HS.length;d.className="slide "+(r===0?"c":r===1?"r":r===HS.length-1?"l":"h");
+ var v=d.querySelector("video");if(r===0){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){});v.style.opacity=1}else{v.pause()}});
+ [].forEach.call(dots.children,function(x,i){x.classList.toggle("on",i===hi)})}
+document.getElementById("pv").onclick=function(){go(hi-1)};document.getElementById("nx").onclick=function(){go(hi+1)};
+go(0);var auto=setInterval(function(){go(hi+1)},9000);hero.addEventListener("mouseenter",function(){clearInterval(auto)});
+var sx=null;hero.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
+hero.addEventListener("touchend",function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){clearInterval(auto);go(hi+(dx<0?1:-1))}sx=null});
+// prisen stiger i det udvalgte show
+var tt=12;setInterval(function(){tt=tt>0?tt-1:12;var s=HS[hi],d=slides[hi];d.querySelector(".tm").textContent="0:"+(tt<10?"0":"")+tt;if(tt%4===0){s.price+=s.price>=200?20:5;d.querySelector(".hp").textContent=kr(s.price)}},1000);
+
+// Kategorier som chips
+var CH=["Alle","Tøj","Sneakers","Skønhed","Smykker","Samlerkort","Vintage","Tasker","Bolig","Elektronik"];
+var chips=document.getElementById("chips");chips.innerHTML=CH.map(function(c,i){return '<button class="chip'+(i?'':' on')+'">'+c+'</button>'}).join("");
+chips.onclick=function(e){var b=e.target.closest(".chip");if(!b)return;[].forEach.call(chips.children,function(x){x.classList.toggle("on",x===b)})};
+
+// Kort med live-shows
+function card(s){return '<a class="card" href="#"><div class="th"><img src="'+img(s.id)+'" alt="" loading="lazy"><video muted playsinline loop preload="none" data-src="'+vid(s.id)+'"></video><div class="badges"><span class="pill live">LIVE</span></div><span class="vwr">'+s.v+' ser med</span><span class="bid">'+kr(s.price)+'</span></div>'+
+ '<div class="meta"><img src="'+img(s.id)+'" alt=""><div class="tx"><h3>'+esc(s.title)+'</h3><small>'+esc(s.who)+'</small><small>'+esc(s.cat)+'</small><div class="tags">'+s.tags.slice(0,2).map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join("")+'</div></div></div></a>'}
+document.getElementById("live").innerHTML=SH.map(card).join("");
+document.getElementById("more").innerHTML=[SH[3],SH[0]].map(card).join("");
+// video-forsmag når musen holdes over (computer)
+document.addEventListener("mouseover",function(e){var c=e.target.closest(".card");if(!c||c.classList.contains("play")||mq.matches)return;var v=c.querySelector("video");if(!v.src)v.src=v.dataset.src;c.classList.add("play");var p=v.play();if(p&&p.catch)p.catch(function(){})});
+document.addEventListener("mouseout",function(e){var c=e.target.closest(".card");if(!c||c.contains(e.relatedTarget))return;c.classList.remove("play");var v=c.querySelector("video");if(v)v.pause()});
+
+// Kategorier
+var CA=[{n:"Tøj",i:"ind/k-toj.jpg",v:"1,2k"},{n:"Skønhed",i:"ind/k-skon.jpg",v:"840"},{n:"Smykker",i:"ind/k-smyk.jpg",v:"310"},{n:"Vintage",i:"ind/k-vint.jpg",v:"960"},{n:"Sneakers",c:"#1f2937",e:"👟",v:"520"},{n:"Samlerkort",c:"#3b2a6b",e:"🃏",v:"1,5k"},{n:"Bolig",c:"#2f5d50",e:"🪴",v:"190"}];
+document.getElementById("cats").innerHTML=CA.map(function(c){return '<a class="cat" href="#">'+(c.i?'<div class="ci"><img src="'+c.i+'" alt="" loading="lazy"><span>'+c.n+'</span></div>':'<div class="ci col" style="background:'+c.c+'">'+c.e+'<span>'+c.n+'</span></div>')+'<b>'+c.n+'</b><small>'+c.v+' ser med</small></a>'}).join("");
+
+// Starter snart
+var SO=[{t:"Sneaker-søndag",w:"vintage.vibes",id:"show4",at:"I dag kl. 19"},{t:"Makeup-udsalg",w:"glowbyamina",id:"show2",at:"I dag kl. 20"},{t:"Guld og sølv",w:"guldfund",id:"show5",at:"I morgen kl. 18"},{t:"Hudpleje-aften",w:"skincarebyline",id:"show6",at:"Lørdag kl. 19"}];
+var so=document.getElementById("soon");so.innerHTML=SO.map(function(s){return '<div class="sc"><img src="'+img(s.id)+'" alt=""><div class="tx"><b>'+esc(s.t)+'</b><small>'+esc(s.w)+'</small><small class="when">'+esc(s.at)+'</small></div><button class="rem">Husk mig</button></div>'}).join("");
+so.onclick=function(e){var b=e.target.closest(".rem");if(!b)return;b.classList.toggle("set");b.textContent=b.classList.contains("set")?"Husket ✓":"Husk mig"};
+})();
+</script>
+</body>
+</html>
