@@ -7,185 +7,130 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--o:#ff5a1f;--o2:#ff7a45;--bg:#fff;--soft:#f6f6f7;--t:#111113;--m:#76767e;--l:#ececef}
+:root{--o:#ff5a1f;--o2:#ff7a45;--soft:#f5f5f6;--t:#111113;--m:#77777f;--l:#ececef}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font:15px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--t)}
+body{font:15px/1.45 Inter,system-ui,sans-serif;background:#fff;color:var(--t)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* Top */
-.top{position:sticky;top:0;z-index:20;height:68px;display:flex;align-items:center;gap:20px;padding:0 32px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--l)}
-.logo{display:flex;align-items:center;gap:9px;font:800 22px "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;width:200px}
+/* Top: menu i midten (Kick) */
+.top{position:sticky;top:0;z-index:20;height:68px;display:flex;align-items:center;gap:22px;padding:0 32px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--l)}
+.logo{display:flex;align-items:center;gap:9px;font:800 22px "Inter Tight",Inter,sans-serif;letter-spacing:-.03em}
 .logo:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--o)}
-.srch{flex:1;max-width:480px;margin:0 auto;height:44px;display:flex;align-items:center;gap:10px;padding:0 18px;border-radius:99px;background:var(--soft);color:var(--m);border:1.5px solid transparent;transition:.2s}
+.kn{display:flex;gap:4px;margin-left:12px}
+.kn a{display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:12px;font-weight:600;font-size:14.5px;color:#55555c}
+.kn a .ic{width:18px;height:18px}
+.kn a:hover,.kn a.on{background:var(--soft);color:var(--t)}.kn a.on .ic{color:var(--o)}
+.srch{margin-left:auto;width:300px;height:42px;display:flex;align-items:center;gap:10px;padding:0 16px;border-radius:99px;background:var(--soft);color:var(--m);border:1.5px solid transparent}
 .srch:focus-within{background:#fff;border-color:var(--o)}
 .srch input{flex:1;border:0;background:none;font:inherit;color:var(--t);outline:0;min-width:0}
 .tr{display:flex;align-items:center;gap:10px}
 .bell{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center}.bell:hover{background:var(--soft)}
 .bell i{position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--o);box-shadow:0 0 0 2px #fff}
-.golive{height:42px;padding:0 18px;border-radius:99px;background:var(--t);color:#fff;font-weight:600;display:flex;align-items:center;gap:8px;transition:.2s}
-.golive:hover{background:var(--o)}
+.golive{height:42px;padding:0 18px;border-radius:99px;background:var(--t);color:#fff;font-weight:600;display:flex;align-items:center;gap:8px}.golive:hover{background:var(--o)}
 .me{width:40px;height:40px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-weight:700}
 
-/* Layout */
-.wrap{display:grid;grid-template-columns:232px minmax(0,1fr)}
-.side{position:sticky;z-index:6;background:#fff;top:68px;height:calc(100vh - 68px);overflow-y:auto;padding:28px 16px 24px 32px}
-.side h4{font-size:12px;font-weight:600;color:var(--m);margin:0 0 12px}
-.ch{display:flex;align-items:center;gap:12px;padding:8px 0;border-radius:10px}
-.ch .av{position:relative;flex:none}
-.ch img{display:block;width:36px;height:36px;border-radius:50%;object-fit:cover}
-.ch.on .av:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--o)}
+/* Side: hilsen + kategorier (Whatnot) + live-kanaler (Twitch) */
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr)}
+.side{position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto;padding:30px 18px 24px 32px}
+.hey{font:800 26px/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;margin-bottom:16px}
+.cl{display:flex;flex-direction:column;padding:12px 0;margin-bottom:24px;border-top:1px solid var(--l);border-bottom:1px solid var(--l)}
+.cl a{padding:8px 0;font-size:17px;font-weight:500;color:#9a9aa2}.cl a:hover{color:var(--t)}.cl a.on{color:var(--o);font-weight:700}
+.side h4{font-size:12.5px;font-weight:600;color:var(--m);margin-bottom:10px}
+.ch{display:flex;align-items:center;gap:11px;padding:7px 0}
+.ch img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
+.ch.on img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--o)}
 .ch.off img{filter:grayscale(1);opacity:.5}
-.ch b{display:block;font-size:14px;font-weight:600;line-height:1.2}
-.ch small{display:block;font-size:12.5px;color:var(--m)}
-.ch.on small{color:var(--o);font-weight:600}
+.ch .tx{min-width:0;flex:1;line-height:1.25}.ch b{display:block;font-size:14px;font-weight:600}.ch small{display:block;font-size:12.5px;color:var(--m)}
+.ch .vw{font-size:12.5px;color:var(--m);display:flex;align-items:center;gap:6px;flex:none}.ch .vw:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--o)}
 .ch:hover b{color:var(--o)}
-.main{padding:28px 40px 80px 24px;max-width:1320px}
 
-/* Udvalgt show */
-.hero{position:relative;display:grid;grid-template-columns:auto 1fr;border-radius:28px;background:var(--soft);overflow:hidden;height:440px;margin-bottom:48px}
-.hv{position:relative;height:100%;aspect-ratio:9/16;background:#000}
-.hv video,.hv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
-.hi{display:flex;flex-direction:column;justify-content:center;padding:44px 52px;max-width:560px}
-.hi .who{display:flex;align-items:center;gap:10px;font-weight:600}
-.hi .who img{width:32px;height:32px;border-radius:50%;object-fit:cover}
-.hi h1{font:800 clamp(30px,3vw,42px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.035em;margin:16px 0 26px}
-.now{display:flex;align-items:center;gap:28px;margin-bottom:28px}
-.now small{display:block;font-size:13px;color:var(--m);margin-bottom:2px}
-.now b{font:800 28px "Inter Tight";letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.now .tm b{color:var(--o)}
-.now .sep{width:1px;height:40px;background:#dcdce0}
-.watch{align-self:flex-start;height:52px;padding:0 30px;border-radius:99px;background:var(--o);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 28px -12px rgba(255,90,31,.8);transition:.2s}
-.watch:hover{background:var(--o2);transform:translateY(-1px)}
-.hnav{position:absolute;right:28px;bottom:26px;display:flex;align-items:center;gap:14px}
-.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:9px;background:#d0d0d5;transition:width .3s,background .3s;cursor:pointer}.dots i.on{width:22px;background:var(--o)}
-.arr{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.arr:hover{color:var(--o)}
-.live{position:absolute;top:14px;left:14px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--o);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.02em}
-.live:before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:bl 1.4s ease-in-out infinite}
-@keyframes bl{50%{opacity:.35}}
-.fade{animation:fd .5s ease}@keyframes fd{from{opacity:0;transform:translateY(6px)}}
-
-/* Sektioner */
+.main{padding:30px 40px 80px 20px;max-width:1340px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sh h2{font:800 24px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.025em}
+.sh h2 small{font:500 15px Inter;color:var(--m);letter-spacing:0;margin-left:8px}
+.sh a{flex:none;font-size:14px;font-weight:600;color:var(--m)}.sh a:hover{color:var(--o)}
 .sec{margin-bottom:48px}
-.sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}
-.sh h2{font:800 24px "Inter Tight",Inter,sans-serif;letter-spacing:-.025em}
-.sh a{font-size:14px;font-weight:600;color:var(--m)}.sh a:hover{color:var(--o)}
-.chips{display:flex;gap:8px;margin-bottom:22px;overflow-x:auto;scrollbar-width:none}
-.chip{flex:none;padding:9px 16px;border-radius:99px;background:var(--soft);font-weight:600;font-size:14px;color:#3b3b42;transition:.15s}
-.chip:hover{background:#ececef}.chip.on{background:var(--t);color:#fff}
 
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
-.th{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--soft)}
-.th img,.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease,opacity .3s}
-.th video{opacity:0}.card.play .th video{opacity:1}
-.card:hover .th img{transform:scale(1.04)}
-.th .vw{position:absolute;left:14px;bottom:12px;z-index:1;color:#fff;font-size:13px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.th:after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.45))}
-.card h3{margin-top:12px;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card p{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--m);margin-top:2px}
-.card p b{color:var(--t);font-weight:700;flex:none}
-.card:hover h3{color:var(--o)}
+/* Følger live (kun mobil) */
+.fl{display:none}
 
-.soon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.sc{display:flex;align-items:center;gap:14px}
-.sc img{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:none}
-.sc .tx{min-width:0;flex:1}
-.sc b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sc small{display:block;font-size:13.5px;color:var(--m)}
-.rem{flex:none;width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;transition:.2s}
-.rem:hover{color:var(--o)}.rem.set{background:var(--o);color:#fff}
-
-/* Mobil */
-.tabs{display:none}
-@media(max-width:1200px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.soon{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){
- .top{height:60px;padding:0 16px;gap:10px}.logo{width:auto;font-size:20px}.srch,.golive{display:none}.tr{margin-left:auto}
- .wrap{grid-template-columns:minmax(0,1fr)}.side{display:none}
- .main{padding:16px 16px 100px}
- .hero{display:block;height:auto;border-radius:24px;margin-bottom:12px}
- .hv{width:100%;height:auto;aspect-ratio:4/5}
- .hi{position:absolute;left:0;right:0;bottom:44px;max-width:none;padding:70px 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff}
- .hi h1{font-size:25px;margin:10px 0 14px}
- .now{gap:18px;margin-bottom:14px}.now small{color:rgba(255,255,255,.75)}.now b{font-size:22px}.now .tm b{color:#ffb08f}.now .sep{background:rgba(255,255,255,.3);height:32px}
- .watch{height:46px;padding:0 22px;font-size:15px;align-self:stretch;justify-content:center}
- .hnav{position:static;justify-content:center;height:44px;background:#fff}.hero{background:#fff}.arr{display:none}
- .sec{margin-bottom:36px}.sh h2{font-size:21px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
- .th{border-radius:16px}.card h3{font-size:14px}.card p{font-size:13px}
- .soon{grid-template-columns:minmax(0,1fr);gap:16px}
- .chips{margin:0 -16px 18px;padding:0 16px}
- .tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;height:70px;padding-bottom:env(safe-area-inset-bottom);background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-top:1px solid var(--l);justify-content:space-around;align-items:center}
- .tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--m)}
- .tabs a.on{color:var(--t)}
- .tabs .plus{width:50px;height:50px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center}
-}
-
-/* ===== Twitch-opbygning ===== */
-.car{position:relative;height:440px;margin-bottom:44px;overflow-x:clip}
-.car .hero{position:relative;z-index:5;width:min(820px,100%);margin:0 auto;box-shadow:0 24px 60px -28px rgba(0,0,0,.35);background:#fff;border:1px solid var(--l)}
-.pk{position:absolute;top:50%;left:50%;aspect-ratio:9/16;border-radius:20px;background:#ddd center/cover;cursor:pointer;transition:transform .5s cubic-bezier(.3,.8,.3,1),opacity .5s;box-shadow:0 14px 34px -18px rgba(0,0,0,.4)}
-.pk[data-o="-1"],.pk[data-o="1"]{height:380px;z-index:3;opacity:.92}
-.pk[data-o="-2"],.pk[data-o="2"]{height:320px;z-index:2;opacity:.6}
-.pk[data-o="-1"]{transform:translate(calc(-50% - min(370px,36vw)),-50%)}
-.pk[data-o="1"]{transform:translate(calc(-50% + min(370px,36vw)),-50%)}
-.pk[data-o="-2"]{transform:translate(calc(-50% - min(460px,44vw)),-50%)}
-.pk[data-o="2"]{transform:translate(calc(-50% + min(460px,44vw)),-50%)}
-.pk:hover{opacity:1}
-.car .hero .hnav{right:24px;bottom:22px}
-.sh h2 .o{color:var(--o)}
-.sh .all{display:flex;align-items:center;gap:4px}
-.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
-.cat .ci{aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--soft)}
-.cat img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.cat:hover img{transform:scale(1.04)}
-.cat b{display:block;margin-top:10px;font-size:15px;font-weight:600}
-.cat small{display:block;font-size:13.5px;color:var(--m)}
-.cat:hover b{color:var(--o)}
-.ch .vw{margin-left:auto;font-size:12.5px;color:var(--m);display:flex;align-items:center;gap:6px;flex:none}
-.ch .vw:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--o)}
-.ch>span:nth-child(2){min-width:0;flex:1}
-.ch.on small{color:var(--m);font-weight:400}
-@media(max-width:1200px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}.cats .cat:nth-child(n+5){display:none}}
-@media(max-width:900px){.car{height:auto;margin-bottom:0}.pk{display:none}.car .hero{box-shadow:none;border:0}
- .cats{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;gap:12px}.cats .cat{flex:0 0 128px;display:block!important}}
-
-/* ===== Kick: menu i midten + seere på billedet ===== */
-.logo{width:auto}
-.kn{display:flex;gap:4px;margin-left:26px}
-.kn a{display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:12px;font-weight:600;font-size:14.5px;color:#4a4a52;transition:.15s}
-.kn a .ic{width:18px;height:18px}
-.kn a:hover{background:var(--soft);color:var(--t)}
-.kn a.on{background:var(--soft);color:var(--t)}
-.kn a.on .ic{color:var(--o)}
-.srch{max-width:340px;margin:0 0 0 auto}
-.bdg{position:absolute;top:12px;left:12px;z-index:1;display:flex;gap:6px}
-.bdg .live{position:static}
-.cnt{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:rgba(17,17,19,.62);backdrop-filter:blur(6px);color:#fff;font-size:11.5px;font-weight:700}
-.cnt:before{content:"";width:7px;height:7px;border-radius:50%;background:#ff7a45}
-.ci{position:relative}
-.th .vw{display:none}
-@media(max-width:1250px){.kn a{padding:0 10px}.srch{max-width:260px}}
-@media(max-width:1100px){.kn a{font-size:0;gap:0;width:42px;justify-content:center;padding:0}.kn a .ic{width:20px;height:20px}}
-@media(max-width:900px){.kn{display:none}}
-
-/* ===== Whatnot: sælger over kortet, ét live-mærke, kategoriliste ===== */
-.hey{font:800 26px/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;margin:4px 0 16px}
-.cl{display:flex;flex-direction:column;padding:14px 0;margin-bottom:22px;border-top:1px solid var(--l);border-bottom:1px solid var(--l)}
-.cl a{padding:9px 0;font-size:17px;font-weight:500;color:#9a9aa2;transition:color .15s}
-.cl a:hover{color:var(--t)}
-.cl a.on{color:var(--o);font-weight:700}
-.wrap{grid-template-columns:260px minmax(0,1fr)}
-@media(min-width:901px){.chips{display:none}}
+/* Gitter: kun live-shows, sælgeren først (Whatnot) */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 20px}
+.card{display:block;min-width:0}
 .sel{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-size:14.5px;font-weight:600}
 .sel img{width:28px;height:28px;border-radius:50%;object-fit:cover}
-.card:hover .sel{color:var(--o)}
-.card h3{margin-top:10px}
-.card p .ct{color:var(--o);font-weight:600}
-.bdg .live{padding:5px 11px;font-size:12px}
-@media(max-width:900px){.sh{gap:12px}.sh h2{font-size:19px;line-height:1.15;min-width:0}.sh{align-items:center}.sh a{flex:none}.sel{font-size:13px;gap:7px;margin-bottom:8px}.sel img{width:22px;height:22px}}
+.th{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:var(--soft)}
+.th img,.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th video{opacity:0;transition:opacity .35s}.card.play .th video{opacity:1}
+.th:after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}
+.live{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:var(--o);color:#fff;font-size:12px;font-weight:700}
+.live:before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:bl 1.4s ease-in-out infinite}
+@keyframes bl{50%{opacity:.35}}
+.bid{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;color:#fff}
+.bid small{display:block;font-size:11.5px;opacity:.85}
+.bid b{font:800 20px "Inter Tight";letter-spacing:-.02em;font-variant-numeric:tabular-nums;transition:color .3s}
+.bid b.up{color:#ffb08f}
+.bid .tm{padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.bid .tm.low{background:var(--o)}
+.card h3{margin-top:11px;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card p{font-size:13.5px;color:var(--m);margin-top:1px}.card p .ct{color:var(--o);font-weight:600}
+.card:hover h3,.card:hover .sel{color:var(--o)}
+.card .th{transition:transform .25s,box-shadow .25s}.card:hover .th{transform:translateY(-3px);box-shadow:0 16px 30px -16px rgba(0,0,0,.35)}
+
+/* Det største show fylder 2x2 og spiller altid */
+.card.big{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.card.big .th{flex:1;aspect-ratio:auto;min-height:0}
+.card.big .bid b{font-size:34px}
+.card.big .bid small{font-size:13px}
+.card.big h3{font:800 22px "Inter Tight";letter-spacing:-.02em;margin-top:12px}
+.card.big .go{position:absolute;right:14px;top:12px;z-index:2;height:38px;padding:0 16px;border-radius:99px;background:#fff;color:var(--t);font-weight:700;font-size:14px;display:flex;align-items:center;gap:7px}
+.card.big .go .ic{width:14px;height:14px;color:var(--o)}
+
+/* Kategorier (Kick: seere på billedet) */
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.cat .ci{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.cat:hover img{transform:scale(1.04)}
+.cnt{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:rgba(17,17,19,.62);backdrop-filter:blur(6px);color:#fff;font-size:11.5px;font-weight:700}
+.cnt:before{content:"";width:7px;height:7px;border-radius:50%;background:#ff7a45}
+.cat b{display:block;margin-top:10px;font-size:15px;font-weight:600}.cat small{font-size:13.5px;color:var(--m)}.cat:hover b{color:var(--o)}
+
+/* Starter snart */
+.soon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.sc{display:flex;align-items:center;gap:14px;min-width:0}
+.sc img{width:62px;height:62px;border-radius:16px;object-fit:cover;flex:none}
+.sc .tx{min-width:0;flex:1}.sc b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sc small{display:block;font-size:13.5px;color:var(--m)}
+.rem{flex:none;width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center}.rem:hover{color:var(--o)}.rem.set{background:var(--o);color:#fff}
+
+.tabs{display:none}
+@media(max-width:1250px){.kn a{padding:0 10px}.srch{width:230px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(4,minmax(0,1fr))}.cats .cat:nth-child(n+5){display:none}.soon{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1060px){.kn a{font-size:0;gap:0;width:42px;justify-content:center;padding:0}}
+@media(max-width:900px){
+ .top{height:60px;padding:0 16px;gap:10px}.logo{font-size:20px}.kn,.srch,.golive{display:none}.tr{margin-left:auto}
+ .wrap{grid-template-columns:minmax(0,1fr)}.side{display:none}
+ .main{padding:18px 16px 100px}
+ .hey{display:block;font-size:24px;margin-bottom:14px}
+ .sec{margin-bottom:34px}.sh h2{font-size:20px}.sh h2 small{display:none}
+ .fl{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 26px;padding:4px 16px}
+ .fl a{flex:none;width:68px;text-align:center;font-size:11.5px;font-weight:600}
+ .fl img{display:block;width:62px;height:62px;margin:0 auto 6px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--o)}
+ .fl a.off img{box-shadow:none;filter:grayscale(1);opacity:.5}
+ .fl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 20px;padding:0 16px}
+ .chip{flex:none;padding:8px 15px;border-radius:99px;background:var(--soft);font-weight:600;font-size:14px}.chip.on{background:var(--t);color:#fff}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+ .card.big{grid-row:auto}.card.big .th{aspect-ratio:4/5;flex:none}.card.big .bid b{font-size:26px}.card.big h3{font-size:19px}
+ .sel{font-size:13px;gap:7px;margin-bottom:8px}.sel img{width:22px;height:22px}
+ .th{border-radius:16px}.bid b{font-size:17px}.card h3{font-size:14px}
+ .cats{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;gap:12px}.cats .cat{flex:0 0 126px;display:block!important}
+ .soon{grid-template-columns:minmax(0,1fr);gap:16px}
+ .tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;height:70px;padding-bottom:env(safe-area-inset-bottom);background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--l);justify-content:space-around;align-items:center}
+ .tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--m)}.tabs a.on{color:var(--t)}
+ .tabs .plus{width:50px;height:50px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center}
+}
+@media(min-width:901px){.chips,.main>.hey{display:none}}
 </style>
 </head>
 <body>
@@ -193,22 +138,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
  <symbol id="i-cam" viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
- <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
- <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></symbol>
  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
- <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
- <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></symbol>
  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 </svg>
 
 <header class="top">
  <a class="logo" href="#">Hammerslag</a>
  <nav class="kn"><a class="on" href="#"><svg class="ic"><use href="#i-home"/></svg>Til dig</a><a href="#"><svg class="ic"><use href="#i-heart"/></svg>Følger</a><a href="#"><svg class="ic"><use href="#i-grid"/></svg>Gennemse</a><a href="#"><svg class="ic"><use href="#i-cal"/></svg>Kommende</a></nav>
- <label class="srch"><svg class="ic"><use href="#i-search"/></svg><input placeholder="Søg efter shows, sælgere og varer" aria-label="Søg"></label>
+ <label class="srch"><svg class="ic"><use href="#i-search"/></svg><input placeholder="Søg efter shows og varer" aria-label="Søg"></label>
  <div class="tr">
   <button class="bell" aria-label="Notifikationer"><svg class="ic"><use href="#i-bell"/></svg><i></i></button>
   <a class="golive" href="#"><svg class="ic" style="width:18px;height:18px"><use href="#i-cam"/></svg>Gå live</a>
@@ -217,20 +160,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </header>
 
 <div class="wrap">
- <aside class="side" aria-label="Menu"><h1 class="hey">Hej Kasper!</h1><nav class="cl" id="cl"></nav><h4>Du følger</h4><div id="fol"></div></aside>
+ <aside class="side" aria-label="Menu">
+  <h1 class="hey">Hej Kasper!</h1>
+  <nav class="cl" id="cl"></nav>
+  <h4>Live fra dem du følger</h4><div id="fol"></div>
+ </aside>
 
  <main class="main">
-  <div class="car" id="car"><div class="pk" data-o="-2"></div><div class="pk" data-o="-1"></div><div class="pk" data-o="1"></div><div class="pk" data-o="2"></div>
-  <section class="hero" aria-label="Udvalgt show">
-   <div class="hv"><img id="hImg" alt=""><video id="hVid" muted playsinline loop autoplay></video><span class="live">LIVE</span></div>
-   <div class="hi" id="hInfo"></div>
-   <div class="hnav"><div class="dots" id="dots"></div><button class="arr" id="pv" aria-label="Forrige"><svg class="ic"><use href="#i-left"/></svg></button><button class="arr" id="nx" aria-label="Næste"><svg class="ic"><use href="#i-right"/></svg></button></div>
-  </section></div>
-
+  <h1 class="hey">Hej Kasper!</h1>
+  <div class="fl" id="fl" aria-label="Live fra dem du følger"></div>
   <div class="chips" id="chips"></div>
-  <div id="rows"></div>
+
   <section class="sec">
-   <div class="sh"><h2>Kategorier <span class="o">vi tror du kan lide</span></h2><a href="#">Se alle</a></div>
+   <div class="sh"><h2 id="gtitle">Live nu <small>valgt til dig</small></h2><a href="#">Se alle</a></div>
+   <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="sec">
+   <div class="sh"><h2>Kategorier</h2><a href="#">Se alle</a></div>
    <div class="cats" id="cats"></div>
   </section>
 
@@ -257,61 +204,65 @@ var SH=[
  {id:"show6",who:"skincarebyline",title:"Hudpleje-aften: alt skal ud",cat:"Skønhed",v:173,price:60},
  {id:"show5",who:"guldfund",title:"Guld og sølv: ringe og kæder",cat:"Smykker",v:58,price:500},
  {id:"show4",who:"vintage.vibes",title:"Toppe og jeans fra 90'erne",cat:"Vintage",v:142,price:70},
- {id:"show5",who:"smykkeskrinet",title:"Sølvringe fra 1 kr.",cat:"Smykker",v:41,price:35},
  {id:"saelger",who:"kjolekassen",title:"Sommerkjoler, str. S–L",cat:"Tøj",v:96,price:150},
  {id:"show4",who:"retro.rikke",title:"Jeans og jakker fra 80'erne",cat:"Vintage",v:64,price:90},
- {id:"show2",who:"beautybox.dk",title:"Parfumeprøver og neglelak",cat:"Skønhed",v:88,price:45}
+ {id:"show2",who:"beautybox.dk",title:"Parfumeprøver og neglelak",cat:"Skønhed",v:88,price:45},
+ {id:"show5",who:"smykkeskrinet",title:"Sølvringe fra 1 kr.",cat:"Smykker",v:41,price:35}
 ];
+SH.forEach(function(s,i){s.t=8+(i*7)%22});
 function img(id){return "ind/p-"+id+".jpg"}
 function vid(id){return "maskot/"+id+".mp4"}
 function $(id){return document.getElementById(id)}
+function tm(t){return "0:"+(t<10?"0":"")+t}
 
-var F=[[SH[0],1],[SH[3],1],[SH[4],1],[{id:"show2",who:"lerogglasur"},0],[{id:"show6",who:"loppefund"},0]];
-$("fol").innerHTML=F.map(function(f){var s=f[0];return '<a class="ch '+(f[1]?'on':'off')+'" href="#"><span class="av"><img src="'+img(s.id)+'" alt=""></span><span><b>'+s.who+'</b><small>'+(f[1]?s.cat:'Offline')+'</small></span>'+(f[1]?'<span class="vw">'+s.v+'</span>':'')+'</a>'}).join("");
+// Live fra dem du følger
+var F=[[SH[0],1],[SH[3],1],[SH[4],1],[SH[1],1],[{id:"show6",who:"lerogglasur",cat:"Keramik"},0],[{id:"saelger",who:"loppefund",cat:"Tasker"},0]];
+$("fol").innerHTML=F.map(function(f){var s=f[0];return '<a class="ch '+(f[1]?'on':'off')+'" href="#"><img src="'+img(s.id)+'" alt=""><span class="tx"><b>'+s.who+'</b><small>'+(f[1]?s.cat:'Offline')+'</small></span>'+(f[1]?'<span class="vw">'+s.v+'</span>':'')+'</a>'}).join("");
+$("fl").innerHTML=F.map(function(f){var s=f[0];return '<a href="#"'+(f[1]?'':' class="off"')+'><img src="'+img(s.id)+'" alt=""><span>'+s.who+'</span></a>'}).join("");
 
-var HS=[SH[0],SH[1],SH[2],SH[3],SH[4]],hi=0,t=12,auto;
-$("dots").innerHTML=HS.map(function(_,i){return '<i data-i="'+i+'"></i>'}).join("");
-function render(){var s=HS[hi];
- $("hImg").src=img(s.id);var v=$("hVid");v.style.opacity=0;v.src=vid(s.id);v.oncanplay=function(){v.style.opacity=1};var p=v.play();if(p&&p.catch)p.catch(function(){});
- $("hInfo").innerHTML='<div class="fade"><div class="who"><img src="'+img(s.id)+'" alt="">'+s.who+'</div><h1>'+s.title+'</h1>'+
-  '<div class="now"><div><small>Højeste bud</small><b id="hP">'+s.price+' kr.</b></div><span class="sep"></span><div class="tm"><small>Slutter om</small><b id="hT">0:'+t+'</b></div><span class="sep"></span><div><small>Ser med</small><b>'+s.v+'</b></div></div>'+
-  '<a class="watch" href="#"><svg class="ic" style="width:16px;height:16px"><use href="#i-play"/></svg>Se showet</a></div>';
- [].forEach.call($("dots").children,function(d,i){d.classList.toggle("on",i===hi)})}
-var PK=[].slice.call(document.querySelectorAll(".pk"));
-PK.forEach(function(k){k.onclick=function(){go(hi+(+k.dataset.o));start()}});
-function peeks(){PK.forEach(function(k){var s=HS[(hi+(+k.dataset.o)+HS.length*2)%HS.length];k.style.backgroundImage="url("+img(s.id)+")"})}
-function go(n){hi=(n+HS.length)%HS.length;t=12;render();peeks()}
-function start(){clearInterval(auto);auto=setInterval(function(){go(hi+1)},10000)}
-$("pv").onclick=function(){go(hi-1);start()};$("nx").onclick=function(){go(hi+1);start()};
-$("dots").onclick=function(e){var i=e.target.dataset.i;if(i!=null){go(+i);start()}};
-var sx=null,hero=document.querySelector(".hero");
-hero.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
-hero.addEventListener("touchend",function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(hi+(dx<0?1:-1));start()}sx=null});
-go(0);start();
-setInterval(function(){t=t>0?t-1:12;var s=HS[hi];if(t%4===0&&t<12){s.price+=s.price>=200?20:5;$("hP").textContent=s.price+" kr."}$("hT").textContent="0:"+(t<10?"0":"")+t},1000);
-
+// Kategorier: liste i siden (computer) og knapper (mobil)
 var CH=["Alle","Tøj","Skønhed","Smykker","Vintage","Sneakers","Samlerkort"];
-$("chips").innerHTML=CH.map(function(c,i){return '<button class="chip'+(i?'':' on')+'">'+c+'</button>'}).join("");
-function cardH(s){return '<a class="card" href="#"><div class="sel"><img src="'+img(s.id)+'" alt="">'+s.who+'</div><div class="th"><img src="'+img(s.id)+'" alt="" loading="lazy"><video muted playsinline loop preload="none" data-src="'+vid(s.id)+'"></video><span class="bdg"><span class="live">Live · '+s.v+'</span></span></div><h3>'+s.title+'</h3><p><span class="ct">'+s.cat+'</span><b>'+s.price+' kr.</b></p></a>'}
-var ROWS=[["Live nu","til dig",null],["Tøj og vintage","",["Tøj","Vintage"]],["Skønhed og smykker","",["Skønhed","Smykker"]]];
-function draw(cat){var html="";
- if(cat==="Alle"){ROWS.forEach(function(r){var L=r[2]?SH.filter(function(s){return r[2].indexOf(s.cat)>-1}):SH.slice();var i=0;while(L.length<4){L.push(SH[i++%SH.length])}
-  html+='<section class="sec"><div class="sh"><h2>'+(r[1]?'<span class="o">'+r[0]+'</span> '+r[1]:r[0])+'</h2><a class="all" href="#">Vis alle</a></div><div class="grid">'+L.slice(0,4).map(cardH).join("")+'</div></section>'})}
- else{var L=SH.filter(function(s){return s.cat===cat});html='<section class="sec"><div class="sh"><h2><span class="o">'+cat+'</span> live nu</h2></div><div class="grid">'+(L.length?L.map(cardH).join(""):'<p style="color:var(--m)">Ingen live-shows i '+cat+' lige nu.</p>')+'</div></section>'}
- $("rows").innerHTML=html}
-draw("Alle");
-var CA=[["Tøj","ind/k-toj.jpg","1,2k","34 shows live"],["Skønhed","ind/k-skon.jpg","840","21 shows live"],["Smykker","ind/k-smyk.jpg","310","9 shows live"],["Vintage","ind/k-vint.jpg","960","26 shows live"],["Hudpleje","ind/p-show6.jpg","420","12 shows live"],["Tasker","ind/p-saelger.jpg","270","8 shows live"]];
-$("cats").innerHTML=CA.map(function(c){return '<a class="cat" href="#"><div class="ci"><img src="'+c[1]+'" alt="" loading="lazy"><span class="bdg"><span class="cnt">'+c[2]+'</span></span></div><b>'+c[0]+'</b><small>'+c[3]+'</small></a>'}).join("");
 $("cl").innerHTML=CH.map(function(c,i){return '<a href="#" data-c="'+c+'"'+(i?'':' class="on"')+'>'+(i?c:'Til dig')+'</a>'}).join("");
-$("cl").onclick=function(e){var a=e.target.closest("a");if(!a)return;e.preventDefault();[].forEach.call($("cl").children,function(x){x.classList.toggle("on",x===a)});[].forEach.call($("chips").children,function(x){x.classList.toggle("on",x.textContent===a.dataset.c)});draw(a.dataset.c);scrollTo({top:document.getElementById("rows").offsetTop-90,behavior:"smooth"})};
-$("chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;[].forEach.call($("chips").children,function(x){x.classList.toggle("on",x===b)});draw(b.textContent)};
-var mq=matchMedia("(hover:hover)");
-document.addEventListener("mouseover",function(e){var c=e.target.closest(".card");if(!c||c.classList.contains("play")||!mq.matches)return;var v=c.querySelector("video");if(!v.src)v.src=v.dataset.src;c.classList.add("play");var p=v.play();if(p&&p.catch)p.catch(function(){})});
-document.addEventListener("mouseout",function(e){var c=e.target.closest(".card");if(!c||c.contains(e.relatedTarget))return;c.classList.remove("play");var v=c.querySelector("video");if(v)v.pause()});
+$("chips").innerHTML=CH.map(function(c,i){return '<button class="chip'+(i?'':' on')+'" data-c="'+c+'">'+(i?c:'Til dig')+'</button>'}).join("");
+function pick(c){[].forEach.call(document.querySelectorAll("#cl a,#chips .chip"),function(x){x.classList.toggle("on",x.dataset.c===c)});draw(c)}
+$("cl").onclick=function(e){var a=e.target.closest("a");if(!a)return;e.preventDefault();pick(a.dataset.c);scrollTo({top:0,behavior:"smooth"})};
+$("chips").onclick=function(e){var b=e.target.closest(".chip");if(b)pick(b.dataset.c)};
 
+// Kort: pris og nedtælling står på billedet, så man ser auktionen uden at klikke ind
+function card(s,big){return '<a class="card'+(big?' big':'')+'" href="#" data-i="'+SH.indexOf(s)+'"><div class="sel"><img src="'+img(s.id)+'" alt="">'+s.who+'</div>'+
+ '<div class="th"><img src="'+img(s.id)+'" alt="" loading="lazy"><video muted playsinline loop preload="none" data-src="'+vid(s.id)+'"></video><span class="live">Live · '+s.v+'</span>'+
+ (big?'<span class="go"><svg class="ic"><use href="#i-play"/></svg>Se showet</span>':'')+
+ '<div class="bid"><div><small>Højeste bud</small><b class="p">'+s.price+' kr.</b></div><span class="tm'+(s.t<=5?' low':'')+'">'+tm(s.t)+'</span></div></div>'+
+ '<h3>'+s.title+'</h3><p><span class="ct">'+s.cat+'</span></p></a>'}
+function play(c){var v=c.querySelector("video");if(!v.src)v.src=v.dataset.src;c.classList.add("play");var p=v.play();if(p&&p.catch)p.catch(function(){})}
+function stop(c){if(c.classList.contains("big"))return;c.classList.remove("play");var v=c.querySelector("video");if(v)v.pause()}
+var io;
+function draw(cat){var L=cat==="Alle"?SH.slice():SH.filter(function(s){return s.cat===cat});
+ L.sort(function(a,b){return b.v-a.v});
+ $("gtitle").innerHTML=cat==="Alle"?'Live nu <small>valgt til dig</small>':cat+' <small>live nu</small>';
+ $("grid").innerHTML=L.length?L.map(function(s,i){return card(s,i===0&&L.length>2)}).join(""):'<p style="color:var(--m)">Ingen live-shows i '+cat+' lige nu. Se dem, der starter snart, længere nede.</p>';
+ var b=document.querySelector(".card.big");if(b)play(b);
+ if(io){io.disconnect();document.querySelectorAll(".card:not(.big)").forEach(function(c){io.observe(c)})}}
+// Computer: video spiller, når musen er over (det Twitch-brugere selv installerer udvidelser for at få)
+var hov=matchMedia("(hover:hover)").matches;
+if(hov){document.addEventListener("mouseover",function(e){var c=e.target.closest(".card");if(c&&!c.classList.contains("play"))play(c)});
+ document.addEventListener("mouseout",function(e){var c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))stop(c)})}
+// Mobil: kortet midt på skærmen spiller af sig selv (ingen mus at holde over)
+else if("IntersectionObserver" in window){io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play(e.target):stop(e.target)})},{rootMargin:"-38% 0px -38% 0px"})}
+draw("Alle");
+
+// Auktionerne kører: nedtælling og nye bud
+setInterval(function(){document.querySelectorAll(".card").forEach(function(c){var s=SH[+c.dataset.i];if(!s)return;s.t--;var bump=false;
+ if(s.t<0){s.t=20}if(s.t>0&&s.t<=6&&Math.random()<.35){s.price+=s.price>=200?20:5;s.t=Math.max(s.t,5);bump=true}
+ var T=c.querySelector(".tm");T.textContent=tm(s.t);T.classList.toggle("low",s.t<=5);var P=c.querySelector(".p");P.textContent=s.price+" kr.";if(bump){P.classList.add("up");setTimeout(function(){P.classList.remove("up")},700)}})},1000);
+
+// Kategorier med seere på billedet
+var CA=[["Tøj","ind/k-toj.jpg","1,2k",34],["Skønhed","ind/k-skon.jpg","840",21],["Smykker","ind/k-smyk.jpg","310",9],["Vintage","ind/k-vint.jpg","960",26],["Hudpleje","ind/p-show6.jpg","420",12],["Tasker","ind/p-saelger.jpg","270",8]];
+$("cats").innerHTML=CA.map(function(c){return '<a class="cat" href="#"><div class="ci"><img src="'+c[1]+'" alt="" loading="lazy"><span class="cnt">'+c[2]+'</span></div><b>'+c[0]+'</b><small>'+c[3]+' shows live</small></a>'}).join("");
+
+// Starter snart
 var SO=[{t:"Sneaker-søndag",w:"vintage.vibes",id:"show4",at:"I dag kl. 19"},{t:"Makeup-udsalg",w:"glowbyamina",id:"show2",at:"I dag kl. 20"},{t:"Guld og sølv",w:"guldfund",id:"show5",at:"I morgen kl. 18"},{t:"Hudpleje-aften",w:"skincarebyline",id:"show6",at:"Lørdag kl. 19"}];
-var bell='<svg class="ic" style="width:18px;height:18px"><use href="#i-bell"/></svg>';
-$("soon").innerHTML=SO.map(function(s){return '<div class="sc"><img src="'+img(s.id)+'" alt=""><div class="tx"><b>'+s.t+'</b><small>'+s.at+' · '+s.w+'</small></div><button class="rem" aria-label="Husk mig">'+bell+'</button></div>'}).join("");
+$("soon").innerHTML=SO.map(function(s){return '<div class="sc"><img src="'+img(s.id)+'" alt=""><div class="tx"><b>'+s.t+'</b><small>'+s.at+' · '+s.w+'</small></div><button class="rem" aria-label="Husk mig"><svg class="ic" style="width:18px;height:18px"><use href="#i-bell"/></svg></button></div>'}).join("");
 $("soon").onclick=function(e){var b=e.target.closest(".rem");if(b)b.classList.toggle("set")};
 })();
 </script>
