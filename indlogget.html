@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* Layout */
 .wrap{display:grid;grid-template-columns:232px minmax(0,1fr)}
-.side{position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto;padding:28px 16px 24px 32px}
+.side{position:sticky;z-index:6;background:#fff;top:68px;height:calc(100vh - 68px);overflow-y:auto;padding:28px 16px 24px 32px}
 .side h4{font-size:12px;font-weight:600;color:var(--m);margin:0 0 12px}
 .ch{display:flex;align-items:center;gap:12px;padding:8px 0;border-radius:10px}
 .ch .av{position:relative;flex:none}
@@ -122,6 +122,35 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .tabs a.on{color:var(--t)}
  .tabs .plus{width:50px;height:50px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center}
 }
+
+/* ===== Twitch-opbygning ===== */
+.car{position:relative;height:440px;margin-bottom:44px;overflow-x:clip}
+.car .hero{position:relative;z-index:5;width:min(820px,100%);margin:0 auto;box-shadow:0 24px 60px -28px rgba(0,0,0,.35);background:#fff;border:1px solid var(--l)}
+.pk{position:absolute;top:50%;left:50%;aspect-ratio:9/16;border-radius:20px;background:#ddd center/cover;cursor:pointer;transition:transform .5s cubic-bezier(.3,.8,.3,1),opacity .5s;box-shadow:0 14px 34px -18px rgba(0,0,0,.4)}
+.pk[data-o="-1"],.pk[data-o="1"]{height:380px;z-index:3;opacity:.92}
+.pk[data-o="-2"],.pk[data-o="2"]{height:320px;z-index:2;opacity:.6}
+.pk[data-o="-1"]{transform:translate(calc(-50% - min(370px,36vw)),-50%)}
+.pk[data-o="1"]{transform:translate(calc(-50% + min(370px,36vw)),-50%)}
+.pk[data-o="-2"]{transform:translate(calc(-50% - min(460px,44vw)),-50%)}
+.pk[data-o="2"]{transform:translate(calc(-50% + min(460px,44vw)),-50%)}
+.pk:hover{opacity:1}
+.car .hero .hnav{right:24px;bottom:22px}
+.sh h2 .o{color:var(--o)}
+.sh .all{display:flex;align-items:center;gap:4px}
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.cat .ci{aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--soft)}
+.cat img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cat:hover img{transform:scale(1.04)}
+.cat b{display:block;margin-top:10px;font-size:15px;font-weight:600}
+.cat small{display:block;font-size:13.5px;color:var(--m)}
+.cat:hover b{color:var(--o)}
+.ch .vw{margin-left:auto;font-size:12.5px;color:var(--m);display:flex;align-items:center;gap:6px;flex:none}
+.ch .vw:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--o)}
+.ch>span:nth-child(2){min-width:0;flex:1}
+.ch.on small{color:var(--m);font-weight:400}
+@media(max-width:1200px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}.cats .cat:nth-child(n+5){display:none}}
+@media(max-width:900px){.car{height:auto;margin-bottom:0}.pk{display:none}.car .hero{box-shadow:none;border:0}
+ .cats{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;gap:12px}.cats .cat{flex:0 0 128px;display:block!important}}
 </style>
 </head>
 <body>
@@ -152,16 +181,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  <aside class="side" aria-label="Sælgere du følger"><h4>Du følger</h4><div id="fol"></div></aside>
 
  <main class="main">
+  <div class="car" id="car"><div class="pk" data-o="-2"></div><div class="pk" data-o="-1"></div><div class="pk" data-o="1"></div><div class="pk" data-o="2"></div>
   <section class="hero" aria-label="Udvalgt show">
    <div class="hv"><img id="hImg" alt=""><video id="hVid" muted playsinline loop autoplay></video><span class="live">LIVE</span></div>
    <div class="hi" id="hInfo"></div>
    <div class="hnav"><div class="dots" id="dots"></div><button class="arr" id="pv" aria-label="Forrige"><svg class="ic"><use href="#i-left"/></svg></button><button class="arr" id="nx" aria-label="Næste"><svg class="ic"><use href="#i-right"/></svg></button></div>
-  </section>
+  </section></div>
 
+  <div class="chips" id="chips"></div>
+  <div id="rows"></div>
   <section class="sec">
-   <div class="sh"><h2>Live nu</h2><a href="#">Se alle</a></div>
-   <div class="chips" id="chips"></div>
-   <div class="grid" id="live"></div>
+   <div class="sh"><h2>Kategorier <span class="o">vi tror du kan lide</span></h2><a href="#">Se alle</a></div>
+   <div class="cats" id="cats"></div>
   </section>
 
   <section class="sec">
@@ -189,6 +220,7 @@ var SH=[
  {id:"show4",who:"vintage.vibes",title:"Toppe og jeans fra 90'erne",cat:"Vintage",v:142,price:70},
  {id:"show5",who:"smykkeskrinet",title:"Sølvringe fra 1 kr.",cat:"Smykker",v:41,price:35},
  {id:"saelger",who:"kjolekassen",title:"Sommerkjoler, str. S–L",cat:"Tøj",v:96,price:150},
+ {id:"show4",who:"retro.rikke",title:"Jeans og jakker fra 80'erne",cat:"Vintage",v:64,price:90},
  {id:"show2",who:"beautybox.dk",title:"Parfumeprøver og neglelak",cat:"Skønhed",v:88,price:45}
 ];
 function img(id){return "ind/p-"+id+".jpg"}
@@ -196,9 +228,9 @@ function vid(id){return "maskot/"+id+".mp4"}
 function $(id){return document.getElementById(id)}
 
 var F=[[SH[0],1],[SH[3],1],[SH[4],1],[{id:"show2",who:"lerogglasur"},0],[{id:"show6",who:"loppefund"},0]];
-$("fol").innerHTML=F.map(function(f){var s=f[0];return '<a class="ch '+(f[1]?'on':'off')+'" href="#"><span class="av"><img src="'+img(s.id)+'" alt=""></span><span><b>'+s.who+'</b><small>'+(f[1]?'Live · '+s.v+' ser med':'Offline')+'</small></span></a>'}).join("");
+$("fol").innerHTML=F.map(function(f){var s=f[0];return '<a class="ch '+(f[1]?'on':'off')+'" href="#"><span class="av"><img src="'+img(s.id)+'" alt=""></span><span><b>'+s.who+'</b><small>'+(f[1]?s.cat:'Offline')+'</small></span>'+(f[1]?'<span class="vw">'+s.v+'</span>':'')+'</a>'}).join("");
 
-var HS=[SH[0],SH[1],SH[2],SH[3]],hi=0,t=12,auto;
+var HS=[SH[0],SH[1],SH[2],SH[3],SH[4]],hi=0,t=12,auto;
 $("dots").innerHTML=HS.map(function(_,i){return '<i data-i="'+i+'"></i>'}).join("");
 function render(){var s=HS[hi];
  $("hImg").src=img(s.id);var v=$("hVid");v.style.opacity=0;v.src=vid(s.id);v.oncanplay=function(){v.style.opacity=1};var p=v.play();if(p&&p.catch)p.catch(function(){});
@@ -206,7 +238,10 @@ function render(){var s=HS[hi];
   '<div class="now"><div><small>Højeste bud</small><b id="hP">'+s.price+' kr.</b></div><span class="sep"></span><div class="tm"><small>Slutter om</small><b id="hT">0:'+t+'</b></div><span class="sep"></span><div><small>Ser med</small><b>'+s.v+'</b></div></div>'+
   '<a class="watch" href="#"><svg class="ic" style="width:16px;height:16px"><use href="#i-play"/></svg>Se showet</a></div>';
  [].forEach.call($("dots").children,function(d,i){d.classList.toggle("on",i===hi)})}
-function go(n){hi=(n+HS.length)%HS.length;t=12;render()}
+var PK=[].slice.call(document.querySelectorAll(".pk"));
+PK.forEach(function(k){k.onclick=function(){go(hi+(+k.dataset.o));start()}});
+function peeks(){PK.forEach(function(k){var s=HS[(hi+(+k.dataset.o)+HS.length*2)%HS.length];k.style.backgroundImage="url("+img(s.id)+")"})}
+function go(n){hi=(n+HS.length)%HS.length;t=12;render();peeks()}
 function start(){clearInterval(auto);auto=setInterval(function(){go(hi+1)},10000)}
 $("pv").onclick=function(){go(hi-1);start()};$("nx").onclick=function(){go(hi+1);start()};
 $("dots").onclick=function(e){var i=e.target.dataset.i;if(i!=null){go(+i);start()}};
@@ -218,9 +253,16 @@ setInterval(function(){t=t>0?t-1:12;var s=HS[hi];if(t%4===0&&t<12){s.price+=s.pr
 
 var CH=["Alle","Tøj","Skønhed","Smykker","Vintage","Sneakers","Samlerkort"];
 $("chips").innerHTML=CH.map(function(c,i){return '<button class="chip'+(i?'':' on')+'">'+c+'</button>'}).join("");
-function draw(cat){var L=SH.filter(function(s){return cat==="Alle"||s.cat===cat});if(!L.length)L=SH;
- $("live").innerHTML=L.slice(0,8).map(function(s){return '<a class="card" href="#"><div class="th"><img src="'+img(s.id)+'" alt="" loading="lazy"><video muted playsinline loop preload="none" data-src="'+vid(s.id)+'"></video><span class="live">LIVE</span><span class="vw">'+s.v+' ser med</span></div><h3>'+s.title+'</h3><p><span>'+s.who+'</span><b>'+s.price+' kr.</b></p></a>'}).join("")}
+function cardH(s){return '<a class="card" href="#"><div class="th"><img src="'+img(s.id)+'" alt="" loading="lazy"><video muted playsinline loop preload="none" data-src="'+vid(s.id)+'"></video><span class="live">LIVE</span><span class="vw">'+s.v+' ser med</span></div><h3>'+s.title+'</h3><p><span>'+s.who+'</span><b>'+s.price+' kr.</b></p></a>'}
+var ROWS=[["Live nu","til dig",null],["Tøj og vintage","",["Tøj","Vintage"]],["Skønhed og smykker","",["Skønhed","Smykker"]]];
+function draw(cat){var html="";
+ if(cat==="Alle"){ROWS.forEach(function(r){var L=r[2]?SH.filter(function(s){return r[2].indexOf(s.cat)>-1}):SH.slice();var i=0;while(L.length<4){L.push(SH[i++%SH.length])}
+  html+='<section class="sec"><div class="sh"><h2>'+(r[1]?'<span class="o">'+r[0]+'</span> '+r[1]:r[0])+'</h2><a class="all" href="#">Vis alle</a></div><div class="grid">'+L.slice(0,4).map(cardH).join("")+'</div></section>'})}
+ else{var L=SH.filter(function(s){return s.cat===cat});html='<section class="sec"><div class="sh"><h2><span class="o">'+cat+'</span> live nu</h2></div><div class="grid">'+(L.length?L.map(cardH).join(""):'<p style="color:var(--m)">Ingen live-shows i '+cat+' lige nu.</p>')+'</div></section>'}
+ $("rows").innerHTML=html}
 draw("Alle");
+var CA=[["Tøj","ind/k-toj.jpg","1,2k"],["Skønhed","ind/k-skon.jpg","840"],["Smykker","ind/k-smyk.jpg","310"],["Vintage","ind/k-vint.jpg","960"],["Hudpleje","ind/p-show6.jpg","420"],["Tasker","ind/p-saelger.jpg","270"]];
+$("cats").innerHTML=CA.map(function(c){return '<a class="cat" href="#"><div class="ci"><img src="'+c[1]+'" alt="" loading="lazy"></div><b>'+c[0]+'</b><small>'+c[2]+' ser med</small></a>'}).join("");
 $("chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;[].forEach.call($("chips").children,function(x){x.classList.toggle("on",x===b)});draw(b.textContent)};
 var mq=matchMedia("(hover:hover)");
 document.addEventListener("mouseover",function(e){var c=e.target.closest(".card");if(!c||c.classList.contains("play")||!mq.matches)return;var v=c.querySelector("video");if(!v.src)v.src=v.dataset.src;c.classList.add("play");var p=v.play();if(p&&p.catch)p.catch(function(){})});
