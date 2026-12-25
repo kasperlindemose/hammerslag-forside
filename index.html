@@ -283,6 +283,15 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 /* Ramme præcis som Credit Genie: sort kant + mørk grafit-metal, ingen grå ring */
 .phone{background:#000!important;box-shadow:0 0 0 1px #000,0 0 0 5px #2c2c2e,0 0 0 6px #4b4b4f,0 0 0 7px #161617,0 40px 90px -20px rgba(0,0,0,.7)!important}
 .phone .screen{box-shadow:none!important}
+/* Realistisk iPhone: titanium-kant, sort kant, knapper og glas */
+.phone{background:transparent!important;box-shadow:0 50px 100px -30px rgba(0,0,0,.85),0 20px 40px -20px rgba(0,0,0,.6)!important;overflow:visible!important}
+.phone::before{content:""!important;display:block!important;position:absolute;inset:-6px;border-radius:calc(var(--ch)*7.4)!important;z-index:-1;background:linear-gradient(115deg,#8a8a90 0%,#3a3a3e 6%,#1e1e21 22%,#2a2a2e 48%,#1b1b1e 74%,#3b3b40 93%,#9a9aa0 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 0 0 2.5px #0d0d0e,inset 0 1px 2px rgba(255,255,255,.25)}
+.phone::after{content:"";position:absolute;inset:0;border-radius:calc(var(--ch)*6.9);background:#000;z-index:-1;box-shadow:inset 0 0 0 1px #1a1a1a}
+.phone .screen::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:9;background:linear-gradient(120deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.03) 28%,rgba(255,255,255,0) 42%)}
+.pbtn{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#1a1a1c,#55555a 60%,#2a2a2d);z-index:-2}
+.pb1{left:-9px;top:15%;height:3.5%}.pb2{left:-9px;top:21.5%;height:7%}.pb3{left:-9px;top:30%;height:7%}.pb4{right:-9px;top:24%;height:11%;background:linear-gradient(270deg,#1a1a1c,#55555a 60%,#2a2a2d)}
+@media(max-width:900px){.phone::before{border-radius:46px!important;inset:-5px}.phone::after{border-radius:42px}}
+@media(max-width:600px){.phone .eye{display:none}}
 </style>
 </head>
 <body>
@@ -297,7 +306,7 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 <div class="txt2"><h2><span class="w2">Byd</span> <span class="w2">med</span><br><em class="w2">ét tryk.</em></h2><p>Sælgeren viser varen frem live. Du byder, mens uret tæller ned – og det højeste bud vinder.</p></div>
 <div class="stage">
 <video class="mas" src="maskot/klip1.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video><video class="mas m2v" src="maskot/klip2.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-<div class="phone" aria-hidden="true"><div class="screen lv">
+<div class="phone" aria-hidden="true"><i class="pbtn pb1"></i><i class="pbtn pb2"></i><i class="pbtn pb3"></i><i class="pbtn pb4"></i><div class="screen lv">
       <video class="vid" src="maskot/saelger.mp4" autoplay muted playsinline preload="auto"></video>
       <div class="shade"></div>
       <div class="bar"><span>9:41</span><span class="isl"></span><span class="ico"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.5 9a3.5 3.5 0 0 1 5 0zM3.4 6.9a6.5 6.5 0 0 1 9.2 0l-1.4 1.4a4.5 4.5 0 0 0-6.4 0zM1.3 4.8a9.5 9.5 0 0 1 13.4 0l-1.4 1.4a7.5 7.5 0 0 0-10.6 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.5" y="4" width="2" height="4" rx="1" opacity=".4"/></svg></span></div>
@@ -358,18 +367,18 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 </section>
 <script>(function(){
 var S=[["maskot/saelger.mp4","sofie.closet","1,2k følgere","Satin midi-nederdel",200,20,128,""],
-["maskot/show1.mp4","keramikstuen","860 følgere","Skål, håndlavet keramik",25,5,64,""],
-["maskot/show2.mp4","genbrugsguld","2,4k følgere","Overskjorte, grøn, str. L",60,10,211,""],
-["maskot/show3.mp4","lerogglasur","540 følgere","Skålsæt, 3 stk., keramik",80,10,47,"scale(1.3) translateY(-11%)"],
-["maskot/show4.mp4","loppefund","1,8k følgere","Taske, hvid læder",100,10,156,"scale(1.2) translateY(-7%)"],
-["maskot/show5.mp4","keramikstuen","860 følgere","Kop med underkop, stentøj",15,5,72,"scale(1.3) translateY(-11%)"]];
+["maskot/show1.mp4","keramikstuen","860 følgere","Skål, håndlavet keramik",25,5,64,"none"],
+["maskot/show2.mp4","genbrugsguld","2,4k følgere","Overskjorte, grøn, str. L",60,10,211,"none"],
+["maskot/show3.mp4","lerogglasur","540 følgere","Skålsæt, 3 stk., keramik",80,10,47,"scale(1.14) translateY(-10%)"],
+["maskot/show4.mp4","loppefund","1,8k følgere","Taske, hvid læder",100,10,156,"scale(1.08) translateY(-6%)"],
+["maskot/show5.mp4","keramikstuen","860 følgere","Kop med underkop, stentøj",15,5,72,"scale(1.14) translateY(-10%)"]];
 var ph=document.querySelector(".phone"),v=ph.querySelector(".vid"),q=function(x){return ph.querySelector(x)},
 P=document.getElementById("p"),T=document.getElementById("t"),B=document.getElementById("b"),
 nm=q(".nm"),hn=q(".hn b"),fl=q(".hn small"),av=q(".hav"),eye=q(".eye"),fd=[].slice.call(ph.querySelectorAll(".feed li")),
 k=0,p=0,st=10,t=9,names=["Mads","Laura","Mads","Du"];
 function kr(n){return n+" kr."}
 function show(n){var d=S[n];k=n;st=d[5];p=d[4]+st*3;t=9;
- v.style.transform=d[7];v.style.transformOrigin=d[7]?"50% 50%":"";hn.textContent=d[1];fl.textContent=d[2];av.textContent=d[1][0].toUpperCase();nm.textContent=d[3];
+ v.style.transform=d[7];v.style.transformOrigin=d[7]&&d[7]!="none"?"50% 50%":"";hn.textContent=d[1];fl.textContent=d[2];av.textContent=d[1][0].toUpperCase();nm.textContent=d[3];
  if(eye&&eye.lastChild)eye.lastChild.nodeValue=d[6];
  fd.forEach(function(li,i){li.innerHTML="<b>"+names[i]+"</b> bød "+kr(d[4]+st*i)});
  P.textContent=kr(p);B.textContent="Byd "+kr(p+st);T.textContent="0:09"}
