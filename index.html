@@ -532,6 +532,10 @@ h1{letter-spacing:-.035em!important}
 .nsh{background:radial-gradient(rgba(0,0,0,.6),transparent 70%)!important}
 .nwave{background:radial-gradient(circle at 12px -2px,var(--frame) 13px,transparent 14px) 0 0/24px 22px repeat-x!important}
 .ngal:after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(transparent,var(--frame));z-index:3}
+/* Mindre billedsektion */
+.ngal{height:470px!important}.nim{height:250px!important}.nim.s{height:190px!important}
+.ncol:nth-child(2n){margin-top:-40px!important}.ncol:nth-child(3n){margin-top:-80px!important}.ngal:after{height:120px!important}
+@media(max-width:900px){.ngal{height:340px!important}.nim{height:170px!important}.nim.s{height:130px!important}}
 </style>
 <script>(function(){var u=navigator.userAgent||"";if(!/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(u))return;var url=location.href.replace(/^https?:\/\//,"");
 if(/Android/i.test(u)){location.href="intent://"+url+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(location.href)+";end";return}
