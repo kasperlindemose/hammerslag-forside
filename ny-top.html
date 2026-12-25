@@ -311,6 +311,16 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 .stats.vp span{margin:0!important;font:500 14px/1.35 Inter!important;color:rgba(255,255,255,.7)!important;max-width:none!important}
 @media(max-width:900px){.stats.vp{flex-direction:column;gap:14px!important}.stats.vp>div{border:0;padding:0;margin:0}}
 @media(min-width:901px) and (max-width:1440px){.stats.vp>div{padding-right:calc(var(--cw)*1.4);margin-right:calc(var(--cw)*1.4);gap:10px}.stats.vp i{width:34px;height:34px}.stats.vp b{font-size:15px!important}.stats.vp span{font-size:13px!important}}
+/* Knap i toppen */
+.cta{display:flex;align-items:center;gap:22px;margin-top:28px;position:relative;z-index:4}
+.cbtn{display:inline-flex;align-items:center;height:56px;padding:0 28px;border-radius:14px;background:#ff5a1f;color:#fff;font:700 16.5px Inter;text-decoration:none;box-shadow:0 12px 30px -10px rgba(255,90,31,.6);transition:transform .2s,background .2s}
+.cbtn:hover{background:#ff7a45;transform:translateY(-2px)}
+.clink{color:#fff;font:600 16px Inter;text-decoration:none;opacity:.9}
+.clink span{display:inline-block;transition:transform .2s}.clink:hover span{transform:translateX(4px)}
+.anim .cta{animation:wup .7s ease 1.65s both}
+@media(min-width:901px){.cta{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*60);margin:0}}
+@media(max-width:600px){.cta{gap:16px;margin-top:20px}.cbtn{height:50px;padding:0 22px;font-size:15.5px}.clink{font-size:15px}}
+html{scroll-behavior:smooth}
 </style>
 </head>
 <body>
@@ -319,7 +329,7 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 <div class="main">
 <div class="txt">
 <h1><span class="w">Byd</span> <span class="w">og</span> <span class="w">sælg</span><br><em class="w slam">live.</em></h1>
-<p class="sub">Live-auktioner for alle. Find din favorit og giv dine gamle ting et nyt hjem.</p>
+<p class="sub">Live-auktioner for alle. Find din favorit og giv dine gamle ting et nyt hjem.</p><div class="cta"><a class="cbtn" href="#">Kom i gang</a></div>
 
 </div>
 <div class="txt2"><h2><span class="w2">Byd</span> <span class="w2">med</span><br><em class="w2">ét tryk.</em></h2><p>Sælgeren viser varen frem live. Du byder, mens uret tæller ned – og det højeste bud vinder.</p></div>
@@ -339,7 +349,7 @@ h1{position:absolute;left:calc(var(--cw)*3.7);top:calc(var(--ch)*13);font-size:c
 </div>
 </div>
 </section></div></div>
-<section class="flow" aria-label="Sådan foregår det">
+<section class="flow" id="saadan" aria-label="Sådan foregår det">
  <div class="fpin">
   <div class="fbig" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
   <div class="fstage">
