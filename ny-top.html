@@ -377,6 +377,35 @@ html.alpha video.mas,html.alpha .fmas,html.alpha .fmw,html.alpha .emas video{mix
 .mas{height:205px!important;left:1%!important;right:auto!important;bottom:22px!important;z-index:3!important}
 .fmw{width:128px!important;bottom:-196px!important;right:4px!important;left:auto!important}
 }
+
+/* ===== Noahs rettelser ===== */
+/* 1. Ingen orange skær/gradienter */
+.hero,[data-t="s"] .hero{background:#111!important}
+.fstage::before,.phone .screen::before{display:none!important}
+.ebox{background:#1b1b1b!important}
+.phone .bidbtn{background:#ff5a1f!important;box-shadow:none!important}
+.cbtn{box-shadow:none!important}
+/* 2. Luft i siderne i toppen */
+@media(min-width:901px){
+:root{--side:max(calc(var(--cw)*7.5),calc((var(--cw)*100 - 1360px)/2))}
+h1,.sub,.cta{left:var(--side)!important}
+nav{left:var(--side)!important;right:var(--side)!important}
+.phone{right:var(--side)!important}
+.mas{right:calc(var(--side) + calc(var(--ch)*31))!important}
+.txt2{right:var(--side)!important}
+}
+/* 3. Bunden med liv */
+.foot.nf{display:grid!important;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px 32px;padding:56px 8px 28px!important;border-top:1px solid rgba(255,255,255,.08);margin-top:24px}
+.nf .flogo{font:800 24px "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;color:#fff;display:inline-flex;align-items:center;gap:9px}
+.nf .flogo:before{content:"";width:10px;height:10px;border-radius:50%;background:#ff5a1f}
+.nf .fbrand p{margin:14px 0 0;max-width:300px;color:#a9a9ae;font-size:15px;line-height:1.55}
+.nf .fcol{display:flex;flex-direction:column;gap:11px;align-self:start;margin:0!important;padding:0!important}
+.nf .fcol b{color:#fff;font-size:14px;margin-bottom:4px}
+.nf .fcol a{color:#a9a9ae;font-size:15px}.nf a:hover{color:#ff5a1f!important}
+.nf .fbot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:24px;border-top:1px solid rgba(255,255,255,.08)}
+.nf .fbot small{width:auto!important;margin:0!important;color:#8a8a90;font-size:13.5px}
+.nf .fbot nav{gap:22px!important}.nf .fbot nav a{color:#8a8a90!important;font-size:13.5px}
+@media(max-width:900px){.foot.nf{grid-template-columns:1fr 1fr;gap:32px 20px;padding:40px 4px 24px!important}.nf .fbrand{grid-column:1/-1}.nf .fcol:last-of-type{grid-column:auto}}
 </style>
 <script>(function(){var u=navigator.userAgent||"";if(!/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(u))return;var url=location.href.replace(/^https?:\/\//,"");
 if(/Android/i.test(u)){location.href="intent://"+url+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(location.href)+";end";return}
@@ -445,10 +474,12 @@ if(/iPhone|iPad|iPod/i.test(u)){document.addEventListener("DOMContentLoaded",fun
     </div>
     <div class="emas" aria-hidden="true"><video src="maskot/klip1.webm" data-mp4="maskot/klip1.mp4" muted playsinline loop autoplay preload="auto"></video></div>
   </div>
-  <footer class="foot">
-    <a class="flogo" href="#top">Hammerslag</a>
-    <nav><a href="#">Hjælp</a><a href="#">Kontakt</a><a href="#">Vilkår</a><a href="#">Privatliv</a></nav>
-    <small>© 2026 Hammerslag</small>
+  <footer class="foot nf">
+    <div class="fbrand"><a class="flogo" href="#top">Hammerslag</a><p>Danmarks live-auktion. Find din favorit, byd med ét tryk, og giv dine gamle ting et nyt hjem.</p></div>
+    <div class="fcol"><b>Hammerslag</b><a href="#saadan">Sådan virker det</a><a href="#">Tryg handel</a><a href="#">Sælg på Hammerslag</a></div>
+    <div class="fcol"><b>Hjælp</b><a href="#">Hjælpecenter</a><a href="#">Kontakt os</a><a href="#">Ofte stillede spørgsmål</a></div>
+    <div class="fcol"><b>Følg os</b><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a></div>
+    <div class="fbot"><small>© 2026 Hammerslag · Lavet i Danmark</small><nav><a href="#">Vilkår</a><a href="#">Privatliv</a><a href="#">Cookies</a></nav></div>
   </footer>
 </section>
 <script>(function(){
