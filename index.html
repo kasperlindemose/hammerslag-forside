@@ -436,6 +436,10 @@ h1{position:static!important;font-size:clamp(64px,7.2vw,122px)!important;line-he
 
 /* Trin uden scroll-lås */
 .flow{height:240vh!important}
+
+/* Kom i gang uden maskot: centreret som toppen */
+.ebox{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center;min-height:0!important;padding:clamp(56px,7vw,96px) 24px!important}
+.etxt{max-width:none!important;display:flex;flex-direction:column;align-items:center}
 </style>
 <script>(function(){var u=navigator.userAgent||"";if(!/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(u))return;var url=location.href.replace(/^https?:\/\//,"");
 if(/Android/i.test(u)){location.href="intent://"+url+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(location.href)+";end";return}
@@ -505,7 +509,6 @@ if(/iPhone|iPad|iPod/i.test(u)){document.addEventListener("DOMContentLoaded",fun
       <a class="ebtn" href="#">Opret gratis konto</a>
       <p>Det er gratis at se med og byde.</p>
     </div>
-    <div class="emas" aria-hidden="true"><video src="maskot/klip1.webm" data-mp4="maskot/klip1.mp4" muted playsinline loop autoplay preload="auto"></video></div>
   </div>
   <footer class="foot nf">
     <div class="fbrand"><a class="flogo" href="#top">Hammerslag</a><p>Danmarks live-auktion. Find din favorit, byd med ét tryk, og giv dine gamle ting et nyt hjem.</p></div>
