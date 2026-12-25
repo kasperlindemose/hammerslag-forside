@@ -151,6 +151,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media(max-width:1200px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}.cats .cat:nth-child(n+5){display:none}}
 @media(max-width:900px){.car{height:auto;margin-bottom:0}.pk{display:none}.car .hero{box-shadow:none;border:0}
  .cats{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;gap:12px}.cats .cat{flex:0 0 128px;display:block!important}}
+
+/* ===== Kick: menu i midten + seere på billedet ===== */
+.logo{width:auto}
+.kn{display:flex;gap:4px;margin-left:26px}
+.kn a{display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:12px;font-weight:600;font-size:14.5px;color:#4a4a52;transition:.15s}
+.kn a .ic{width:18px;height:18px}
+.kn a:hover{background:var(--soft);color:var(--t)}
+.kn a.on{background:var(--soft);color:var(--t)}
+.kn a.on .ic{color:var(--o)}
+.srch{max-width:340px;margin:0 0 0 auto}
+.bdg{position:absolute;top:12px;left:12px;z-index:1;display:flex;gap:6px}
+.bdg .live{position:static}
+.cnt{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:rgba(17,17,19,.62);backdrop-filter:blur(6px);color:#fff;font-size:11.5px;font-weight:700}
+.cnt:before{content:"";width:7px;height:7px;border-radius:50%;background:#ff7a45}
+.ci{position:relative}
+.th .vw{display:none}
+@media(max-width:1250px){.kn a{padding:0 10px}.srch{max-width:260px}}
+@media(max-width:1100px){.kn a{font-size:0;gap:0;width:42px;justify-content:center;padding:0}.kn a .ic{width:20px;height:20px}}
+@media(max-width:900px){.kn{display:none}}
 </style>
 </head>
 <body>
@@ -164,11 +183,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 </svg>
 
 <header class="top">
  <a class="logo" href="#">Hammerslag</a>
+ <nav class="kn"><a class="on" href="#"><svg class="ic"><use href="#i-home"/></svg>Til dig</a><a href="#"><svg class="ic"><use href="#i-heart"/></svg>Følger</a><a href="#"><svg class="ic"><use href="#i-grid"/></svg>Gennemse</a><a href="#"><svg class="ic"><use href="#i-cal"/></svg>Kommende</a></nav>
  <label class="srch"><svg class="ic"><use href="#i-search"/></svg><input placeholder="Søg efter shows, sælgere og varer" aria-label="Søg"></label>
  <div class="tr">
   <button class="bell" aria-label="Notifikationer"><svg class="ic"><use href="#i-bell"/></svg><i></i></button>
@@ -253,7 +276,7 @@ setInterval(function(){t=t>0?t-1:12;var s=HS[hi];if(t%4===0&&t<12){s.price+=s.pr
 
 var CH=["Alle","Tøj","Skønhed","Smykker","Vintage","Sneakers","Samlerkort"];
 $("chips").innerHTML=CH.map(function(c,i){return '<button class="chip'+(i?'':' on')+'">'+c+'</button>'}).join("");
-function cardH(s){return '<a class="card" href="#"><div class="th"><img src="'+img(s.id)+'" alt="" loading="lazy"><video muted playsinline loop preload="none" data-src="'+vid(s.id)+'"></video><span class="live">LIVE</span><span class="vw">'+s.v+' ser med</span></div><h3>'+s.title+'</h3><p><span>'+s.who+'</span><b>'+s.price+' kr.</b></p></a>'}
+function cardH(s){return '<a class="card" href="#"><div class="th"><img src="'+img(s.id)+'" alt="" loading="lazy"><video muted playsinline loop preload="none" data-src="'+vid(s.id)+'"></video><span class="bdg"><span class="live">LIVE</span><span class="cnt">'+s.v+'</span></span></div><h3>'+s.title+'</h3><p><span>'+s.who+'</span><b>'+s.price+' kr.</b></p></a>'}
 var ROWS=[["Live nu","til dig",null],["Tøj og vintage","",["Tøj","Vintage"]],["Skønhed og smykker","",["Skønhed","Smykker"]]];
 function draw(cat){var html="";
  if(cat==="Alle"){ROWS.forEach(function(r){var L=r[2]?SH.filter(function(s){return r[2].indexOf(s.cat)>-1}):SH.slice();var i=0;while(L.length<4){L.push(SH[i++%SH.length])}
@@ -261,8 +284,8 @@ function draw(cat){var html="";
  else{var L=SH.filter(function(s){return s.cat===cat});html='<section class="sec"><div class="sh"><h2><span class="o">'+cat+'</span> live nu</h2></div><div class="grid">'+(L.length?L.map(cardH).join(""):'<p style="color:var(--m)">Ingen live-shows i '+cat+' lige nu.</p>')+'</div></section>'}
  $("rows").innerHTML=html}
 draw("Alle");
-var CA=[["Tøj","ind/k-toj.jpg","1,2k"],["Skønhed","ind/k-skon.jpg","840"],["Smykker","ind/k-smyk.jpg","310"],["Vintage","ind/k-vint.jpg","960"],["Hudpleje","ind/p-show6.jpg","420"],["Tasker","ind/p-saelger.jpg","270"]];
-$("cats").innerHTML=CA.map(function(c){return '<a class="cat" href="#"><div class="ci"><img src="'+c[1]+'" alt="" loading="lazy"></div><b>'+c[0]+'</b><small>'+c[2]+' ser med</small></a>'}).join("");
+var CA=[["Tøj","ind/k-toj.jpg","1,2k","34 shows live"],["Skønhed","ind/k-skon.jpg","840","21 shows live"],["Smykker","ind/k-smyk.jpg","310","9 shows live"],["Vintage","ind/k-vint.jpg","960","26 shows live"],["Hudpleje","ind/p-show6.jpg","420","12 shows live"],["Tasker","ind/p-saelger.jpg","270","8 shows live"]];
+$("cats").innerHTML=CA.map(function(c){return '<a class="cat" href="#"><div class="ci"><img src="'+c[1]+'" alt="" loading="lazy"><span class="bdg"><span class="cnt">'+c[2]+'</span></span></div><b>'+c[0]+'</b><small>'+c[3]+'</small></a>'}).join("");
 $("chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;[].forEach.call($("chips").children,function(x){x.classList.toggle("on",x===b)});draw(b.textContent)};
 var mq=matchMedia("(hover:hover)");
 document.addEventListener("mouseover",function(e){var c=e.target.closest(".card");if(!c||c.classList.contains("play")||!mq.matches)return;var v=c.querySelector("video");if(!v.src)v.src=v.dataset.src;c.classList.add("play");var p=v.play();if(p&&p.catch)p.catch(function(){})});
