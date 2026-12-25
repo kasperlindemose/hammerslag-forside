@@ -536,6 +536,37 @@ h1{letter-spacing:-.035em!important}
 .ngal{height:470px!important}.nim{height:250px!important}.nim.s{height:190px!important}
 .ncol:nth-child(2n){margin-top:-40px!important}.ncol:nth-child(3n){margin-top:-80px!important}.ngal:after{height:120px!important}
 @media(max-width:900px){.ngal{height:340px!important}.nim{height:170px!important}.nim.s{height:130px!important}}
+/* Whatnot-stil i toppen: telefon med app-skærme bag */
+.nhero{min-height:640px!important}
+.wst{position:absolute;right:40px;top:0;bottom:0;width:560px}
+.wph{position:absolute;left:150px;top:20px;width:280px;height:580px;border-radius:44px;background:#050505;padding:9px;box-shadow:0 0 0 1px #3a3a3e,0 0 0 3px #1a1a1c,0 50px 90px -30px rgba(0,0,0,.8);z-index:3}
+.wsc{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#222;color:#fff}
+.wsc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wsc:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),transparent 20%,transparent 62%,rgba(0,0,0,.6));z-index:1}
+.wis{position:absolute;top:10px;left:50%;width:86px;height:24px;margin-left:-43px;border-radius:99px;background:#000;z-index:3}
+.wtop{position:absolute;top:44px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:2;font-size:12px;font-weight:700}
+.wtop .who{display:flex;align-items:center;gap:7px;background:rgba(0,0,0,.35);padding:4px 10px 4px 4px;border-radius:99px}
+.wtop .who i{width:24px;height:24px;border-radius:50%;background:#ff5a1f;display:grid;place-items:center;font-style:normal}
+.wtop .lv{background:#ff5a1f;padding:3px 9px;border-radius:99px}
+.wbot{position:absolute;left:10px;right:10px;bottom:12px;z-index:2}
+.wcard{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:rgba(20,20,22,.72);backdrop-filter:blur(10px);margin-bottom:8px}
+.wcard img{width:40px;height:40px;border-radius:10px;object-fit:cover}.wcard small{display:block;font-size:11px;color:#bbb}.wcard b{font:800 20px "Inter Tight"}
+.wcard .t{margin-left:auto;background:#ff5a1f;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:700}
+.wbb{height:46px;border-radius:99px;background:#ff5a1f;display:grid;place-items:center;font-weight:700;color:#111}
+.wsd{position:absolute;top:130px;width:200px;height:350px;border-radius:22px;background:#fff;padding:12px;z-index:2;box-shadow:0 30px 60px -25px rgba(0,0,0,.7);overflow:hidden;font-size:10px;color:#111}
+.wsd.wa{left:0;transform:rotate(-5deg)}.wsd.wb{left:360px;transform:rotate(5deg)}
+.wsd h5{font:800 12px "Inter Tight";margin:0 0 8px}
+.wtb{display:flex;gap:8px;margin-bottom:10px;color:#999;font-weight:600}.wtb b{color:#111;border-bottom:2px solid #ff5a1f}
+.wit{display:flex;gap:8px;align-items:center;margin-bottom:9px}.wit img{width:50px;height:50px;border-radius:9px;object-fit:cover}
+.wit div{flex:1;min-width:0}.wit strong{display:block;font-size:11px}.wit span{color:#888}
+.wit em{font-style:normal;background:#ff5a1f;color:#fff;border-radius:99px;padding:3px 7px;font-weight:700;font-size:9px}.wit em.g{background:#111}
+.wgr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wgr div{border-radius:10px;overflow:hidden;height:96px;position:relative}.wgr img{width:100%;height:100%;object-fit:cover}
+.wgr span{position:absolute;left:5px;top:5px;background:#fff;color:#111;border-radius:99px;padding:1px 6px;font-weight:700;font-size:9px}
+.anim .wph{animation:nup .8s cubic-bezier(.2,.7,.2,1) .2s both}.anim .wsd{animation:wfade .8s ease .5s both}@keyframes wfade{from{opacity:0}}
+@media(max-width:1100px){.wst{right:0;transform:scale(.85);transform-origin:right center}}
+@media(max-width:900px){.wst{position:relative;right:auto;width:100%;height:520px;transform:none;margin:20px 0 10px}
+.wph{left:50%;margin-left:-125px;width:250px;height:500px;top:10px}.wsd{width:150px;height:270px;top:110px;font-size:9px}.wsd.wa{left:-14px}.wsd.wb{left:auto;right:-14px}
+.wit img{width:36px;height:36px}.wgr div{height:66px}.nhero{min-height:0!important}}
 </style>
 <script>(function(){var u=navigator.userAgent||"";if(!/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(u))return;var url=location.href.replace(/^https?:\/\//,"");
 if(/Android/i.test(u)){location.href="intent://"+url+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(location.href)+";end";return}
@@ -549,9 +580,12 @@ if(/iPhone|iPad|iPod/i.test(u)){document.addEventListener("DOMContentLoaded",fun
 <p>Sælgere viser deres ting frem på video, og du byder imens. Når uret rammer nul, vinder det højeste bud.</p>
 <div class="nbt"><a class="nb1" href="#">Kom i gang</a><a class="nb2" href="#saadan">Se hvordan det virker</a></div>
 <div class="ntags"><span>SAMLERKORT</span><span>SNEAKERS</span><span>TASKER</span><span>VINTAGE</span><span>URE</span><span>VINYL</span></div></div>
-<div class="nmas" aria-hidden="true"><span class="nsh"></span><video class="nvid" src="maskot/klip1.webm" muted playsinline loop autoplay preload="auto"></video><img class="nstill" src="maskot/klip1-still.png" alt=""></div>
+<div class="wst" aria-hidden="true">
+<div class="wsd wa"><div class="wtb"><b>Live nu</b><span>Kommende</span></div><h5>Dagens shows</h5><div class="wit"><img src="prod/poke4.jpg" alt=""><div><strong>Pokémon-aften</strong><span>kortkongen</span></div><em>LIVE</em></div><div class="wit"><img src="prod/jakke3.jpg" alt=""><div><strong>Vintage-fredag</strong><span>retro.rikke</span></div><em>LIVE</em></div><div class="wit"><img src="prod/ur3.jpg" alt=""><div><strong>Ure og ting</strong><span>tidløs.dk</span></div><em class="g">19:00</em></div><div class="wit"><img src="prod/vinyl2.jpg" alt=""><div><strong>Vinyl-auktion</strong><span>vinylvagten</span></div><em class="g">20:00</em></div></div>
+<div class="wsd wb"><div class="wtb"><b>Varer</b><span>Shows</span><span>Sælgere</span></div><div class="wgr"><div><img src="prod/sko1.jpg" alt=""><span>450 kr.</span></div><div><img src="prod/taske3.jpg" alt=""><span>380 kr.</span></div><div><img src="prod/guld3.jpg" alt=""><span>1.200 kr.</span></div><div><img src="prod/kam1.jpg" alt=""><span>340 kr.</span></div><div><img src="prod/sko5.jpg" alt=""><span>300 kr.</span></div><div><img src="prod/ur1.jpg" alt=""><span>750 kr.</span></div></div></div>
+<div class="wph"><div class="wsc"><span class="wis"></span><video src="maskot/show6.mp4" autoplay muted loop playsinline></video><div class="wtop"><span class="who"><i>S</i>skincarebyline</span><span class="lv">LIVE · 173</span></div><div class="wbot"><div class="wcard"><img src="maskot/t-show6.jpg" alt=""><div><small>Ansigtsrens, ny</small><b>60 kr.</b></div><span class="t">0:05</span></div><div class="wbb">Byd 65 kr.</div></div></div></div>
 </div>
-<div class="ngal" aria-hidden="true"><div class="nwave"></div><div class="ncols"><div class="ncol"><div class="nim"><img src="prod/jakke1.jpg" alt="" loading="eager"><span class="l">LIVE</span></div><div class="nim s"><img src="prod/guld3.jpg" alt="" loading="eager"><span class="">1.200 kr.</span></div><div class="nim"><img src="prod/sko1.jpg" alt="" loading="lazy"><span class="">450 kr.</span></div><div class="nim s"><img src="prod/taske3.jpg" alt="" loading="lazy"><span class="">380 kr.</span></div></div><div class="ncol"><div class="nim"><img src="prod/poke1.jpg" alt="" loading="eager"><span class="l">LIVE · 412</span></div><div class="nim s"><img src="prod/kam3.jpg" alt="" loading="eager"><span class="">340 kr.</span></div><div class="nim"><img src="prod/vinyl1.jpg" alt="" loading="lazy"><span class="">120 kr.</span></div><div class="nim s"><img src="prod/ur3.jpg" alt="" loading="lazy"><span class="l">LIVE</span></div></div><div class="ncol"><div class="nim"><img src="prod/sko2.jpg" alt="" loading="eager"><span class="">450 kr.</span></div><div class="nim s"><img src="prod/taske6.jpg" alt="" loading="eager"><span class="l">LIVE</span></div><div class="nim"><img src="prod/guld1.jpg" alt="" loading="lazy"><span class="">750 kr.</span></div><div class="nim s"><img src="prod/poke2.jpg" alt="" loading="lazy"><span class="">1.450 kr.</span></div></div><div class="ncol"><div class="nim"><img src="prod/ur1.jpg" alt="" loading="eager"><span class="">900 kr.</span></div><div class="nim s"><img src="prod/poke4.jpg" alt="" loading="eager"><span class="">320 kr.</span></div><div class="nim"><img src="prod/jakke3.jpg" alt="" loading="lazy"><span class="l">LIVE</span></div><div class="nim s"><img src="prod/sko5.jpg" alt="" loading="lazy"><span class="">300 kr.</span></div></div><div class="ncol"><div class="nim"><img src="prod/taske1.jpg" alt="" loading="eager"><span class="">380 kr.</span></div><div class="nim s"><img src="prod/sko6.jpg" alt="" loading="eager"><span class="l">LIVE</span></div><div class="nim"><img src="prod/taske4.jpg" alt="" loading="lazy"><span class="">550 kr.</span></div><div class="nim s"><img src="prod/kam1.jpg" alt="" loading="lazy"><span class="">340 kr.</span></div></div><div class="ncol"><div class="nim"><img src="prod/vinyl2.jpg" alt="" loading="eager"><span class="l">LIVE</span></div><div class="nim s"><img src="prod/ur5.jpg" alt="" loading="eager"><span class="">1.900 kr.</span></div><div class="nim"><img src="prod/kam4.jpg" alt="" loading="lazy"><span class="">550 kr.</span></div><div class="nim s"><img src="prod/ur2.jpg" alt="" loading="lazy"><span class="l">LIVE</span></div></div></div></div>
+</div>
 </header>
 <section class="steps" id="saadan" aria-label="Sådan foregår det">
   <h2>Sådan foregår det</h2>
