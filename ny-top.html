@@ -597,6 +597,25 @@ h1{letter-spacing:-.035em!important}
 .wsc:before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.12),transparent 32%)}
 .wtop .lv,.wcard small{white-space:nowrap}
 @media(max-width:900px){.wchat{display:none}.wtop{font-size:11px}.wcard small{font-size:10px}}
+/* Uden telefon: app-skærmene og posen alene */
+.wsd.wa{left:40px!important;top:90px!important;transform:rotate(-6deg)!important}.wsd.wb{left:250px!important;top:60px!important;transform:rotate(5deg)!important}
+.wsd{width:230px!important;height:400px!important}
+.wbag{right:-120px!important;bottom:-40px!important}
+@media(max-width:900px){.wst{height:400px!important}.wsd{width:170px!important;height:300px!important}.wsd.wa{left:10px!important;top:30px!important}.wsd.wb{left:auto!important;right:10px!important;top:10px!important}.wbag{right:-90px!important;bottom:-40px!important}}
+/* Svævende auktionskort i stedet for telefon */
+.wauc{position:absolute;left:150px;top:30px;width:290px;border-radius:24px;background:#1a1a1c;box-shadow:0 0 0 1px #2c2c30,0 50px 90px -30px rgba(0,0,0,.9);overflow:hidden;z-index:3;transform:rotate(-2deg)}
+.wai{position:relative;height:330px}.wai img{width:100%;height:100%;object-fit:cover;display:block}
+.wai:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.55))}
+.wlv,.wtm{position:absolute;top:14px;z-index:1;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700}.wlv{left:14px;background:#ff5a1f;color:#111}.wtm{right:14px;background:rgba(0,0,0,.6);color:#fff}
+.wab{padding:16px}
+.was{display:flex;align-items:center;gap:10px;font-size:12px;color:#9a9aa0}.was i{width:32px;height:32px;border-radius:50%;background:#ff5a1f;color:#111;display:grid;place-items:center;font-style:normal;font-weight:800}.was b{display:block;color:#fff;font-size:14px}
+.wap{display:flex;align-items:flex-end;justify-content:space-between;margin:14px 0}.wap small{display:block;font-size:12px;color:#9a9aa0}.wap b{font:800 28px "Inter Tight";color:#fff;letter-spacing:-.02em}
+.wap em{font-style:normal;font-size:12px;font-weight:700;color:#ff5a1f;background:rgba(255,90,31,.12);padding:5px 10px;border-radius:99px}
+.wabtn{height:48px;border-radius:12px;background:#ff5a1f;color:#111;display:grid;place-items:center;font-weight:700;font-size:16px}
+.wsd.wa{left:0!important;top:110px!important}.wsd.wb{left:330px!important;top:80px!important}
+.anim .wauc{animation:nup .8s cubic-bezier(.2,.7,.2,1) .2s both}
+@media(max-width:900px){.wst{height:470px!important}.wauc{left:50%;margin-left:-120px;width:240px;top:10px}.wai{height:250px}.wap b{font-size:22px}.wsd.wa{left:-10px!important;top:60px!important}.wsd.wb{left:auto!important;right:-10px!important;top:40px!important}}
+@media(min-width:901px){.wbag{right:-215px!important;bottom:-120px!important}}
 </style>
 <script>(function(){var u=navigator.userAgent||"";if(!/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(u))return;var url=location.href.replace(/^https?:\/\//,"");
 if(/Android/i.test(u)){location.href="intent://"+url+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(location.href)+";end";return}
@@ -613,10 +632,11 @@ if(/iPhone|iPad|iPod/i.test(u)){document.addEventListener("DOMContentLoaded",fun
 <div class="wst" aria-hidden="true">
 <div class="wsd wa"><div class="wtb"><b>Live nu</b><span>Kommende</span></div><h5>Dagens shows</h5><div class="wit"><img src="prod/poke4.jpg" alt=""><div><strong>Pokémon-aften</strong><span>kortkongen</span></div><em>LIVE</em></div><div class="wit"><img src="prod/jakke3.jpg" alt=""><div><strong>Vintage-fredag</strong><span>retro.rikke</span></div><em>LIVE</em></div><div class="wit"><img src="prod/ur3.jpg" alt=""><div><strong>Ure og ting</strong><span>tidløs.dk</span></div><em class="g">19:00</em></div><div class="wit"><img src="prod/vinyl2.jpg" alt=""><div><strong>Vinyl-auktion</strong><span>vinylvagten</span></div><em class="g">20:00</em></div></div>
 <div class="wsd wb"><div class="wtb"><b>Varer</b><span>Shows</span><span>Sælgere</span></div><div class="wgr"><div><img src="prod/sko1.jpg" alt=""><span>450 kr.</span></div><div><img src="prod/taske3.jpg" alt=""><span>380 kr.</span></div><div><img src="prod/guld3.jpg" alt=""><span>1.200 kr.</span></div><div><img src="prod/kam1.jpg" alt=""><span>340 kr.</span></div><div><img src="prod/sko5.jpg" alt=""><span>300 kr.</span></div><div><img src="prod/ur1.jpg" alt=""><span>750 kr.</span></div></div></div>
+<div class="wauc"><div class="wai"><img src="prod/poke1.jpg" alt=""><span class="wlv">LIVE · 412</span><span class="wtm">0:04</span></div><div class="wab"><div class="was"><i>K</i><span><b>kortkongen</b>Pokémon-aften</span></div><div class="wap"><span><small>Højeste bud</small><b>1.450 kr.</b></span><em>Du fører</em></div><div class="wabtn">Byd 1.500 kr.</div></div></div>
 <div class="wbag" aria-hidden="true"><div class="wbi i1"><img src="prod/poke2.jpg" alt=""></div><div class="wbi i2"><img src="prod/jakke1.jpg" alt=""></div><div class="wbi i3"><img src="prod/sko1.jpg" alt=""></div><div class="wbi i4"><img src="prod/taske6.jpg" alt=""></div>
 <svg class="wbh" viewBox="0 0 300 120"><path d="M70 120 C70 20 130 10 150 10 C170 10 230 20 230 120" fill="none" stroke="#111" stroke-width="14" stroke-linecap="round"/></svg>
 <div class="wbb2"><span>H</span><small>HAMMERSLAG</small></div></div>
-<div class="wph"><div class="wsc"><span class="wis"></span><img class="wimg" src="prod/live-skaerm.jpg" alt=""><div class="wtop"><span class="who"><i>M</i>mias.garderobe</span><span class="lv">LIVE · 248</span></div><div class="wchat"><p><b>Freja</b> bød 180 kr.</p><p><b>Oskar</b> bød 200 kr.</p><p class="me"><b>Du</b> bød 220 kr.</p></div><div class="wbot"><div class="wcard"><img src="prod/live-thumb.jpg" alt=""><div><small>Strikcardigan, str. M</small><b>220 kr.</b></div><span class="t">0:07</span></div><div class="wbb">Byd 240 kr.</div></div></div></div>
+</div>
 </div>
 </div>
 </header>
