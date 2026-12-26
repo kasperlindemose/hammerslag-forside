@@ -630,7 +630,7 @@ h1{letter-spacing:-.035em!important}
 .wai{height:430px!important;overflow:hidden}
 .wai:after{z-index:2}.wlv,.wtm{z-index:3!important}
 .wfeed{position:absolute;inset:0;will-change:transform}
-.wfeed.go{transition:transform .6s cubic-bezier(.33,.0,.15,1)}
+.wfeed.wgo{transition:transform .6s cubic-bezier(.33,.0,.15,1)}
 .wsl{position:relative;width:100%;height:100%}.wsl video{width:100%;height:100%;object-fit:cover;display:block}
 .wtouch{position:absolute;left:50%;top:72%;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:0 0 0 6px rgba(255,255,255,.12);z-index:4;opacity:0;pointer-events:none}
 .wtouch.sw{animation:wsw .75s cubic-bezier(.4,0,.2,1)}
@@ -703,6 +703,13 @@ box-shadow:0 0 0 1px #000,0 0 0 3px #3b3b3f,0 0 0 4px #6e6e73,0 0 0 5px #2a2a2d,
 @keyframes gup3{from{opacity:0;transform:translateY(50px)}}
 @media(max-width:900px){.gph{left:auto!important;margin:0 auto!important;width:262px!important;height:538px!important;border-radius:44px!important;padding:9px!important}.gsc{border-radius:35px!important}}
 @media(max-width:900px){.wst{position:relative!important;left:0!important;right:0!important;width:100%!important;margin:24px 0 0!important;transform:none!important}.gph{position:relative!important;left:0!important;right:0!important;top:0!important}}
+/* Video låst til skærmens kanter, ingen fingertryk */
+.gsc{isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.gsc .wfeed{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;will-change:auto}
+.gsc .wsl{position:relative!important;width:100%!important;height:100%!important;overflow:hidden}
+.gsc .wsl video{position:absolute!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100%!important;height:100%!important;max-width:none!important;transform:none!important;object-fit:cover!important;object-position:50% 40%!important}
+.ghost{left:16px!important;right:16px!important}.glo{left:14px!important;right:14px!important}
+.wtouch{display:none!important}
 </style>
 <script>(function(){var u=navigator.userAgent||"";if(!/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(u))return;var url=location.href.replace(/^https?:\/\//,"");
 if(/Android/i.test(u)){location.href="intent://"+url+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(location.href)+";end";return}
@@ -717,7 +724,7 @@ if(/iPhone|iPad|iPod/i.test(u)){document.addEventListener("DOMContentLoaded",fun
 <div class="nbt"><a class="nb1" href="#">Kom i gang</a><a class="nb2" href="#saadan">Se hvordan det virker</a></div>
 <div class="ntags"><span>SAMLERKORT</span><span>SNEAKERS</span><span>TASKER</span><span>VINTAGE</span><span>URE</span><span>VINYL</span></div></div>
 <div class="wst" aria-hidden="true">
-<div class="gph"><div class="gsc"><div class="wfeed" id="wFeed"><div class="wsl"><video src="maskot/show6.mp4" muted playsinline loop preload="auto"></video></div><div class="wsl"><video src="maskot/show4.mp4" muted playsinline loop preload="auto"></video></div><div class="wsl"><video src="maskot/show2.mp4" muted playsinline loop preload="metadata"></video></div><div class="wsl"><video src="maskot/show5.mp4" muted playsinline loop preload="metadata"></video></div><div class="wsl"><video src="maskot/saelger.mp4" muted playsinline loop preload="metadata"></video></div><div class="wsl"><video src="maskot/show6.mp4" muted playsinline loop preload="metadata"></video></div></div><span class="wtouch" id="wTouch"></span><div class="gsh"></div>
+<div class="gph"><div class="gsc"><div class="wfeed" id="wFeed"><div class="wsl"><video src="maskot/show6.mp4" muted playsinline loop preload="auto"></video></div><div class="wsl"><video src="maskot/show4.mp4" muted playsinline loop preload="auto"></video></div><div class="wsl"><video src="maskot/show2.mp4" muted playsinline loop preload="metadata"></video></div><div class="wsl"><video src="maskot/show5.mp4" muted playsinline loop preload="metadata"></video></div><div class="wsl"><video src="maskot/saelger.mp4" muted playsinline loop preload="metadata"></video></div><div class="wsl"><video src="maskot/show6.mp4" muted playsinline loop preload="metadata"></video></div></div><div class="gsh"></div>
 <div class="gbar"><span>9:41</span><span class="gisl"></span><span class="gico"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.5 6.5 0 0 1 9.2 0l-1.4 1.4a4.5 4.5 0 0 0-6.4 0zM1 4.4a9.9 9.9 0 0 1 14 0l-1.4 1.4a7.9 7.9 0 0 0-11.2 0z"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="1.8"/><rect x="23.5" y="4" width="1.8" height="4" rx=".9" opacity=".5"/></svg></span></div>
 <div class="ghost"><span class="ghav" id="wAv">S</span><span class="ghn"><b id="wWho">skincarebyline</b><small>1,2k følgere</small></span><span class="glv" id="wLv">LIVE</span><span class="geye"><svg viewBox="0 0 24 24"><path d="M12 5C6.5 5 2.7 9.4 1.5 12c1.2 2.6 5 7 10.5 7s9.3-4.4 10.5-7C21.3 9.4 17.5 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg><span id="wEye">173</span></span></div>
 <div class="glo"><ul class="gfeed"><li><b>Mads</b> bød 55 kr.</li><li><b>Laura</b> bød 60 kr.</li><li class="you"><b>Du</b> bød 65 kr.</li></ul>
@@ -783,7 +790,7 @@ function fmt(v){return (+v).toLocaleString("da-DK")+" kr."}
 function info(k){var d=D[k%n];[["wAv",d[1]],["wWho",d[2]],["wItem",d[3]],["wPr",fmt(d[4])],["wEye",d[5]],["wBtn","Byd "+fmt(Math.round(d[4]*1.08/5)*5)]].forEach(function(a){var e=$(a[0]);e.textContent=a[1];e.classList.remove("fade");void e.offsetWidth;e.classList.add("fade")})}
 function play(k){V.forEach(function(v,j){if(j===k){try{v.currentTime=0}catch(e){}v.play().catch(function(){})}else v.pause()})}
 function count(){var t=4;clearInterval(ct);$("wTm").textContent="0:0"+t;$("wPg").style.width="100%";ct=setInterval(function(){t=Math.max(0,t-1);$("wTm").textContent="0:0"+t;$("wPg").style.width=(t/4*100)+"%"},850)}
-function next(){if(!run)return;var t=$("wTouch");t.classList.remove("sw");void t.offsetWidth;t.classList.add("sw");setTimeout(function(){i++;f.classList.add("go");f.style.transform="translateY(-"+(i*100)+"%)";play(i);info(i);count();if(i===n){setTimeout(function(){f.classList.remove("go");i=0;f.style.transform="translateY(0)";play(0)},650)}},250)}
+function next(){if(!run)return;setTimeout(function(){i++;f.classList.add("wgo");f.style.transform="translateY(-"+(i*100)+"%)";play(i);info(i);count();if(i===n){setTimeout(function(){f.classList.remove("wgo");i=0;f.style.transform="translateY(0)";play(0)},650)}},250)}
 info(0);count();if(rm){return}play(0);tm=setInterval(next,3500);
 if("IntersectionObserver"in window){new IntersectionObserver(function(e){run=e[0].isIntersecting;if(run)play(i);else V.forEach(function(v){v.pause()})}).observe(f.parentNode)}})();</script>
 </body></html>
