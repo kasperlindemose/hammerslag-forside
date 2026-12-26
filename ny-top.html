@@ -695,6 +695,14 @@ box-shadow:0 0 0 1px #000,0 0 0 3px #3b3b3f,0 0 0 4px #6e6e73,0 0 0 5px #2a2a2d,
 .anim .gph{animation:gup2 1s cubic-bezier(.2,.8,.2,1) .2s both!important}
 @keyframes gup2{from{opacity:0;transform:translateY(50px) rotate(6deg)}}
 @media(max-width:900px){.gph{left:10px!important;width:262px!important;height:540px!important;transform:rotate(4deg)!important;border-radius:50px!important;padding:11px!important}.gsc{border-radius:40px!important}.anim .gph{animation:none!important}}
+/* Lige telefon, præcis som den gamle forside */
+.gph{transform:none!important;width:300px!important;height:616px!important;border-radius:50px!important;padding:10px!important;background:#050505!important;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)!important}
+.gph:before,.gph:after{display:none!important}
+.gsc{border-radius:40px!important}.gsc:after{display:none!important}
+.anim .gph{animation:gup3 .9s cubic-bezier(.2,.9,.3,1) .2s both!important}
+@keyframes gup3{from{opacity:0;transform:translateY(50px)}}
+@media(max-width:900px){.gph{left:auto!important;margin:0 auto!important;width:262px!important;height:538px!important;border-radius:44px!important;padding:9px!important}.gsc{border-radius:35px!important}}
+@media(max-width:900px){.wst{position:relative!important;left:0!important;right:0!important;width:100%!important;margin:24px 0 0!important;transform:none!important}.gph{position:relative!important;left:0!important;right:0!important;top:0!important}}
 </style>
 <script>(function(){var u=navigator.userAgent||"";if(!/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(u))return;var url=location.href.replace(/^https?:\/\//,"");
 if(/Android/i.test(u)){location.href="intent://"+url+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(location.href)+";end";return}
