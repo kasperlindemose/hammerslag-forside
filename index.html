@@ -585,6 +585,18 @@ h1{letter-spacing:-.035em!important}
 @media(max-width:1100px){.wbag{right:-280px!important}}
 @media(max-width:900px){.wbag{right:-110px!important;bottom:-30px!important;transform:rotate(-6deg) scale(.5)!important}}
 @media(min-width:1101px){.wst{right:110px!important}.wbag{right:-200px!important}}
+/* Billede i stedet for video + mere ægte telefon */
+.wimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.wchat{position:absolute;left:12px;bottom:128px;z-index:2;font-size:11.5px;line-height:1.35}
+.wchat p{margin:0 0 5px;background:rgba(0,0,0,.38);padding:4px 9px;border-radius:99px;width:max-content}.wchat b{color:#ffb08f}.wchat .me{background:#ff5a1f;color:#111}.wchat .me b{color:#111}
+.wph{background:linear-gradient(145deg,#4a4a4e,#1b1b1d 30%,#0b0b0c 70%,#3a3a3d)!important;padding:10px!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08),0 0 0 1px #000,0 60px 100px -30px rgba(0,0,0,.85)!important}
+.wph:before,.wph:after{content:"";position:absolute;width:4px;border-radius:2px;background:#2c2c2f}
+.wph:before{left:-4px;top:120px;height:56px;box-shadow:0 74px 0 #2c2c2f}.wph:after{right:-4px;top:150px;height:84px}
+.wsc{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
+.wsc .wis{z-index:4}
+.wsc:before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.12),transparent 32%)}
+.wtop .lv,.wcard small{white-space:nowrap}
+@media(max-width:900px){.wchat{display:none}.wtop{font-size:11px}.wcard small{font-size:10px}}
 </style>
 <script>(function(){var u=navigator.userAgent||"";if(!/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(u))return;var url=location.href.replace(/^https?:\/\//,"");
 if(/Android/i.test(u)){location.href="intent://"+url+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(location.href)+";end";return}
@@ -604,7 +616,7 @@ if(/iPhone|iPad|iPod/i.test(u)){document.addEventListener("DOMContentLoaded",fun
 <div class="wbag" aria-hidden="true"><div class="wbi i1"><img src="prod/poke2.jpg" alt=""></div><div class="wbi i2"><img src="prod/jakke1.jpg" alt=""></div><div class="wbi i3"><img src="prod/sko1.jpg" alt=""></div><div class="wbi i4"><img src="prod/taske6.jpg" alt=""></div>
 <svg class="wbh" viewBox="0 0 300 120"><path d="M70 120 C70 20 130 10 150 10 C170 10 230 20 230 120" fill="none" stroke="#111" stroke-width="14" stroke-linecap="round"/></svg>
 <div class="wbb2"><span>H</span><small>HAMMERSLAG</small></div></div>
-<div class="wph"><div class="wsc"><span class="wis"></span><video src="maskot/show6.mp4" autoplay muted loop playsinline></video><div class="wtop"><span class="who"><i>S</i>skincarebyline</span><span class="lv">LIVE · 173</span></div><div class="wbot"><div class="wcard"><img src="maskot/t-show6.jpg" alt=""><div><small>Ansigtsrens, ny</small><b>60 kr.</b></div><span class="t">0:05</span></div><div class="wbb">Byd 65 kr.</div></div></div></div>
+<div class="wph"><div class="wsc"><span class="wis"></span><img class="wimg" src="prod/live-skaerm.jpg" alt=""><div class="wtop"><span class="who"><i>M</i>mias.garderobe</span><span class="lv">LIVE · 248</span></div><div class="wchat"><p><b>Freja</b> bød 180 kr.</p><p><b>Oskar</b> bød 200 kr.</p><p class="me"><b>Du</b> bød 220 kr.</p></div><div class="wbot"><div class="wcard"><img src="prod/live-thumb.jpg" alt=""><div><small>Strikcardigan, str. M</small><b>220 kr.</b></div><span class="t">0:07</span></div><div class="wbb">Byd 240 kr.</div></div></div></div>
 </div>
 </div>
 </header>
