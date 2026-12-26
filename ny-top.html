@@ -638,6 +638,44 @@ h1{letter-spacing:-.035em!important}
 .wpr i{transition:width .3s}
 .wab .fade{animation:wfd .45s ease}@keyframes wfd{from{opacity:0;transform:translateY(4px)}}
 @media(max-width:900px){.wai{height:360px!important}}
+/* ===== Telefon som den gamle forside (Credit Genie-stil), skråt ===== */
+.wst{perspective:1800px}
+.gph{position:absolute;left:170px;top:-10px;width:300px;height:620px;border-radius:50px;background:#050505;padding:10px;z-index:3;
+transform:rotateY(-16deg) rotateX(6deg) rotateZ(5deg);transform-style:preserve-3d;
+box-shadow:inset 0 0 0 2px #2a2a2c,inset 0 0 0 4px #0b0b0c,-14px 10px 0 -4px #1c1c1e,-30px 50px 90px -20px rgba(0,0,0,.9),0 0 0 1px #000}
+.gph:before{content:"";position:absolute;left:-3px;top:130px;width:3px;height:60px;border-radius:2px;background:#232325;box-shadow:0 78px 0 #232325}
+.gph:after{content:"";position:absolute;right:-3px;top:170px;width:3px;height:90px;border-radius:2px;background:#232325}
+.gsc{position:relative;height:100%;border-radius:41px;overflow:hidden;background:#000}
+.gsc .wfeed{position:absolute;inset:0}.gsc .wsl{height:100%}.gsc video{width:100%;height:100%;object-fit:cover;display:block}
+.gsc:after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.14),rgba(255,255,255,0) 30%)}
+.gsh{position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0) 20%,rgba(0,0,0,0) 45%,rgba(0,0,0,.75))}
+.gbar{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;height:46px;padding:4px 26px 0;color:#fff;font:600 15px Inter,sans-serif}
+.gisl{position:absolute;left:50%;top:11px;width:92px;height:27px;margin-left:-46px;border-radius:99px;background:#000}
+.gico{display:flex;gap:5px;align-items:center}.gico svg{height:11px;fill:#fff}
+.ghost{position:absolute;left:14px;right:14px;top:56px;z-index:3;display:flex;align-items:center;gap:8px}
+.ghav{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ff5a1f;color:#111;font-weight:800;font-size:14px;box-shadow:0 0 0 2px #fff}
+.ghn{display:grid;line-height:1.15;color:#fff;margin-right:auto}.ghn b{font-size:13.5px}.ghn small{font-size:10.5px;opacity:.8}
+.glv{padding:4px 8px;border-radius:7px;background:#ff5a1f;color:#111;font-size:11px;font-weight:800;letter-spacing:.05em}
+.glv:before{content:"";display:inline-block;width:6px;height:6px;margin:0 5px 1px 0;border-radius:50%;background:#111;animation:lxp 1.2s infinite}
+@keyframes lxp{50%{opacity:.25}}
+.geye{display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:7px;background:rgba(0,0,0,.4);color:#fff;font-size:11px;font-weight:700}.geye svg{width:13px;fill:#fff}
+.glo{position:absolute;left:12px;right:12px;bottom:22px;z-index:3}
+.gfeed{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.gfeed li{padding:5px 10px;border-radius:12px;background:rgba(0,0,0,.4);color:#fff;font-size:12px}.gfeed li b{margin-right:3px}.gfeed li.you{background:#ff5a1f;color:#111}
+.gitem{border-radius:16px;background:rgba(255,255,255,.95);padding:10px 12px 9px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.git{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13.5px;color:#1a1a1a}
+.gtm{padding:2px 7px;border-radius:6px;background:#ffe5da;color:#e04a10;font-size:12px;font-variant-numeric:tabular-nums}
+.gpr{display:flex;align-items:center;gap:8px;margin-top:2px}.gpr b{font:800 20px "Inter Tight";color:#111}.gpr span{font-size:11.5px;font-weight:700;color:#1f8a55}
+.gprog{display:block;height:3px;border-radius:2px;background:#eee;margin-top:6px;overflow:hidden}.gprog i{display:block;height:100%;width:100%;background:#ff5a1f;transition:width .3s}
+.gbtn{margin-top:10px;height:50px;border-radius:16px;background:#ff5a1f;color:#111;display:grid;place-items:center;font-weight:700;font-size:16px}
+.gsc .wtouch{z-index:7}
+.anim .gph{animation:gup 1s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes gup{from{opacity:0;transform:translateY(60px) rotateY(-16deg) rotateX(6deg) rotateZ(5deg)}}
+@media(max-width:1100px){.gph{left:auto;right:30px}}
+@media(max-width:900px){.wst{height:600px!important}.gph{position:relative;left:auto;right:auto;top:10px;margin:0 auto;width:270px;height:560px;transform:rotateZ(4deg) rotateY(-10deg)}
+@keyframes gup{from{opacity:0;transform:translateY(40px) rotateZ(4deg) rotateY(-10deg)}}}
+.glv,.geye,.ghn b{white-space:nowrap}.gph{top:20px}
+@media(max-width:900px){.gph{left:-12px!important;top:10px!important;transform:rotateZ(3deg) rotateY(-8deg)!important}.anim .gph{animation:none}}
 </style>
 <script>(function(){var u=navigator.userAgent||"";if(!/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(u))return;var url=location.href.replace(/^https?:\/\//,"");
 if(/Android/i.test(u)){location.href="intent://"+url+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(location.href)+";end";return}
@@ -652,7 +690,12 @@ if(/iPhone|iPad|iPod/i.test(u)){document.addEventListener("DOMContentLoaded",fun
 <div class="nbt"><a class="nb1" href="#">Kom i gang</a><a class="nb2" href="#saadan">Se hvordan det virker</a></div>
 <div class="ntags"><span>SAMLERKORT</span><span>SNEAKERS</span><span>TASKER</span><span>VINTAGE</span><span>URE</span><span>VINYL</span></div></div>
 <div class="wst" aria-hidden="true">
-<div class="wauc"><div class="wai"><div class="wfeed" id="wFeed"><div class="wsl"><video src="maskot/show6.mp4" muted playsinline loop preload="auto"></video></div><div class="wsl"><video src="maskot/show4.mp4" muted playsinline loop preload="auto"></video></div><div class="wsl"><video src="maskot/show2.mp4" muted playsinline loop preload="metadata"></video></div><div class="wsl"><video src="maskot/show5.mp4" muted playsinline loop preload="metadata"></video></div><div class="wsl"><video src="maskot/saelger.mp4" muted playsinline loop preload="metadata"></video></div><div class="wsl"><video src="maskot/show6.mp4" muted playsinline loop preload="metadata"></video></div></div><span class="wtouch" id="wTouch"></span><span class="wlv" id="wLv">LIVE · 173</span><span class="wtm" id="wTm">0:04</span></div><div class="wab"><div class="was"><i id="wAv">S</i><span><b id="wWho">skincarebyline</b><span id="wItem">Ansigtsrens, ny</span></span></div><div class="wap"><span><small>Højeste bud</small><b id="wPr">60 kr.</b></span><em>Du fører</em></div><i class="wpr"><i id="wPg"></i></i><div class="wabtn" id="wBtn">Byd 65 kr.</div></div></div>
+<div class="gph"><div class="gsc"><div class="wfeed" id="wFeed"><div class="wsl"><video src="maskot/show6.mp4" muted playsinline loop preload="auto"></video></div><div class="wsl"><video src="maskot/show4.mp4" muted playsinline loop preload="auto"></video></div><div class="wsl"><video src="maskot/show2.mp4" muted playsinline loop preload="metadata"></video></div><div class="wsl"><video src="maskot/show5.mp4" muted playsinline loop preload="metadata"></video></div><div class="wsl"><video src="maskot/saelger.mp4" muted playsinline loop preload="metadata"></video></div><div class="wsl"><video src="maskot/show6.mp4" muted playsinline loop preload="metadata"></video></div></div><span class="wtouch" id="wTouch"></span><div class="gsh"></div>
+<div class="gbar"><span>9:41</span><span class="gisl"></span><span class="gico"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.5 6.5 0 0 1 9.2 0l-1.4 1.4a4.5 4.5 0 0 0-6.4 0zM1 4.4a9.9 9.9 0 0 1 14 0l-1.4 1.4a7.9 7.9 0 0 0-11.2 0z"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="1.8"/><rect x="23.5" y="4" width="1.8" height="4" rx=".9" opacity=".5"/></svg></span></div>
+<div class="ghost"><span class="ghav" id="wAv">S</span><span class="ghn"><b id="wWho">skincarebyline</b><small>1,2k følgere</small></span><span class="glv" id="wLv">LIVE</span><span class="geye"><svg viewBox="0 0 24 24"><path d="M12 5C6.5 5 2.7 9.4 1.5 12c1.2 2.6 5 7 10.5 7s9.3-4.4 10.5-7C21.3 9.4 17.5 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg><span id="wEye">173</span></span></div>
+<div class="glo"><ul class="gfeed"><li><b>Mads</b> bød 55 kr.</li><li><b>Laura</b> bød 60 kr.</li><li class="you"><b>Du</b> bød 65 kr.</li></ul>
+<div class="gitem"><div class="git"><span id="wItem">Ansigtsrens, ny</span><span class="gtm" id="wTm">0:04</span></div><div class="gpr"><b id="wPr">60 kr.</b><span>Du fører!</span></div><i class="gprog"><i id="wPg"></i></i></div>
+<div class="gbtn" id="wBtn">Byd 65 kr.</div></div></div></div>
 </div>
 </div>
 </div>
@@ -710,7 +753,7 @@ if(/iPhone|iPad|iPod/i.test(u)){document.addEventListener("DOMContentLoaded",fun
 <script>(function(){var D=[["maskot/show6.mp4", "S", "skincarebyline", "Ansigtsrens, ny", "60", "173"], ["maskot/show4.mp4", "V", "vintage.vibes", "Top, rød, str. S", "90", "142"], ["maskot/show2.mp4", "G", "glowbyamina", "Makeup-pakke, ubrugt", "140", "236"], ["maskot/show5.mp4", "G", "guldfund", "Ring, 14 karat", "850", "318"], ["maskot/saelger.mp4", "S", "sofie.closet", "Satin midi-nederdel", "280", "128"]],f=document.getElementById("wFeed");if(!f)return;var V=f.querySelectorAll("video"),i=0,n=D.length,rm=matchMedia("(prefers-reduced-motion: reduce)").matches,run=true,tm,ct;
 function $(x){return document.getElementById(x)}
 function fmt(v){return (+v).toLocaleString("da-DK")+" kr."}
-function info(k){var d=D[k%n];[["wAv",d[1]],["wWho",d[2]],["wItem",d[3]],["wPr",fmt(d[4])],["wLv","LIVE · "+d[5]],["wBtn","Byd "+fmt(Math.round(d[4]*1.08/5)*5)]].forEach(function(a){var e=$(a[0]);e.textContent=a[1];e.classList.remove("fade");void e.offsetWidth;e.classList.add("fade")})}
+function info(k){var d=D[k%n];[["wAv",d[1]],["wWho",d[2]],["wItem",d[3]],["wPr",fmt(d[4])],["wEye",d[5]],["wBtn","Byd "+fmt(Math.round(d[4]*1.08/5)*5)]].forEach(function(a){var e=$(a[0]);e.textContent=a[1];e.classList.remove("fade");void e.offsetWidth;e.classList.add("fade")})}
 function play(k){V.forEach(function(v,j){if(j===k){try{v.currentTime=0}catch(e){}v.play().catch(function(){})}else v.pause()})}
 function count(){var t=4;clearInterval(ct);$("wTm").textContent="0:0"+t;$("wPg").style.width="100%";ct=setInterval(function(){t=Math.max(0,t-1);$("wTm").textContent="0:0"+t;$("wPg").style.width=(t/4*100)+"%"},850)}
 function next(){if(!run)return;var t=$("wTouch");t.classList.remove("sw");void t.offsetWidth;t.classList.add("sw");setTimeout(function(){i++;f.classList.add("go");f.style.transform="translateY(-"+(i*100)+"%)";play(i);info(i);count();if(i===n){setTimeout(function(){f.classList.remove("go");i=0;f.style.transform="translateY(0)";play(0)},650)}},250)}
