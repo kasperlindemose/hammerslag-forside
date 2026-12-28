@@ -15,7 +15,7 @@ herre:[['Er den stor i størrelsen?','Ja, lidt. Den er løs i ærmerne.'],['Virk
 const HEP=['Den er flot','Hej fra Aarhus','Jeg er med','Den vil jeg have','Første gang her','Jeg venter på den næste','Hej alle','Godt show i aften'],LOG={};
 function sig(id,navn,t,k){const l=LOG[id]=LOG[id]||[];l.push([navn,t,k||'']);if(l.length>60)l.shift();if(s&&s.id===id)linje(l[l.length-1])}
 /* hver person har et filtvaesen fra universet som ansigt */
-const VAESEN={mads92:1,ida_k:5,'sofie.v':8,retrolars:3,noor_7:2},ansigt=(n,k)=>k==='salg'?`<i class="av" style="${B.avS(s)}"></i>`:`<i class="av bog" style="background-image:url(rum/img/v/${k==='mig'?B.mitV():VAESEN[n]??[...n].reduce((x,c)=>x+c.charCodeAt(0),0)%12}.webp)" aria-hidden="true"></i>`;
+const VAESEN={mads92:1,ida_k:5,'sofie.v':8,retrolars:3,noor_7:2},ansigt=(n,k)=>k==='salg'?`<i class="av" style="${B.avS(s)}"></i>`:`<i class="av bog" style="background-image:url(${B.vsrc(k==='mig'?B.mitV():VAESEN[n]??[...n].reduce((x,c)=>x+c.charCodeAt(0),0)%12)})" aria-hidden="true"></i>`;
 function linje([n,t,k]){const c=$('.chat'),ned=c.scrollHeight-c.scrollTop-c.clientHeight<60,e=document.createElement('p');e.className=k;
  e.innerHTML=k==='sys'?esc(t):`${ansigt(n,k)}<span><b>${esc(n)}</b>${k==='salg'?' <em>Sælger</em>':''}<br>${esc(t)}</span>`;c.append(e);while(c.children.length>60)c.firstChild.remove();if(ned)c.scrollTop=c.scrollHeight}
 function snak(){clearTimeout(chatT);if(!B.aaben)return;const id=s.id,n=s.navn;

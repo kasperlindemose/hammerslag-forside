@@ -61,7 +61,7 @@ function pakke(){const r=B.regn(),u=b(),n=r.antal,bet=u.ordrer||[];vist=n+'';doc
 const afv=()=>`<b>Banken sagde nej til kortet</b><p>Der er ikke trukket penge. Dine ting er gemt til ${kl(b().afvist)}. Prøv et andet kort.</p><button type="button" data-ret="kort">Skift kort</button>`;
 function kvit(o){document.title='Kvittering · Bydr';const ny=B.nyKvit===o.nr;B.nyKvit=0;
  const en=o.dele.length===1,s0=f(o.dele[0].id),hvem=en?s0.navn:'Sælgerne',antal=o.dele.reduce((a,d)=>a+d.varer.length,0);
- K.innerHTML=top()+`<div class="kland" aria-hidden="true"></div>${ny?`<div class="kkonf" aria-hidden="true">${'<i></i>'.repeat(26)}</div>`:''}<main class="kw kkv">
+ K.innerHTML=top()+`<div class="kland" aria-hidden="true"></div>${ny?`<div class="kkonf" aria-hidden="true">${'<i></i>'.repeat(26)}</div>`:''}<main class="kw kkv"><div class="z-kvt">${B.til('koeb','Tilbage til mine køb')}</div>
 <section class="ktak"><h1 tabindex="-1">${ny?`Tak, ${esc(b().navn)}`:'Din kvittering'}</h1><p>${ny?`Du har betalt ${kr(o.ialt)}. ${hvem} pakker nu ${antal===1?'din ting':'dine ting'}${en?'':' i hver sin pakke'}.`:`Du betalte ${kr(o.ialt)} den ${dag(o.dato)}.`}</p>
 ${B.trin(o,o.dele[0])}<p class="kfolg">${o.dele.map(d=>`<a class="lnk" href="#koeb-${o.nr}-${d.id}">${en?'Følg pakken':'Følg pakken fra '+f(d.id).navn}</a>`).join('')}</p></section>
 <div class="kto"><section class="kvandt"><h2>${antal===1?'Du vandt den':`Du vandt ${antal} ting`}</h2><div class="kting${antal===1?' en':''}">${o.dele.map(d=>d.varer.map(v=>`<div>${foto(d.id,v[0])}<span><b>${esc(v[0])}</b><small>Fra ${f(d.id).navn}</small></span><strong class="num">${kr(v[1])}</strong></div>`).join('')).join('')}</div></section>
