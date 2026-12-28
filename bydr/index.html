@@ -122,7 +122,7 @@ h1{font-size:clamp(40px,5.7vw,82px)}
 
 /* kategorier */
 .cats{text-align:center;padding:clamp(64px,8vw,104px) 0 clamp(72px,9vw,120px);background:linear-gradient(#fff,var(--blush))}
-.arc{display:flex;justify-content:center;align-items:flex-start;gap:clamp(8px,1.6vw,22px);margin:clamp(36px,4vw,54px) auto 0;padding-bottom:78px}
+.arc{display:flex;justify-content:center;align-items:flex-start;gap:clamp(8px,1.4vw,18px);margin:clamp(36px,4vw,54px) auto 0;padding-bottom:78px}
 .arc button{flex:none;border-radius:50%;background:#ffd9cd;display:grid;place-items:center;transition:transform .2s,box-shadow .2s;box-shadow:0 0 0 4px #fff}
 .arc button:nth-child(even){background:#fbccd8}
 .arc button:hover{transform:translateY(var(--y)) scale(1.07)}
@@ -187,9 +187,9 @@ footer .g{grid-template-columns:repeat(3,1fr)}footer .g>div:first-child{grid-col
 @media(max-width:760px){
 .head,.three{grid-template-columns:minmax(0,1fr)}
 .three{gap:44px}.three p{min-height:0}
-.arc{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:16px;padding-bottom:28px}
+.arc{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:18px 14px;padding-bottom:28px}
 .arc .pill{grid-column:1/-1;grid-row:1;justify-self:center;width:280px;height:88px;font-size:26px}
-.arc button{--s:86px!important;--y:0px!important}
+.arc button{--s:min(76px,19vw)!important;--y:0px!important}
 }
 @media(max-width:600px){
 body{font-size:16px}
@@ -330,10 +330,10 @@ draw();if(!still)setInterval(()=>{if(!document.hidden)tick()},1000);
 if(!still)$('scene').onpointermove=e=>{const r=$('scene').getBoundingClientRect();$('card').style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*22+'deg');$('card').style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*14+'deg')};
 
 /* kategorier */
-const K=[['robot','Legetøj og figurer',9,72,74],['ur','Ure',6,88,40],['kamera','Kameraer',5,104,12],['samlerkort','Samlerkort',14],['sneaker','Sneakers',11,104,12],['vinyl','Vinyl',8,88,40],['jakke','Vintage tøj',12,72,74]];
+const K=[['kjole','Dametøj',14,64,66],['sneaker','Sko og sneakers',11,76,40],['skoenhed','Skønhed',9,88,18],['kort','Samlerkort',12,98,0],['','',0],['jakke','Herretøj',10,98,0],['elektronik','Elektronik',8,88,18],['ur','Smykker og ure',6,76,40],['bolig','Bolig',7,64,66]];
 const vis=i=>{$('pill').textContent=K[i][1];$('kat').innerHTML='<b>'+K[i][2]+' shows i dag.</b> Følg en sælger, så får du besked, når de går live.';document.querySelectorAll('#arc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
-$('arc').innerHTML=K.map(([f,n,,z,y],i)=>i===3?'<div class="pill" id="pill"></div>':`<button data-i="${i}" aria-label="${n}" style="--s:clamp(${Math.round(z*.68)}px,${(z/12.4).toFixed(1)}vw,${z}px);--y:${y}px"><img src="img/kat-${f}.webp" alt=""></button>`).join('');
-$('arc').onclick=e=>{const b=e.target.closest('button');if(b)vis(+b.dataset.i)};vis(3);
+$('arc').innerHTML=K.map(([f,n,,z,y],i)=>i===4?'<div class="pill" id="pill"></div>':`<button data-i="${i}" aria-label="${n}" style="--s:clamp(${Math.round(z*.6)}px,${(z/12.4).toFixed(1)}vw,${z}px);--y:${y}px"><img src="img/kat-${f}.webp" alt=""></button>`).join('');
+$('arc').onclick=e=>{const b=e.target.closest('button');if(b)vis(+b.dataset.i)};vis(0);
 
 /* tabel */
 $('rows').innerHTML=[['Du ser varen fra alle sider','Kun billeder'],['Du får svar, mens du kigger','Når der er tid'],['Prisen er fair for begge','I prutter'],['Betalingen er beskyttet','Aftal selv'],['Fragten er klaret','Aftal selv']].map(([a,b])=>`<tr><td>${a}</td><td><svg viewBox="0 0 26 26" role="img" aria-label="Ja"><circle cx="13" cy="13" r="13" fill="#d62f5a"/><path d="M7.5 13.5l3.7 3.7 7.3-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>${b}</td></tr>`).join('');

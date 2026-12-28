@@ -143,7 +143,7 @@ a{color:inherit;text-decoration:none}
 .sec{scroll-margin-top:60px;padding:46px var(--pad) 0}
 .sec h2{font-size:32px}.sec h2 span{color:var(--rose)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;min-height:44px}
-.kats{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.kats{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
 .kat{text-align:center;font-weight:600;font-size:15px;line-height:1.25;padding:4px 0}
 .kat i{display:grid;place-items:center;width:min(100%,104px);aspect-ratio:1;margin:0 auto 10px;border-radius:50%;background:#ffd9cd;box-shadow:0 0 0 4px #fff,0 0 0 4px #fff;transition:box-shadow .2s,transform .25s cubic-bezier(.3,1.5,.5,1)}
 .kat:nth-child(even) i{background:#fbccd8}
@@ -308,38 +308,43 @@ $('#s3').onsubmit=e=>{e.preventDefault();const i=$('#navn'),v=i.value.trim();
  if(!/^[\wæøå.]{3,18}$/i.test(v))return fejl(i,'#e3','Brug 3 til 18 tegn: bogstaver, tal, punktum eller _');
  if(bots.includes(v.toLowerCase()))return fejl(i,'#e3','Det navn er taget. Prøv et andet.');
  if(!$('#atten').checked){$('#e3').textContent='Du skal være fyldt 18 år for at byde.';nej();$('#atten').focus();return}
- M.konti[mail]={navn:v,folg:['maya','birgit'],mind:[]};ind(v)};
+ M.konti[mail]={navn:v,folg:['maya','laura'],mind:[]};ind(v)};
 function ind(n){$('#vn').textContent=n+'.';visTrin(4);M.nu=mail;gem();setTimeout(()=>{location.hash='live';rute()},ro?900:1700)}
 
 /* ---- eksempeldata ---- */
-const KAT=[['sneakers','Sneakers','sneaker'],['kort','Samlerkort','kort'],['vinyl','Vinyl','vinyl'],['toj','Vintage tøj','jakke'],['kamera','Kameraer','kamera'],['ure','Ure','ur'],['legetoj','Legetøj og figurer','robot']];
+const KAT=[['dame','Dametøj','kjole'],['kort','Samlerkort','kort'],['sko','Sko og sneakers','sneaker'],['skoenhed','Skønhed','skoenhed'],['herre','Herretøj','jakke'],['elektronik','Elektronik','elektronik'],['smykker','Smykker og ure','ur'],['bolig','Bolig','bolig']];
 const kn=id=>KAT.find(k=>k[0]===id);
 /* av: zoom %, x %, y % */
 const S=[
-{id:'maya',navn:'Maya',t:'Sneakers med Maya',kat:'sneakers',s:1284,img:'live-sneakers',bred:1,av:'600% auto;49% 21%',lots:[['Retro løbesko, str. 39','Brugt få gange',150,475],['Høje basketsko, str. 42','Som ny',200,650],['Hvide sneakers, str. 40','Lidt slid på hælen',75,250],['Beige løbesko, str. 38','Helt nye, i æske',250,700]]},
+{id:'maya',navn:'Maya',t:'Sneakers med Maya',kat:'sko',s:1284,img:'live-sneakers',bred:1,av:'600% auto;49% 21%',lots:[['Retro løbesko, str. 39','Brugt få gange',150,475],['Høje basketsko, str. 42','Som ny',200,650],['Hvide sneakers, str. 40','Lidt slid på hælen',75,250],['Beige løbesko, str. 38','Helt nye, i æske',250,700]]},
+{id:'laura',navn:'Laura',t:'Lauras klædeskab',kat:'dame',s:948,img:'show-laura',vid:1,av:'100% auto;50% 50%',avi:'av-laura',lots:[['Rosa satinnederdel','Str. 36',75,300],['Strikket cardigan','Str. S/M',100,325],['Lyse jeans','Str. 28',75,275]]},
 {id:'nanna',navn:'Nanna',t:"Kort fra 90'erne",kat:'kort',s:862,img:'live-kort',av:'260% auto;45% 58%',lots:[['Fem holokort','Pæn stand',100,375],['Uåbnet kortpakke','Forseglet',150,525],['Mappe med 60 kort','Blandet stand',75,300]]},
-{id:'birgit',navn:'Birgit',t:'Vinyl med Birgit',kat:'vinyl',s:417,img:'live-vinyl',av:'270% auto;53% 11%',lots:[['Jazz, original presning','Coveret er pænt',75,275],['Tre soulplader','Spiller rent',100,325],['Dansk rock, 1974','Lille mærke i hjørnet',50,225]]},
-{id:'elias',navn:'Elias',t:'Vintage jakker',kat:'toj',s:390,img:'live-jakke',av:'310% auto;38% 13%',lots:[['Vindjakke i fire farver','Str. L',100,350],['Collegejakke med striber','Str. M',150,425],['Skijakke fra 1988','Str. M, lun',125,400]]},
-{id:'jonas',navn:'Jonas',t:'Skjorter fra butikken',kat:'toj',s:233,img:'show-jonas',vid:1,av:'100% auto;50% 50%',avi:'av-jonas',lots:[['Grøn overskjorte','Str. M',50,200],['Denimvest','Str. L',50,175],['Stribet skjorte','Str. S, ny',25,150]]},
-{id:'clara',navn:'Clara',t:'Kjoler med historie',kat:'toj',s:178,img:'show-clara',av:'100% auto;50% 50%',avi:'av-clara',lots:[['Mønstret sommerkjole','Str. 38',75,275],['Hørkjole','Str. 40',50,200],['Silketørklæde','Uden pletter',25,125]]},
-{id:'oskar',navn:'Oskar',t:'Kameraer, der virker',kat:'kamera',s:146,img:'show-kamera',av:'230% auto;50% 62%',lots:[['Spejlrefleks, 50 mm','Testet med film',200,575],['Kompaktkamera','Nyt batteri',75,300],['Objektiv, 135 mm','Klart glas',100,325]]},
-{id:'alma',navn:'Alma',t:'Lommeure på kæde',kat:'ure',s:96,img:'show-ure',av:'260% auto;50% 18%',lots:[['Lommeur med låg','Går, taber lidt tid',100,375],['Ur med mønster','Skal have ny fjeder',50,225],['Vækkeur i messing','Ringer højt',50,175]]}];
+{id:'freja',navn:'Freja',t:'Skønhed med Freja',kat:'skoenhed',s:573,img:'show-freja',vid:1,pos:'50% 0',av:'100% auto;50% 50%',avi:'av-freja',lots:[['Ansigtscreme, 50 ml','Uåbnet',50,225],['Rens og serum','Uåbnet sæt',75,300],['Tre læbestifter','Nye i æske',50,200]]},
+{id:'elias',navn:'Elias',t:'Vintage jakker',kat:'herre',s:390,img:'live-jakke',av:'310% auto;38% 13%',lots:[['Vindjakke i fire farver','Str. L',100,350],['Collegejakke med striber','Str. M',150,425],['Skijakke fra 1988','Str. M, lun',125,400]]},
+{id:'karla',navn:'Karla',t:'Keramik fra værkstedet',kat:'bolig',s:312,img:'show-karla',vid:1,av:'100% auto;50% 50%',avi:'av-karla',lots:[['Kop i grøn glasur','Håndlavet',50,225],['Skålesæt, 3 stk.','Håndlavet',125,425],['Lille vase','Uden skår',50,200]]},
+{id:'sara',navn:'Sara',t:'Næsten nyt tøj',kat:'dame',s:264,img:'show-sara',av:'100% auto;50% 50%',avi:'av-sara',lots:[['Koralfarvet bluse','Str. S',50,200],['Grøn strikbluse','Str. M',50,225],['Sommertop','Aldrig brugt',25,150]]},
+{id:'jonas',navn:'Jonas',t:'Skjorter fra butikken',kat:'herre',s:233,img:'show-jonas',vid:1,av:'100% auto;50% 50%',avi:'av-jonas',lots:[['Grøn overskjorte','Str. M',50,200],['Denimvest','Str. L',50,175],['Stribet skjorte','Str. S, ny',25,150]]},
+{id:'clara',navn:'Clara',t:'Kjoler med historie',kat:'dame',s:178,img:'show-clara',av:'100% auto;50% 50%',avi:'av-clara',lots:[['Mønstret sommerkjole','Str. 38',75,275],['Hørkjole','Str. 40',50,200],['Silketørklæde','Uden pletter',25,125]]},
+{id:'oskar',navn:'Oskar',t:'Kameraer, der virker',kat:'elektronik',s:146,img:'show-kamera',av:'230% auto;50% 62%',lots:[['Spejlrefleks, 50 mm','Testet med film',200,575],['Kompaktkamera','Nyt batteri',75,300],['Objektiv, 135 mm','Klart glas',100,325]]},
+{id:'ida',navn:'Ida',t:'Guld og smykker',kat:'smykker',s:121,img:'show-ida',av:'100% auto;50% 50%',avi:'av-ida',lots:[['Halskæde med vedhæng','Forgyldt',100,375],['Bred ring','Str. 54',75,300],['Kæde og ring','Sælges samlet',150,450]]},
+{id:'alma',navn:'Alma',t:'Lommeure på kæde',kat:'smykker',s:96,img:'show-ure',av:'260% auto;50% 18%',lots:[['Lommeur med låg','Går, taber lidt tid',100,375],['Ur med mønster','Skal have ny fjeder',50,225],['Vækkeur i messing','Ringer højt',50,175]]}];
 const ny=(s,i)=>{const l=s.lots[i%s.lots.length];s.i=i;s.lot=l;s.pris=l[2];s.bud=[];s.fo='';s.max=l[3];s.tid=20;s.pause=0};
-S.forEach((s,i)=>{ny(s,0);s.tid=8+(i*5)%13;const n=1+i%3;for(let k=0;k<n;k++){s.pris+=25;s.fo=''}});
+S.forEach((s,i)=>{ny(s,0);s.tid=8+(i*5)%12;const n=1+i%3;for(let k=0;k<n;k++){s.pris+=25;s.fo=''}});
 const bots=['mads92','ida_k','sofie.v','retrolars','noor_7'],bot=n=>{const a=bots.filter(b=>b!==n);return a[Math.random()*a.length|0]};
 S.forEach(s=>{s.bud=[];const n=3;for(let k=n;k>0;k--){s.fo=bot(s.fo);s.bud.unshift([s.fo,s.pris-25*(k-1)])}});
-const KOM=[['u1',19,30,'Uåbnede kortpakker fra 90’erne','Nanna','kort'],['u2',20,15,'Jazz og soul på original vinyl','Birgit','vinyl'],['u3',18,0,'Robotter og figurer fra 80’erne','Villads','legetoj',1],['u4',20,0,'Sneakers i alle størrelser','Maya','sneakers',1]];
+const KOM=[['u1',19,30,'Uåbnede kortpakker fra 90’erne','Nanna','kort'],['u2',20,15,'Vinterjakker til hende','Laura','dame'],['u5',21,0,'Høretelefoner og højttalere','Oskar','elektronik'],['u6',18,0,'Parfumer og gaveæsker','Freja','skoenhed',1],['u4',20,0,'Sneakers i alle størrelser','Maya','sko',1],['u7',20,30,'Lamper og keramik','Karla','bolig',1]];
 let bruger,akt='maya',kat='',sog='';
 const f=id=>S.find(s=>s.id===id),folger=id=>bruger.folg.includes(id);
 const avS=(s)=>{const[a,b]=s.av.split(';');return `background-image:url(img/${s.avi||s.img}.webp);background-size:${a};background-position:${b}`};
 
 /* ---- tegn ---- */
 const raekke=s=>`<button class="row" data-se="${s.id}" aria-current="${s.id===akt}"><i class="av" style="${avS(s)}"></i><span><b>${s.navn}</b><small>${kn(s.kat)[1]}</small></span><em class="num"><span class="sr">Seere: </span>${tal(s.s)}</em></button>`;
-function side(){const a=S.filter(s=>folger(s.id)),b=S.filter(s=>!folger(s.id));
+function side(){const a=S.filter(s=>folger(s.id)),b=S.filter(s=>!folger(s.id)).slice(0,8);
  $('#sideliste').innerHTML=(a.length?`<h2>Du følger</h2>`+a.map(raekke).join(''):`<div class="tomside"><img src="img/maskot-kig.webp" alt=""><b>Du følger ingen endnu</b>Tryk på Følg ved en sælger, du kan lide. Så ligger de her, når de er live.</div><h2 hidden></h2>`)+(b.length?`<h2>Også live</h2>`+b.map(raekke).join(''):'');
  $('#fstrip').innerHTML=a.length?a.map(s=>`<button data-se="${s.id}"><i class="av" style="${avS(s)}"></i>${s.navn}</button>`).join(''):'<p>Følg en sælger, så ligger de her, når de er live.</p>'}
-const medie=(s,k)=>s.vid&&!ro?`<video class="${k}" src="img/show-jonas.mp4" poster="img/${s.img}.webp" muted loop playsinline autoplay></video>`:`<img class="${k}" src="img/${s.img}.webp" alt="">`;
-function scene(){const s=f(akt);
+const medie=(s,k)=>medie0(s,k).replace(' src',s.pos?` style="object-position:${s.pos}" src`:' src');
+const medie0=(s,k)=>s.vid&&!ro?`<video class="${k}" src="img/${s.img}.mp4" poster="img/${s.img}.webp" muted loop playsinline autoplay></video>`:`<img class="${k}" src="img/${s.img}.webp" alt="">`;
+function scene(){const s=f(akt)||S[0];
  $('#stage').innerHTML=(s.bred?medie(s,''):`<img class="bag" src="img/${s.img}.webp" alt="">`+medie(s,'frem'))+`<div class="tags"><span class="tag l">Live</span><span class="tag num">${tal(s.s)} ser med</span></div><div id="sb"></div>`;
  $('#panel').innerHTML=`<div class="sael"><i class="av" style="${avS(s)}"></i><div><b>${s.navn}</b><small>${s.t}</small></div><button class="folg" id="folg"></button></div><div class="lot"><h2 id="ln" tabindex="-1"></h2><p id="lb"></p></div><div class="pris"><div><small id="pf"></small><strong class="num" id="pp"></strong></div><div class="ur num" id="pu"></div></div><button class="byd num" id="byd"></button><p class="fragt">Du betaler kun fragt én gang pr. show.</p><ol class="bud num" id="bl" aria-label="Seneste bud"></ol>`;
  $('#byd').onclick=byd;$('#folg').onclick=()=>{const i=bruger.folg.indexOf(s.id);i<0?bruger.folg.push(s.id):bruger.folg.splice(i,1);gem();side();folgK()};folgK();panel()}
