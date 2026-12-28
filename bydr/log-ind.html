@@ -211,7 +211,7 @@ a{color:inherit;text-decoration:none}
 </style>
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
-document.write('<link rel="stylesheet" href="koncepter/live.css?v=3977e26b"><script defer src="koncepter/live.js?v=3977e26b"><\/script>');
+document.write('<link rel="stylesheet" href="koncepter/live.css?v=2ca35788"><script defer src="koncepter/live.js?v=2ca35788"><\/script>');
 if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti||{};if(!M.nu||!M.konti[M.nu]){M.nu='demo@bydr.dk';M.konti[M.nu]={navn:'kasper',folg:['maya','laura'],mind:[]};localStorage.setItem('bydr',JSON.stringify(M))}}catch(e){}})()</script>
 </head>
 <body>
@@ -398,9 +398,10 @@ $('#ud').onclick=()=>{delete M.nu;gem();location.href='index.html'};
 addEventListener('scroll',()=>{$('#top').classList.toggle('on',scrollY>8);let n='storskaerm';for(const i of['kategorier','live','kommende'])if($('#'+i).getBoundingClientRect().top<200)n=i;$$('#bar button').forEach(b=>b.setAttribute('aria-current',b.dataset.til===n))},{passive:true});
 
 /* ---- vis den rigtige side ---- */
+const hils=()=>{const h=new Date().getHours();$('#hils').textContent=h<5?'Stadig vågen,':h<10?'Godmorgen,':h<18?'Goddag,':'Godaften,'};setInterval(hils,60000);document.addEventListener('visibilitychange',hils);
 function rute(){const inde=M.nu&&M.konti[M.nu]&&location.hash!=='#login';$('#login').hidden=!!inde;$('#app').hidden=!inde;scrollTo({top:0,behavior:'auto'});
  if(!inde){$('#mail').value='';$('#navn').value='';$('#atten').checked=false;visTrin(1);return}
- bruger=M.konti[M.nu];const h=new Date().getHours();$('#hils').textContent=h<5?'Stadig vågen,':h<10?'Godmorgen,':h<18?'Goddag,':'Godaften,';$('#hnavn').textContent=bruger.navn+'.';
+ bruger=M.konti[M.nu];hils();$('#hnavn').textContent=bruger.navn+'.';
  $('#mig').textContent=bruger.navn[0].toUpperCase();$('#mnavn').textContent=bruger.navn;$('#mmail').textContent=M.nu;side();scene();kats();gitter();komm()}
 addEventListener('hashchange',rute);rute();
 })();

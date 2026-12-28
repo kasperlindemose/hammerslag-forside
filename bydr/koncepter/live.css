@@ -122,4 +122,13 @@
 .u1 .slut::before{-webkit-mask:linear-gradient(#0000 25%,#000 60%);mask:linear-gradient(#0000 25%,#000 60%)}
 @media(max-width:1000px){.u1 .bar{background:var(--bj);color:#d3daea}.u1 .fjern{height:max(146px,12.43vw)}}
 @media(max-width:620px){.u1 .fjern{top:-2px;height:124px;min-height:0;background-size:auto 100%}.u1 .s1{left:52%;top:6px;width:56px}.u1 .s2{display:none}.u1 .s3{display:none}.u1 .pynt{width:62px;right:6px;bottom:0}.u1 .pynt.p2{display:none}}
-@media(min-width:621px) and (max-width:1240px){.u1 .s1{display:none}}
+@media(min-width:621px) and (max-width:1400px){.u1 .s1{display:none}}
+
+/* hvid sidebjaelke: universet giver farven, bjaelken holder sig i baggrunden */
+.u1 .side{background:#fff;color:#1c2742;box-shadow:1px 0 0 #f3ddd5}
+.u1 .row small,.u1 .row em{color:#4a5468}
+.u1 .row .av{box-shadow:0 0 0 2px #fff,0 0 0 4px #e0486c}
+.u1 .row:hover{background:#fff6f2}.u1 .row[aria-current=true]{background:#ffe9e1}
+.u1 .tomside{background:#fff1ec;color:#4a5468}.u1 .tomside b{color:#1c2742}
+@media(max-width:1000px){.u1 .bar{background:#fff;color:#4a5468;box-shadow:0 -1px 0 #f3ddd5}.u1 .bar button[aria-current=true]{background:#ffe9e1;color:#1c2742}}
+.byd.vent,.byd.fo,.ur{transition:none!important}
