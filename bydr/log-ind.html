@@ -209,7 +209,7 @@ a{color:inherit;text-decoration:none}
 @media(max-height:760px) and (min-width:621px){.gate{padding:120px 16px 40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="kob/kob.css?v=69cca268">
+<link rel="stylesheet" href="kob/kob.css?v=bcdf4c07">
 <link rel="stylesheet" href="konto/konto.css?v=9920704e">
 <link rel="stylesheet" href="tryg/tryg.css?v=f7900c57">
 <link rel="stylesheet" href="saelg/saelg.css?v=bf1a65c8">
@@ -361,7 +361,7 @@ const medie=(s,k)=>medie0(s,k).replace(' src',s.pos?` style="object-position:${s
 const medie0=(s,k)=>s.vid&&!ro?`<video class="${k}" src="img/${s.img}.mp4" poster="img/${s.img}.webp" muted loop playsinline autoplay></video>`:`<img class="${k}" src="img/${s.img}.webp" alt="">`;
 function scene(){if(B.skjult(akt))akt=(synlige()[0]||S[0]).id;const s=f(akt);
  $('#stage').innerHTML=(s.bred?medie(s,''):`<img class="bag" src="img/${s.img}.webp" alt="">`+medie(s,'frem'))+`<div class="tags"><span class="tag l">Live</span><span class="tag num">${tal(s.s)} ser med</span></div><div id="sb"></div>`;
- $('#panel').innerHTML=`<div class="sael"><i class="av" style="${avS(s)}"></i><div><b>${s.navn}</b><small>${s.t}</small></div><button class="folg" id="folg"></button></div><div class="lot"><h2 id="ln" tabindex="-1"></h2><p id="lb"></p></div><div class="pris"><div><small id="pf"></small><strong class="num" id="pp"></strong></div><div class="ur num" id="pu"></div></div><button class="byd" data-se="${s.id}">Gå ind i showet</button><p class="fragt">${bruger.mailok===false||!bruger.kort?`<button type="button" class="lnk" data-kortm>${bruger.mailok===false?'Bekræft din mail':'Tilføj dit kort'}</button>, så du kan byde.`:'Du kan byde, når du er inde i showet.'}</p><ol class="bud num" id="bl" aria-label="Seneste bud"></ol>`;
+ $('#panel').innerHTML=`<div class="sael"><i class="av" style="${avS(s)}"></i><div><b>${s.navn}</b><small>${s.t}</small></div><button class="folg" id="folg"></button></div><div class="lot"><h2 id="ln" tabindex="-1"></h2><p id="lb"></p></div><div class="pris"><div><small id="pf"></small><strong class="num" id="pp"></strong></div><div class="ur num" id="pu"></div></div><button class="byd" data-se="${s.id}">Gå ind i showet</button><p class="fragt">${bruger.mailok===false||!bruger.kort?`Du kan ikke byde endnu. <button type="button" class="lnk" data-kortm>${bruger.mailok===false?'Bekræft din mail':'Tilføj dit kort'}</button>`:'Du kan byde, når du er inde i showet.'}</p><ol class="bud num" id="bl" aria-label="Seneste bud"></ol>`;
  $('#stage').onclick=e=>{if(!e.target.closest('button'))location.hash='show-'+s.id};$('#folg').onclick=()=>{const i=bruger.folg.indexOf(s.id);i<0?bruger.folg.push(s.id):bruger.folg.splice(i,1);gem();side();folgK()};folgK();panel()}
 const folgK=()=>{const b=$('#folg'),a=folger(akt);b.textContent=a?'Følger':'Følg';b.setAttribute('aria-pressed',a)};
 const sat=(e,t)=>{if(e&&e.textContent!==t)e.textContent=t};
@@ -427,7 +427,7 @@ addEventListener('hashchange',rute);document.addEventListener('DOMContentLoaded'
 </script>
 <script src="konto/konto.js?v=9920704e"></script>
 <script src="saelg/saelg.js?v=bf1a65c8"></script>
-<script src="kob/kob.js?v=69cca268"></script>
+<script src="kob/kob.js?v=bcdf4c07"></script>
 <script src="tryg/tryg.js?v=f7900c57"></script>
 <script src="snart/snart.js?v=7b791ecb"></script>
 <script src="rum/rum.js?v=2f052d6f"></script>

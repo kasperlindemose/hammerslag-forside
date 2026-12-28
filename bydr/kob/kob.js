@@ -23,7 +23,7 @@ const TRIN={
 mail:()=>['Bekræft din mail',`Vi har sendt 6 tal til <b>${esc(B.mail())}</b>. <button type="button" class="lnk" data-retmail>Ret mail</button>`,
  felt('k-kode','Din kode','inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 tal"')+demoK('Koden er 123456.','<button type="button" data-kode>Udfyld</button>'),'Bekræft'],
 retmail:()=>['Ret din mail','Så sender vi en ny kode.',felt('k-mail','Din mail','type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"'),'Send ny kode'],
-kort:()=>[kun&&b().kort?'Skift kort':'Tilføj dit kort','Der trækkes først penge, når du har vundet.',
+kort:()=>[kun&&b().kort?'Skift kort':'Tilføj dit kort',(b().kort?'':'<b class="kvig">Du kan ikke byde, før du har tilføjet dit kort.</b> ')+'Der trækkes først penge, når du har vundet.',
  /* ét samlet kortfelt: nummer oeverst, udloeb og kode under */
  `<div class="kfelt">${[['k-nr','Kortnummer',23,'0000 0000 0000 0000'],['k-ud','Udløb',5,'MM/ÅÅ'],['k-cvc','Kode',3,'3 tal']].map(([id,l,m,ph])=>`<label for="${id}"><span>${l}</span><input class="inp" id="${id}" inputmode="numeric" autocomplete="off" maxlength="${m}" placeholder="${ph}" aria-describedby="${id}-e"></label>`).join('')}</div>`+['k-nr','k-ud','k-cvc'].map(id=>`<p class="err" id="${id}-e" role="alert"></p>`).join('')
  +demoK('Brug ikke dit rigtige kort.',`<button type="button" data-test="4242424242424242">Brug testkort</button>${D.ny?'':'<button type="button" data-test="4000000000000002">Testkort, der afvises</button>'}`),'Gem kort'],
