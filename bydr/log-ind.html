@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..800&family=Bricolage+Grotesque:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..800&family=Rubik:wght@700&display=swap">
 <style>
 :root{color-scheme:light;--ink:#21393d;--soft:#34454a;--rose:#b4657a;--pink:#d62f5a;--berry:#8a1d40;--peach:#f4b49c;--blush:#fff1ec;--line:#f1dcd5;--disp:"Albert Sans",system-ui,sans-serif;--side:256px;--pad:36px}
 *{box-sizing:border-box}
@@ -216,7 +216,7 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="rum/rum.css?v=c5079493">
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
-document.write('<link rel="stylesheet" href="koncepter/live.css?v=8de6e99d"><script defer src="koncepter/live.js?v=8de6e99d"><\/script><link rel="stylesheet" href="snart/snart.css?v=c8c38771"><link rel="stylesheet" href="snart/tydelig.css?v=c8c38771">');
+document.write('<link rel="stylesheet" href="koncepter/live.css?v=8de6e99d"><script defer src="koncepter/live.js?v=8de6e99d"><\/script><link rel="stylesheet" href="snart/snart.css?v=3397fbb6"><link rel="stylesheet" href="snart/tydelig.css?v=3397fbb6">');
 if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti||{};if(!M.nu||!M.konti[M.nu]){M.nu='demo@bydr.dk';M.konti[M.nu]={navn:'kasper',folg:['maya','laura'],mind:[]};localStorage.setItem('bydr',JSON.stringify(M))}}catch(e){}})()</script>
 </head>
 <body>
@@ -277,7 +277,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
 <div id="rum" hidden></div>
 <div id="kob" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="snart/data.js?v=c8c38771"></script>
+<script src="snart/data.js?v=3397fbb6"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -429,7 +429,7 @@ addEventListener('hashchange',rute);document.addEventListener('DOMContentLoaded'
 <script src="saelg/saelg.js?v=daedf2ad"></script>
 <script src="kob/kob.js?v=e274ace8"></script>
 <script src="tryg/tryg.js?v=f603543c"></script>
-<script src="snart/snart.js?v=c8c38771"></script>
+<script src="snart/snart.js?v=3397fbb6"></script>
 <script src="rum/rum.js?v=c5079493"></script>
 </body>
 </html>
