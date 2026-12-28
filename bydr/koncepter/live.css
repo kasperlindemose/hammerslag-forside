@@ -133,15 +133,11 @@
 @media(max-width:1000px){.u1 .bar{background:#fff;color:#4a5468;box-shadow:0 -1px 0 #f3ddd5}.u1 .bar button[aria-current=true]{background:#ffe9e1;color:#1c2742}}
 .byd.vent,.byd.fo,.ur{transition:none!important}
 
-/* lidt pynt i bjaelken: himmel oeverst, bakke nederst. Retter sig efter den plads, der er tilbage under listen */
-.u1 .side{background:linear-gradient(#ffe6dd,#fff 96px)}
-.u1 .side .logo{position:relative}
-.u1 .side .logo::after{content:"";position:absolute;right:4px;top:4px;width:62px;height:42px;background:url(img/sky2.webp) 50%/contain no-repeat;filter:drop-shadow(0 5px 6px rgba(180,80,80,.14))}
+/* pelsrebet fra forsiden loeber gennem bunden af bjaelken, naar der er plads under listen */
 @media(min-width:1001px){
 .u1 .foot{display:block;position:relative;flex:1 1 0;min-height:0;max-height:212px;height:auto;margin:auto -14px 0;container-type:size;overflow:hidden}
-.u1 .foot::before{display:none;height:min(100%,74px);background:url(../img/bakker.webp) 22% 100%/760px auto no-repeat}
-.u1 .foot::after{content:"";display:none;position:absolute;left:0;right:0;bottom:-1px;height:min(100%,100px);background:url(img/fjern.webp) 97% 0/800px auto no-repeat}
-.u1 .foot img{display:none;z-index:1}
-@container (min-height:44px){.u1 .foot::after{display:block}}
-@container (min-height:178px){.u1 .foot::after{background-position:72% 0}.u1 .foot img{display:block;bottom:14px}}
+.u1 .foot::before{display:none}.u1 .foot img{display:none}
+.u1 .foot::after{content:"";display:none;position:absolute;inset:0;background:url(../img/reb.webp) 50% calc(100% + 16px)/100% auto no-repeat}
+@container (min-height:122px){.u1 .foot::after{display:block}}
+@container (min-height:172px){.u1 .foot::after{background-size:306px auto;background-position:46% 100%}}
 }

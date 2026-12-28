@@ -211,7 +211,7 @@ a{color:inherit;text-decoration:none}
 </style>
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
-document.write('<link rel="stylesheet" href="koncepter/live.css?v=bf13c224"><script defer src="koncepter/live.js?v=bf13c224"><\/script>');
+document.write('<link rel="stylesheet" href="koncepter/live.css?v=169430eb"><script defer src="koncepter/live.js?v=169430eb"><\/script>');
 if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti||{};if(!M.nu||!M.konti[M.nu]){M.nu='demo@bydr.dk';M.konti[M.nu]={navn:'kasper',folg:['maya','laura'],mind:[]};localStorage.setItem('bydr',JSON.stringify(M))}}catch(e){}})()</script>
 </head>
 <body>
@@ -343,7 +343,7 @@ const avS=(s)=>{const[a,b]=s.av.split(';');return `background-image:url(img/${s.
 
 /* ---- tegn ---- */
 const raekke=s=>`<button class="row" data-se="${s.id}" aria-current="${s.id===akt}"><i class="av" style="${avS(s)}"></i><span><b>${s.navn}</b><small>${kn(s.kat)[1]}</small></span><em class="num"><span class="sr">Seere: </span>${tal(s.s)}</em></button>`;
-function side(){const a=S.filter(s=>folger(s.id)),b=S.filter(s=>!folger(s.id)).slice(0,8);
+function side(){const a=S.filter(s=>folger(s.id)),b=S.filter(s=>!folger(s.id)).slice(0,6);
  $('#sideliste').innerHTML=(a.length?`<h2>Du følger</h2>`+a.map(raekke).join(''):`<div class="tomside"><img src="img/maskot-kig.webp" alt=""><b>Du følger ingen endnu</b>Tryk på Følg ved en sælger, du kan lide. Så ligger de her, når de er live.</div><h2 hidden></h2>`)+(b.length?`<h2>Også live</h2>`+b.map(raekke).join(''):'');
  $('#fstrip').innerHTML=a.length?a.map(s=>`<button data-se="${s.id}"><i class="av" style="${avS(s)}"></i>${s.navn}</button>`).join(''):'<p>Følg en sælger, så ligger de her, når de er live.</p>'}
 const medie=(s,k)=>medie0(s,k).replace(' src',s.pos?` style="object-position:${s.pos}" src`:' src');
