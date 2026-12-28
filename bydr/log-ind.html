@@ -209,14 +209,14 @@ a{color:inherit;text-decoration:none}
 @media(max-height:760px) and (min-width:621px){.gate{padding:120px 16px 40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="kob/kob.css?v=9ea9c94d">
-<link rel="stylesheet" href="konto/konto.css?v=3819023e">
+<link rel="stylesheet" href="kob/kob.css?v=18b6e8db">
+<link rel="stylesheet" href="konto/konto.css?v=522e86e2">
 <link rel="stylesheet" href="tryg/tryg.css?v=545029cd">
 <link rel="stylesheet" href="saelg/saelg.css?v=1edd97a4">
 <link rel="stylesheet" href="rum/rum.css?v=1be8d624">
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
-document.write('<link rel="stylesheet" href="koncepter/live.css?v=8de6e99d"><script defer src="koncepter/live.js?v=8de6e99d"><\/script><link rel="stylesheet" href="snart/snart.css?v=f816be30"><link rel="stylesheet" href="snart/tydelig.css?v=f816be30">');
+document.write('<link rel="stylesheet" href="koncepter/live.css?v=8de6e99d"><script defer src="koncepter/live.js?v=8de6e99d"><\/script><link rel="stylesheet" href="snart/snart.css?v=3648eeec"><link rel="stylesheet" href="snart/tydelig.css?v=3648eeec">');
 if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti||{};if(!M.nu||!M.konti[M.nu]){M.nu='demo@bydr.dk';M.konti[M.nu]={navn:'kasper',folg:['maya','laura'],mind:[]};localStorage.setItem('bydr',JSON.stringify(M))}}catch(e){}})()</script>
 </head>
 <body>
@@ -277,7 +277,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
 <div id="rum" hidden></div>
 <div id="kob" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="snart/data.js?v=f816be30"></script>
+<script src="snart/data.js?v=3648eeec"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -426,11 +426,11 @@ Object.values(M.konti).forEach(u=>{if(u.mailok===undefined){u.mailok=false;delet
 addEventListener('hashchange',rute);document.addEventListener('DOMContentLoaded',()=>{rute();spoerg()});
 })();
 </script>
-<script src="konto/konto.js?v=3819023e"></script>
+<script src="konto/konto.js?v=522e86e2"></script>
 <script src="saelg/saelg.js?v=1edd97a4"></script>
-<script src="kob/kob.js?v=9ea9c94d"></script>
+<script src="kob/kob.js?v=18b6e8db"></script>
 <script src="tryg/tryg.js?v=545029cd"></script>
-<script src="snart/snart.js?v=f816be30"></script>
+<script src="snart/snart.js?v=3648eeec"></script>
 <script src="rum/rum.js?v=1be8d624"></script>
 </body>
 </html>
