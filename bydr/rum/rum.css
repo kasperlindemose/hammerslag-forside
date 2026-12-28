@@ -99,4 +99,4 @@
 
 .tilbet{width:100%;margin-top:14px}.tilbet+.lille{margin-top:12px}
 /* tydelig tilbage-knap */
-@media(min-width:861px){#rum .varer .tilb{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;width:auto;min-height:44px;padding:3px 16px 3px 4px;margin-bottom:12px;border-radius:99px;background:#fff;color:#1d2126;font-weight:600;font-size:15px;box-shadow:0 0 0 1.5px #e3d7d2}#rum .varer .tilb svg{width:36px;height:36px;padding:9px;border-radius:50%;background:#ffe3dc;color:#a51f44}}
+@media(min-width:861px){#rum .varer .tilb{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;width:auto;min-height:44px;padding:3px 16px 3px 4px;margin:14px 0 6px 14px;border-radius:99px;background:#fff;color:#1d2126;font-weight:600;font-size:15px;box-shadow:0 0 0 1.5px #e3d7d2}#rum .varer .tilb svg{width:36px;height:36px;padding:9px;border-radius:50%;background:#ffe3dc;color:#a51f44}}
