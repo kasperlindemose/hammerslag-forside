@@ -77,3 +77,6 @@ html #app .hej h1 span,html #app .sec h2 span{color:#14171a}#app .hej h1{line-he
 #kob .x-off.medban{overflow:hidden;padding-top:0}#kob .x-off .ban{width:calc(100% + 56px);max-width:none;height:180px;margin:0 -28px}
 #kob .x-off.medban .x-mig{position:relative;align-items:flex-start;padding-top:16px}#kob .x-off.medban .x-mig>.av,#kob .x-off.medban .x-mig>.x-v{margin-top:-52px;box-shadow:0 0 0 5px #fff;border-radius:50%}
 @media(max-width:560px){#kob .x-off .ban{width:calc(100% + 40px);height:120px;margin:0 -20px}}
+
+/* soegefeltet i showet: lille og til hoejre, saa videoen faar opmaerksomheden */
+#rum .bjaelke .soeg{flex:0 1 270px;margin:0 0 0 auto}#rum .bjaelke .soeg input{height:44px;padding-left:46px}#rum .bjaelke .soeg svg{top:10px;left:14px}
