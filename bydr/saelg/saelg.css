@@ -78,3 +78,7 @@
 @media(max-width:560px){.z-eget .z-bk{top:auto;bottom:26px;right:auto;left:16px}.z-eget{height:236px}.z-naeste:has(.z-trio){flex-direction:column;align-items:flex-start}.z-naeste .z-trio{margin:4px auto 0;align-self:center}#kob .z-naeste .z-trio img{height:84px}#kob .z-naeste .z-trio img:first-child{height:108px}}
 @media(max-width:560px){.z-kvt{top:72px}}
 @media(max-width:400px){#kob .z-land .x-til{font-size:15px;gap:7px;padding-right:13px}.z-land .z-bknap{padding:0 12px;gap:6px}}
+/* butikken staar alene ude i bakkerne, kun et par hustage titter op */
+.z-land:not(.z-eget){height:334px}.z-by{bottom:0;height:156px;background:url(../konto/img/eng.webp) 50% 0/max(1330px,100%) auto no-repeat}.z-hus{bottom:24px}.z-hus img{filter:drop-shadow(0 9px 7px rgba(130,40,50,.32))}
+@media(max-width:860px){.z-land:not(.z-eget){height:300px}.z-by{height:140px;background-size:1240px auto;background-position:78% 0}}
+@media(max-width:560px){.z-land:not(.z-eget){height:344px}.z-by{height:122px;background-size:1000px auto;background-position:-548px 0}.z-land .z-sky.s1{top:84px;right:20px}.z-hus{bottom:20px}}
