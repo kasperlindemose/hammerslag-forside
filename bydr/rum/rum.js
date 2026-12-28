@@ -30,9 +30,10 @@ const foto=(x,i)=>`<img src="rum/img/t/${x.id}-${i%x.lots.length}.webp" alt="" w
 function aabn(nyt){const skal=s!==nyt;s=nyt;if(!skal&&!R.hidden)return;
  document.documentElement.classList.add('irum');document.title=s.t+' · Bydr';R.hidden=false;spoerg=false;loftA=0;besked='';fane='salg';dia='';clearTimeout(visT);R.classList.remove('visvarer');
  const andre=B.S.filter(x=>x!==s).sort((a,b)=>(b.kat===s.kat)-(a.kat===s.kat)||b.s-a.s).slice(0,3);
- R.innerHTML=`<aside class="varer" aria-label="Varer i showet"><div class="himmel" aria-hidden="true"><i></i></div><a class="tilb" href="#live">${IK.pil}<span>Alle shows</span></a>
+ R.innerHTML=`<div class="bjaelke"><a class="logo" href="#live"><i></i><span>Bydr</span></a><form class="soeg" role="search"><label class="sr" for="rq">Søg i alle shows</label>${T('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>')}<input id="rq" type="search" autocomplete="off" placeholder="Søg efter ting eller sælgere"></form><span class="mig2">${esc(mig())}${ansigt(mig(),'mig')}</span></div>
+<div class="tre"><aside class="varer" aria-label="Varer i showet"><div class="himmel" aria-hidden="true"><i></i></div><a class="tilb" href="#live">${IK.pil}<span>Alle shows</span></a>
 <div class="om"><h1 tabindex="-1">${s.t}</h1><p>${B.kn(s.kat)[1]}</p><button type="button" class="luk lukv" aria-label="Luk varer">×</button></div>
-<div class="faner" role="group" aria-label="Vis varer"><button type="button" data-fane="salg">Til salg</button><button type="button" data-fane="solgt">Solgt</button></div><ul class="ting"></ul>
+<div class="faner" role="group" aria-label="Vis varer"><button type="button" data-fane="salg">Til salg (${s.lots.length})</button><button type="button" data-fane="solgt">Solgt</button></div><ul class="ting"></ul>
 <div class="andre"><h2>Også live nu</h2>${andre.map(x=>`<a href="#show-${x.id}"><i class="av" style="${B.avS(x)}"></i><span><b>${x.t}</b><small class="num">${tal(x.s)} ser med</small></span></a>`).join('')}</div></aside>
 <section class="midt" aria-label="Live"><div class="rstage${s.bred?' bred':''}">${B.medie(s,'')}<div class="skaer"></div></div>
 <header class="saelg"><a class="hjem" href="#live" aria-label="Alle shows">${IK.pil}</a><i class="av" style="${B.avS(s)}"></i><div><b>${s.navn}</b><small class="num"><i></i><span class="sr">Live. </span>${tal(s.s)} ser med</small></div><button class="folg" type="button"></button></header>
@@ -40,10 +41,11 @@ function aabn(nyt){const skal=s!==nyt;s=nyt;if(!skal&&!R.hidden)return;
 <div class="ikoner"><button type="button" data-del>${IK.del}Del</button><button type="button" class="pk" aria-expanded="false" aria-controls="pakke">${IK.pakke}<b class="num"></b>Pakke</button><button type="button" class="visv">${IK.varer}Varer</button></div>
 <div class="auk"><button type="button" class="foerer" aria-haspopup="dialog"></button><div class="vare"><div class="fo2"></div><div class="tx"><h2></h2><p class="note"></p></div><div class="pris"><strong class="num"></strong><span class="tid num"></span></div></div><div class="knap"></div></div></section>
 <aside class="rchat" aria-label="Bud og chat"><div class="chattop"><div class="himmel" aria-hidden="true"><i></i></div><h2>Bud og chat</h2><img class="laener" src="rum/img/laener.webp" alt=""></div><div class="budt"><div class="budh"><h3>Bud</h3><button type="button" data-bude></button></div><ol class="num"></ol></div><div class="chat" role="log" aria-live="off" aria-label="Beskeder" tabindex="0"></div>
-<form class="skriv"><label class="sr" for="besked">Skriv i chatten</label><input id="besked" maxlength="140" autocomplete="off" placeholder="Skriv en besked"><button class="send">Send</button></form></aside>
+<form class="skriv"><label class="sr" for="besked">Skriv i chatten</label><input id="besked" maxlength="140" autocomplete="off" placeholder="Skriv en besked"><button class="send">Send</button></form></aside></div>
+<section class="flere" aria-label="Flere shows"><h2>Flere shows lige nu</h2><div class="rk">${B.S.filter(x=>x!==s).sort((a,b)=>(b.kat===s.kat)-(a.kat===s.kat)||b.s-a.s).map(x=>`<a href="#show-${x.id}"><span class="hv"><i class="av" style="${B.avS(x)}"></i>${x.navn}</span><span class="bi"><img src="img/${x.img}.webp" alt="" loading="lazy" style="object-position:${x.pos||'50% 50%'}"><em class="num">Live · ${tal(x.s)}</em></span><b>${x.t}</b><small>${B.kn(x.kat)[1]}</small></a>`).join('')}</div></section>
 <div class="pakke" id="pakke" role="dialog" aria-label="Din pakke" tabindex="-1" hidden></div>`;
  if(!LOG[s.id]){LOG[s.id]=[['','Chatten er et eksempel','sys']];for(let i=0;i<4;i++)LOG[s.id].push([FOLK[(i*2+s.navn.length)%5],HEP[(i*3+s.navn.length)%HEP.length],'']);const[q,a]=SNAK[s.kat][0];LOG[s.id].splice(3,0,[FOLK[(s.navn.length+1)%5],q,''],[s.navn,a,'salg'])}
- LOG[s.id].forEach(linje);const c=$('.chat');folg();ting();tegn();antal();c.scrollTop=c.scrollHeight;clearTimeout(chatT);chatT=setTimeout(snak,4000);$('h1').focus({preventScroll:true})}
+ LOG[s.id].forEach(linje);const c=$('.chat');folg();ting();tegn();antal();c.scrollTop=c.scrollHeight;R.scrollTop=0;clearTimeout(chatT);chatT=setTimeout(snak,4000);$('h1').focus({preventScroll:true})}
 function ud(){clearTimeout(chatT);clearTimeout(visT);document.documentElement.classList.remove('irum');document.title='Bydr';R.hidden=true;R.innerHTML='';s=null}
 const sat=(e,t)=>{if(e.textContent!==t)e.textContent=t},html=(e,t)=>{if(e._h!==t)e.innerHTML=e._h=t};
 const folg=()=>{const b=$('.folg'),a=B.folger(s.id);b.textContent=a?'Følger':'Følg';b.setAttribute('aria-pressed',a)};
@@ -105,7 +107,7 @@ R.addEventListener('click',e=>{if(!s)return;const b=e.target.closest('button'),d
  else if(b.matches('.visv'))visVarer(true);else if(b.matches('.lukv'))visVarer(false);
  else if(b.matches('.pk'))pakke($('.pakke').hidden);else if(b.matches('.foerer'))bude('.foerer');else if('bude'in d)bude('[data-bude]');else if(b.matches('.luk'))lukDia()
  else if(b.matches('.folg')){const l=B.bruger().folg,i=l.indexOf(s.id);i<0?l.push(s.id):l.splice(i,1);B.gem();folg()}});
-R.addEventListener('submit',e=>{e.preventDefault();const i=$('#besked'),t=i.value.trim();if(!t)return;i.value='';const id=s.id,n=s.navn;sig(id,mig(),t,'mig');const c=$('.chat');c.scrollTop=c.scrollHeight;
+R.addEventListener('submit',e=>{e.preventDefault();if(e.target.matches('.soeg')){const v=$('#rq').value.trim();if(!v)return;location.hash='live';setTimeout(()=>{const q=document.querySelector('#q');q.value=v;q.dispatchEvent(new Event('input'))},60);return}const i=$('#besked'),t=i.value.trim();if(!t)return;i.value='';const id=s.id,n=s.navn;sig(id,mig(),t,'mig');const c=$('.chat');c.scrollTop=c.scrollHeight;
  if(t.includes('?'))setTimeout(()=>sig(id,n,`Godt spørgsmål, ${mig()}. Jeg viser det om lidt.`,'salg'),2400)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!s)return;if(!$('.pakke').hidden)lukDia();else if(R.classList.contains('visvarer'))visVarer(false)});
 if(B.aaben)aabn(B.aaben)})();
