@@ -42,3 +42,11 @@
 @media(max-width:560px){.kland{height:250px;background-position:74% 34%}.ktak,.kvandt,.kkv .kbo{padding:22px 20px}.ktak h1{font-size:36px}.ktak>p{font-size:18px}.ktrin{grid-template-columns:none;margin-top:22px}.ktrin li{display:flex;align-items:flex-start;gap:14px;padding:0;min-height:62px}.ktrin li:last-child{min-height:0}.ktrin i{margin:0;flex:none}.ktrin li+li::before{top:-26px;right:auto;left:14px;width:3px;height:20px}.kting img{width:76px;height:76px}.kting.en img{height:220px}}
 .kfolg{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:18px}.kfolg .lnk{display:inline-flex;align-items:center;min-height:44px!important;margin:0!important}.kgl{background:none!important;padding:0!important}
 .ktrin li.ok+li.ok::before{background:var(--pink)}
+/* vinduet med mail, kort og adresse: god luft, ét trin ad gangen */
+.kd{width:min(460px,calc(100vw - 24px));border-radius:28px}.kd form{padding:30px 34px 34px}.kluk{right:16px;top:16px}.ks{right:20px}
+.kvej{display:flex;align-items:center;gap:14px;min-height:28px;padding-right:90px;margin-bottom:26px}.kvej small{font-size:16px;font-weight:600;color:#3d434a;white-space:nowrap}.kvej i{display:flex;gap:6px}.kvej i b{width:30px;height:6px;border-radius:6px;background:#eee5e1}.kvej i .ok{background:var(--pink)}
+.kdt{gap:16px;padding-right:0}.kdt:first-of-type{padding-right:44px}.kvej+.kdt{padding-right:0}.kdt img{width:60px;height:60px}.kd h2{font-size:27px;letter-spacing:-.02em}
+.kdl{margin-top:16px;font-size:17px;line-height:1.5}.kvig{margin-bottom:6px}.kd .fld{margin-top:22px}.kd .fld label{margin-bottom:8px}.kd .inp{height:54px;border-radius:15px;padding:0 16px}.to{gap:16px}.khj{color:#3d434a;font-size:16px;line-height:1.4;margin-top:8px}
+.kfelt{margin-top:24px;border-radius:16px}.kfelt label{padding:12px 16px 10px}.kfelt span{margin-bottom:4px;font-size:16px}.kd .kfelt .inp{height:32px;padding:0;border-radius:0}
+.kdemo{margin-top:18px;font-size:16px;line-height:1.45}.kdemo button{min-height:44px;margin-right:16px}.kd .btn{margin-top:26px;min-height:56px;font-size:18px}
+@media(max-width:560px){.kd{width:100vw;border-radius:28px 28px 0 0}.kd form{padding:26px 24px calc(28px + env(safe-area-inset-bottom))}.kd .btn{margin-top:22px}}

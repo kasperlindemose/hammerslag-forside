@@ -15,24 +15,24 @@ B.klar=()=>!B.mangler().length;
 /* ---- vinduet med adresse og kort ---- */
 const D=document.createElement('dialog');D.className='kd';D.setAttribute('aria-labelledby','kdt');document.body.append(D);let trin,ko,antal,kun,faerdig,fra;
 const felt=(id,l,x='',h='')=>`<div class="fld"><label for="${id}">${l}</label><input class="inp" id="${id}" ${x} aria-describedby="${id}-e">${h}<p class="err" id="${id}-e" role="alert"></p></div>`;
-/* hvad: 'begge' (alt, der mangler foer et bud), 'ny' (mail og kort, lige efter man har oprettet sig), 'mail', 'kort' eller 'adr' */
-B.klargoer=(hvad,cb)=>{const m=B.mangler();D.ny=hvad==='ny';kun=!['begge','ny'].includes(hvad);ko=hvad==='begge'?m:D.ny?m.filter(x=>x!=='adr'):hvad==='kort'&&m[0]==='mail'?['mail','kort']:[hvad];if(!ko.length)return;
+/* hvad: 'begge' (alt, der mangler foer et bud), 'ny' (det hele, lige efter man har oprettet sig), 'mail', 'kort' eller 'adr' */
+B.klargoer=(hvad,cb)=>{const m=B.mangler();D.ny=hvad==='ny';kun=!['begge','ny'].includes(hvad);ko=hvad==='begge'||D.ny?m:hvad==='kort'&&m[0]==='mail'?['mail','kort']:[hvad];if(!ko.length)return;
  fra=document.activeElement;faerdig=cb;antal=ko.length;trin=ko[0];D.aend=0;if(!D.open)D.showModal();vis()};
 const demoK=(t,k)=>`<p class="kdemo"><b>Demo:</b> ${t} ${k}</p>`;
 const TRIN={
-mail:()=>['Bekræft din mail',`Vi har sendt 6 tal til <b>${esc(B.mail())}</b>. <button type="button" class="lnk" data-retmail>Ret mail</button>`,
+mail:()=>['Bekræft din mail',`Vi har sendt 6 tal til<br><b>${esc(B.mail())}</b> <button type="button" class="lnk" data-retmail>Ret</button>`,
  felt('k-kode','Din kode','inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 tal"')+demoK('Koden er 123456.','<button type="button" data-kode>Udfyld</button>'),'Bekræft'],
 retmail:()=>['Ret din mail','Så sender vi en ny kode.',felt('k-mail','Din mail','type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"'),'Send ny kode'],
 kort:()=>[kun&&b().kort?'Skift kort':'Tilføj dit kort',(b().kort?'':'<b class="kvig">Du kan ikke byde, før du har tilføjet dit kort.</b> ')+'Der trækkes først penge, når du har vundet.',
  /* ét samlet kortfelt: nummer oeverst, udloeb og kode under */
  `<div class="kfelt">${[['k-nr','Kortnummer',23,'0000 0000 0000 0000'],['k-ud','Udløb',5,'MM/ÅÅ'],['k-cvc','Kode',3,'3 tal']].map(([id,l,m,ph])=>`<label for="${id}"><span>${l}</span><input class="inp" id="${id}" inputmode="numeric" autocomplete="off" maxlength="${m}" placeholder="${ph}" aria-describedby="${id}-e"></label>`).join('')}</div>`+['k-nr','k-ud','k-cvc'].map(id=>`<p class="err" id="${id}-e" role="alert"></p>`).join('')
  +demoK('Brug ikke dit rigtige kort.',`<button type="button" data-test="4242424242424242">Brug testkort</button>${D.ny?'':'<button type="button" data-test="4000000000000002">Testkort, der afvises</button>'}`),'Gem kort'],
-adr:()=>['Hvor skal pakken hen?',kun?'Vi bruger adressen til din næste pakke.':'Det skal kun gøres én gang.',
- felt('k-navn','Navn','autocomplete="name"')+felt('k-vej','Vej og nummer','autocomplete="street-address" placeholder="fx Vestergade 12, 2. th."')+`<div class="to">${felt('k-post','Postnummer','autocomplete="postal-code" inputmode="numeric" maxlength="4"')}${felt('k-by','By','autocomplete="address-level2"')}</div>`,'Gem adresse']};
+adr:()=>['Hvor skal pakken hen?',kun?'Vi bruger adressen til din næste pakke.':'Vi bruger den først, når du vinder noget.',
+ felt('k-navn','Navn','autocomplete="name"')+felt('k-vej','Vej og nummer','autocomplete="street-address" placeholder="fx Vestergade 12, 2. th."')+`<div class="to">${felt('k-post','Postnummer','autocomplete="postal-code" inputmode="numeric" maxlength="4"')}${felt('k-by','By','autocomplete="address-level2"')}</div>`+felt('k-tlf','Mobilnummer','type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="11" placeholder="12 34 56 78"','<p class="khj">Bruges kun til at give besked om din pakke.</p>'),'Gem adresse']};
 function vis(){const a=b().adr||{},[t,p,felter,knap]=TRIN[trin](),nr=antal-ko.length+1;
- D.innerHTML=`<form novalidate>${D.ny?'<button type="button" class="kluk ks" id="senere">Senere</button>':'<button type="button" class="kluk" aria-label="Luk">×</button>'}<div class="kdt">${D.ny?'<img src="img/maskot.webp" alt="">':''}<div>${antal>1?`<small>Trin ${nr} af ${antal}</small>`:''}<h2 id="kdt" tabindex="-1">${t}</h2></div></div>
+ D.innerHTML=`<form novalidate>${D.ny?'<button type="button" class="kluk ks" id="senere">Senere</button>':'<button type="button" class="kluk" aria-label="Luk">×</button>'}${antal>1?`<div class="kvej"><small>Trin ${nr} af ${antal}</small><i aria-hidden="true">${Array.from({length:antal},(_,i)=>`<b${i<nr?' class="ok"':''}></b>`).join('')}</i></div>`:''}<div class="kdt">${D.ny?'<img src="img/maskot.webp" alt="">':''}<div><h2 id="kdt" tabindex="-1">${t}</h2></div></div>
 <p class="kdl">${p}</p>${felter}<button class="btn pink">${knap}</button></form>`;
- if(trin==='adr')[['navn',a.navn],['vej',a.vej],['post',a.post],['by',a.by]].forEach(([k,v])=>$('#k-'+k,D).value=v||'');if(trin==='retmail')$('#k-mail',D).value=B.mail();$(trin==='mail'?'#k-kode':trin==='retmail'?'#k-mail':'#kdt',D).focus()}
+ if(trin==='adr')[['navn',a.navn],['vej',a.vej],['post',a.post],['by',a.by],['tlf',a.tlf]].forEach(([k,v])=>$('#k-'+k,D).value=v||'');if(trin==='retmail')$('#k-mail',D).value=B.mail();$(trin==='mail'?'#k-kode':trin==='retmail'?'#k-mail':'#kdt',D).focus()}
 const naeste=()=>{D.aend=1;B.gem();ko=ko.slice(1);if(ko.length){trin=ko[0];return vis()}D.ok=1;luk()};
 const luk=()=>D.close();
 /* bliver der lukket halvvejs, skal siden bagved stadig vise det, der er gjort */
@@ -42,9 +42,9 @@ D.addEventListener('click',e=>{if(e.target===D||e.target.closest('.kluk'))return
 const bind=R=>{R.addEventListener('click',e=>{const t=e.target.closest('[data-test]');if(t){const n=t.dataset.test;$('#k-nr',R).value=n.replace(/(.{4})(?=.)/g,'$1 ');$('#k-ud',R).value='12/'+String((new Date().getFullYear()+3)%100).padStart(2,'0');$('#k-cvc',R).value='123';R.querySelectorAll('.inp').forEach(i=>fejl(i,''));$('.btn.pink',R).focus()}});
 R.addEventListener('input',e=>{const i=e.target,v=i.value.replace(/\D/g,'');
  const skriv=t=>{const slut=i.selectionStart===i.value.length,p=i.value.slice(0,i.selectionStart).replace(/\D/g,'').length;if(t===i.value)return;i.value=t;if(!slut){let k=0,n=0;while(n<p&&k<t.length)if(/\d/.test(t[k++]))n++;i.setSelectionRange(k,k)}};
- if(i.id==='k-nr')skriv(v.slice(0,16).replace(/(.{4})(?=.)/g,'$1 '));if(i.id==='k-ud')skriv(v.length>2?v.slice(0,2)+'/'+v.slice(2,4):v);if(['k-cvc','k-post','k-kode'].includes(i.id))skriv(v);if(i.getAttribute('aria-invalid')==='true')fejl(i,'');if(i.id==='k-kode'&&v.length===6)D.querySelector('form').requestSubmit()});
+ if(i.id==='k-nr')skriv(v.slice(0,16).replace(/(.{4})(?=.)/g,'$1 '));if(i.id==='k-ud')skriv(v.length>2?v.slice(0,2)+'/'+v.slice(2,4):v);if(i.id==='k-tlf')skriv(v.slice(0,8).replace(/(..)(?=.)/g,'$1 '));if(['k-cvc','k-post','k-kode'].includes(i.id))skriv(v);if(i.getAttribute('aria-invalid')==='true')fejl(i,'');if(i.id==='k-kode'&&v.length===6)D.querySelector('form').requestSubmit()});
 R.addEventListener('focusout',e=>{const i=e.target;if(i.matches('.inp')&&i.value.trim())fejl(i,TJEK[i.id](i.value.trim()))})};
-const TJEK={'k-kode':v=>v==='123456'?'':v.length<6?'Koden er på 6 tal.':'Den kode passer ikke. Prøv igen.','k-mail':v=>!/^[^\s@]+@[^\s@]+\.[a-zæøå]{2,}$/i.test(v)?'Den skal ligne navn@mail.dk.':v.toLowerCase()!==B.mail()&&B.M().konti[v.toLowerCase()]?'Den mail er allerede i brug.':'','k-navn':v=>v.length>2?'':'Skriv dit navn.','k-vej':v=>/\S+\s+\d/.test(v)?'':v?'Husk husnummeret.':'Skriv vej og nummer.','k-post':v=>/^\d{4}$/.test(v)?'':'Postnummeret er på 4 tal.','k-by':v=>v.length>1?'':'Skriv en by.',
+const TJEK={'k-kode':v=>v==='123456'?'':v.length<6?'Koden er på 6 tal.':'Den kode passer ikke. Prøv igen.','k-mail':v=>!/^[^\s@]+@[^\s@]+\.[a-zæøå]{2,}$/i.test(v)?'Den skal ligne navn@mail.dk.':v.toLowerCase()!==B.mail()&&B.M().konti[v.toLowerCase()]?'Den mail er allerede i brug.':'','k-navn':v=>v.length>2?'':'Skriv dit navn.','k-vej':v=>/\S+\s+\d/.test(v)?'':v?'Husk husnummeret.':'Skriv vej og nummer.','k-post':v=>/^\d{4}$/.test(v)?'':'Postnummeret er på 4 tal.','k-by':v=>v.length>1?'':'Skriv en by.','k-tlf':v=>/^\d{8}$/.test(v.replace(/\s/g,''))?'':'Mobilnummeret er på 8 tal.',
  'k-nr':v=>{v=v.replace(/\D/g,'');return TEST[v]?'':v.length<16?'Kortnummeret er på 16 tal.':'Kun testkort virker i demoen. Tryk på "Brug testkort".'},
  'k-ud':v=>{const m=/^(\d\d)\/(\d\d)$/.exec(v);if(!m||+m[1]<1||+m[1]>12)return 'Skriv måned og år, fx 04/29.';return new Date(2000+ +m[2],+m[1],1)>new Date()?'':'Kortet er udløbet.'},'k-cvc':v=>/^\d{3}$/.test(v)?'':'De 3 tal på bagsiden.'};
 function fejl(i,t){$('#'+i.id+'-e',document).textContent=t;i.setAttribute('aria-invalid',!!t);return t}
@@ -56,7 +56,7 @@ const kortV=R=>{const n=$('#k-nr',R).value.replace(/\D/g,'');return{s:n.slice(-4
 D.addEventListener('submit',e=>{e.preventDefault();const F=[...D.querySelectorAll('.inp')].filter(i=>fejl(i,TJEK[i.id](i.value.trim())));if(F.length)return F[0].focus();const v=k=>$('#k-'+k,D).value.trim();
  if(trin==='retmail'){const M=B.M(),n=v('mail').toLowerCase(),g=M.nu;if(n!==g){M.konti[n]=M.konti[g];delete M.konti[g];M.nu=n;D.aend=1;B.gem()}trin='mail';return vis()}
  if(trin==='mail')b().mailok=true;if(trin==='kort')b().kort=kortV(D);
- if(trin==='adr')b().adr={navn:v('navn'),vej:v('vej'),post:v('post'),by:v('by')};naeste()});
+ if(trin==='adr')b().adr={navn:v('navn'),vej:v('vej'),post:v('post'),by:v('by'),tlf:v('tlf')};naeste()});
 
 /* ---- siderne ---- */
 const top=t=>B.hoved('pakke');

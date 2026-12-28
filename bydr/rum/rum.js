@@ -65,7 +65,7 @@ function tegn(){if(!s||R.hidden)return;const jeg=s.fo===mig(),med=s.bud.some(x=>
  html($('.knap'),!navigator.onLine?'<span class="byd vent">Venter på nettet</span>':s.pause?'<span class="byd vent">Næste ting om lidt</span>'
  :loftA?`<button type="button" class="sek" data-nejl>Fortryd</button><div class="trin"><button type="button" data-l="-25" aria-label="25 kr mindre">−</button><b class="num" aria-live="polite">${kr(loftA)}</b><button type="button" data-l="25" aria-label="25 kr mere">+</button></div><button type="button" class="byd" data-saet>Sæt loft</button>`
  :spoerg?`<button type="button" class="sek" data-nej>Fortryd</button><button type="button" class="byd num" data-b>Ja, byd ${kr(pris())}</button>`
- :(B.bruger().mailok===false||!B.bruger().kort)&&!jeg?`<button type="button" class="byd kortf" data-b>${B.bruger().mailok===false?B.IK.mail+'Bekræft mail for at byde':B.IK.kort+'Tilføj kort for at byde'}</button>`
+ :!B.klar()&&!jeg?`<button type="button" class="byd kortf" data-b>${B.bruger().mailok===false?B.IK.mail+'Bekræft mail for at byde':B.bruger().kort?B.IK.pakke+'Tilføj adresse for at byde':B.IK.kort+'Tilføj kort for at byde'}</button>`
  :`<button type="button" class="sek num" data-aabnl>${s.loft?'Loft '+kr(s.loft):'Sæt loft'}</button>`+(jeg?'<span class="byd fo">Du har det højeste bud</span>':`<button type="button" class="byd num" data-b>Byd ${kr(pris())}</button>`))}
 const budrk=l=>l.map(([n,p],k)=>`<li>${ansigt(n,n===mig()?'mig':'')}<span>${n===mig()?'Dig':esc(n)}</span><b>${kr(p)}</b></li>`).join('');
 function budliste(){html($('.bl'),s.bud.length?budrk(s.bud):'<li>Ingen har budt endnu</li>');sat($('.bln'),s.lot[0])}
