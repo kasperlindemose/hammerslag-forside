@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..800&family=Bricolage+Grotesque:wght@700&display=swap">
 <style>
 :root{color-scheme:light;--ink:#21393d;--soft:#34454a;--rose:#b4657a;--pink:#d62f5a;--berry:#8a1d40;--peach:#f4b49c;--blush:#fff1ec;--line:#f1dcd5;--disp:"Albert Sans",system-ui,sans-serif;--side:256px;--pad:36px}
 *{box-sizing:border-box}
@@ -216,7 +216,7 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="rum/rum.css?v=c5079493">
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
-document.write('<link rel="stylesheet" href="koncepter/live.css?v=acd5528e"><script defer src="koncepter/live.js?v=acd5528e"><\/script><link rel="stylesheet" href="snart/snart.css?v=5cf11aeb"><link rel="stylesheet" href="snart/tydelig.css?v=5cf11aeb">');
+document.write('<link rel="stylesheet" href="koncepter/live.css?v=8de6e99d"><script defer src="koncepter/live.js?v=8de6e99d"><\/script><link rel="stylesheet" href="snart/snart.css?v=3c976090"><link rel="stylesheet" href="snart/tydelig.css?v=3c976090">');
 if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti||{};if(!M.nu||!M.konti[M.nu]){M.nu='demo@bydr.dk';M.konti[M.nu]={navn:'kasper',folg:['maya','laura'],mind:[]};localStorage.setItem('bydr',JSON.stringify(M))}}catch(e){}})()</script>
 </head>
 <body>
@@ -256,7 +256,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
   <aside class="side" aria-label="Sælgere"><div class="logo"><i></i><span>Bydr</span></div><div id="sideliste"></div></aside>
   <header class="top" id="top">
     <div class="logo"><i></i><span>Bydr</span></div>
-    <div class="srch"><svg width="20" height="20" fill="none" stroke="#21393d" stroke-width="2.2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6.5"/><path d="M13.5 13.5 18 18"/></svg><label class="sr" for="q">Søg</label><input id="q" type="search" placeholder="Søg efter ting eller sælgere" autocomplete="off"></div>
+    <div class="srch"><svg width="20" height="20" fill="none" stroke="#21393d" stroke-width="2.2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6.5"/><path d="M13.5 13.5 18 18"/></svg><label class="sr" for="q">Søg</label><input id="q" type="search" placeholder="Søg efter noget" autocomplete="off"></div>
     <a class="tsaelg" href="#saelg">Sælg</a><a class="klokke" href="#beskeder" aria-label="Beskeder"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg><b class="num" hidden></b><span>Beskeder</span></a><a class="pklink" href="#pakke" aria-label="Din pakke"><svg width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><b class="num" hidden></b><span>Pakke</span></a><div class="me"><button id="mig" aria-expanded="false" aria-label="Din konto"></button><div class="menu" id="menu" hidden><p><b id="mnavn"></b><span id="mmail"></span></p><div id="mlinks"></div><button id="ud">Log ud</button></div></div>
   </header>
   <main>
@@ -277,7 +277,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
 <div id="rum" hidden></div>
 <div id="kob" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="snart/data.js?v=5cf11aeb"></script>
+<script src="snart/data.js?v=3c976090"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -413,7 +413,7 @@ function rute(){const inde=M.nu&&M.konti[M.nu]&&location.hash!=='#login',rs=inde
  if(rs){if(!fraRum&&!fraSide)B.y=$('#app').hidden?0:scrollY;$('#app').hidden=true;bruger=M.konti[M.nu];akt=rs.id;B.aaben=rs;meld('rum',rs);return}
  if(fraRum){B.aaben=null;meld('ud')}$('#app').hidden=!inde;scrollTo({top:inde&&(fraRum||fraSide)?B.y||0:0,behavior:'instant'});
  if(!inde){const hm=location.hash;$('#maal').textContent=B.mindEfter?'Log ind, så siger vi til, når showet starter. ':/^#saelg/.test(hm)?'Log ind, så åbner vi din butik bagefter. ':/^#show-/.test(hm)?'Log ind, så går du direkte ind i showet. ':/^#(pakke|koeb|kvit)/.test(hm)?'Log ind for at se dine køb. ':'';$('#mail').value='';$('#navn').value='';$('#atten').checked=false;visTrin(1);return}
- bruger=M.konti[M.nu];if(B.skjult(akt))akt=(synlige()[0]||S[0]).id;hils();$('#hnavn').textContent=bruger.navn+'.';
+ bruger=M.konti[M.nu];if(B.skjult(akt))akt=(synlige()[0]||S[0]).id;hils();$('#hnavn').textContent=bruger.navn[0].toUpperCase()+bruger.navn.slice(1)+'.';
  $('#mig').innerHTML=B.vaesen?B.vaesen(B.mitV()):'';$('#mlinks').innerHTML=B.menu?B.menu():'';$('#bar').innerHTML=B.bar?B.bar('live'):'';$('.tsaelg').innerHTML=B.IK.butik+(bruger.butik?'Din butik':'Sælg');$('#mnavn').textContent=bruger.navn;$('#mmail').textContent=M.nu;side();scene();const lk=/^#live-(\w+)$/.exec(location.hash);if(lk)kat=kn(lk[1])?lk[1]:'';kats();gitter();komm();B.maerke&&B.maerke();if(lk&&kat)setTimeout(()=>rul($('#livenu')),60)}
 B.navnFejl=v=>!/^[\wæøå.]{3,18}$/i.test(v)?'Brug 3 til 18 tegn: bogstaver, tal, punktum eller _':bots.includes(v.toLowerCase())?'Det navn er taget. Prøv et andet.':'';
 B.omdoeb=v=>{const g=bruger.navn;S.forEach(s=>{if(s.fo===g)s.fo=v;s.bud.forEach(x=>{if(x[0]===g)x[0]=v})});bruger.navn=v;gem()};
@@ -429,7 +429,7 @@ addEventListener('hashchange',rute);document.addEventListener('DOMContentLoaded'
 <script src="saelg/saelg.js?v=daedf2ad"></script>
 <script src="kob/kob.js?v=e274ace8"></script>
 <script src="tryg/tryg.js?v=f603543c"></script>
-<script src="snart/snart.js?v=5cf11aeb"></script>
+<script src="snart/snart.js?v=3c976090"></script>
 <script src="rum/rum.js?v=c5079493"></script>
 </body>
 </html>

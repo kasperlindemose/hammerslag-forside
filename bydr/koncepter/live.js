@@ -5,7 +5,6 @@ $('.slut>div').classList.add('tx');
 ind($('.hero .land'),`<div class="uni" aria-hidden="true">${['',`<div class="fjern"></div>${[1,2,3].map(i=>`<img class="sky s${i}" src="${K}sky${i%2+1}.webp" alt="">`).join('')}`,'<div class="kappe"></div><div class="gar"></div><div class="gar h"></div>','<div class="by"></div>'][u]}</div>`,'afterend');
 ind($('.vindue'),`<div class="sid" aria-hidden="true"><img src="${K}sidder.webp" alt=""></div>`,'beforebegin');
 ind($('.side'),`<div class="foot" aria-hidden="true">${['',`<div><img class="rebs" src="img/reb.webp" alt=""></div>`,`<img src="${K}popcorn.webp" alt="">`,''][u]}</div>`);
-if(u===1)ind($('#kommende .hd'),`<img class="pynt" src="${K}sky1.webp" alt=""><img class="pynt p2" src="${K}sky2.webp" alt="">`);
 if(u===1){ind($('.hero .uni'),'<img class="rebm" src="koncepter/img/reb-side.webp" alt="">');
  const laeg=()=>{const land=$('.hero .land img').getBoundingClientRect(),kort=$('.vindue').getBoundingClientRect(),hero=$('.hero').getBoundingClientRect();if(!land.width||innerWidth<1001)return;
   const y=scrollY,t=kort.bottom+y-104,fri=$('#sideliste').getBoundingClientRect().bottom+$('.side').scrollTop<=t+16;
