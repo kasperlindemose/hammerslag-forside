@@ -32,6 +32,8 @@
 @media(max-width:1000px){.u .toast{bottom:auto;top:74px}}
 /* bekraeftet mail og kort ved login */
 .bekr{display:flex;align-items:center;gap:8px;color:#1f6a43;font-weight:700;font-size:16px;line-height:1.3;margin:0 0 12px}.bekr svg{flex:none}.x-hvem .bekr{margin:6px 0 0;color:#1f6a43!important}
-#s2 .btn,#s5 .btn{width:100%}#s5 .senere{background:#fff;box-shadow:inset 0 0 0 2px #1d2126;margin-top:10px}#s5 .senere:hover{background:#ffe3dc}#s5 .fld{margin-top:14px}
+#s2 .btn{width:100%}
+/* vinduet, der popper op lige efter, man har oprettet sig */
+.kd .kny{display:block;height:104px;margin:-34px auto 4px}.kd:has(.kny) .fld,.kd:has(.kny) .kdemo{margin-top:12px}.kd:has(.kny) .btn.pink{margin-top:16px}.kd:has(.kny) .kdl{margin-top:4px}.kd:has(.kny) form{padding-bottom:20px}.kd:has(.kny) h2,.kd:has(.kny) .kdl,.kd:has(.kny) #senere+.kdf{text-align:center;text-wrap:balance}.kd #senere{background:#fff;color:#1d2126;box-shadow:inset 0 0 0 2px #1d2126;margin-top:10px}.kd #senere:hover{background:#ffe3dc}
 #rum .kortf{display:flex;align-items:center;justify-content:center;gap:10px}#rum .kortf svg{flex:none}
 .fragt .lnk{font-weight:700;color:#a51f44;text-decoration:underline;text-underline-offset:3px;min-height:44px}
