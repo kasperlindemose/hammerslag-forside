@@ -209,7 +209,8 @@ a{color:inherit;text-decoration:none}
 @media(max-height:760px) and (min-width:621px){.gate{padding:120px 16px 40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="rum/rum.css?v=7dd0db44">
+<link rel="stylesheet" href="kob/kob.css?v=fdc5c25b">
+<link rel="stylesheet" href="rum/rum.css?v=96da8d6c">
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
 document.write('<link rel="stylesheet" href="koncepter/live.css?v=6b4304df"><script defer src="koncepter/live.js?v=6b4304df"><\/script>');
@@ -251,7 +252,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
   <header class="top" id="top">
     <div class="logo"><i></i><span>Bydr</span></div>
     <div class="srch"><svg width="20" height="20" fill="none" stroke="#21393d" stroke-width="2.2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6.5"/><path d="M13.5 13.5 18 18"/></svg><label class="sr" for="q">Søg</label><input id="q" type="search" placeholder="Søg efter ting eller sælgere" autocomplete="off"></div>
-    <div class="me"><button id="mig" aria-expanded="false" aria-label="Din konto"></button><div class="menu" id="menu" hidden><p><b id="mnavn"></b><span id="mmail"></span></p><button id="ud">Log ud</button></div></div>
+    <a class="pklink" href="#pakke" aria-label="Din pakke"><svg width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><b class="num" hidden></b></a><div class="me"><button id="mig" aria-expanded="false" aria-label="Din konto"></button><div class="menu" id="menu" hidden><p><b id="mnavn"></b><span id="mmail"></span></p><button id="ud">Log ud</button></div></div>
   </header>
   <main>
     <section class="hero" id="storskaerm"><div class="land"><img src="img/bakker.webp" alt=""></div>
@@ -274,6 +275,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
   
 </div>
 <div id="rum" hidden></div>
+<div id="kob" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
 (()=>{
@@ -316,7 +318,7 @@ $('#s3').onsubmit=e=>{e.preventDefault();const i=$('#navn'),v=i.value.trim();
  if(bots.includes(v.toLowerCase()))return fejl(i,'#e3','Det navn er taget. Prøv et andet.');
  if(!$('#atten').checked){$('#e3').textContent='Du skal være fyldt 18 år for at byde.';nej();$('#atten').focus();return}
  M.konti[mail]={navn:v,folg:['maya','laura'],mind:[]};ind(v)};
-function ind(n){$('#vn').textContent=n+'.';visTrin(4);M.nu=mail;gem();setTimeout(()=>{if(!location.hash.startsWith('#show-'))location.hash='live';rute()},ro?900:1700)}
+function ind(n){$('#vn').textContent=n+'.';visTrin(4);M.nu=mail;gem();setTimeout(()=>{if(!/^#(show-|pakke|kvit-)/.test(location.hash))location.hash='live';rute()},ro?900:1700)}
 
 /* ---- eksempeldata ---- */
 const KAT=[['dame','Dametøj','kjole'],['kort','Samlerkort','kort'],['sko','Sko og sneakers','sneaker'],['skoenhed','Skønhed','skoenhed'],['herre','Herretøj','jakke'],['elektronik','Elektronik','elektronik'],['smykker','Smykker og ure','ur'],['bolig','Bolig','bolig']];
@@ -381,7 +383,7 @@ setInterval(()=>{if(!bruger||!$('#login').hidden||document.hidden)return;
  S.forEach(s=>{if(s.pause){if(!--s.pause){ny(s,s.i+1);meld('ny',s)}return}
   s.tid--;if(s.loft&&s.fo!==bruger.navn&&s.loft>=(s.fo?s.pris+25:s.pris)&&s.tid>0)lagBud(s,bruger.navn);else if(s.pris<s.max&&Math.random()<(s.fo===bruger.navn?.13:s.tid<6?.3:.2)&&s.tid>0)lagBud(s,bot(s.fo));
   if(s.tid<=0){s.tid=0;s.pause=4;if(s.fo===bruger.navn){(bruger.pakke=bruger.pakke||[]).push([s.id,s.lot[0],s.pris,s.kat]);gem()}meld('slut',s);if(s.fo===bruger.navn&&s.id!==akt)toast(`Du vandt ${s.lot[0]} for ${kr(s.pris)}`)}});
- if(!$('#app').hidden){panel();kort()}meld('tik')},1000);
+ if(!$('#app').hidden){panel();kort()}meld('tik');meld('kobtik')},1000);
 
 /* ---- klik ---- */
 const rul=e=>{const y=e.id==='storskaerm'?0:e.getBoundingClientRect().top+scrollY-60;scrollTo({top:y,behavior:ro?'auto':'smooth'})};
@@ -401,16 +403,19 @@ addEventListener('scroll',()=>{$('#top').classList.toggle('on',scrollY>8);let n=
 
 /* ---- vis den rigtige side ---- */
 const hils=()=>{const h=new Date().getHours();$('#hils').textContent=h<5?'Stadig vågen,':h<10?'Godmorgen,':h<18?'Goddag,':'Godaften,'};setInterval(hils,60000);document.addEventListener('visibilitychange',hils);
-function rute(){const inde=M.nu&&M.konti[M.nu]&&location.hash!=='#login',rs=inde&&S.find(s=>location.hash==='#show-'+s.id),fraRum=B.aaben;$('#login').hidden=!!inde;
- if(rs){if(!fraRum)B.y=$('#app').hidden?0:scrollY;$('#app').hidden=true;bruger=M.konti[M.nu];akt=rs.id;B.aaben=rs;meld('rum',rs);return}
- if(fraRum){B.aaben=null;meld('ud')}$('#app').hidden=!inde;scrollTo({top:inde&&fraRum?B.y||0:0,behavior:'instant'});
+function rute(){const inde=M.nu&&M.konti[M.nu]&&location.hash!=='#login',rs=inde&&S.find(s=>location.hash==='#show-'+s.id),fraRum=B.aaben,fraSide=B.side,sd=inde&&/^#(pakke$|kvit-)/.test(location.hash);$('#login').hidden=!!inde;
+ if(fraSide&&!sd){B.side='';meld('kobud')}
+ if(sd){if(!fraRum&&!fraSide){B.y=$('#app').hidden?0:scrollY;B.fra=''}if(fraRum){B.fra=fraRum.id;B.aaben=null;meld('ud')}$('#app').hidden=true;bruger=M.konti[M.nu];B.side=location.hash;meld('kob',B.side);scrollTo({top:0,behavior:'instant'});return}
+ if(rs){if(!fraRum&&!fraSide)B.y=$('#app').hidden?0:scrollY;$('#app').hidden=true;bruger=M.konti[M.nu];akt=rs.id;B.aaben=rs;meld('rum',rs);return}
+ if(fraRum){B.aaben=null;meld('ud')}$('#app').hidden=!inde;scrollTo({top:inde&&(fraRum||fraSide)?B.y||0:0,behavior:'instant'});
  if(!inde){$('#mail').value='';$('#navn').value='';$('#atten').checked=false;visTrin(1);return}
  bruger=M.konti[M.nu];hils();$('#hnavn').textContent=bruger.navn+'.';
- $('#mig').textContent=bruger.navn[0].toUpperCase();$('#mnavn').textContent=bruger.navn;$('#mmail').textContent=M.nu;side();scene();kats();gitter();komm()}
-Object.assign(B,{f,kr,tal,esc,ro,avS,medie,kn,folger,lagBud,toast,gem,luk,bruger:()=>bruger});
+ $('#mig').textContent=bruger.navn[0].toUpperCase();$('#mnavn').textContent=bruger.navn;$('#mmail').textContent=M.nu;side();scene();kats();gitter();komm();B.maerke&&B.maerke()}
+Object.assign(B,{FRAGT:39,f,kr,tal,esc,ro,avS,medie,kn,folger,lagBud,toast,gem,luk,bruger:()=>bruger});
 addEventListener('hashchange',rute);rute();
 })();
 </script>
-<script src="rum/rum.js?v=7dd0db44"></script>
+<script src="kob/kob.js?v=fdc5c25b"></script>
+<script src="rum/rum.js?v=96da8d6c"></script>
 </body>
 </html>

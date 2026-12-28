@@ -1,5 +1,5 @@
 /* Live-rummet: varer til venstre, video med bud i midten, chat til hoejre. Auktionerne koerer i log-ind.html. */
-(()=>{const B=window.Bydr,R=document.querySelector('#rum'),$=s=>R.querySelector(s),{f,kr,tal,esc}=B,FRAGT=39;
+(()=>{const B=window.Bydr,R=document.querySelector('#rum'),$=s=>R.querySelector(s),{f,kr,tal,esc}=B,FRAGT=B.FRAGT;
 const rnd=a=>a[Math.random()*a.length|0],mig=()=>B.bruger().navn,FOLK=['mads92','ida_k','sofie.v','retrolars','noor_7'];
 let s,skift=0,chatT,visT,spoerg=false;
 
@@ -70,19 +70,21 @@ function bude(fra){aabner=fra;dia='bud';const d=$('.pakke');d.setAttribute('aria
 function lukDia(){const v=dia==='bud'?aabner:'.pk';pakke(false);$(v).focus()}
 function sigtil(t){besked=t;clearTimeout(beskedT);beskedT=setTimeout(()=>{besked='';tegn()},3000);tegn()}
 function byd(){if(s.pause||s.fo===mig())return;
+ if(!B.klar()){const x=s;return B.klargoer('begge',()=>{if(s!==x)return;spoerg=true;tegn();($('[data-b]')||$('.foerer')).focus()})}
  if(!spoerg&&!B.bruger().okbud){spoerg=true;tegn();$('[data-b]').focus();return}
  /* aldrig et andet beloeb end det, der stod, da man trykkede */
  if(performance.now()-skift<450)return sigtil('Prisen steg lige. Tryk igen for at byde.');
  B.bruger().okbud=true;B.gem();spoerg=false;besked='';B.lagBud(s,mig());s.max=Math.max(s.max,s.pris+25);tegn()}
-function saetLoft(){s.loft=loftA;loftA=0;B.bruger().okbud=true;B.gem();if(s.fo!==mig()&&!s.pause&&pris()<=s.loft)B.lagBud(s,mig());sigtil(`Vi byder for dig op til ${kr(s.loft)}.`)}
+function saetLoft(){if(!B.klar()){const x=s;return B.klargoer('begge',()=>{if(s===x)($('[data-saet]')||$('.foerer')).focus()})}
+ s.loft=loftA;loftA=0;B.bruger().okbud=true;B.gem();if(s.fo!==mig()&&!s.pause&&pris()<=s.loft)B.lagBud(s,mig());sigtil(`Vi byder for dig op til ${kr(s.loft)}.`)}
 function del(){const u=location.href;if(navigator.share)navigator.share({title:s.t,url:u}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>B.toast('Linket er kopieret'),()=>B.toast('Kopiér linket fra adresselinjen'))}
 function hop(){const m=$('.laener');if(!m||B.ro||!m.animate)return;m.animate([{transform:'none'},{transform:'translateY(-9px) rotate(-3deg)',offset:.4},{transform:'none'}],{duration:420,easing:'ease-out'})}
 function kig(t,ms){$('.rs').innerHTML=t;clearTimeout(visT);visT=setTimeout(()=>{if($('.rs'))$('.rs').innerHTML=''},ms)}
 
 /* ---- pakken ---- */
 const antal=()=>{const n=(B.bruger().pakke||[]).length,b=$('.pk b');b.textContent=n;b.hidden=!n};
-function pakke(vis){const d=$('.pakke');d.hidden=!vis;dia=vis?'pakke':'';d.setAttribute('aria-label','Din pakke');$('.pk').setAttribute('aria-expanded',vis);if(!vis)return;const P=B.bruger().pakke||[],g={};P.forEach(x=>(g[x[0]]=g[x[0]]||[]).push(x));
- d.innerHTML=`<div class="ph"><h2>Din pakke</h2><button type="button" class="luk" aria-label="Luk">×</button></div>`+(P.length?Object.entries(g).map(([id,l])=>`<section><h3>Fra ${f(id).navn}</h3>${l.map(x=>`<p><span>${esc(x[1])}</span><b class="num">${kr(x[2])}</b></p>`).join('')}<p class="fr"><span>Fragt</span><b class="num">${FRAGT} kr</b></p></section>`).join('')+`<p class="alt"><span>I alt</span><b class="num">${kr(P.reduce((a,x)=>a+x[2],0)+FRAGT*Object.keys(g).length)}</b></p><p class="lille">Du betaler samlet, når showet slutter.</p>`:'<p class="lille">Den er tom endnu. Det, du vinder, lægger sig her.</p>');d.focus({preventScroll:true})}
+function pakke(vis){const d=$('.pakke');d.hidden=!vis;dia=vis?'pakke':'';d.setAttribute('aria-label','Din pakke');$('.pk').setAttribute('aria-expanded',vis);if(!vis)return;const r=B.regn();
+ d.innerHTML=`<div class="ph"><h2>Din pakke</h2><button type="button" class="luk" aria-label="Luk">×</button></div>`+(r.antal?r.dele.map(g=>`<section><h3>Fra ${f(g.id).navn}</h3>${g.varer.map(x=>`<p><span>${esc(x[0])}</span><b class="num">${kr(x[1])}</b></p>`).join('')}<p class="fr"><span>Fragt</span><b class="num">${g.fragt?kr(g.fragt):'Allerede betalt'}</b></p></section>`).join('')+`<p class="alt"><span>I alt</span><b class="num">${kr(r.ialt)}</b></p><a class="btn pink tilbet" href="#pakke">Se og betal</a><p class="lille">Eller se videre. Vi trækker beløbet samlet, når showet slutter.</p>`:`<p class="lille">Den er tom endnu. Det, du vinder, lægger sig her.</p>${(B.bruger().ordrer||[]).length?'<a class="btn pink tilbet" href="#pakke">Se det, du har betalt</a>':''}`);d.focus({preventScroll:true})}
 
 /* ---- beskeder fra motoren ---- */
 Object.assign(B.paa,{rum:aabn,ud,tik:tegn,
