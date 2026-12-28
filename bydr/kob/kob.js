@@ -42,13 +42,13 @@ D.addEventListener('submit',e=>{e.preventDefault();const F=[...D.querySelectorAl
 
 /* ---- siderne ---- */
 const top=t=>B.hoved('pakke');
-const tilbage=()=>{const s=B.fra&&f(B.fra);return s?B.til('show-'+s.id,'Tilbage til '+s.navn):B.til('live','Alle shows')};
+const tilbage=()=>{const s=B.fra&&f(B.fra);return s?B.til('show-'+s.id,'Tilbage til '+s.navn):B.til('live','Tilbage til shows')};
 const linjer=d=>`<ul>${d.varer.map(v=>`<li>${foto(d.id,v[0])}<span>${esc(v[0])}</span><b class="num">${kr(v[1])}</b></li>`).join('')}</ul><p class="kfr"><span>Fragt</span><span class="num">${d.fragt?kr(d.fragt):'Allerede betalt'}</span></p>`;
 const kortT=k=>`Visa, der ender på ${k.s}`;
 let vist='';
 function pakke(){const r=B.regn(),u=b(),n=r.antal,bet=u.ordrer||[];vist=n+'';document.title='Din pakke · Bydr';
  const gamle=bet.length?'<p class="kgl"><a class="lnk" href="#koeb">Se det, du har betalt, under Mine køb</a></p>':'';
- if(!n){K.innerHTML=top(tilbage())+`<main class="kw ktom">${tilbage()}<img src="img/maskot-kig.webp" alt=""><h1 tabindex="-1">Din pakke er tom</h1><p>Det, du vinder, lægger sig her.</p><a class="btn pink" href="#live">Se, hvem der er live</a>${gamle}</main>`;return}
+ if(!n){K.innerHTML=top(tilbage())+`<main class="kw x-w">${tilbage()}<div class="x-h"><h1 tabindex="-1">Din pakke</h1></div><section class="x-tom ktom"><img src="koncepter/img/laag.webp" alt=""><h2>Din pakke er tom</h2><p>Det, du vinder, lægger sig her.</p><a class="btn pink" href="#live">Se, hvem der er live</a>${gamle}</section></main>`;return}
  if(!u.afvist)delete u.afvist;
  K.innerHTML=top(tilbage())+`<main class="kw">${tilbage()}<div class="kh"><h1 tabindex="-1">Din pakke</h1><p>${n===1?'1 ting':n+' ting'} fra ${r.dele.length===1?f(r.dele[0].id).navn:r.dele.length+' sælgere'}</p></div>
 <div class="kfejl" role="alert">${u.afvist?afv():''}</div>

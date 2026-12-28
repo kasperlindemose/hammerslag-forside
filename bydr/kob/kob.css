@@ -11,7 +11,7 @@
 .kknap .btn{width:100%;font-size:19px;min-height:58px}.kknap .btn:disabled{background:#7c5560;cursor:default}.kn{font-size:15px;line-height:1.45;color:var(--soft);margin-top:12px}
 .kfejl:empty{display:none}.kfejl{background:#ffe3e4;border-radius:20px;padding:18px 24px;margin-bottom:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:center}.kfejl b{font-size:19px}.kfejl p{grid-row:2}.kfejl button{grid-row:1/3;grid-column:2;min-height:48px;padding:0 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;text-align:center}
 .kbon{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.kgl h2{margin-bottom:10px}.kbon small{display:block;font-size:15px;color:var(--soft)}.kbon:hover b{text-decoration:underline}
-.ktom{text-align:center;max-width:600px}.ktom>img{height:150px;margin:20px auto 18px}.ktom>p{color:var(--soft);margin:10px 0 24px;font-size:18px}.ktom .kgl{text-align:left;margin-top:44px}
+#kob .ktom .kgl{display:flex;justify-content:center;max-width:none;margin:14px 0 0}#kob .x-tom>p:last-child{margin-bottom:0}#kob .ktom img{height:176px;width:auto}
 .kbo h2{margin-bottom:8px}.kbo .kia{color:var(--ink);font-weight:700;font-size:22px;padding-top:8px}.ksum{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
 /* kvitteringen: maskotten koerer pakken hjem */
 .kland{height:clamp(290px,27vw,480px);background:#f7dfdf url(../koncepter/img/slut-vogn.webp) 50% 34%/cover}
