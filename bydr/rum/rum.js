@@ -24,6 +24,8 @@ function snak(){clearTimeout(chatT);if(!B.aaben)return;const id=s.id,n=s.navn;
  if(!document.hidden){if(Math.random()<.4){const[q,a]=rnd(SNAK[s.kat]);sig(id,rnd(FOLK),q);setTimeout(()=>sig(id,n,a,'salg'),2400)}else sig(id,rnd(FOLK),rnd(HEP))}
  chatT=setTimeout(snak,5500+Math.random()*4500)}
 
+/* saelgerens banner. Eksempler for nogle af dem, resten har ikke lagt et op */
+B.banner=id=>id==='mig'?(B.bruger().butik||{}).banner||'':/^(maya|laura|karla|elias|nanna|oskar|ida|clara)$/.test(id)?`rum/img/b/${id}.webp`:'';
 /* ---- rummet: varer | video med bud | chat ---- */
 const T=(d)=>`<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,
  IK={pil:T('<path d="M15 5l-7 7 7 7"/>'),del:T('<path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 13v6.5h14V13"/>'),pakke:T('<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5 12 12l8.5-4.5M12 12v9"/>'),varer:T('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>')};
@@ -32,9 +34,9 @@ const foto=(x,i)=>`<img src="rum/img/t/${x.id}-${i%x.lots.length}.webp" alt="" w
 function aabn(nyt){const skal=s!==nyt;s=nyt;if(!skal&&!R.hidden)return;
  document.documentElement.classList.add('irum');document.title=s.t+' · Bydr';R.hidden=false;spoerg=false;loftA=0;besked='';fane='salg';dia='';clearTimeout(visT);R.classList.remove('visvarer');
  const andre=B.synlige().filter(x=>x!==s).sort((a,b)=>(b.kat===s.kat)-(a.kat===s.kat)||b.s-a.s).slice(0,3);
- R.innerHTML=`<div class="bjaelke"><a class="logo" href="#live"><i></i><span>Bydr</span></a><form class="soeg" role="search"><label class="sr" for="rq">Søg i alle shows</label>${T('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>')}<input id="rq" type="search" autocomplete="off" placeholder="Søg efter ting eller sælgere"></form><a class="mig2" href="#profil">${esc(mig())}${ansigt(mig(),'mig')}</a></div>
-<div class="tre"><aside class="varer" aria-label="Varer i showet"><a class="tilb" href="#live">${IK.pil}<span>Alle shows</span></a>
-<div class="om"><h1 tabindex="-1">${s.t}</h1><p>${B.kn(s.kat)[1]} · ${B.firma(s.id)?'Virksomhed':'Privat sælger'}</p><a class="t-sl" href="#saelger-${s.id}">${B.snit(s.id)}</a><button type="button" class="luk lukv" aria-label="Luk varer">×</button></div>
+ R.innerHTML=`<div class="bjaelke"><a class="logo" href="#live"><i></i><span>Bydr</span></a><a class="tilb" href="#live">${IK.pil}<span>Alle shows</span></a><form class="soeg" role="search"><label class="sr" for="rq">Søg i alle shows</label>${T('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>')}<input id="rq" type="search" autocomplete="off" placeholder="Søg efter ting eller sælgere"></form><a class="mig2" href="#profil">${esc(mig())}${ansigt(mig(),'mig')}</a></div>
+<div class="tre"><aside class="varer${B.banner(s.id)?' medban':''}" aria-label="Varer i showet">${B.banner(s.id)?`<img class="ban" src="${B.banner(s.id)}" alt="">`:''}
+<div class="om"><div class="hvem"><a href="#saelger-${s.id}" aria-label="Se ${s.navn}s side"><i class="av" style="${B.avS(s)}"></i></a><div><a class="hn" href="#saelger-${s.id}">${s.navn}</a><a class="t-sl" href="#saelger-${s.id}">${B.snit(s.id)}</a></div></div><h1 tabindex="-1">${s.t}</h1><p>${B.kn(s.kat)[1]} · ${B.firma(s.id)?'Virksomhed':'Privat sælger'}</p><button type="button" class="luk lukv" aria-label="Luk varer">×</button></div>
 <div class="faner" role="group" aria-label="Vis varer"><button type="button" data-fane="salg">Til salg (${s.lots.length})</button><button type="button" data-fane="solgt">Solgt</button></div><ul class="ting"></ul>
 <div class="andre"><h2>Også live nu</h2>${andre.map(x=>`<a href="#show-${x.id}"><i class="av" style="${B.avS(x)}"></i><span><b>${x.t}</b><small class="num">${tal(x.s)} ser med</small></span></a>`).join('')}<p class="n-demo">Demo: <a href="#slut-${s.id}">Afslut showet</a></p></div></aside>
 <section class="midt" aria-label="Live"><div class="rstage${s.bred?' bred':''}">${B.medie(s,'')}<div class="skaer"></div></div>
@@ -81,7 +83,6 @@ function byd(){if(s.pause||s.fo===mig())return;
 function saetLoft(){if(!B.klar()){const x=s;return B.klargoer('begge',()=>{if(s===x)($('[data-saet]')||$('.foerer')).focus()})}
  s.loft=loftA;loftA=0;B.bruger().okbud=true;B.gem();if(s.fo!==mig()&&!s.pause&&pris()<=s.loft)B.lagBud(s,mig());sigtil(`Vi byder for dig op til ${kr(s.loft)}.`)}
 function del(){const u=location.href;if(navigator.share)navigator.share({title:s.t,url:u}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>B.toast('Linket er kopieret'),()=>B.toast('Kopiér linket fra adresselinjen'))}
-function hop(){const m=$('.laener');if(!m||B.ro||!m.animate)return;m.animate([{transform:'none'},{transform:'translateY(-9px) rotate(-3deg)',offset:.4},{transform:'none'}],{duration:420,easing:'ease-out'})}
 function kig(t,ms){$('.rs').innerHTML=t;clearTimeout(visT);visT=setTimeout(()=>{if($('.rs'))$('.rs').innerHTML=''},ms)}
 
 /* ---- pakken ---- */
@@ -91,7 +92,7 @@ function pakke(vis){const d=$('.pakke');d.hidden=!vis;dia=vis?'pakke':'';d.setAt
 
 /* ---- beskeder fra motoren ---- */
 Object.assign(B.paa,{rum:aabn,ud,tik:tegn,
-bud(x,n){if(x!==s)return;if(n!==mig())skift=performance.now();hop();tegn()},
+bud(x,n){if(x!==s)return;if(n!==mig())skift=performance.now();tegn()},
 slut(x){if(!x.fo)return;const jeg=x.fo===mig(),i=x.i%x.lots.length;(SOLGT[x.id]=SOLGT[x.id]||[]).unshift([i,x.fo,x.pris]);if(SOLGT[x.id].length>12)SOLGT[x.id].pop();if(x!==s)return;
  sig(x.id,'',jeg?`Du vandt ${x.lot[0]} for ${kr(x.pris)}`:`${x.fo} vandt ${x.lot[0]} for ${kr(x.pris)}`,'sys');if(fane==='solgt')ting();
  jeg?kig(`<div class="vundet"><div class="konf" aria-hidden="true">${'<i></i>'.repeat(18)}</div><img src="rum/img/vinder.webp" alt=""><b>Den er din!</b><span>${esc(x.lot[0])} for <span class="num">${kr(x.pris)}</span></span></div>`,3900)
