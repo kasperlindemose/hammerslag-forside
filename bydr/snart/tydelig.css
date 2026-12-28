@@ -104,3 +104,8 @@ html #app .hej h1 span,html #app .sec h2 span{color:#14171a}#app .hej h1{line-he
 @media(max-width:560px){.kland{height:345px;background-position:calc(50vw - 585px) 0;background-size:848px 360px}#kob .kkv:not(.kuden){margin-top:-99px}}
 .kting.en img[src*="live-sneakers"]{object-fit:cover;object-position:50% 78%}
 #kob .x-hj .x-priv{padding:16px 0;margin:0}
+/* antal nye koeb staar ved Mine koeb i menuen */
+.knav .nkb{min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#d62f5a;color:#fff;font-size:15px;line-height:22px;text-align:center}.nkb[hidden]{display:none!important}
+.xbar i{position:relative}.xbar .nkb{position:absolute;left:calc(100% - 9px);top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#d62f5a;color:#fff;font-size:14px;line-height:20px;text-align:center;font-style:normal}
+#app .pklink{min-width:84px}#app .pklink>span{white-space:nowrap}#kob .x-mere{margin:14px 6px 0}@media(max-width:1000px){#app .pklink{display:none}}
+#rum .ikoner button{width:68px;white-space:nowrap}#rum .pk b{right:9px}
