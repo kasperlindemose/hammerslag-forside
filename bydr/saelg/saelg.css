@@ -77,6 +77,8 @@
 @media(max-width:560px){.z-pan{height:236px}.z-over{padding:14px 16px 0}.z-bk{flex-direction:column;align-items:flex-end}.z-id{padding:0 16px 16px;gap:14px}.z-id .z-ans{width:88px;height:88px;margin-top:-26px;box-shadow:0 0 0 5px #fff}.z-id>div{padding-top:10px}.z-id h1{font-size:28px}.z-id p{font-size:16px;line-height:1.35}#kob .z-over .x-til{font-size:16px;gap:7px;padding-right:14px}.z-over .z-bknap{padding:0 14px;font-size:16px}}
 .z-over .x-til,.z-over .z-bknap{white-space:nowrap}@media(max-width:380px){.z-over{padding:12px 12px 0;gap:6px}#kob .z-over .x-til{font-size:16px;padding-right:11px}.z-over .z-bknap{font-size:16px;padding:0 11px;gap:5px}}
 
-/* planlagt */
-.z-plan p{line-height:1.5}.z-hvad{margin-top:18px}#kob .z-hvad h2{margin:0 0 6px;font-size:22px}.z-hvad p{color:var(--soft);font-size:17px;max-width:60ch}.z-foer{display:flex;align-items:center;justify-content:space-between;gap:20px}.z-foer .btn{flex:none}#kob .z-ikke{width:100%;margin-top:10px}
-@media(max-width:700px){.z-foer{flex-direction:column;align-items:stretch}}@media(max-width:560px){.z-hvad .z-kn{flex-direction:column;align-items:stretch}.z-hvad .z-kn .btn.x-lys{flex:none}}
+/* to valg: gaa live eller gem til senere */
+.z-valg{display:flex;flex-wrap:wrap;gap:10px}.z-vid .btn{flex:1 1 160px}.z-vid .btn.pink,.z-vid .btn.x-lys{margin:0}#kob .z-ikke{width:100%;margin-top:10px}.z-trin{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1000px){.z-to:has(.z-har){display:flex;flex-direction:column;align-items:stretch}.z-to .z-har{order:-1}}
+#kob .z-show .z-vid{width:auto;margin-top:18px}.z-show .z-vid .btn{flex:0 1 auto;min-width:170px}#kob .z-smaa{gap:0 22px;margin-top:10px}#kob .z-smaa .lnk{min-height:44px;display:inline-flex;align-items:center}.z-vl li>span{padding-right:8px}
+@media(max-width:560px){.z-show .z-vid{grid-column:1/-1}.z-show .z-vid .btn{flex:1 1 130px;min-width:0;padding:0 12px}#kob .z-smaa{gap:0 18px;margin-top:6px}}
