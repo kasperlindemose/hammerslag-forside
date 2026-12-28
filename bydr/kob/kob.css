@@ -45,7 +45,7 @@
 /* vinduet med mail, kort og adresse: god luft, ét trin ad gangen */
 .kd{width:min(460px,calc(100vw - 24px));border-radius:28px}.kd form{padding:30px 34px 34px}.kluk{right:16px;top:16px}.ks{right:20px}
 .kvej{display:flex;align-items:center;gap:14px;min-height:28px;padding-right:90px;margin-bottom:26px}.kvej small{font-size:16px;font-weight:600;color:#3d434a;white-space:nowrap}.kvej i{display:flex;gap:6px}.kvej i b{width:30px;height:6px;border-radius:6px;background:#eee5e1}.kvej i .ok{background:var(--pink)}
-.kdt{gap:16px;padding-right:0}.kdt:first-of-type{padding-right:44px}.kvej+.kdt{padding-right:0}.kdt img{width:60px;height:60px}.kd h2{font-size:27px;letter-spacing:-.02em}
+.kdt{gap:16px;padding-right:0}.kluk+.kdt{padding-right:44px}.ks+.kdt{padding-top:34px;padding-right:0}.kvej+.kdt{padding-right:0}.kdt img{width:60px;height:60px}.kd h2{font-size:27px;letter-spacing:-.02em}
 .kdl{margin-top:16px;font-size:17px;line-height:1.5}.kvig{margin-bottom:6px}.kd .fld{margin-top:22px}.kd .fld label{margin-bottom:8px}.kd .inp{height:54px;border-radius:15px;padding:0 16px}.to{gap:16px}.khj{color:#3d434a;font-size:16px;line-height:1.4;margin-top:8px}
 .kfelt{margin-top:24px;border-radius:16px}.kfelt label{padding:12px 16px 10px}.kfelt span{margin-bottom:4px;font-size:16px}.kd .kfelt .inp{height:32px;padding:0;border-radius:0}
 .kdemo{margin-top:18px;font-size:16px;line-height:1.45}.kdemo button{min-height:44px;margin-right:16px}.kd .btn{margin-top:26px;min-height:56px;font-size:18px}
