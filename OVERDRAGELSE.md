@@ -1,3 +1,5 @@
+> **Forældet fra 28. dec. 2026.** Det nyeste er mappen `bydr/` (Bydr, filtuniverset). Læs START HER i `CLAUDE.md` og `docs/plan-bydr.md` i projektet `kasperlindemose/Hammerslag`. Teksten herunder handler om den gamle sort/orange forside.
+
 # Overdragelse – Hammerslag-forsiden (opdateret 27. dec. 2026)
 
 ## Om Kasper og hvordan man arbejder med ham
