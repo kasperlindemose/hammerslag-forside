@@ -15,7 +15,7 @@ herre:[['Er den stor i størrelsen?','Ja, lidt. Den er løs i ærmerne.'],['Virk
 const HEP=['Den er flot','Hej fra Aarhus','Jeg er med','Den vil jeg have','Første gang her','Jeg venter på den næste','Hej alle','Godt show i aften'],LOG={};
 function sig(id,navn,t,k){const l=LOG[id]=LOG[id]||[];l.push([navn,t,k||'']);if(l.length>60)l.shift();if(s&&s.id===id)linje(l[l.length-1])}
 /* hver person har et filtvaesen fra universet som ansigt */
-const VAESEN={mads92:1,ida_k:5,'sofie.v':8,retrolars:3,noor_7:2},ansigt=(n,k)=>k==='salg'?`<i class="av" style="${B.avS(s)}"></i>`:`<i class="av bog" style="background-image:url(rum/img/v/${k==='mig'?0:VAESEN[n]??[...n].reduce((x,c)=>x+c.charCodeAt(0),0)%12}.webp)" aria-hidden="true"></i>`;
+const VAESEN={mads92:1,ida_k:5,'sofie.v':8,retrolars:3,noor_7:2},ansigt=(n,k)=>k==='salg'?`<i class="av" style="${B.avS(s)}"></i>`:`<i class="av bog" style="background-image:url(rum/img/v/${k==='mig'?B.mitV():VAESEN[n]??[...n].reduce((x,c)=>x+c.charCodeAt(0),0)%12}.webp)" aria-hidden="true"></i>`;
 function linje([n,t,k]){const c=$('.chat'),ned=c.scrollHeight-c.scrollTop-c.clientHeight<60,e=document.createElement('p');e.className=k;
  e.innerHTML=k==='sys'?esc(t):`${ansigt(n,k)}<span><b>${esc(n)}</b>${k==='salg'?' <em>Sælger</em>':''}<br>${esc(t)}</span>`;c.append(e);while(c.children.length>60)c.firstChild.remove();if(ned)c.scrollTop=c.scrollHeight}
 function snak(){clearTimeout(chatT);if(!B.aaben)return;const id=s.id,n=s.navn;
@@ -25,18 +25,18 @@ function snak(){clearTimeout(chatT);if(!B.aaben)return;const id=s.id,n=s.navn;
 /* ---- rummet: varer | video med bud | chat ---- */
 const T=(d)=>`<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,
  IK={pil:T('<path d="M15 5l-7 7 7 7"/>'),del:T('<path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 13v6.5h14V13"/>'),pakke:T('<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5 12 12l8.5-4.5M12 12v9"/>'),varer:T('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>')};
-const SOLGT={},SIG=new Set;let fane='salg';
+const SOLGT={},SIG={l:()=>B.bruger().sig=B.bruger().sig||[],has(k){return this.l().includes(k)},add(k){this.l().push(k);B.gem()},delete(k){const l=this.l(),i=l.indexOf(k);if(i<0)return false;l.splice(i,1);B.gem();return true}};let fane='salg';
 const foto=(x,i)=>`<img src="rum/img/t/${x.id}-${i%x.lots.length}.webp" alt="" width="64" height="64">`;
 function aabn(nyt){const skal=s!==nyt;s=nyt;if(!skal&&!R.hidden)return;
  document.documentElement.classList.add('irum');document.title=s.t+' · Bydr';R.hidden=false;spoerg=false;loftA=0;besked='';fane='salg';dia='';clearTimeout(visT);R.classList.remove('visvarer');
  const andre=B.S.filter(x=>x!==s).sort((a,b)=>(b.kat===s.kat)-(a.kat===s.kat)||b.s-a.s).slice(0,3);
- R.innerHTML=`<div class="bjaelke"><a class="logo" href="#live"><i></i><span>Bydr</span></a><form class="soeg" role="search"><label class="sr" for="rq">Søg i alle shows</label>${T('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>')}<input id="rq" type="search" autocomplete="off" placeholder="Søg efter ting eller sælgere"></form><span class="mig2">${esc(mig())}${ansigt(mig(),'mig')}</span></div>
+ R.innerHTML=`<div class="bjaelke"><a class="logo" href="#live"><i></i><span>Bydr</span></a><form class="soeg" role="search"><label class="sr" for="rq">Søg i alle shows</label>${T('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>')}<input id="rq" type="search" autocomplete="off" placeholder="Søg efter ting eller sælgere"></form><a class="mig2" href="#profil">${esc(mig())}${ansigt(mig(),'mig')}</a></div>
 <div class="tre"><aside class="varer" aria-label="Varer i showet"><a class="tilb" href="#live">${IK.pil}<span>Alle shows</span></a>
-<div class="om"><h1 tabindex="-1">${s.t}</h1><p>${B.kn(s.kat)[1]}</p><button type="button" class="luk lukv" aria-label="Luk varer">×</button></div>
+<div class="om"><h1 tabindex="-1">${s.t}</h1><p>${B.kn(s.kat)[1]} · ${B.firma(s.id)?'Virksomhed':'Privat sælger'}</p><button type="button" class="luk lukv" aria-label="Luk varer">×</button></div>
 <div class="faner" role="group" aria-label="Vis varer"><button type="button" data-fane="salg">Til salg (${s.lots.length})</button><button type="button" data-fane="solgt">Solgt</button></div><ul class="ting"></ul>
 <div class="andre"><h2>Også live nu</h2>${andre.map(x=>`<a href="#show-${x.id}"><i class="av" style="${B.avS(x)}"></i><span><b>${x.t}</b><small class="num">${tal(x.s)} ser med</small></span></a>`).join('')}</div></aside>
 <section class="midt" aria-label="Live"><div class="rstage${s.bred?' bred':''}">${B.medie(s,'')}<div class="skaer"></div></div>
-<header class="saelg"><a class="hjem" href="#live" aria-label="Alle shows">${IK.pil}</a><i class="av" style="${B.avS(s)}"></i><div><b>${s.navn}</b><small class="num"><i></i><span class="sr">Live. </span>${tal(s.s)} ser med</small></div><button class="folg" type="button"></button></header>
+<header class="saelg"><a class="hjem" href="#live" aria-label="Alle shows">${IK.pil}</a><i class="av" style="${B.avS(s)}"></i><div><a href="#saelger-${s.id}"><b>${s.navn}</b></a><small class="num"><i></i><span class="sr">Live. </span>${tal(s.s)} ser med</small></div><button class="folg" type="button"></button></header>
 <div class="rs" role="status"></div>
 <div class="ikoner"><button type="button" data-del>${IK.del}Del</button><button type="button" class="pk" aria-expanded="false" aria-controls="pakke">${IK.pakke}<b class="num"></b>Pakke</button><button type="button" class="visv">${IK.varer}Varer</button></div>
 <div class="auk"><button type="button" class="foerer" aria-haspopup="dialog"></button><div class="vare"><div class="fo2"></div><div class="tx"><h2></h2><p class="note"></p></div><div class="pris"><strong class="num"></strong><span class="tid num"></span></div></div><div class="knap"></div></div></section>
@@ -84,7 +84,7 @@ function kig(t,ms){$('.rs').innerHTML=t;clearTimeout(visT);visT=setTimeout(()=>{
 /* ---- pakken ---- */
 const antal=()=>{const n=(B.bruger().pakke||[]).length,b=$('.pk b');b.textContent=n;b.hidden=!n};
 function pakke(vis){const d=$('.pakke');d.hidden=!vis;dia=vis?'pakke':'';d.setAttribute('aria-label','Din pakke');$('.pk').setAttribute('aria-expanded',vis);if(!vis)return;const r=B.regn();
- d.innerHTML=`<div class="ph"><h2>Din pakke</h2><button type="button" class="luk" aria-label="Luk">×</button></div>`+(r.antal?r.dele.map(g=>`<section><h3>Fra ${f(g.id).navn}</h3>${g.varer.map(x=>`<p><span>${esc(x[0])}</span><b class="num">${kr(x[1])}</b></p>`).join('')}<p class="fr"><span>Fragt</span><b class="num">${g.fragt?kr(g.fragt):'Allerede betalt'}</b></p></section>`).join('')+`<p class="alt"><span>I alt</span><b class="num">${kr(r.ialt)}</b></p><a class="btn pink tilbet" href="#pakke">Se og betal</a><p class="lille">Eller se videre. Vi trækker beløbet samlet, når showet slutter.</p>`:`<p class="lille">Den er tom endnu. Det, du vinder, lægger sig her.</p>${(B.bruger().ordrer||[]).length?'<a class="btn pink tilbet" href="#pakke">Se det, du har betalt</a>':''}`);d.focus({preventScroll:true})}
+ d.innerHTML=`<div class="ph"><h2>Din pakke</h2><button type="button" class="luk" aria-label="Luk">×</button></div>`+(r.antal?r.dele.map(g=>`<section><h3>Fra ${f(g.id).navn}</h3>${g.varer.map(x=>`<p><span>${esc(x[0])}</span><b class="num">${kr(x[1])}</b></p>`).join('')}<p class="fr"><span>Fragt</span><b class="num">${g.fragt?kr(g.fragt):'Allerede betalt'}</b></p></section>`).join('')+`<p class="alt"><span>I alt</span><b class="num">${kr(r.ialt)}</b></p><a class="btn pink tilbet" href="#pakke">Se og betal</a><p class="lille">Eller se videre. Vi trækker beløbet samlet, når showet slutter.</p>`:`<p class="lille">Den er tom endnu. Det, du vinder, lægger sig her.</p>${(B.bruger().ordrer||[]).length?'<a class="btn pink tilbet" href="#koeb">Se det, du har betalt</a>':''}`);d.focus({preventScroll:true})}
 
 /* ---- beskeder fra motoren ---- */
 Object.assign(B.paa,{rum:aabn,ud,tik:tegn,
@@ -93,7 +93,7 @@ slut(x){if(!x.fo)return;const jeg=x.fo===mig(),i=x.i%x.lots.length;(SOLGT[x.id]=
  sig(x.id,'',jeg?`Du vandt ${x.lot[0]} for ${kr(x.pris)}`:`${x.fo} vandt ${x.lot[0]} for ${kr(x.pris)}`,'sys');if(fane==='solgt')ting();
  jeg?kig(`<div class="vundet"><div class="konf" aria-hidden="true">${'<i></i>'.repeat(18)}</div><img src="rum/img/vinder.webp" alt=""><b>Den er din!</b><span>${esc(x.lot[0])} for <span class="num">${kr(x.pris)}</span></span></div>`,3900)
  :kig(`<div class="koebt"><img src="rum/img/slag.webp" alt=""><span><b>${esc(x.fo)}</b> købte ${esc(x.lot[0])}</span></div>`,3200);antal();tegn()},
-ny(x){const k=x.id+'-'+x.i%x.lots.length;if(SIG.delete(k))B.toast(`Nu er ${x.lot[0]} på hos ${x.navn}`);if(x!==s)return;spoerg=false;loftA=0;besked='';ting();tegn()}});
+ny(x){const k=x.id+'-'+x.i%x.lots.length;if(SIG.delete(k)){B.toast(`Nu er ${x.lot[0]} på hos ${x.navn}`);B.besked('ting',`${x.lot[0]} er på nu`,`Hos ${x.navn}. Startbud ${kr(x.lot[2])}.`,'show-'+x.id,'t/'+k)}if(x!==s)return;spoerg=false;loftA=0;besked='';ting();tegn()}});
 
 /* ---- klik ---- */
 const visVarer=v=>{R.classList.toggle('visvarer',v);v?$(".lukv").focus({preventScroll:true}):$('.visv').focus()};
@@ -112,4 +112,4 @@ R.addEventListener('click',e=>{if(!s)return;const b=e.target.closest('button'),d
 R.addEventListener('submit',e=>{e.preventDefault();if(e.target.matches('.soeg')){const v=$('#rq').value.trim();if(!v)return;location.hash='live';setTimeout(()=>{const q=document.querySelector('#q');q.value=v;q.dispatchEvent(new Event('input'))},60);return}const i=$('#besked'),t=i.value.trim();if(!t)return;i.value='';const id=s.id,n=s.navn;sig(id,mig(),t,'mig');const c=$('.chat');c.scrollTop=c.scrollHeight;
  if(t.includes('?'))setTimeout(()=>sig(id,n,`Godt spørgsmål, ${mig()}. Jeg viser det om lidt.`,'salg'),2400)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!s)return;if(!$('.pakke').hidden)lukDia();else if(R.classList.contains('visvarer'))visVarer(false)});
-if(B.aaben)aabn(B.aaben)})();
+})();

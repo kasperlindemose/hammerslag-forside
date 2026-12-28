@@ -5,7 +5,7 @@ const foto=(id,navn)=>{const i=f(id).lots.findIndex(l=>l[0]===navn);return `<img
 const dag=d=>new Date(d).toLocaleDateString('da-DK',{day:'numeric',month:'long',year:'numeric'}),kl=d=>new Date(d).toLocaleString('da-DK',{weekday:'long',hour:'2-digit',minute:'2-digit'});
 
 /* ---- regnestykket: én fragt pr. saelger. Er fragten betalt i dag, er resten fra samme saelger uden fragt ---- */
-const fragt=id=>(b().ordrer||[]).some(o=>o.sendt===undefined&&new Date(o.dato).toDateString()===new Date().toDateString()&&o.dele.some(d=>d.id===id))?0:B.FRAGT;
+const fragt=id=>(b().ordrer||[]).some(o=>new Date(o.dato).toDateString()===new Date().toDateString()&&o.dele.some(d=>d.id===id&&(d.st||1)<2&&!d.fort))?0:B.FRAGT;
 B.regn=()=>{const g={};(b().pakke||[]).forEach(x=>(g[x[0]]=g[x[0]]||[]).push(x));const dele=Object.entries(g).map(([id,v])=>({id,varer:v.map(x=>[x[1],x[2]]),fragt:fragt(id)}));
  const varer=dele.reduce((a,d)=>a+d.varer.reduce((x,v)=>x+v[1],0),0),fr=dele.reduce((a,d)=>a+d.fragt,0);return{dele,varer,fragt:fr,ialt:varer+fr,antal:dele.reduce((a,d)=>a+d.varer.length,0)}};
 B.klar=()=>!!(b().adr&&b().kort);
@@ -41,17 +41,16 @@ D.addEventListener('submit',e=>{e.preventDefault();const F=[...D.querySelectorAl
  D.ok=1;luk()});
 
 /* ---- siderne ---- */
-const top=(t)=>`<header class="ktop"><a class="logo" href="#live"><i></i><span>Bydr</span></a>${t}</header>`;
-const tilbage=()=>{const s=B.fra&&f(B.fra);return s?`<a class="ktil" href="#show-${s.id}">Tilbage til ${s.navn}</a>`:'<a class="ktil" href="#live">Alle shows</a>'};
+const top=t=>B.hoved('pakke');
+const tilbage=()=>{const s=B.fra&&f(B.fra);return s?B.til('show-'+s.id,'Tilbage til '+s.navn):B.til('live','Alle shows')};
 const linjer=d=>`<ul>${d.varer.map(v=>`<li>${foto(d.id,v[0])}<span>${esc(v[0])}</span><b class="num">${kr(v[1])}</b></li>`).join('')}</ul><p class="kfr"><span>Fragt</span><span class="num">${d.fragt?kr(d.fragt):'Allerede betalt'}</span></p>`;
 const kortT=k=>`Visa, der ender på ${k.s}`;
-const bon=o=>`<a class="kbon" href="#kvit-${o.nr}"><span><b>${o.dele.map(d=>f(d.id).navn).join(' og ')}</b><small>${dag(o.dato)}</small></span><b class="num">${kr(o.ialt)}</b></a>`;
 let vist='';
 function pakke(){const r=B.regn(),u=b(),n=r.antal,bet=u.ordrer||[];vist=n+'';document.title='Din pakke · Bydr';
- const gamle=bet.length?`<section class="kgl"><h2>Betalt</h2>${bet.map(bon).join('')}</section>`:'';
- if(!n){K.innerHTML=top(tilbage())+`<main class="kw ktom"><img src="img/maskot-kig.webp" alt=""><h1 tabindex="-1">Din pakke er tom</h1><p>Det, du vinder, lægger sig her.</p><a class="btn pink" href="#live">Se, hvem der er live</a>${gamle}</main>`;return}
+ const gamle=bet.length?'<p class="kgl"><a class="lnk" href="#koeb">Se det, du har betalt, under Mine køb</a></p>':'';
+ if(!n){K.innerHTML=top(tilbage())+`<main class="kw ktom">${tilbage()}<img src="img/maskot-kig.webp" alt=""><h1 tabindex="-1">Din pakke er tom</h1><p>Det, du vinder, lægger sig her.</p><a class="btn pink" href="#live">Se, hvem der er live</a>${gamle}</main>`;return}
  if(!u.afvist)delete u.afvist;
- K.innerHTML=top(tilbage())+`<main class="kw"><div class="kh"><h1 tabindex="-1">Din pakke</h1><p>${n===1?'1 ting':n+' ting'} fra ${r.dele.length===1?f(r.dele[0].id).navn:r.dele.length+' sælgere'}</p></div>
+ K.innerHTML=top(tilbage())+`<main class="kw">${tilbage()}<div class="kh"><h1 tabindex="-1">Din pakke</h1><p>${n===1?'1 ting':n+' ting'} fra ${r.dele.length===1?f(r.dele[0].id).navn:r.dele.length+' sælgere'}</p></div>
 <div class="kfejl" role="alert">${u.afvist?afv():''}</div>
 <div class="kto"><div>${r.dele.map(d=>`<section class="kd1"><h2><i class="av" style="${B.avS(f(d.id))}"></i>Fra ${f(d.id).navn}</h2>${linjer(d)}</section>`).join('')}${gamle}</div>
 <aside class="kbet" aria-label="Betaling"><div class="kv"><div><h2>Sendes til</h2>${u.adr?`<p>${esc(u.adr.navn)}<br>${esc(u.adr.vej)}<br>${esc(u.adr.post)} ${esc(u.adr.by)}</p>`:'<p>Vi mangler din adresse</p>'}</div><button type="button" class="lnk" data-ret="adr" aria-label="${u.adr?'Ret adresse':'Tilføj adresse'}">${u.adr?'Ret':'Tilføj'}</button></div>
@@ -62,10 +61,9 @@ function pakke(){const r=B.regn(),u=b(),n=r.antal,bet=u.ordrer||[];vist=n+'';doc
 const afv=()=>`<b>Banken sagde nej til kortet</b><p>Der er ikke trukket penge. Dine ting er gemt til ${kl(b().afvist)}. Prøv et andet kort.</p><button type="button" data-ret="kort">Skift kort</button>`;
 function kvit(o){document.title='Kvittering · Bydr';const ny=B.nyKvit===o.nr;B.nyKvit=0;
  const en=o.dele.length===1,s0=f(o.dele[0].id),hvem=en?s0.navn:'Sælgerne',antal=o.dele.reduce((a,d)=>a+d.varer.length,0);
- const trin=[['Betalt','I dag'],[`${hvem} pakker`,en?'Lige nu':'Hver sin pakke'],['På vej',`Til ${esc(o.adr.by)}`],['Hos dig',esc(o.adr.vej)]];if(!ny)trin[0][1]=dag(o.dato).replace(/ \d{4}$/,'');
- K.innerHTML=top('<a class="ktil" href="#pakke">Din pakke</a>')+`<div class="kland" aria-hidden="true"></div>${ny?`<div class="kkonf" aria-hidden="true">${'<i></i>'.repeat(26)}</div>`:''}<main class="kw kkv">
-<section class="ktak"><h1 tabindex="-1">${ny?`Tak, ${esc(b().navn)}`:'Din kvittering'}</h1><p>${ny?`Du har betalt ${kr(o.ialt)}. ${hvem} pakker nu ${antal===1?'din ting':'dine ting'}.`:`Du betalte ${kr(o.ialt)} den ${dag(o.dato)}.`}</p>
-<ol class="ktrin">${trin.map((t,i)=>`<li class="${['ok','igang'][i]||''}"${i===1?' aria-current="step"':''}><i aria-hidden="true">${i?'':'<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8.5 3.4 3.4L13 4.8"/></svg>'}</i><div><b>${t[0]}</b><small>${t[1]}</small></div></li>`).join('')}</ol></section>
+ K.innerHTML=top()+`<div class="kland" aria-hidden="true"></div>${ny?`<div class="kkonf" aria-hidden="true">${'<i></i>'.repeat(26)}</div>`:''}<main class="kw kkv">
+<section class="ktak"><h1 tabindex="-1">${ny?`Tak, ${esc(b().navn)}`:'Din kvittering'}</h1><p>${ny?`Du har betalt ${kr(o.ialt)}. ${hvem} pakker nu ${antal===1?'din ting':'dine ting'}${en?'':' i hver sin pakke'}.`:`Du betalte ${kr(o.ialt)} den ${dag(o.dato)}.`}</p>
+${B.trin(o,o.dele[0])}<p class="kfolg">${o.dele.map(d=>`<a class="lnk" href="#koeb-${o.nr}-${d.id}">${en?'Følg pakken':'Følg pakken fra '+f(d.id).navn}</a>`).join('')}</p></section>
 <div class="kto"><section class="kvandt"><h2>${antal===1?'Du vandt den':`Du vandt ${antal} ting`}</h2><div class="kting${antal===1?' en':''}">${o.dele.map(d=>d.varer.map(v=>`<div>${foto(d.id,v[0])}<span><b>${esc(v[0])}</b><small>Fra ${f(d.id).navn}</small></span><strong class="num">${kr(v[1])}</strong></div>`).join('')).join('')}</div></section>
 <section class="kbo"><h2>Kvittering</h2><p class="kfr"><span>Ordre</span><span class="num">${o.nr}</span></p><p class="kfr"><span>Dato</span><span>${dag(o.dato)}</span></p><p class="kfr"><span>Kort</span><span>Visa ${o.kort.s}</span></p><p class="kfr"><span>Sendes til</span><span>${esc(o.adr.navn)}<br>${esc(o.adr.vej)}<br>${esc(o.adr.post)} ${esc(o.adr.by)}</span></p>
 <div class="ksum"><p class="kfr"><span>Varer</span><span class="num">${kr(o.varer)}</span></p><p class="kfr"><span>Fragt</span><span class="num">${o.fragt?kr(o.fragt):'Allerede betalt'}</span></p><p class="kfr kia"><span>I alt</span><span class="num">${kr(o.ialt)}</span></p></div></section></div>
@@ -81,8 +79,9 @@ function betal(k){const u=b();if(!B.klar())return ret(u.adr?'kort':u.kort?'adr':
 K.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;if(x.dataset.ret)ret(x.dataset.ret);else if('betal'in x.dataset)betal(x)});
 
 /* ---- maerket ved pakken i toppen ---- */
-B.maerke=()=>{const n=(b()?.pakke||[]).length;document.querySelectorAll('.pklink').forEach(a=>{const e=a.querySelector('b');e.textContent=n;e.hidden=!n;a.setAttribute('aria-label',n?`Din pakke, ${n} ting`:'Din pakke')})};
-function aabn(h){if(D.open)luk();const m=/^#kvit-(.+)/.exec(h),o=m&&(b().ordrer||[]).find(x=>x.nr===m[1]);if(m&&!o)return location.replace('#pakke');K.hidden=false;o?kvit(o):pakke();$('h1').focus({preventScroll:true})}
-Object.assign(B.paa,{kob:aabn,kobud(){if(D.open)luk();K.hidden=true;K.innerHTML='';document.title='Bydr'},
+B.maerke=()=>{const n=(b()?.pakke||[]).length;document.querySelectorAll('.pklink').forEach(a=>{const e=a.querySelector('b');e.textContent=n;e.hidden=!n;a.setAttribute('aria-label',n?`Din pakke, ${n} ting`:'Din pakke')});const u=(b()?.besk||[]).filter(x=>!x.set).length;document.querySelectorAll('.klokke,.klk').forEach(a=>{const e=a.querySelector('b');e.textContent=u;e.hidden=!u;if(a.matches('a'))a.setAttribute('aria-label',u?`Beskeder, ${u} nye`:'Beskeder')})};
+function aabn(h){if(D.open)luk();B.lukD();const m=/^#kvit-(.+)/.exec(h),o=m&&(b().ordrer||[]).find(x=>x.nr===m[1]);if(m&&!o)return location.replace('#pakke');B.forlad&&B.forlad(h);document.documentElement.classList.add('iside');K.hidden=false;B.visSide();const t=$('h1');t&&t.focus({preventScroll:true})}
+B.visSide=()=>{const h=location.hash,x=B.sider.find(([r])=>r.test(h));if(x){const t=x[1](...x[0].exec(h).slice(1));if(typeof t==='string')K.innerHTML=t}else{const m=/^#kvit-(.+)/.exec(h),o=m&&(b().ordrer||[]).find(x=>x.nr===m[1]);o?kvit(o):pakke();if(o||!B.regn().antal)K.insertAdjacentHTML('beforeend',B.bar(o?'koeb':''))}B.maerke()};
+Object.assign(B.paa,{kob:aabn,kobud(){if(D.open)luk();B.forlad&&B.forlad('');B.lukD();document.documentElement.classList.remove('iside');K.hidden=true;K.innerHTML='';document.title='Bydr'},
  kobtik(){if(!b())return;B.maerke();if(!K.hidden&&!K.laas&&!D.open&&location.hash==='#pakke'&&vist!==(b().pakke||[]).length+''){const y=scrollY;pakke();scrollTo({top:y,behavior:'instant'})}}});
-if(B.side)aabn(B.side);if(b())B.maerke()})();
+})();
