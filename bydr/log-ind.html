@@ -211,7 +211,7 @@ a{color:inherit;text-decoration:none}
 @media(max-height:760px) and (min-width:621px){.gate{padding:120px 16px 40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="rum/rum.css?v=3112cb17">
+<link rel="stylesheet" href="rum/rum.css?v=0f9682ca">
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
 document.write('<link rel="stylesheet" href="koncepter/live.css?v=6b4304df"><script defer src="koncepter/live.js?v=6b4304df"><\/script>');
@@ -337,7 +337,7 @@ const S=[
 {id:'oskar',navn:'Oskar',t:'Kameraer, der virker',kat:'elektronik',s:146,img:'show-kamera',av:'230% auto;50% 62%',lots:[['Spejlrefleks, 50 mm','Testet med film',200,575],['Kompaktkamera','Nyt batteri',75,300],['Objektiv, 135 mm','Klart glas',100,325]]},
 {id:'ida',navn:'Ida',t:'Guld og smykker',kat:'smykker',s:121,img:'show-ida',av:'100% auto;50% 50%',avi:'av-ida',lots:[['Halskæde med vedhæng','Forgyldt',100,375],['Bred ring','Str. 54',75,300],['Kæde og ring','Sælges samlet',150,450]]},
 {id:'alma',navn:'Alma',t:'Lommeure på kæde',kat:'smykker',s:96,img:'show-ure',av:'260% auto;50% 18%',lots:[['Lommeur med låg','Går, taber lidt tid',100,375],['Ur med mønster','Skal have ny fjeder',50,225],['Vækkeur i messing','Ringer højt',50,175]]}];
-const ny=(s,i)=>{const l=s.lots[i%s.lots.length];s.i=i;s.lot=l;s.pris=l[2];s.bud=[];s.fo='';s.max=l[3];s.tid=20;s.pause=0};
+const ny=(s,i)=>{const l=s.lots[i%s.lots.length];s.i=i;s.lot=l;s.pris=l[2];s.bud=[];s.fo='';s.loft=0;s.max=l[3];s.tid=20;s.pause=0};
 S.forEach((s,i)=>{ny(s,0);s.tid=8+(i*5)%12;const n=1+i%3;for(let k=0;k<n;k++){s.pris+=25;s.fo=''}});
 /* live-rummet (rum/rum.js) lytter med her */
 const B=window.Bydr={S,paa:{}},meld=(n,...a)=>B.paa[n]&&B.paa[n](...a);
@@ -368,7 +368,7 @@ function panel(){const s=f(akt),jeg=s.fo===bruger.navn,b=$('#byd');sat($('#ln'),
  sat(b,s.pause?'Næste ting om lidt':jeg?'Du har det højeste bud':'Byd '+kr(s.fo?s.pris+25:s.pris));
  const h=s.bud.slice(0,3).map(x=>`<li><span>${esc(x[0]===bruger.navn?'Dig':x[0])}</span><b>${kr(x[1])}</b></li>`).join('');if($('#bl')._h!==h)$('#bl').innerHTML=$('#bl')._h=h;
  const w=s.pause&&s.fo?(jeg?`Den er din for ${kr(s.pris)}!`:`Solgt til ${esc(s.fo)} for ${kr(s.pris)}`):'';if($('#sb')._h!==w){$('#sb')._h=w;$('#sb').innerHTML=w?`<div class="solgt num${jeg?' min':''}">${w}</div>`:''}}
-function lagBud(s,n){const p=s.fo?s.pris+25:s.pris;const f0=s.fo;s.pris=p;s.fo=n;s.bud.unshift([n,p]);if(s.tid<7)s.tid=7;meld('bud',s,n);if(f0===bruger.navn&&n!==f0&&(s.id!==akt||scrollY>400))toast(`${n} overbød dig på ${s.lot[0]}`)}
+function lagBud(s,n){const p=s.fo?s.pris+25:s.pris;const f0=s.fo;s.pris=p;s.fo=n;s.bud.unshift([n,p]);if(s.tid<7)s.tid=7;meld('bud',s,n);if(f0===bruger.navn&&n!==f0&&!(s.loft>=p+25)&&(s.id!==akt||scrollY>400))toast(`${n} overbød dig på ${s.lot[0]}`)}
 function byd(){const s=f(akt);if(s.pause||s.fo===bruger.navn)return;lagBud(s,bruger.navn);s.max=Math.max(s.max,s.pris+25);panel();kort()}
 const kats=()=>{$('#kats').innerHTML=[['','Alle','']].concat(KAT).map(k=>{const n=k[0]?S.filter(s=>s.kat===k[0]).length:S.length;return `<button class="kat" data-kat="${k[0]}" aria-pressed="${kat===k[0]}"><i>${k[2]?`<img src="img/kat-${k[2]}.webp" alt="">`:''}</i>${k[1]}<small>${n?n+' live':'Snart live'}</small></button>`}).join('')};
 function gitter(){const q=sog.toLowerCase(),l=S.filter(s=>(!kat||s.kat===kat)&&(!q||(s.navn+' '+s.t+' '+kn(s.kat)[1]+' '+s.lots.map(x=>x[0]).join(' ')).toLowerCase().includes(q)));
@@ -384,7 +384,7 @@ let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clea
 /* ---- auktionerne kører ---- */
 setInterval(()=>{if(!bruger||!$('#login').hidden||document.hidden)return;
  S.forEach(s=>{if(s.pause){if(!--s.pause){ny(s,s.i+1);meld('ny',s)}return}
-  s.tid--;if(s.pris<s.max&&Math.random()<(s.fo===bruger.navn?.13:s.tid<6?.3:.2)&&s.tid>0)lagBud(s,bot(s.fo));
+  s.tid--;if(s.loft&&s.fo!==bruger.navn&&s.loft>=(s.fo?s.pris+25:s.pris)&&s.tid>0)lagBud(s,bruger.navn);else if(s.pris<s.max&&Math.random()<(s.fo===bruger.navn?.13:s.tid<6?.3:.2)&&s.tid>0)lagBud(s,bot(s.fo));
   if(s.tid<=0){s.tid=0;s.pause=4;if(s.fo===bruger.navn){(bruger.pakke=bruger.pakke||[]).push([s.id,s.lot[0],s.pris,s.kat]);gem()}meld('slut',s);if(s.fo===bruger.navn&&s.id!==akt)toast(`Du vandt ${s.lot[0]} for ${kr(s.pris)}`)}});
  if(!$('#app').hidden){panel();kort()}meld('tik')},1000);
 
@@ -416,6 +416,6 @@ Object.assign(B,{f,kr,tal,esc,ro,avS,medie,kn,folger,lagBud,toast,gem,luk,bruger
 addEventListener('hashchange',rute);rute();
 })();
 </script>
-<script src="rum/rum.js?v=3112cb17"></script>
+<script src="rum/rum.js?v=0f9682ca"></script>
 </body>
 </html>
