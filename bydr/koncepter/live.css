@@ -102,7 +102,8 @@
 @media(max-width:620px){.u2 .slut>img{object-position:62% 50%}}
 
 /* bakkerne, anden runde: himmel, bakker langt vaek og en bjaelke i samme familie */
-.u1{--bj:#6b1739;--bj2:#8b2450}
+.u1{--bj:#1c2742;--bj2:#2b3a5c}
+.u1 #app{--ink:#1c2742;--soft:#4a5468}
 .u1 .top{background:#ffe6dd}
 .u1 .hero{background:linear-gradient(#ffe6dd,#ffd0c2 150px,#ffd9cd);border-radius:0 0 50% 50%/0 0 44px 44px}
 .u1 .fjern{position:absolute;left:0;right:0;top:44px;height:calc((100vw - var(--side))*.1243);min-height:146px;background:url(img/fjern.webp) 100% 100%/100% 100% no-repeat;opacity:.82;-webkit-mask:linear-gradient(#000 74%,#0000);mask:linear-gradient(#000 74%,#0000)}
@@ -110,8 +111,8 @@
 .u1 .s1{left:44%;top:18px;width:104px}.u1 .s2{left:70%;top:2px;width:74px}.u1 .s3{left:88%;top:0;width:88px}
 .u1 .hej h1 span{color:#a14a64}
 .u1 .side{background:linear-gradient(var(--bj2),var(--bj) 60%)}
-.u1 .row .av{box-shadow:0 0 0 2px #7a1d45,0 0 0 4px #ffb3a0}
-.u1 .row small,.u1 .row em{color:#fbd7d3}.u1 .tomside{color:#fde6e2}
+.u1 .row .av{box-shadow:0 0 0 2px #243150,0 0 0 4px #ff8f86}
+.u1 .row small,.u1 .row em{color:#d3daea}.u1 .tomside{color:#e3e8f3}
 .u1 .me>button{background:var(--bj)}
 .u1 .foot{height:196px}.u1 .foot::before{content:"";position:absolute;left:0;right:0;bottom:0;height:88px;background:url(../img/bakker.webp) 22% 100%/760px auto no-repeat}
 .u1 .foot img{bottom:22px;width:150px;margin-left:-75px}
@@ -119,6 +120,6 @@
 .u1 .hd{position:relative}.u1 .pynt{position:absolute;right:26px;bottom:2px;width:92px;pointer-events:none}.u1 .pynt.p2{right:150px;bottom:20px;width:54px}
 .u1 .slut>img{-webkit-mask:linear-gradient(#0000,#000 30%);mask:linear-gradient(#0000,#000 30%)}
 .u1 .slut::before{-webkit-mask:linear-gradient(#0000 25%,#000 60%);mask:linear-gradient(#0000 25%,#000 60%)}
-@media(max-width:1000px){.u1 .bar{background:var(--bj);color:#fbd7d3}.u1 .fjern{height:max(146px,12.43vw)}}
+@media(max-width:1000px){.u1 .bar{background:var(--bj);color:#d3daea}.u1 .fjern{height:max(146px,12.43vw)}}
 @media(max-width:620px){.u1 .fjern{top:-2px;height:124px;min-height:0;background-size:auto 100%}.u1 .s1{left:52%;top:6px;width:56px}.u1 .s2{display:none}.u1 .s3{display:none}.u1 .pynt{width:62px;right:6px;bottom:0}.u1 .pynt.p2{display:none}}
 @media(min-width:621px) and (max-width:1240px){.u1 .s1{display:none}}
