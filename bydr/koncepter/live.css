@@ -133,17 +133,26 @@
 @media(max-width:1000px){.u1 .bar{background:#fff;color:#4a5468;box-shadow:0 -1px 0 #f3ddd5}.u1 .bar button[aria-current=true]{background:#ffe9e1;color:#1c2742}}
 .byd.vent,.byd.fo,.ur{transition:none!important}
 
-/* et samlet landskab: forreste bakke og pelsrebet loeber fra bjaelken over i siden. live.js maaler, hvor de skal ligge */
-.u1 .foot,.u1 .rebm{display:none}
+/* verden: et landskab i fuld bredde bag det hele, og et langt pelsreb, der tegnes gennem siden (reb i live.js) */
+.u1 #app>main{position:relative;overflow:clip}
+.u1 .verden{position:absolute;left:0;right:0;top:0;overflow:hidden;pointer-events:none;background:linear-gradient(#ffe6dd,#ffd0c2 220px,#ffd9cd);border-radius:0 0 50% 50%/0 0 44px 44px}
+.u1 .verden .land,.u1 .verden .uni{position:absolute;inset:0}
+.u1 .verden .land img{position:absolute;left:0;bottom:0;width:100%;min-width:900px;max-width:none}
+.u1 #reb{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
+.u1 .hero{background:none;overflow:visible;border-radius:0}
+.u1 .sec .wrap{position:relative;z-index:2}
+.u1 .foot,.u1 .pynt{display:none}
+.u1 #kommende{padding-top:190px}
 @media(min-width:1001px){
-.u1{--R:410vw}
-.u1 .side{box-shadow:none}
-.u1 .hero{border-radius:0;clip-path:circle(var(--R) at calc(50vw - var(--side)) calc(100% - var(--R)))}
-.u1 .foot{display:block;position:absolute;left:0;top:0;width:100%;height:100%;min-height:0;margin:0;overflow:hidden;z-index:0;background:none}
-.u1 .foot::before{display:none}
-.u1 .foot div{position:absolute;left:0;right:0;top:0;clip-path:circle(var(--R) at 50vw calc(100% - var(--R)))}
-.u1 .foot img{left:auto;right:0;bottom:auto;margin:0;max-width:none}
-.u1 .foot .rebs{transform:scaleX(-1);width:306px}
-.u1 .rebs,.u1 .rebm{filter:drop-shadow(0 7px 7px rgba(90,5,35,.28))}
-.u1 .rebm{display:block;position:absolute;left:0;width:306px;max-width:none}
+.u1 #app{padding-left:0}
+.u1 .hero,.u1 .sec{padding-left:calc(var(--side) + var(--pad))}
+.u1 .top{padding-left:calc(var(--side) + var(--pad));background:none}.u1 .top.on{background:#ffe6dd}
+.u1 #app>main{margin-top:-72px}.u1 .hero{padding-top:106px}
+.u1 .verden .land img{bottom:-5%;height:min(49.5vw,76%)}
+.u1 .fjern{top:116px;height:12.43vw}
+.u1 .s1{top:90px}.u1 .s2{top:74px}.u1 .s3{top:72px}
+.u1 .side{inset:16px auto auto 16px;width:calc(var(--side) - 16px);max-height:calc(100vh - 32px);border-radius:24px;background:#fff;padding:16px 12px 12px;box-shadow:0 0 0 1px rgba(138,29,64,.08),0 24px 60px rgba(138,29,64,.22)}
+.u1 .side .logo{padding-bottom:18px}
+.u1 .slut div.tx{padding-left:calc(var(--side) + var(--pad))}
 }
+@media(max-width:620px){.u1 #kommende{padding-top:150px}}
