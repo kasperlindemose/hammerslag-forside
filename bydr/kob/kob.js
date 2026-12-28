@@ -57,7 +57,7 @@ function pakke(){const r=B.regn(),u=b(),n=r.antal,bet=u.ordrer||[];vist=n+'';doc
 <div class="kv"><div><h2>Betales med</h2><p>${u.kort?kortT(u.kort):'Vi mangler dit kort'}</p></div><button type="button" class="lnk" data-ret="kort" aria-label="${u.kort?'Skift kort':'Tilføj kort'}">${u.kort?'Skift':'Tilføj'}</button></div>
 <dl class="num"><div><dt>Varer</dt><dd>${kr(r.varer)}</dd></div><div><dt>Fragt</dt><dd>${r.fragt?kr(r.fragt):'0 kr'}</dd></div><div class="ks"><dt>I alt</dt><dd>${kr(r.ialt)}</dd></div></dl>
 <div class="kknap"><button type="button" class="btn pink num" data-betal>${B.klar()?`Betal ${kr(r.ialt)}`:u.adr?'Tilføj kort':u.kort?'Tilføj adresse':'Tilføj adresse og kort'}</button></div>
-<p class="kn">Vil du se mere først? Så trækker vi beløbet samlet, når showet slutter.</p><p class="kn">Demo: der trækkes ingen penge.</p></aside></div></main>`}
+<p class="t-dk">${B.IK.skjold}<a href="#beskyt">Dækket af køberbeskyttelsen</a></p><p class="kn">Vil du se mere først? Så trækker vi beløbet samlet, når showet slutter.</p><p class="kn">Demo: der trækkes ingen penge.</p></aside></div></main>`}
 const afv=()=>`<b>Banken sagde nej til kortet</b><p>Der er ikke trukket penge. Dine ting er gemt til ${kl(b().afvist)}. Prøv et andet kort.</p><button type="button" data-ret="kort">Skift kort</button>`;
 function kvit(o){document.title='Kvittering · Bydr';const ny=B.nyKvit===o.nr;B.nyKvit=0;
  const en=o.dele.length===1,s0=f(o.dele[0].id),hvem=en?s0.navn:'Sælgerne',antal=o.dele.reduce((a,d)=>a+d.varer.length,0);

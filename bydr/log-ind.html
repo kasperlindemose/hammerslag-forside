@@ -209,10 +209,11 @@ a{color:inherit;text-decoration:none}
 @media(max-height:760px) and (min-width:621px){.gate{padding:120px 16px 40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="kob/kob.css?v=923f4932">
-<link rel="stylesheet" href="konto/konto.css?v=f666a163">
-<link rel="stylesheet" href="saelg/saelg.css?v=b2c6d2cf">
-<link rel="stylesheet" href="rum/rum.css?v=010ec81a">
+<link rel="stylesheet" href="kob/kob.css?v=a88d464c">
+<link rel="stylesheet" href="konto/konto.css?v=614f99ca">
+<link rel="stylesheet" href="tryg/tryg.css?v=f18fcf67">
+<link rel="stylesheet" href="saelg/saelg.css?v=690b4c20">
+<link rel="stylesheet" href="rum/rum.css?v=65270ab0">
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
 document.write('<link rel="stylesheet" href="koncepter/live.css?v=6b4304df"><script defer src="koncepter/live.js?v=6b4304df"><\/script>');
@@ -244,6 +245,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
       <div class="fld"><label for="navn">Brugernavn</label><input class="inp" id="navn" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="18" placeholder="fx fund_ida" aria-describedby="e3"><p class="err" id="e3" role="alert"></p></div>
       <label class="chk"><input type="checkbox" id="atten"> Jeg er fyldt 18 år</label>
       <button class="btn pink">Opret min konto</button>
+      <p class="fine t-samtyk">Når du opretter en konto, siger du ja til <a class="lnk" href="#regler" target="_blank">reglerne</a>. Læs også, <a class="lnk" href="#privatliv" target="_blank">hvordan vi passer på dine oplysninger</a>.</p>
     </form>
     <div id="s4" class="inde" hidden><img src="img/maskot-hammer.webp" alt=""><h1 tabindex="-1"><span>Så er du inde,</span><b id="vn" style="font-weight:700"></b></h1></div>
   </div></div>
@@ -266,7 +268,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
     <section class="sec" id="kategorier"><div class="wrap"><div class="hd"><h2><span>Hvad er du</span> på jagt efter?</h2></div><div class="kats" id="kats"></div></div></section>
     <section class="sec" id="livenu"><div class="wrap"><div class="hd"><h2 id="lh"></h2><button class="lnk" id="nulstil" hidden>Vis alle</button></div><div id="gitter"></div></div></section>
     <section class="sec" id="kommende"><div class="wrap"><div class="hd"><h2><span>Snart live.</span> Find en god plads.</h2></div><div class="komm" id="komm"></div></div></section>
-    <footer class="slut"><img src="img/bund.webp" alt="" loading="lazy"><div><h2>Ikke flere shows hernede.</h2><p>Udkast. Navne, priser og shows er eksempler, og flere af personerne er lavet med AI.</p></div></footer>
+    <footer class="slut"><img src="img/bund.webp" alt="" loading="lazy"><div><h2>Ikke flere shows hernede.</h2><p>Udkast. Navne, priser og shows er eksempler, og flere af personerne er lavet med AI.</p><nav class="t-links" aria-label="Hjælp og regler"><a href="#hjaelp">Hjælp</a><a href="#beskyt">Køberbeskyttelse</a><a href="#regler">Regler</a><a href="#privatliv">Privatliv</a></nav></div></footer>
   </main>
   <div id="bar"></div>
   
@@ -313,8 +315,8 @@ $('#navn').oninput=()=>fejl($('#navn'),'#e3','');
 $('#s3').onsubmit=e=>{e.preventDefault();const i=$('#navn'),v=i.value.trim();
  if(B.navnFejl(v))return fejl(i,'#e3',B.navnFejl(v));
  if(!$('#atten').checked){$('#e3').textContent='Du skal være fyldt 18 år for at byde.';nej();$('#atten').focus();return}
- M.konti[mail]={navn:v,folg:['maya','laura'],mind:[]};ind(v)};
-function ind(n){$('#vn').textContent=n+'.';visTrin(4);M.nu=mail;gem();setTimeout(()=>{if(!/^#(show-|pakke$|kvit-|koeb|profil$|folger$|beskeder$|saelg)/.test(location.hash))location.hash='live';rute()},ro?900:1700)}
+ M.konti[mail]={navn:v,folg:['maya','laura'],mind:[],ok:{regler:'udkast-1',d:Date.now()}};ind(v)};
+function ind(n){$('#vn').textContent=n+'.';visTrin(4);M.nu=mail;gem();setTimeout(()=>{if(!/^#(show-|pakke$|kvit-|koeb|profil$|folger$|beskeder$|saelg|hjaelp|beskyt$|regler|privatliv$|kontrol)/.test(location.hash))location.hash='live';rute()},ro?900:1700)}
 
 /* ---- eksempeldata ---- */
 const KAT=[['dame','Dametøj','kjole'],['kort','Samlerkort','kort'],['sko','Sko og sneakers','sneaker'],['skoenhed','Skønhed','skoenhed'],['herre','Herretøj','jakke'],['elektronik','Elektronik','elektronik'],['smykker','Smykker og ure','ur'],['bolig','Bolig','bolig']];
@@ -333,7 +335,8 @@ const S=[
 {id:'oskar',navn:'Oskar',t:'Kameraer, der virker',kat:'elektronik',s:146,img:'show-kamera',av:'230% auto;50% 62%',lots:[['Spejlrefleks, 50 mm','Testet med film',200,575],['Kompaktkamera','Nyt batteri',75,300],['Objektiv, 135 mm','Klart glas',100,325]]},
 {id:'ida',navn:'Ida',t:'Guld og smykker',kat:'smykker',s:121,img:'show-ida',av:'100% auto;50% 50%',avi:'av-ida',lots:[['Halskæde med vedhæng','Forgyldt',100,375],['Bred ring','Str. 54',75,300],['Kæde og ring','Sælges samlet',150,450]]},
 {id:'alma',navn:'Alma',t:'Lommeure på kæde',kat:'smykker',s:96,img:'show-ure',av:'260% auto;50% 18%',lots:[['Lommeur med låg','Går, taber lidt tid',100,375],['Ur med mønster','Skal have ny fjeder',50,225],['Vækkeur i messing','Ringer højt',50,175]]}];
-const ny=(s,i)=>{const l=s.lots[i%s.lots.length];s.i=i;s.lot=l;s.pris=l[2];s.bud=[];s.fo='';s.loft=0;s.max=l[3];s.tid=20;s.pause=0};
+const vaek=(s,i)=>((M.kontrol||{}).vaek||[]).includes(s.id+'-'+i%s.lots.length);
+const ny=(s,i)=>{for(let n=1;n<s.lots.length&&vaek(s,i);n++)i++;const l=s.lots[i%s.lots.length];s.i=i;s.lot=l;s.pris=l[2];s.bud=[];s.fo='';s.loft=0;s.max=l[3];s.tid=20;s.pause=0};
 S.forEach((s,i)=>{ny(s,0);s.tid=8+(i*5)%12;const n=1+i%3;for(let k=0;k<n;k++){s.pris+=25;s.fo=''}});
 /* live-rummet (rum/rum.js) lytter med her */
 const B=window.Bydr={S,paa:{}},meld=(n,...a)=>B.paa[n]&&B.paa[n](...a);
@@ -346,12 +349,14 @@ const avS=(s)=>{const[a,b]=s.av.split(';');return `background-image:url(img/${s.
 
 /* ---- tegn ---- */
 const raekke=s=>`<button class="row" data-se="${s.id}" aria-current="${s.id===akt}"><i class="av" style="${avS(s)}"></i><span><b>${s.navn}</b><small>${kn(s.kat)[1]}</small></span><em class="num"><span class="sr">Seere: </span>${tal(s.s)}</em></button>`;
-function side(){const a=S.filter(s=>folger(s.id)),b=S.filter(s=>!folger(s.id)).slice(0,a.length?Math.max(2,8-a.length):5);
+/* blokerede og stoppede saelgere vises ikke */
+const synlige=()=>S.filter(s=>!B.skjult(s.id));
+function side(){const a=synlige().filter(s=>folger(s.id)),b=synlige().filter(s=>!folger(s.id)).slice(0,a.length?Math.max(2,8-a.length):5);
  $('#sideliste').innerHTML=(a.length?`<h2>Du følger</h2>`+a.map(raekke).join(''):`<div class="tomside"><img src="img/maskot-kig.webp" alt=""><b>Du følger ingen endnu</b>Tryk på Følg ved en sælger, du kan lide. Så ligger de her, når de er live.</div><h2 hidden></h2>`)+(b.length?`<h2>Også live</h2>`+b.map(raekke).join(''):'');
  $('#fstrip').innerHTML=a.length?a.map(s=>`<button data-se="${s.id}"><i class="av" style="${avS(s)}"></i>${s.navn}</button>`).join(''):'<p>Følg en sælger, så ligger de her, når de er live.</p>'}
 const medie=(s,k)=>medie0(s,k).replace(' src',s.pos?` style="object-position:${s.pos}" src`:' src');
 const medie0=(s,k)=>s.vid&&!ro?`<video class="${k}" src="img/${s.img}.mp4" poster="img/${s.img}.webp" muted loop playsinline autoplay></video>`:`<img class="${k}" src="img/${s.img}.webp" alt="">`;
-function scene(){const s=f(akt)||S[0];
+function scene(){if(B.skjult(akt))akt=(synlige()[0]||S[0]).id;const s=f(akt);
  $('#stage').innerHTML=(s.bred?medie(s,''):`<img class="bag" src="img/${s.img}.webp" alt="">`+medie(s,'frem'))+`<div class="tags"><span class="tag l">Live</span><span class="tag num">${tal(s.s)} ser med</span></div><div id="sb"></div>`;
  $('#panel').innerHTML=`<div class="sael"><i class="av" style="${avS(s)}"></i><div><b>${s.navn}</b><small>${s.t}</small></div><button class="folg" id="folg"></button></div><div class="lot"><h2 id="ln" tabindex="-1"></h2><p id="lb"></p></div><div class="pris"><div><small id="pf"></small><strong class="num" id="pp"></strong></div><div class="ur num" id="pu"></div></div><button class="byd" data-se="${s.id}">Gå ind i showet</button><p class="fragt">Du kan byde, når du er inde i showet.</p><ol class="bud num" id="bl" aria-label="Seneste bud"></ol>`;
  $('#stage').onclick=e=>{if(!e.target.closest('button'))location.hash='show-'+s.id};$('#folg').onclick=()=>{const i=bruger.folg.indexOf(s.id);i<0?bruger.folg.push(s.id):bruger.folg.splice(i,1);gem();side();folgK()};folgK();panel()}
@@ -363,15 +368,15 @@ function panel(){const s=f(akt),jeg=s.fo===bruger.navn;sat($('#ln'),s.lot[0]);sa
  const h=s.bud.slice(0,3).map(x=>`<li><span>${esc(x[0]===bruger.navn?'Dig':x[0])}</span><b>${kr(x[1])}</b></li>`).join('');if($('#bl')._h!==h)$('#bl').innerHTML=$('#bl')._h=h;
  const w=s.pause&&s.fo?(jeg?`Den er din for ${kr(s.pris)}!`:`Solgt til ${esc(s.fo)} for ${kr(s.pris)}`):'';if($('#sb')._h!==w){$('#sb')._h=w;$('#sb').innerHTML=w?`<div class="solgt num${jeg?' min':''}">${w}</div>`:''}}
 function lagBud(s,n){const p=s.fo?s.pris+25:s.pris;const f0=s.fo;s.pris=p;s.fo=n;s.bud.unshift([n,p]);if(s.tid<7)s.tid=7;meld('bud',s,n);if(f0===bruger.navn&&n!==f0&&!(s.loft>=p+25)&&B.aaben!==s){toast(`${n} overbød dig på ${s.lot[0]}`);meld('overbudt',s,n)}}
-const kats=()=>{$('#kats').innerHTML=[['','Alle','']].concat(KAT).map(k=>{const n=k[0]?S.filter(s=>s.kat===k[0]).length:S.length;return `<button class="kat" data-kat="${k[0]}" aria-pressed="${kat===k[0]}"><i>${k[2]?`<img src="img/kat-${k[2]}.webp" alt="">`:''}</i>${k[1]}<small>${n?n+' live':'Snart live'}</small></button>`}).join('')};
-function gitter(){const q=sog.toLowerCase(),l=S.filter(s=>(!kat||s.kat===kat)&&(!q||(s.navn+' '+s.t+' '+kn(s.kat)[1]+' '+s.lots.map(x=>x[0]).join(' ')).toLowerCase().includes(q)));
+const kats=()=>{$('#kats').innerHTML=[['','Alle','']].concat(KAT).map(k=>{const l=synlige(),n=k[0]?l.filter(s=>s.kat===k[0]).length:l.length;return `<button class="kat" data-kat="${k[0]}" aria-pressed="${kat===k[0]}"><i>${k[2]?`<img src="img/kat-${k[2]}.webp" alt="">`:''}</i>${k[1]}<small>${n?n+' live':'Snart live'}</small></button>`}).join('')};
+function gitter(){const q=sog.toLowerCase(),l=synlige().filter(s=>(!kat||s.kat===kat)&&(!q||(s.navn+' '+s.t+' '+kn(s.kat)[1]+' '+s.lots.map(x=>x[0]).join(' ')).toLowerCase().includes(q)));
  $('#lh').innerHTML=q?`<span>Søgning:</span> ${esc(sog)}`:kat?`<span>Live nu.</span> ${kn(kat)[1]}`:'<span>Live nu.</span> Tag et kig indenfor.';$('#nulstil').hidden=!(q||kat);
  const nx=KOM.find(k=>k[5]===kat);
  $('#gitter').innerHTML=l.length?`<div class="grid">`+l.map(s=>`<button class="show" data-se="${s.id}" data-k="${s.id}"><div class="pic">${medie(s,'')}<div class="tags"><span class="tag l">Live</span><span class="tag num">${tal(s.s)}<span class="w"> ser med</span></span></div><div class="nu"><span><i style="font-style:normal" class="kl"></i><b class="num kp"></b></span><em class="num ku"></em></div></div><div class="meta"><i class="av" style="${avS(s)}"></i><div><b>${s.t}</b><small>${s.navn} · ${kn(s.kat)[1]}</small></div></div></button>`).join('')+'</div>'
  :`<div class="tom"><img src="img/maskot-kig.webp" alt=""><b>${q?'Den kan jeg ikke finde':'Her er stille lige nu'}</b><p>${q?'Prøv et andet ord, eller se alt, der er live.':nx?`Næste show er ${hvornaar(nx)}: ${nx[3]}.`:'Kig forbi senere.'}</p><button class="btn pink" data-kat="">Se alt, der er live</button></div>`;kort()}
 function kort(){$$('[data-k]').forEach(e=>{const s=f(e.dataset.k);sat(e.querySelector('.kl'),s.lot[0]);sat(e.querySelector('.kp'),kr(s.pris));const u=e.querySelector('.ku');sat(u,s.pause?(s.fo?'Solgt':'Slut'):s.tid+' sek');u.className='num ku'+(!s.pause&&s.tid<=3?' hot':'')})}
 function hvornaar(k){const n=new Date();const t=k[6]?1:(n.getHours()*60+n.getMinutes()>=k[1]*60+k[2]?1:0);return (t?'i morgen':'i dag')+' kl. '+k[1]+'.'+String(k[2]).padStart(2,'0')}
-function komm(){$('#komm').innerHTML=(bruger.shows||[]).filter(x=>x.st==='plan').map(x=>`<div class="k"><i><img src="${x.img||`img/kat-${kn(x.kat)[2]}.webp`}" alt=""></i><div><small class="num">${B.naar(x.dato)}</small><b>${esc(x.t)}</b><span>Dit show</span></div><a class="folg" href="#saelg-show-${x.id}" style="display:flex;align-items:center">Gør klar</a></div>`).join('')+KOM.map(k=>{const a=bruger.mind.includes(k[0]),h=hvornaar(k);return `<div class="k"><i><img src="img/kat-${kn(k[5])[2]}.webp" alt=""></i><div><small class="num">${h[0].toUpperCase()+h.slice(1)}</small><b>${k[3]}</b><span>${k[4]}</span></div><button class="folg" data-mind="${k[0]}" aria-pressed="${a}" aria-label="${a?'Du får besked':'Mind mig'} om ${k[3]}">${a?'Du får besked':'Mind mig'}</button></div>`}).join('')}
+function komm(){$('#komm').innerHTML=(bruger.shows||[]).filter(x=>x.st==='plan').map(x=>`<div class="k"><i><img src="${x.img||`img/kat-${kn(x.kat)[2]}.webp`}" alt=""></i><div><small class="num">${B.naar(x.dato)}</small><b>${esc(x.t)}</b><span>Dit show</span></div><a class="folg" href="#saelg-show-${x.id}" style="display:flex;align-items:center">Gør klar</a></div>`).join('')+KOM.filter(k=>!B.skjultN(k[4])).map(k=>{const a=bruger.mind.includes(k[0]),h=hvornaar(k);return `<div class="k"><i><img src="img/kat-${kn(k[5])[2]}.webp" alt=""></i><div><small class="num">${h[0].toUpperCase()+h.slice(1)}</small><b>${k[3]}</b><span>${k[4]}</span></div><button class="folg" data-mind="${k[0]}" aria-pressed="${a}" aria-label="${a?'Du får besked':'Mind mig'} om ${k[3]}">${a?'Du får besked':'Mind mig'}</button></div>`}).join('')}
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3500)}
 
 /* ---- auktionerne kører ---- */
@@ -399,23 +404,24 @@ addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>8),{passiv
 
 /* ---- vis den rigtige side ---- */
 const hils=()=>{const h=new Date().getHours();$('#hils').textContent=h<5?'Stadig vågen,':h<10?'Godmorgen,':h<18?'Goddag,':'Godaften,'};setInterval(hils,60000);document.addEventListener('visibilitychange',hils);
-function rute(){const inde=M.nu&&M.konti[M.nu]&&location.hash!=='#login',rs=inde&&S.find(s=>location.hash==='#show-'+s.id),fraRum=B.aaben,fraSide=B.side,sd=inde&&/^#(pakke$|kvit-|koeb|profil$|folger$|beskeder$|saelg)/.test(location.hash);$('#login').hidden=!!inde;
+function rute(){const inde=M.nu&&M.konti[M.nu]&&location.hash!=='#login',rs=inde&&S.find(s=>location.hash==='#show-'+s.id),fraRum=B.aaben,fraSide=B.side,sd=inde&&/^#(pakke$|kvit-|koeb|profil$|folger$|beskeder$|saelg|kontrol)/.test(location.hash)||/^#(hjaelp|beskyt$|regler|privatliv$)/.test(location.hash);if(rs&&B.skjult(rs.id)){location.replace('#saelger-'+rs.id);return}$('#login').hidden=!!(inde||sd);
  if(fraSide&&!sd){B.side='';meld('kobud')}
  if(sd){if(!fraRum&&!fraSide){B.y=$('#app').hidden?0:scrollY;B.fra=''}if(fraRum){B.fra=fraRum.id;B.aaben=null;meld('ud')}$('#app').hidden=true;bruger=M.konti[M.nu];B.side=location.hash;meld('kob',B.side);scrollTo({top:0,behavior:'instant'});return}
  if(rs){if(!fraRum&&!fraSide)B.y=$('#app').hidden?0:scrollY;$('#app').hidden=true;bruger=M.konti[M.nu];akt=rs.id;B.aaben=rs;meld('rum',rs);return}
  if(fraRum){B.aaben=null;meld('ud')}$('#app').hidden=!inde;scrollTo({top:inde&&(fraRum||fraSide)?B.y||0:0,behavior:'instant'});
  if(!inde){$('#mail').value='';$('#navn').value='';$('#atten').checked=false;visTrin(1);return}
- bruger=M.konti[M.nu];hils();$('#hnavn').textContent=bruger.navn+'.';
+ bruger=M.konti[M.nu];if(B.skjult(akt))akt=(synlige()[0]||S[0]).id;hils();$('#hnavn').textContent=bruger.navn+'.';
  $('#mig').innerHTML=B.vaesen?B.vaesen(B.mitV()):'';$('#mlinks').innerHTML=B.menu?B.menu():'';$('#bar').innerHTML=B.bar?B.bar('live'):'';$('.tsaelg').textContent=bruger.butik?'Din butik':'Sælg';$('#mnavn').textContent=bruger.navn;$('#mmail').textContent=M.nu;side();scene();kats();gitter();komm();B.maerke&&B.maerke()}
 B.navnFejl=v=>!/^[\wæøå.]{3,18}$/i.test(v)?'Brug 3 til 18 tegn: bogstaver, tal, punktum eller _':bots.includes(v.toLowerCase())?'Det navn er taget. Prøv et andet.':'';
 B.omdoeb=v=>{const g=bruger.navn;S.forEach(s=>{if(s.fo===g)s.fo=v;s.bud.forEach(x=>{if(x[0]===g)x[0]=v})});bruger.navn=v;gem()};
-Object.assign(B,{KOM,KAT,hvornaar,mail:()=>M.nu,FRAGT:39,f,kr,tal,esc,ro,avS,medie,kn,folger,lagBud,toast,gem,luk,bruger:()=>bruger});
+Object.assign(B,{M:()=>M,synlige,vaek,nyLot:s=>ny(s,s.i+1),KOM,KAT,hvornaar,mail:()=>M.nu,FRAGT:39,f,kr,tal,esc,ro,avS,medie,kn,folger,lagBud,toast,gem,luk,bruger:()=>bruger});
 addEventListener('hashchange',rute);document.addEventListener('DOMContentLoaded',rute);
 })();
 </script>
-<script src="konto/konto.js?v=f666a163"></script>
-<script src="saelg/saelg.js?v=b2c6d2cf"></script>
-<script src="kob/kob.js?v=923f4932"></script>
-<script src="rum/rum.js?v=010ec81a"></script>
+<script src="konto/konto.js?v=614f99ca"></script>
+<script src="saelg/saelg.js?v=690b4c20"></script>
+<script src="kob/kob.js?v=a88d464c"></script>
+<script src="tryg/tryg.js?v=f18fcf67"></script>
+<script src="rum/rum.js?v=65270ab0"></script>
 </body>
 </html>

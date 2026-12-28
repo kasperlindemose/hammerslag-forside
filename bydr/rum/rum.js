@@ -16,8 +16,10 @@ const HEP=['Den er flot','Hej fra Aarhus','Jeg er med','Den vil jeg have','Førs
 function sig(id,navn,t,k){const l=LOG[id]=LOG[id]||[];l.push([navn,t,k||'']);if(l.length>60)l.shift();if(s&&s.id===id)linje(l[l.length-1])}
 /* hver person har et filtvaesen fra universet som ansigt */
 const VAESEN={mads92:1,ida_k:5,'sofie.v':8,retrolars:3,noor_7:2},ansigt=(n,k)=>k==='salg'?`<i class="av" style="${B.avS(s)}"></i>`:`<i class="av bog" style="background-image:url(${B.vsrc(k==='mig'?B.mitV():VAESEN[n]??[...n].reduce((x,c)=>x+c.charCodeAt(0),0)%12)})" aria-hidden="true"></i>`;
-function linje([n,t,k]){const c=$('.chat'),ned=c.scrollHeight-c.scrollTop-c.clientHeight<60,e=document.createElement('p');e.className=k;
- e.innerHTML=k==='sys'?esc(t):`${ansigt(n,k)}<span><b>${esc(n)}</b>${k==='salg'?' <em>Sælger</em>':''}<br>${esc(t)}</span>`;c.append(e);while(c.children.length>60)c.firstChild.remove();if(ned)c.scrollTop=c.scrollHeight}
+function linje([n,t,k]){const c=$('.chat'),ned=c.scrollHeight-c.scrollTop-c.clientHeight<60,e=document.createElement('p');if(!k&&n&&B.blokeret('p/'+n))return;e.className=k;
+ e.innerHTML=k==='sys'?esc(t):`${ansigt(n,k)}<span><b>${esc(n)}</b>${k==='salg'?' <em>Sælger</em>':''}<br>${esc(t)}</span>${k?'':`<button type="button" class="t-prik" data-mere aria-label="Anmeld eller bloker ${esc(n)}">${T('<path d="M5 12h.01M12 12h.01M19 12h.01"/>')}</button>`}`;e._m=[n,t];c.append(e);while(c.children.length>60)c.firstChild.remove();if(ned)c.scrollTop=c.scrollHeight}
+B.tegnChat=()=>{if(!s||R.hidden)return;const c=$('.chat');c.innerHTML='';LOG[s.id].forEach(linje);c.scrollTop=c.scrollHeight};
+B.sletB=(n,t)=>{for(const i in LOG)LOG[i]=LOG[i].filter(x=>x[0]!==n||x[1]!==t);B.tegnChat()};
 function snak(){clearTimeout(chatT);if(!B.aaben)return;const id=s.id,n=s.navn;
  if(!document.hidden){if(Math.random()<.4){const[q,a]=rnd(SNAK[s.kat]);sig(id,rnd(FOLK),q);setTimeout(()=>sig(id,n,a,'salg'),2400)}else sig(id,rnd(FOLK),rnd(HEP))}
  chatT=setTimeout(snak,5500+Math.random()*4500)}
@@ -29,28 +31,28 @@ const SOLGT={},SIG={l:()=>B.bruger().sig=B.bruger().sig||[],has(k){return this.l
 const foto=(x,i)=>`<img src="rum/img/t/${x.id}-${i%x.lots.length}.webp" alt="" width="64" height="64">`;
 function aabn(nyt){const skal=s!==nyt;s=nyt;if(!skal&&!R.hidden)return;
  document.documentElement.classList.add('irum');document.title=s.t+' · Bydr';R.hidden=false;spoerg=false;loftA=0;besked='';fane='salg';dia='';clearTimeout(visT);R.classList.remove('visvarer');
- const andre=B.S.filter(x=>x!==s).sort((a,b)=>(b.kat===s.kat)-(a.kat===s.kat)||b.s-a.s).slice(0,3);
+ const andre=B.synlige().filter(x=>x!==s).sort((a,b)=>(b.kat===s.kat)-(a.kat===s.kat)||b.s-a.s).slice(0,3);
  R.innerHTML=`<div class="bjaelke"><a class="logo" href="#live"><i></i><span>Bydr</span></a><form class="soeg" role="search"><label class="sr" for="rq">Søg i alle shows</label>${T('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>')}<input id="rq" type="search" autocomplete="off" placeholder="Søg efter ting eller sælgere"></form><a class="mig2" href="#profil">${esc(mig())}${ansigt(mig(),'mig')}</a></div>
 <div class="tre"><aside class="varer" aria-label="Varer i showet"><a class="tilb" href="#live">${IK.pil}<span>Alle shows</span></a>
-<div class="om"><h1 tabindex="-1">${s.t}</h1><p>${B.kn(s.kat)[1]} · ${B.firma(s.id)?'Virksomhed':'Privat sælger'}</p><button type="button" class="luk lukv" aria-label="Luk varer">×</button></div>
+<div class="om"><h1 tabindex="-1">${s.t}</h1><p>${B.kn(s.kat)[1]} · ${B.firma(s.id)?'Virksomhed':'Privat sælger'}</p><a class="t-sl" href="#saelger-${s.id}">${B.snit(s.id)}</a><button type="button" class="luk lukv" aria-label="Luk varer">×</button></div>
 <div class="faner" role="group" aria-label="Vis varer"><button type="button" data-fane="salg">Til salg (${s.lots.length})</button><button type="button" data-fane="solgt">Solgt</button></div><ul class="ting"></ul>
 <div class="andre"><h2>Også live nu</h2>${andre.map(x=>`<a href="#show-${x.id}"><i class="av" style="${B.avS(x)}"></i><span><b>${x.t}</b><small class="num">${tal(x.s)} ser med</small></span></a>`).join('')}</div></aside>
 <section class="midt" aria-label="Live"><div class="rstage${s.bred?' bred':''}">${B.medie(s,'')}<div class="skaer"></div></div>
 <header class="saelg"><a class="hjem" href="#live" aria-label="Alle shows">${IK.pil}</a><i class="av" style="${B.avS(s)}"></i><div><a href="#saelger-${s.id}"><b>${s.navn}</b></a><small class="num"><i></i><span class="sr">Live. </span>${tal(s.s)} ser med</small></div><button class="folg" type="button"></button></header>
 <div class="rs" role="status"></div>
-<div class="ikoner"><button type="button" data-del>${IK.del}Del</button><button type="button" class="pk" aria-expanded="false" aria-controls="pakke">${IK.pakke}<b class="num"></b>Pakke</button><button type="button" class="visv">${IK.varer}Varer</button></div>
+<div class="ikoner"><button type="button" data-del>${IK.del}Del</button><button type="button" class="pk" aria-expanded="false" aria-controls="pakke">${IK.pakke}<b class="num"></b>Pakke</button><button type="button" class="visv">${IK.varer}Varer</button><button type="button" data-anm>${B.IK.flag}Anmeld</button></div>
 <div class="auk"><button type="button" class="foerer" aria-haspopup="dialog"></button><div class="vare"><div class="fo2"></div><div class="tx"><h2></h2><p class="note"></p></div><div class="pris"><strong class="num"></strong><span class="tid num"></span></div></div><div class="knap"></div></div></section>
 <aside class="rchat" aria-label="Bud og chat"><div class="chattop"><h2>Bud og chat</h2><img class="laener" src="rum/img/laener.webp" alt=""></div><div class="budt"><div class="budh"><h3>Bud</h3><button type="button" data-bude></button></div><ol class="num"></ol></div><div class="chat" role="log" aria-live="off" aria-label="Beskeder" tabindex="0"></div>
 <form class="skriv"><label class="sr" for="besked">Skriv i chatten</label><input id="besked" maxlength="140" autocomplete="off" placeholder="Skriv en besked"><button class="send">Send</button></form></aside></div>
-<section class="flere" aria-label="Flere shows"><h2>Flere shows lige nu</h2><div class="rk">${B.S.filter(x=>x!==s).sort((a,b)=>(b.kat===s.kat)-(a.kat===s.kat)||b.s-a.s).map(x=>`<a href="#show-${x.id}"><span class="hv"><i class="av" style="${B.avS(x)}"></i>${x.navn}</span><span class="bi"><img src="img/${x.img}.webp" alt="" loading="lazy" style="object-position:${x.pos||'50% 50%'}"><em class="num">Live · ${tal(x.s)}</em></span><b>${x.t}</b><small>${B.kn(x.kat)[1]}</small></a>`).join('')}</div></section>
+<section class="flere" aria-label="Flere shows"><h2>Flere shows lige nu</h2><div class="rk">${B.synlige().filter(x=>x!==s).sort((a,b)=>(b.kat===s.kat)-(a.kat===s.kat)||b.s-a.s).map(x=>`<a href="#show-${x.id}"><span class="hv"><i class="av" style="${B.avS(x)}"></i>${x.navn}</span><span class="bi"><img src="img/${x.img}.webp" alt="" loading="lazy" style="object-position:${x.pos||'50% 50%'}"><em class="num">Live · ${tal(x.s)}</em></span><b>${x.t}</b><small>${B.kn(x.kat)[1]}</small></a>`).join('')}</div></section>
 <div class="pakke" id="pakke" role="dialog" aria-label="Din pakke" tabindex="-1" hidden></div>`;
  if(!LOG[s.id]){LOG[s.id]=[['','Chatten er et eksempel','sys']];for(let i=0;i<4;i++)LOG[s.id].push([FOLK[(i*2+s.navn.length)%5],HEP[(i*3+s.navn.length)%HEP.length],'']);const[q,a]=SNAK[s.kat][0];LOG[s.id].splice(3,0,[FOLK[(s.navn.length+1)%5],q,''],[s.navn,a,'salg'])}
  LOG[s.id].forEach(linje);const c=$('.chat');folg();ting();tegn();antal();c.scrollTop=c.scrollHeight;R.scrollTop=0;clearTimeout(chatT);chatT=setTimeout(snak,4000);$('h1').focus({preventScroll:true})}
 function ud(){clearTimeout(chatT);clearTimeout(visT);document.documentElement.classList.remove('irum');document.title='Bydr';R.hidden=true;R.innerHTML='';s=null}
 const sat=(e,t)=>{if(e.textContent!==t)e.textContent=t},html=(e,t)=>{if(e._h!==t)e.innerHTML=e._h=t};
 const folg=()=>{const b=$('.folg'),a=B.folger(s.id);b.textContent=a?'Følger':'Følg';b.setAttribute('aria-pressed',a)};
-function ting(){R.querySelectorAll('[data-fane]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fane===fane));const n=s.lots.length,so=SOLGT[s.id]||[];
- $('.ting').innerHTML=fane==='salg'?s.lots.map((_,k)=>{const j=s.i+k,l=s.lots[j%n],noe=s.id+'-'+j%n;return `<li${k?'':' class="paanu"'}>${foto(s,j)}<div><b>${l[0]}</b><small>${l[1]}</small><small class="num">${k?'Startbud '+kr(l[2]):'<em>På nu</em>'}</small></div>${k?`<button type="button" class="sig" data-sig="${noe}" aria-pressed="${SIG.has(noe)}" aria-label="Sig til, når ${l[0]} kommer">${SIG.has(noe)?'Vi siger til':'Sig til'}</button>`:''}</li>`}).join('')
+function ting(){R.querySelectorAll('[data-fane]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fane===fane));$('[data-fane=salg]').textContent=`Til salg (${s.lots.filter((_,j)=>j===s.i%s.lots.length||!B.vaek(s,j)).length})`;const n=s.lots.length,so=SOLGT[s.id]||[];
+ $('.ting').innerHTML=fane==='salg'?s.lots.map((_,k)=>{const j=s.i+k;if(k&&B.vaek(s,j))return '';const l=s.lots[j%n],noe=s.id+'-'+j%n;return `<li${k?'':' class="paanu"'}>${foto(s,j)}<div><b>${l[0]}</b><small>${l[1]}</small><small class="num">${k?'Startbud '+kr(l[2]):'<em>På nu</em>'}</small></div>${k?`<button type="button" class="sig" data-sig="${noe}" aria-pressed="${SIG.has(noe)}" aria-label="Sig til, når ${l[0]} kommer">${SIG.has(noe)?'Vi siger til':'Sig til'}</button>`:''}</li>`}).join('')
  :so.length?so.map(x=>`<li>${foto(s,x[0])}<div><b>${s.lots[x[0]][0]}</b><small class="num">Solgt for ${kr(x[2])}</small><small>${x[1]===mig()?'<em>Til dig</em>':'Til '+esc(x[1])}</small></div></li>`).join(''):'<li class="intet">Intet er solgt endnu, mens du har kigget med.</li>'}
 
 /* ---- bud ---- */
@@ -103,7 +105,7 @@ R.addEventListener('click',e=>{if(!s)return;const b=e.target.closest('button'),d
  else if('aabnl'in d){loftA=Math.max(s.loft,pris()+(s.fo===mig()?25:50));spoerg=false;besked='';tegn();$('[data-saet]').focus()}
  else if('nejl'in d){loftA=0;tegn();$('[data-aabnl]').focus()}
  else if(d.l){const f0=pris();loftA=Math.max(f0,loftA+ +d.l);tegn();$(`[data-l="${d.l}"]`).focus()}
- else if('saet'in d)saetLoft();else if('del'in d)del();
+ else if('saet'in d)saetLoft();else if('del'in d)del();else if('anm'in d)B.anmShow(s);else if('mere'in d)B.mere(...b.closest('p')._m,s.id);
  else if(d.fane){fane=d.fane;ting()}
  else if(d.sig){SIG.has(d.sig)?SIG.delete(d.sig):SIG.add(d.sig);ting();$(`[data-sig="${d.sig}"]`).focus({preventScroll:true})}
  else if(b.matches('.visv'))visVarer(true);else if(b.matches('.lukv'))visVarer(false);
