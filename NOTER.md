@@ -1,3 +1,5 @@
+> **Ældre noter (22.–25. dec.).** Læs `OVERDRAGELSE.md` først – den er nyest. Maskotten er ikke længere på forsiden.
+
 # Noter – ny top (22. dec. 2026)
 
 - Ny top: `ny-top.html` (kilde på grenen `forslag-toppen`, samlet fil på `main`). Inspiration: Smug-siden (Dribbble). Den gamle forside (`index.html`) er ikke ændret.
