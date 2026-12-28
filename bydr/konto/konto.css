@@ -40,7 +40,7 @@
 .iside .toast{top:82px;bottom:auto!important}.x-tom img{height:170px}.x-tom img[src*=kig]{height:112px}
 @media(max-width:560px){.x-gen{padding:4px 20px}.x-kom>span{flex:1 1 calc(100% - 84px)}.x-kom .x-folg{min-width:130px}}
 /* tydelig tilbage-knap */
-#kob .x-til{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin:0 0 20px;padding:4px 20px 4px 5px;border-radius:99px;background:#fff;color:#1d2126;font-weight:600;font-size:16px;box-shadow:0 0 0 1.5px #e3d7d2}#kob .x-til svg{width:38px;height:38px;padding:9px;border-radius:50%;background:#ffe3dc;color:#a51f44;flex:none}#kob .x-til:hover{background:#fff7f4}#kob .x-til:hover svg{background:var(--pink);color:#fff}
+
 .x-egen{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}.x-egen .btn{cursor:pointer}label.btn:has(:focus-visible){outline:3px solid var(--pink);outline-offset:3px}
 .x-kom:has(>svg){flex-wrap:nowrap}.x-kom:has(>svg)>span{flex:1 1 0}
 .iside .toast{top:9px;bottom:auto;z-index:50;padding:10px 20px;box-shadow:0 8px 24px rgba(20,34,37,.25)}

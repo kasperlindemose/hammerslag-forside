@@ -10,7 +10,7 @@
 .varer{overflow-y:auto;scrollbar-width:none}
 .varer{position:relative}.varer>*{flex:none}
 .chattop{flex:none;position:relative;height:84px;border-bottom:1px solid var(--line)}.laener{position:absolute;right:18px;bottom:-1px;width:88px;transform-origin:50% 100%}
-.tilb{position:relative;display:flex;align-items:center;gap:4px;min-height:52px;padding:8px 14px 0;font-weight:600;font-size:16px;color:#33383f}.tilb:hover{color:var(--ink)}.tilb svg{width:22px}
+
 .om{padding:6px 20px 14px;position:relative}.om h1{font-size:24px;line-height:1.15;letter-spacing:-.025em}.om p{color:#33383f;font-size:16px;margin-top:4px}
 .faner{display:flex;gap:22px;padding:0 20px;border-bottom:1px solid var(--line)}.faner button{min-height:44px;font-weight:600;font-size:16px;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px}.faner [aria-pressed=true]{color:var(--ink);border-color:var(--pink)}
 .ting{list-style:none;margin:0;padding:8px}.ting li{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:14px;line-height:1.3}.ting .paanu{background:#fff1ec}
@@ -99,4 +99,3 @@
 
 .tilbet{width:100%;margin-top:14px}.tilbet+.lille{margin-top:12px}
 /* tydelig tilbage-knap */
-@media(min-width:861px){#rum .bjaelke .tilb{display:inline-flex;align-self:center;align-items:center;gap:8px;width:auto;min-height:44px;padding:3px 16px 3px 4px;margin:0;flex:none;border-radius:99px;background:#fff;color:#1d2126;font-weight:600;font-size:16px;box-shadow:0 0 0 1.5px #e3d7d2}#rum .bjaelke .tilb svg{width:36px;height:36px;padding:9px;border-radius:50%;background:#ffe3dc;color:#a51f44}}

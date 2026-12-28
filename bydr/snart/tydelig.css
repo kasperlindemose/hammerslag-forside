@@ -4,7 +4,7 @@
 #kob .btn.x-lys,.x-d .btn.x-lys,#kob .x-folg[aria-pressed=true],#kob a.n-gk,#kob .x-folg.x-lys,#app .folg[aria-pressed=true],#app .k a.folg,#kob .n-kn .pink[aria-pressed=true]{background:#fff;color:#1d2126;box-shadow:inset 0 0 0 2px #1d2126}
 #kob .btn.x-lys:hover,.x-d .btn.x-lys:hover,#kob .x-folg[aria-pressed=true]:hover,#kob a.n-gk:hover,#app .folg[aria-pressed=true]:hover,#app .k a.folg:hover{background:#ffe3dc}
 #kob .btn,.x-d .btn{gap:9px}.btn svg{flex:none}
-#kob .x-til,#kob .z-bknap{box-shadow:0 0 0 2px #1d2126}#kob .z-faner a{gap:9px;box-shadow:inset 0 0 0 2px #1d2126;font-size:17px}#kob .z-faner svg,.knav svg,.tsaelg svg{width:22px;height:22px;flex:none}
+#kob .z-bknap{box-shadow:0 0 0 2px #1d2126}#kob .z-faner a{gap:9px;box-shadow:inset 0 0 0 2px #1d2126;font-size:17px}#kob .z-faner svg,.knav svg,.tsaelg svg{width:22px;height:22px;flex:none}
 #kob .lnk,.x-d .lnk,#app .lnk{color:#a51f44}
 /* menuen: ikon og navn */
 .knav a{gap:8px;color:#1d2126!important;font-size:17px}.knav a[aria-current]{background:#ffe3dc!important;color:#8a1d40!important}
@@ -80,3 +80,10 @@ html #app .hej h1 span,html #app .sec h2 span{color:#14171a}#app .hej h1{line-he
 
 /* soegefeltet i showet: lille og til hoejre, saa videoen faar opmaerksomheden */
 #rum .bjaelke .soeg{flex:0 1 270px;margin:0 0 0 auto}#rum .bjaelke .soeg input{height:44px;padding-left:46px}#rum .bjaelke .soeg svg{top:10px;left:14px}
+
+/* tilbage-knappen: den samme overalt. Lys pink med hindbaerroed pil, saa den hoerer til universet uden at ligne sidens vigtigste knap */
+.x-til.x-til{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin:0 0 20px;padding:5px 20px 5px 5px;border-radius:99px;background:#ffd9d3;color:#7d1534;font-size:16px;line-height:1;white-space:nowrap;box-shadow:none;transition:background .15s}
+.x-til.x-til svg{width:38px;height:38px;padding:9px;border-radius:50%;background:#d62f5a;color:#fff;flex:none}.x-til.x-til span{padding-top:1px}.x-til.x-til:hover{background:#ffc9c2;color:#7d1534}
+#rum .bjaelke .x-til{margin:0;flex:none;min-height:44px;padding:4px 18px 4px 4px}#rum .bjaelke .x-til svg{width:36px;height:36px;padding:8px}
+#kob .z-over .x-til,#kob .z-vejt .x-til{margin:0}#kob .z-over .x-til{box-shadow:0 0 0 2px #fff}
+@media(max-width:400px){#kob .z-over .x-til{gap:7px;padding-right:12px}}
