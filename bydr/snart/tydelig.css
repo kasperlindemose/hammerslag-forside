@@ -1,0 +1,32 @@
+/* Faelles tydelighed: knapper, ikoner og menu. Hentes sidst, saa det gaelder alle sider */
+.btn,.x-folg,.folg,.byd,.lnk,.knav a,.menu a,.menu button,.z-bknap,.tsaelg,.x-til,.z-faner a{font-weight:700!important}
+/* den stille knap er hvid med en tydelig kant */
+#kob .btn.x-lys,.x-d .btn.x-lys,#kob .x-folg[aria-pressed=true],#kob a.n-gk,#kob .x-folg.x-lys,#app .folg[aria-pressed=true],#app .k a.folg,#kob .n-kn .pink[aria-pressed=true]{background:#fff;color:#1d2126;box-shadow:inset 0 0 0 2px #1d2126}
+#kob .btn.x-lys:hover,.x-d .btn.x-lys:hover,#kob .x-folg[aria-pressed=true]:hover,#kob a.n-gk:hover,#app .folg[aria-pressed=true]:hover,#app .k a.folg:hover{background:#ffe3dc}
+#kob .btn,.x-d .btn{gap:9px}.btn svg{flex:none}
+#kob .x-til,#kob .z-bknap{box-shadow:0 0 0 2px #1d2126}#kob .z-faner a{gap:9px;box-shadow:inset 0 0 0 2px #1d2126;font-size:17px}#kob .z-faner svg,.knav svg,.tsaelg svg{width:22px;height:22px;flex:none}
+#kob .lnk,.x-d .lnk,#app .lnk{color:#a51f44}
+/* menuen: ikon og navn */
+.knav a{gap:8px;color:#1d2126!important;font-size:17px}.knav a[aria-current]{background:#ffe3dc!important;color:#8a1d40!important}
+.tsaelg{gap:8px;font-size:17px}.menu a,.menu button{gap:12px;display:flex!important;align-items:center}.menu svg{width:22px;height:22px;color:#a51f44;flex:none}
+#app .klokke,#app .pklink,#kob .klokke,#kob .pklink{width:auto;min-width:76px;height:54px;border-radius:14px;padding:3px 6px;display:grid;justify-items:center;align-content:center;gap:1px}.klokke>span,.pklink>span{font-size:15px;font-weight:600;line-height:1.1}
+#app .klokke b,#app .pklink b,#kob .klokke b,#kob .pklink b{right:auto;left:calc(50% + 3px);top:0}
+#app .tsaelg+.klokke,#app .klokke+.pklink{margin-left:-8px}
+.inp:not(:focus):not([aria-invalid=true]){border-color:#8d8481}
+@media(max-width:1000px){#kob .klokke,#app .top .klokke:not(:only-child){display:none}.xbar a{font-size:14px;color:#1d2126}.xbar a[aria-current]{color:#a51f44;background:#ffe3dc}}
+@media(min-width:1001px) and (max-width:1180px){.knav{margin-left:4px}.knav a{padding:0 10px;font-size:16px;gap:6px}}
+@media(max-width:560px){#kob .z-faner a{padding:0 13px;font-size:16px;gap:7px}#kob .z-faner svg{width:20px;height:20px}#kob .pklink,#app .pklink{min-width:64px}}
+.x-folg,.k .folg{gap:7px}.x-folg svg,.k .folg svg{width:20px;height:20px;flex:none}.k .folg{display:inline-flex;align-items:center}
+.toast{pointer-events:none}.z-hv,.x-h .btn{white-space:nowrap}
+/* smaa beskeder staar i den tomme plads i toppen, saa menuen kan ses */
+@media(min-width:1001px){.iside .toast{left:66%;max-width:30vw}}
+@media(max-width:1000px){.iside .toast{left:calc(50% - 26px);max-width:calc(100vw - 170px);font-size:16px;line-height:1.25;padding:8px 16px}}
+/* live-rummet: moerkere navne, varer med plads til hele navnet, og chat der kan laeses oven paa video */
+@media(min-width:1001px){.chat b{color:#1d2126;font-weight:700}.budt li{color:#1d2126}
+#rum .ting li{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:start;gap:2px 12px;padding:10px 12px}#rum .ting li img{width:60px;height:60px;grid-row:1/3}#rum .ting b{font-size:17px;font-weight:700}#rum .ting .sig{grid-column:2;justify-self:start;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-size:16px;font-weight:700}}
+#rum .faner button,#rum .budh button,#rum .send{font-weight:700}
+@media(max-width:1000px){#rum .chat p>span,#rum .chat .sys{background:rgba(18,20,24,.62);border-radius:14px;padding:5px 12px 6px;text-shadow:none}#rum .chat b{font-weight:700}#rum .skriv input{background:rgba(18,20,24,.68)}#rum .folg[aria-pressed=true]{background:rgba(18,20,24,.72)}#rum .ikoner button{font-weight:700;text-shadow:0 0 4px rgba(0,0,0,.9),0 1px 2px #000}#rum .chat .t-prik{margin-left:0}}
+/* stand paa samlerkort */
+#kob .z-stf{margin:10px 0 0;min-height:46px;font-size:16px;color:#3d434a;line-height:1.4}.z-chips span{font-weight:700!important;box-shadow:inset 0 0 0 1.5px #8d8481}.z-chips :checked+span{box-shadow:none}
+#kob .btn[href="#saelg-nyt"]{white-space:nowrap}
+@media(max-width:1000px){.u .toast{bottom:auto;top:74px}}

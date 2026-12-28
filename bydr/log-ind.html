@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..800&display=swap">
 <style>
-:root{color-scheme:light;--ink:#21393d;--soft:#4b5f63;--rose:#b4657a;--pink:#d62f5a;--berry:#8a1d40;--peach:#f4b49c;--blush:#fff1ec;--line:#f1dcd5;--disp:"Albert Sans",system-ui,sans-serif;--side:256px;--pad:36px}
+:root{color-scheme:light;--ink:#21393d;--soft:#34454a;--rose:#b4657a;--pink:#d62f5a;--berry:#8a1d40;--peach:#f4b49c;--blush:#fff1ec;--line:#f1dcd5;--disp:"Albert Sans",system-ui,sans-serif;--side:256px;--pad:36px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font:400 17px/1.55 var(--disp);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
@@ -45,14 +45,14 @@ a{color:inherit;text-decoration:none}
 .card h1{font-size:36px}.card h1 span{display:block;color:var(--rose)}
 .card .lead{margin-top:12px;color:var(--soft)}
 .fld{margin-top:24px}
-.fld>label{display:block;font-weight:600;font-size:15px;margin-bottom:7px}
+.fld>label{display:block;font-weight:600;font-size:16px;margin-bottom:7px}
 .inp{width:100%;height:56px;border-radius:16px;border:1.5px solid #dcc3bb;background:#fff;padding:0 18px;font-size:18px;outline:0;transition:border-color .15s,box-shadow .15s}
 .inp::placeholder{color:#7b8a8d}
 .inp:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(214,47,90,.14)}
 .inp[aria-invalid=true]{border-color:#b3123c}
-.err{min-height:0;color:#a5123a;font-size:15px;font-weight:500;margin-top:8px}.err:empty{display:none}
+.err{min-height:0;color:#a5123a;font-size:16px;font-weight:500;margin-top:8px}.err:empty{display:none}
 .card .btn{width:100%;margin-top:18px}
-.fine{margin-top:16px;font-size:14px;color:var(--soft);text-align:center}
+.fine{margin-top:16px;font-size:16px;color:var(--soft);text-align:center}
 .lnk{font-weight:600;color:var(--berry);text-decoration:underline;text-underline-offset:3px;min-height:32px;white-space:nowrap}
 .lnk:disabled{color:var(--soft);text-decoration:none;cursor:default}
 .kode{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
@@ -61,7 +61,7 @@ a{color:inherit;text-decoration:none}
 .kode input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:text}
 .kode input:focus~b.n{border-color:var(--pink);box-shadow:0 0 0 4px rgba(214,47,90,.14)}
 .kode.bad b{border-color:#b3123c}
-.demo{margin-top:20px;border-radius:14px;background:#eef4f3;padding:11px 14px;font-size:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;line-height:1.4}
+.demo{margin-top:20px;border-radius:14px;background:#eef4f3;padding:11px 14px;font-size:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;line-height:1.4}
 .demo button{flex:none;font-weight:600;min-height:36px;padding:0 14px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px #b9cacc}
 .chk{display:flex;gap:12px;align-items:center;margin-top:16px;font-size:16px;min-height:44px;cursor:pointer}
 .chk input{width:24px;height:24px;accent-color:var(--pink);flex:none}
@@ -73,19 +73,19 @@ a{color:inherit;text-decoration:none}
 #app{padding-left:var(--side)}
 .side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--ink);color:#fff;padding:20px 14px;display:flex;flex-direction:column;overflow-y:auto;z-index:20}
 .side .logo{padding:2px 8px 24px}
-.side h2{font-size:15px;letter-spacing:0;font-weight:700;padding:0 8px;margin:0 0 8px}
+.side h2{font-size:16px;letter-spacing:0;font-weight:700;padding:0 8px;margin:0 0 8px}
 .side h2:not(:first-of-type){margin-top:26px}
 .row{display:flex;align-items:center;gap:11px;width:100%;padding:7px 8px;border-radius:14px;min-height:56px;transition:background .15s}
 .row:hover{background:rgba(255,255,255,.07)}.row[aria-current=true]{background:rgba(255,255,255,.13)}
 .av{flex:none;width:42px;height:42px;border-radius:50%;background-color:#f9c9b8;background-repeat:no-repeat}
 .row .av{box-shadow:0 0 0 2px var(--ink),0 0 0 4px #ff6f92}
 .row span{min-width:0;flex:1;line-height:1.3}
-.row b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row small{display:block;font-size:13px;color:#b9cacc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row em{font-style:normal;font-size:13px;color:#dbe5e6}
-.tomside{border-radius:18px;background:rgba(255,255,255,.08);padding:14px 16px 16px;margin:78px 4px 0;position:relative;font-size:14px;line-height:1.45;color:#dbe5e6}
+.row b{display:block;font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{display:block;font-size:15px;color:#b9cacc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row em{font-style:normal;font-size:15px;color:#dbe5e6}
+.tomside{border-radius:18px;background:rgba(255,255,255,.08);padding:14px 16px 16px;margin:78px 4px 0;position:relative;font-size:16px;line-height:1.45;color:#dbe5e6}
 .tomside img{position:absolute;bottom:calc(100% - 6px);left:50%;width:128px;margin-left:-64px}
-.tomside b{display:block;color:#fff;font-size:15px}
+.tomside b{display:block;color:#fff;font-size:16px}
 
 .top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:20px;height:72px;padding:0 var(--pad);background:#fff6f3;transition:background .25s}
 .top.on{background:#fbc9d5}
@@ -98,7 +98,7 @@ a{color:inherit;text-decoration:none}
 .me{position:relative;margin-left:auto}
 .me>button{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;text-align:center;display:block}
 .menu{position:absolute;right:0;top:56px;width:236px;background:#fff;border-radius:18px;box-shadow:0 0 0 1px rgba(138,29,64,.08),0 24px 60px rgba(138,29,64,.25);padding:8px}
-.menu p{padding:10px 12px 8px;line-height:1.35;font-size:14px;color:var(--soft);overflow-wrap:anywhere}.menu p b{display:block;color:var(--ink);font-size:16px}
+.menu p{padding:10px 12px 8px;line-height:1.35;font-size:16px;color:var(--soft);overflow-wrap:anywhere}.menu p b{display:block;color:var(--ink);font-size:16px}
 .menu button{width:100%;min-height:46px;padding:0 12px;border-radius:12px;font-weight:600}.menu button:hover{background:var(--blush)}
 
 .hero{position:relative;overflow:hidden;padding:22px var(--pad) 46px;background:linear-gradient(#fff6f3,#ffe3da)}
@@ -114,7 +114,7 @@ a{color:inherit;text-decoration:none}
 .stage .bag{filter:blur(34px) brightness(.72) saturate(1.1);transform:scale(1.2)}
 .stage .frem{object-fit:contain}
 .tags{position:absolute;left:14px;top:14px;display:flex;gap:7px;z-index:2}
-.tag{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:9px;font-size:14px;font-weight:600;color:#fff;background:rgba(20,34,37,.76)}
+.tag{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:9px;font-size:16px;font-weight:600;color:#fff;background:rgba(20,34,37,.76)}
 .tag.l{background:var(--pink)}.tag.l::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
 .solgt{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;border-radius:18px;padding:13px 22px;font-weight:700;font-size:18px;line-height:1.25;text-align:center;box-shadow:0 14px 40px rgba(20,34,37,.35);width:max-content;max-width:calc(100% - 32px);animation:op .4s cubic-bezier(.3,1.4,.5,1);z-index:3;animation-name:solgt}
 @keyframes solgt{from{transform:translate(-50%,24px);opacity:0}}
@@ -123,20 +123,20 @@ a{color:inherit;text-decoration:none}
 .solgt.min{background:var(--pink);color:#fff}
 .panel{display:flex;flex-direction:column;padding:20px 20px 22px;min-width:0}
 .sael{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.sael div{flex:1;min-width:0;line-height:1.3}.sael b{display:block;font-size:16px}.sael small{font-size:14px;color:var(--soft);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.folg{flex:none;min-height:44px;padding:0 16px;border-radius:99px;font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.sael div{flex:1;min-width:0;line-height:1.3}.sael b{display:block;font-size:16px}.sael small{font-size:16px;color:var(--soft);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folg{flex:none;min-height:44px;padding:0 16px;border-radius:99px;font-weight:600;font-size:16px;box-shadow:inset 0 0 0 1.5px var(--ink)}
 .folg:hover{background:var(--blush)}.folg[aria-pressed=true]{background:#fde3e9;box-shadow:none;color:#8a1d40}
 .lot{padding-top:16px}.lot h2{font-size:22px;line-height:1.15;letter-spacing:-.02em}
-.lot p{font-size:15px;color:var(--soft);margin-top:5px}
+.lot p{font-size:16px;color:var(--soft);margin-top:5px}
 .pris{display:flex;align-items:flex-end;justify-content:space-between;margin-top:14px;gap:10px}
-.pris small{display:block;font-size:14px;color:var(--soft);line-height:1.3}.pris small.jeg{color:#a51f44;font-weight:700}
+.pris small{display:block;font-size:16px;color:var(--soft);line-height:1.3}.pris small.jeg{color:#a51f44;font-weight:700}
 .pris strong{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
 .ur{min-width:78px;height:44px;border-radius:13px;background:#fde3e9;color:#a51f44;display:grid;place-items:center;font-weight:700;font-size:18px;transition:background .2s,color .2s}
 .ur.hot{background:var(--pink);color:#fff}
 .byd{width:100%;min-height:58px;border-radius:17px;background:var(--pink);color:#fff;font-weight:700;font-size:19px;text-align:center;margin-top:16px;transition:background .15s,transform .12s}
 .byd:hover{background:#bd2349}.byd:active{transform:scale(.98)}
-.fragt{font-size:14px;color:var(--soft);text-align:center;margin-top:9px}
-.bud{list-style:none;margin:auto 0 0;padding:14px 0 0;font-size:15px;display:grid;gap:5px}
+.fragt{font-size:16px;color:var(--soft);text-align:center;margin-top:9px}
+.bud{list-style:none;margin:auto 0 0;padding:14px 0 0;font-size:16px;display:grid;gap:5px}
 .bud li{display:flex;justify-content:space-between;background:var(--blush);border-radius:11px;padding:6px 12px}.bud li b{font-weight:700}
 .bud li:nth-child(n+2){background:none;color:var(--soft)}
 
@@ -144,37 +144,37 @@ a{color:inherit;text-decoration:none}
 .sec h2{font-size:32px}.sec h2 span{color:var(--rose)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;min-height:44px}
 .kats{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
-.kat{text-align:center;font-weight:600;font-size:15px;line-height:1.25;padding:4px 0}
+.kat{text-align:center;font-weight:600;font-size:16px;line-height:1.25;padding:4px 0}
 .kat i{display:grid;place-items:center;width:min(100%,104px);aspect-ratio:1;margin:0 auto 10px;border-radius:50%;background:#ffd9cd;box-shadow:0 0 0 4px #fff,0 0 0 4px #fff;transition:box-shadow .2s,transform .25s cubic-bezier(.3,1.5,.5,1)}
 .kat:nth-child(even) i{background:#fbccd8}
 .kat i img{width:80%}.kat:first-child i{background:#f9c9b8 url(img/maskot.webp) 50% 8%/118% no-repeat}
 .kat:hover i{transform:translateY(-4px)}
 .kat[aria-pressed=true] i{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--pink)}
-.kat small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.kat small{display:block;font-weight:400;font-size:16px;color:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 20px}
 .show{display:block;width:100%;border-radius:20px}
 .pic{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#f3ddd6}
 .pic img,.pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .show:hover .pic img,.show:hover .pic video{transform:scale(1.035)}
-.pic .tags{left:11px;top:11px}.pic .tag{gap:4px;height:27px;font-size:13px;padding:0 9px}
+.pic .tags{left:11px;top:11px}.pic .tag{gap:4px;height:27px;font-size:15px;padding:0 9px}
 .nu{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:14px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.25}
-.nu span{min-width:0;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nu span{min-width:0;font-size:16px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nu b{display:block;color:var(--ink);font-size:18px;font-weight:800;letter-spacing:-.02em}
-.nu em{flex:none;font-style:normal;font-weight:700;font-size:14px;background:#fde3e9;color:#a51f44;border-radius:9px;padding:5px 8px;min-width:52px;text-align:center}
+.nu em{flex:none;font-style:normal;font-weight:700;font-size:16px;background:#fde3e9;color:#a51f44;border-radius:9px;padding:5px 8px;min-width:52px;text-align:center}
 .nu em.hot{background:var(--pink);color:#fff}
 .meta{display:flex;gap:11px;padding-top:12px}.meta .av{width:40px;height:40px}
-.meta div{min-width:0;line-height:1.32}.meta b{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em}.meta small{font-size:14px;color:var(--soft)}
+.meta div{min-width:0;line-height:1.32}.meta b{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em}.meta small{font-size:16px;color:var(--soft)}
 .tom{position:relative;margin-top:120px;border-radius:24px;background:var(--blush);padding:34px 24px 34px;text-align:center}
 .tom img{position:absolute;bottom:calc(100% - 9px);left:50%;width:210px;margin-left:-105px}
 .tom b{font-size:22px;letter-spacing:-.02em;display:block}.tom p{color:var(--soft);margin:4px 0 14px}
 .komm{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
 .k{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
 .k i{flex:none;width:68px;height:68px;border-radius:20px;background:#ffd9cd;display:grid;place-items:center}.k:nth-child(even) i{background:#fbccd8}.k i img{width:84%}
-.k div{flex:1;min-width:0;line-height:1.32}.k small{font-size:15px;font-weight:600;color:#a51f44;display:block}.k b{font-size:17px}.k span{display:block;font-size:14px;color:var(--soft)}
+.k div{flex:1;min-width:0;line-height:1.32}.k small{font-size:16px;font-weight:600;color:#a51f44;display:block}.k b{font-size:17px}.k span{display:block;font-size:16px;color:var(--soft)}
 .slut{position:relative;margin-top:30px;height:clamp(330px,38vw,560px);overflow:hidden}
 .slut>img{position:absolute;left:50%;bottom:0;transform:translate(-50%,var(--ned,26%));width:max(100%,900px);max-width:none}
 .slut div{position:absolute;inset:auto 0 0;padding:0 var(--pad) 30px;text-align:center;color:#fff}
-.slut h2{font-size:clamp(26px,3vw,38px)}.slut p{margin-top:8px;font-size:15px}
+.slut h2{font-size:clamp(26px,3vw,38px)}.slut p{margin-top:8px;font-size:16px}
 .bar,.fstrip{display:none}
 .toast{position:fixed;left:calc(50% + var(--side)/2);bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:16px;padding:13px 20px;font-weight:600;font-size:16px;z-index:40;box-shadow:0 14px 40px rgba(20,34,37,.35);width:max-content;max-width:calc(100vw - 32px);text-align:center}
 
@@ -183,13 +183,13 @@ a{color:inherit;text-decoration:none}
 :root{--side:0px}.side{display:none}#app{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 .top .logo{display:flex}
 .fstrip{display:flex;gap:16px;overflow-x:auto;margin:0 calc(var(--pad)*-1) 16px;padding:5px var(--pad);scrollbar-width:none}.fstrip::-webkit-scrollbar{display:none}
-.fstrip button{flex:none;width:68px;text-align:center;font-size:14px;font-weight:600;line-height:1.25}
+.fstrip button{flex:none;width:68px;text-align:center;font-size:16px;font-weight:600;line-height:1.25}
 .fstrip .av{display:block;width:60px;height:60px;margin:0 auto 8px;box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--pink)}
-.fstrip p{font-size:15px;color:var(--soft)}
+.fstrip p{font-size:16px;color:var(--soft)}
 .vindue{grid-template-columns:1fr}.stage{aspect-ratio:16/10}.sael{position:relative;margin:-80px -6px 0;padding:8px 8px 8px 10px;border:0;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(20,34,37,.2)}.solgt{bottom:80px}
 .bud{padding-top:16px}
 .bar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;z-index:30;background:var(--ink);color:#b9cacc;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-.bar button{display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:600;min-height:54px;align-content:center;border-radius:14px}
+.bar button{display:grid;justify-items:center;gap:2px;font-size:15px;font-weight:600;min-height:54px;align-content:center;border-radius:14px}
 .bar button[aria-current=true]{color:#fff;background:rgba(255,255,255,.13)}
 .toast{bottom:calc(86px + env(safe-area-inset-bottom))}}
 @media(max-width:620px){
@@ -201,7 +201,7 @@ a{color:inherit;text-decoration:none}
 .stage{aspect-ratio:auto;height:clamp(200px,calc(100svh - 482px),440px)}.stage .frem{object-fit:cover;object-position:50% 25%}.vindue{border-radius:22px}.panel{padding:14px 16px 18px}.lot{padding-top:14px}.lot h2{font-size:20px}.pris{margin-top:8px}.byd{margin-top:12px}
 .sec{padding-top:36px}.sec h2{font-size:27px}.hd{margin-bottom:14px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.pic,.show{border-radius:17px}
-.nu{left:7px;right:7px;bottom:7px;padding:7px 9px;border-radius:12px}.nu span i{display:none}.nu b{font-size:16px}.nu em{min-width:44px;font-size:13px;padding:4px 6px}
+.nu{left:7px;right:7px;bottom:7px;padding:7px 9px;border-radius:12px}.nu span i{display:none}.nu b{font-size:16px}.nu em{min-width:44px;font-size:15px;padding:4px 6px}
 .pic .tags{left:8px;top:8px;gap:5px}.pic .tag{padding:0 8px}.pic .tag .w{display:none}
 .meta .av{display:none}.meta{padding-top:9px}.meta b{font-size:16px}
 .k{gap:12px}.k i{width:56px;height:56px;border-radius:17px}.k b{font-size:16px}.k .folg{padding:0 13px}
@@ -209,14 +209,14 @@ a{color:inherit;text-decoration:none}
 @media(max-height:760px) and (min-width:621px){.gate{padding:120px 16px 40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="kob/kob.css?v=a88d464c">
-<link rel="stylesheet" href="konto/konto.css?v=614f99ca">
-<link rel="stylesheet" href="tryg/tryg.css?v=f18fcf67">
-<link rel="stylesheet" href="saelg/saelg.css?v=3e3e6600">
-<link rel="stylesheet" href="rum/rum.css?v=65270ab0">
+<link rel="stylesheet" href="kob/kob.css?v=257404c2">
+<link rel="stylesheet" href="konto/konto.css?v=83982596">
+<link rel="stylesheet" href="tryg/tryg.css?v=b95d6f08">
+<link rel="stylesheet" href="saelg/saelg.css?v=bf1a65c8">
+<link rel="stylesheet" href="rum/rum.css?v=6a409af6">
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
-document.write('<link rel="stylesheet" href="koncepter/live.css?v=6b4304df"><script defer src="koncepter/live.js?v=6b4304df"><\/script>');
+document.write('<link rel="stylesheet" href="koncepter/live.css?v=acd5528e"><script defer src="koncepter/live.js?v=acd5528e"><\/script><link rel="stylesheet" href="snart/snart.css?v=7af85542"><link rel="stylesheet" href="snart/tydelig.css?v=7af85542">');
 if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti||{};if(!M.nu||!M.konti[M.nu]){M.nu='demo@bydr.dk';M.konti[M.nu]={navn:'kasper',folg:['maya','laura'],mind:[]};localStorage.setItem('bydr',JSON.stringify(M))}}catch(e){}})()</script>
 </head>
 <body>
@@ -227,7 +227,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
     <div class="kig" id="kig" aria-hidden="true"><img src="img/maskot-ojne.webp" alt=""><span class="p p1"></span><span class="p p2"></span></div>
     <form id="s1" novalidate>
       <h1 tabindex="-1"><span>Kom indenfor.</span>Der er bud i luften.</h1>
-      <p class="lead">Skriv din mail, så sender vi en kode. Er du ny, opretter vi din konto med det samme.</p>
+      <p class="lead"><b id="maal"></b>Skriv din mail, så sender vi en kode. Er du ny, opretter vi din konto med det samme.</p>
       <div class="fld"><label for="mail">Din mail</label><input class="inp" id="mail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="navn@mail.dk" aria-describedby="e1"><p class="err" id="e1" role="alert"></p></div>
       <button class="btn pink">Send mig en kode</button>
       <p class="fine">Ingen adgangskode at huske.</p>
@@ -256,7 +256,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
   <header class="top" id="top">
     <div class="logo"><i></i><span>Bydr</span></div>
     <div class="srch"><svg width="20" height="20" fill="none" stroke="#21393d" stroke-width="2.2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6.5"/><path d="M13.5 13.5 18 18"/></svg><label class="sr" for="q">Søg</label><input id="q" type="search" placeholder="Søg efter ting eller sælgere" autocomplete="off"></div>
-    <a class="tsaelg" href="#saelg">Sælg</a><a class="klokke" href="#beskeder" aria-label="Beskeder"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg><b class="num" hidden></b></a><a class="pklink" href="#pakke" aria-label="Din pakke"><svg width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><b class="num" hidden></b></a><div class="me"><button id="mig" aria-expanded="false" aria-label="Din konto"></button><div class="menu" id="menu" hidden><p><b id="mnavn"></b><span id="mmail"></span></p><div id="mlinks"></div><button id="ud">Log ud</button></div></div>
+    <a class="tsaelg" href="#saelg">Sælg</a><a class="klokke" href="#beskeder" aria-label="Beskeder"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg><b class="num" hidden></b><span>Beskeder</span></a><a class="pklink" href="#pakke" aria-label="Din pakke"><svg width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><b class="num" hidden></b><span>Pakke</span></a><div class="me"><button id="mig" aria-expanded="false" aria-label="Din konto"></button><div class="menu" id="menu" hidden><p><b id="mnavn"></b><span id="mmail"></span></p><div id="mlinks"></div><button id="ud">Log ud</button></div></div>
   </header>
   <main>
     <section class="hero" id="storskaerm"><div class="land"><img src="img/bakker.webp" alt=""></div>
@@ -267,7 +267,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
       </div></section>
     <section class="sec" id="kategorier"><div class="wrap"><div class="hd"><h2><span>Hvad er du</span> på jagt efter?</h2></div><div class="kats" id="kats"></div></div></section>
     <section class="sec" id="livenu"><div class="wrap"><div class="hd"><h2 id="lh"></h2><button class="lnk" id="nulstil" hidden>Vis alle</button></div><div id="gitter"></div></div></section>
-    <section class="sec" id="kommende"><div class="wrap"><div class="hd"><h2><span>Snart live.</span> Find en god plads.</h2></div><div class="komm" id="komm"></div></div></section>
+    <section class="sec" id="kommende"><div class="wrap"><div class="hd"><h2><span>Snart live.</span> Find en god plads.</h2><a class="lnk n-alle" href="#snart">Se alle</a></div><div class="komm" id="komm"></div></div></section>
     <footer class="slut"><img src="img/bund.webp" alt="" loading="lazy"><div><h2>Ikke flere shows hernede.</h2><p>Udkast. Navne, priser og shows er eksempler, og flere af personerne er lavet med AI.</p><nav class="t-links" aria-label="Hjælp og regler"><a href="#hjaelp">Hjælp</a><a href="#beskyt">Køberbeskyttelse</a><a href="#regler">Regler</a><a href="#privatliv">Privatliv</a></nav></div></footer>
   </main>
   <div id="bar"></div>
@@ -276,6 +276,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
 <div id="rum" hidden></div>
 <div id="kob" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
+<script src="snart/data.js?v=7af85542"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -316,7 +317,7 @@ $('#s3').onsubmit=e=>{e.preventDefault();const i=$('#navn'),v=i.value.trim();
  if(B.navnFejl(v))return fejl(i,'#e3',B.navnFejl(v));
  if(!$('#atten').checked){$('#e3').textContent='Du skal være fyldt 18 år for at byde.';nej();$('#atten').focus();return}
  M.konti[mail]={navn:v,folg:['maya','laura'],mind:[],ok:{regler:'udkast-1',d:Date.now()}};ind(v)};
-function ind(n){$('#vn').textContent=n+'.';visTrin(4);M.nu=mail;gem();setTimeout(()=>{if(!/^#(show-|pakke$|kvit-|koeb|profil$|folger$|beskeder$|saelg|hjaelp|beskyt$|regler|privatliv$|kontrol)/.test(location.hash))location.hash='live';rute()},ro?900:1700)}
+function ind(n){$('#vn').textContent=n+'.';visTrin(4);M.nu=mail;gem();setTimeout(()=>{const u=M.konti[mail];if(B.mindEfter){if(!u.mind.includes(B.mindEfter))u.mind.push(B.mindEfter);B.mindEfter='';gem();toast('Vi siger til, når showet starter')}if(B.efter){location.hash=B.efter;B.efter=''}if(!/^#(live-|snart|bliv|slut-|show-|pakke$|kvit-|koeb|profil$|folger$|beskeder$|saelg|hjaelp|beskyt$|regler|privatliv$|kontrol)/.test(location.hash))location.hash='live';rute()},ro?900:1700)}
 
 /* ---- eksempeldata ---- */
 const KAT=[['dame','Dametøj','kjole'],['kort','Samlerkort','kort'],['sko','Sko og sneakers','sneaker'],['skoenhed','Skønhed','skoenhed'],['herre','Herretøj','jakke'],['elektronik','Elektronik','elektronik'],['smykker','Smykker og ure','ur'],['bolig','Bolig','bolig']];
@@ -325,7 +326,7 @@ const kn=id=>KAT.find(k=>k[0]===id);
 const S=[
 {id:'maya',navn:'Maya',t:'Sneakers med Maya',kat:'sko',s:1284,img:'live-sneakers',bred:1,av:'600% auto;49% 21%',lots:[['Retro løbesko, str. 39','Brugt få gange',150,475],['Høje basketsko, str. 42','Som ny',200,650],['Hvide sneakers, str. 40','Lidt slid på hælen',75,250],['Beige løbesko, str. 38','Helt nye, i æske',250,700]]},
 {id:'laura',navn:'Laura',t:'Lauras klædeskab',kat:'dame',s:948,img:'show-laura',vid:1,av:'100% auto;50% 50%',avi:'av-laura',lots:[['Rosa satinnederdel','Str. 36',75,300],['Strikket cardigan','Str. S/M',100,325],['Lyse jeans','Str. 28',75,275]]},
-{id:'nanna',navn:'Nanna',t:"Kort fra 90'erne",kat:'kort',s:862,img:'live-kort',av:'260% auto;45% 58%',lots:[['Fem holokort','Pæn stand',100,375],['Uåbnet kortpakke','Forseglet',150,525],['Mappe med 60 kort','Blandet stand',75,300]]},
+{id:'nanna',navn:'Nanna',t:"Kort fra 90'erne",kat:'kort',s:862,img:'live-kort',av:'260% auto;45% 58%',lots:[['Fem holokort','Near Mint',100,375],['Uåbnet kortpakke','Uåbnet',150,525],['Mappe med 60 kort','Good',75,300]]},
 {id:'freja',navn:'Freja',t:'Skønhed med Freja',kat:'skoenhed',s:573,img:'show-freja',vid:1,pos:'50% 0',av:'100% auto;50% 50%',avi:'av-freja',lots:[['Ansigtscreme, 50 ml','Uåbnet',50,225],['Rens og serum','Uåbnet sæt',75,300],['Tre læbestifter','Nye i æske',50,200]]},
 {id:'elias',navn:'Elias',t:'Vintage jakker',kat:'herre',s:390,img:'live-jakke',av:'310% auto;38% 13%',lots:[['Vindjakke i fire farver','Str. L',100,350],['Collegejakke med striber','Str. M',150,425],['Skijakke fra 1988','Str. M, lun',125,400]]},
 {id:'karla',navn:'Karla',t:'Keramik fra værkstedet',kat:'bolig',s:312,img:'show-karla',vid:1,av:'100% auto;50% 50%',avi:'av-karla',lots:[['Kop i grøn glasur','Håndlavet',50,225],['Skålesæt, 3 stk.','Håndlavet',125,425],['Lille vase','Uden skår',50,200]]},
@@ -342,7 +343,7 @@ S.forEach((s,i)=>{ny(s,0);s.tid=8+(i*5)%12;const n=1+i%3;for(let k=0;k<n;k++){s.
 const B=window.Bydr={S,paa:{}},meld=(n,...a)=>B.paa[n]&&B.paa[n](...a);
 const bots=['mads92','ida_k','sofie.v','retrolars','noor_7'],bot=n=>{const a=bots.filter(b=>b!==n);return a[Math.random()*a.length|0]};
 S.forEach(s=>{s.bud=[];const n=Math.min(3,(s.pris-s.lot[2])/25+1);for(let k=n;k>0;k--){s.fo=bot(s.fo);s.bud.unshift([s.fo,s.pris-25*(k-1)])}});
-const KOM=[['u1',19,30,'Uåbnede kortpakker fra 90’erne','Nanna','kort'],['u2',20,15,'Vinterjakker til hende','Laura','dame'],['u5',21,0,'Høretelefoner og højttalere','Oskar','elektronik'],['u6',18,0,'Parfumer og gaveæsker','Freja','skoenhed',1],['u4',20,0,'Sneakers i alle størrelser','Maya','sko',1],['u7',20,30,'Lamper og keramik','Karla','bolig',1]];
+const KOM=window.BydrKOM;
 let bruger,akt='maya',kat='',sog='';
 const f=id=>S.find(s=>s.id===id),folger=id=>bruger.folg.includes(id);
 const avS=(s)=>{const[a,b]=s.av.split(';');return `background-image:url(img/${s.avi||s.img}.webp);background-size:${a};background-position:${b}`};
@@ -375,12 +376,12 @@ function gitter(){const q=sog.toLowerCase(),l=synlige().filter(s=>(!kat||s.kat==
  $('#gitter').innerHTML=l.length?`<div class="grid">`+l.map(s=>`<button class="show" data-se="${s.id}" data-k="${s.id}"><div class="pic">${medie(s,'')}<div class="tags"><span class="tag l">Live</span><span class="tag num">${tal(s.s)}<span class="w"> ser med</span></span></div><div class="nu"><span><i style="font-style:normal" class="kl"></i><b class="num kp"></b></span><em class="num ku"></em></div></div><div class="meta"><i class="av" style="${avS(s)}"></i><div><b>${s.t}</b><small>${s.navn} · ${kn(s.kat)[1]}</small></div></div></button>`).join('')+'</div>'
  :`<div class="tom"><img src="img/maskot-kig.webp" alt=""><b>${q?'Den kan jeg ikke finde':'Her er stille lige nu'}</b><p>${q?'Prøv et andet ord, eller se alt, der er live.':nx?`Næste show er ${hvornaar(nx)}: ${nx[3]}.`:'Kig forbi senere.'}</p><button class="btn pink" data-kat="">Se alt, der er live</button></div>`;kort()}
 function kort(){$$('[data-k]').forEach(e=>{const s=f(e.dataset.k);sat(e.querySelector('.kl'),s.lot[0]);sat(e.querySelector('.kp'),kr(s.pris));const u=e.querySelector('.ku');sat(u,s.pause?(s.fo?'Solgt':'Slut'):s.tid+' sek');u.className='num ku'+(!s.pause&&s.tid<=3?' hot':'')})}
-function hvornaar(k){const n=new Date();const t=k[6]?1:(n.getHours()*60+n.getMinutes()>=k[1]*60+k[2]?1:0);return (t?'i morgen':'i dag')+' kl. '+k[1]+'.'+String(k[2]).padStart(2,'0')}
-function komm(){$('#komm').innerHTML=(bruger.shows||[]).filter(x=>x.st==='plan').map(x=>`<div class="k"><i><img src="${x.img||`img/kat-${kn(x.kat)[2]}.webp`}" alt=""></i><div><small class="num">${B.naar(x.dato)}</small><b>${esc(x.t)}</b><span>Dit show</span></div><a class="folg" href="#saelg-show-${x.id}" style="display:flex;align-items:center">Gør klar</a></div>`).join('')+KOM.filter(k=>!B.skjultN(k[4])).map(k=>{const a=bruger.mind.includes(k[0]),h=hvornaar(k);return `<div class="k"><i><img src="img/kat-${kn(k[5])[2]}.webp" alt=""></i><div><small class="num">${h[0].toUpperCase()+h.slice(1)}</small><b>${k[3]}</b><span>${k[4]}</span></div><button class="folg" data-mind="${k[0]}" aria-pressed="${a}" aria-label="${a?'Du får besked':'Mind mig'} om ${k[3]}">${a?'Du får besked':'Mind mig'}</button></div>`}).join('')}
+function hvornaar(k){const n=new Date();const t=window.BydrTid(k).d.toDateString()!==n.toDateString();return (t?'i morgen':'i dag')+' kl. '+k[1]+'.'+String(k[2]).padStart(2,'0')}
+function komm(){$('#komm').innerHTML=(bruger.shows||[]).filter(x=>x.st==='plan').map(x=>`<div class="k"><i><img src="${x.img||`img/kat-${kn(x.kat)[2]}.webp`}" alt=""></i><div><small class="num">${B.naar(x.dato)}</small><b>${esc(x.t)}</b><span>Dit show</span></div><a class="folg" href="#saelg-show-${x.id}" style="display:flex;align-items:center">Gør klar</a></div>`).join('')+KOM.filter(k=>!B.skjultN(k[4])).map(k=>{const a=bruger.mind.includes(k[0]),h=hvornaar(k);return `<div class="k"><a href="#snart-${k[0]}"><i><img src="img/kat-${kn(k[5])[2]}.webp" alt=""></i><div><small class="num">${h[0].toUpperCase()+h.slice(1)}</small><b>${k[3]}</b><span>${k[4]}</span></div></a><button class="folg" data-mind="${k[0]}" aria-pressed="${a}" aria-label="${a?'Du får besked':'Mind mig'} om ${k[3]}">${a?(B.IK.tjek||'')+'Du får besked':B.IK.klokke+'Mind mig'}</button></div>`}).join('')}
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3500)}
 
 /* ---- auktionerne kører ---- */
-setInterval(()=>{if(!bruger||!$('#login').hidden||document.hidden)return;
+setInterval(()=>{if(!bruger||!$('#login').hidden||document.hidden)return;if(!navigator.onLine){meld('tik');return}
  S.forEach(s=>{if(s.pause){if(!--s.pause){ny(s,s.i+1);meld('ny',s)}return}
   s.tid--;if(s.loft&&s.fo!==bruger.navn&&s.loft>=(s.fo?s.pris+25:s.pris)&&s.tid>0)lagBud(s,bruger.navn);else if(s.pris<s.max&&Math.random()<(s.fo===bruger.navn?.13:s.tid<6?.3:.2)&&s.tid>0)lagBud(s,bot(s.fo));
   if(s.tid<=0){s.tid=0;s.pause=4;if(s.fo===bruger.navn){(bruger.pakke=bruger.pakke||[]).push([s.id,s.lot[0],s.pris,s.kat]);gem();meld('vandt',s)}meld('slut',s);if(s.fo===bruger.navn&&B.aaben!==s)toast(`Du vandt ${s.lot[0]} for ${kr(s.pris)}`)}});
@@ -404,24 +405,25 @@ addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>8),{passiv
 
 /* ---- vis den rigtige side ---- */
 const hils=()=>{const h=new Date().getHours();$('#hils').textContent=h<5?'Stadig vågen,':h<10?'Godmorgen,':h<18?'Goddag,':'Godaften,'};setInterval(hils,60000);document.addEventListener('visibilitychange',hils);
-function rute(){const inde=M.nu&&M.konti[M.nu]&&location.hash!=='#login',rs=inde&&S.find(s=>location.hash==='#show-'+s.id),fraRum=B.aaben,fraSide=B.side,sd=inde&&/^#(pakke$|kvit-|koeb|profil$|folger$|beskeder$|saelg|kontrol)/.test(location.hash)||/^#(hjaelp|beskyt$|regler|privatliv$)/.test(location.hash);if(rs&&B.skjult(rs.id)){location.replace('#saelger-'+rs.id);return}$('#login').hidden=!!(inde||sd);
+function rute(){const inde=M.nu&&M.konti[M.nu]&&location.hash!=='#login',rs=inde&&S.find(s=>location.hash==='#show-'+s.id),fraRum=B.aaben,fraSide=B.side,sd=inde&&/^#(pakke$|kvit-|koeb|profil$|folger$|beskeder$|saelg|kontrol|slut-)/.test(location.hash)||/^#(hjaelp|beskyt$|regler|privatliv$|snart|bliv|fejl$)/.test(location.hash)||/^#show-/.test(location.hash)&&!S.some(s=>location.hash==='#show-'+s.id)||!!location.hash&&!/^#(live(-|$)|login$|top$|show-|pakke$|kvit-|koeb|profil$|folger$|beskeder$|saelg|kontrol|slut-)/.test(location.hash);if(rs&&B.skjult(rs.id)){location.replace('#saelger-'+rs.id);return}$('#login').hidden=!!(inde||sd);
  if(fraSide&&!sd){B.side='';meld('kobud')}
- if(sd){if(!fraRum&&!fraSide){B.y=$('#app').hidden?0:scrollY;B.fra=''}if(fraRum){B.fra=fraRum.id;B.aaben=null;meld('ud')}$('#app').hidden=true;bruger=M.konti[M.nu];B.side=location.hash;meld('kob',B.side);scrollTo({top:0,behavior:'instant'});return}
+ if(sd){if(!inde)B.efter=/^#(snart|bliv)/.test(location.hash)?location.hash:'';if(!fraRum&&!fraSide){B.y=$('#app').hidden?0:scrollY;B.fra=''}if(fraRum){B.fra=fraRum.id;B.aaben=null;meld('ud')}$('#app').hidden=true;bruger=M.konti[M.nu];B.side=location.hash;meld('kob',B.side);scrollTo({top:0,behavior:'instant'});return}
  if(rs){if(!fraRum&&!fraSide)B.y=$('#app').hidden?0:scrollY;$('#app').hidden=true;bruger=M.konti[M.nu];akt=rs.id;B.aaben=rs;meld('rum',rs);return}
  if(fraRum){B.aaben=null;meld('ud')}$('#app').hidden=!inde;scrollTo({top:inde&&(fraRum||fraSide)?B.y||0:0,behavior:'instant'});
- if(!inde){$('#mail').value='';$('#navn').value='';$('#atten').checked=false;visTrin(1);return}
+ if(!inde){const hm=location.hash;$('#maal').textContent=B.mindEfter?'Log ind, så siger vi til, når showet starter. ':/^#saelg/.test(hm)?'Log ind, så åbner vi din butik bagefter. ':/^#show-/.test(hm)?'Log ind, så går du direkte ind i showet. ':/^#(pakke|koeb|kvit)/.test(hm)?'Log ind for at se dine køb. ':'';$('#mail').value='';$('#navn').value='';$('#atten').checked=false;visTrin(1);return}
  bruger=M.konti[M.nu];if(B.skjult(akt))akt=(synlige()[0]||S[0]).id;hils();$('#hnavn').textContent=bruger.navn+'.';
- $('#mig').innerHTML=B.vaesen?B.vaesen(B.mitV()):'';$('#mlinks').innerHTML=B.menu?B.menu():'';$('#bar').innerHTML=B.bar?B.bar('live'):'';$('.tsaelg').textContent=bruger.butik?'Din butik':'Sælg';$('#mnavn').textContent=bruger.navn;$('#mmail').textContent=M.nu;side();scene();kats();gitter();komm();B.maerke&&B.maerke()}
+ $('#mig').innerHTML=B.vaesen?B.vaesen(B.mitV()):'';$('#mlinks').innerHTML=B.menu?B.menu():'';$('#bar').innerHTML=B.bar?B.bar('live'):'';$('.tsaelg').innerHTML=B.IK.butik+(bruger.butik?'Din butik':'Sælg');$('#mnavn').textContent=bruger.navn;$('#mmail').textContent=M.nu;side();scene();const lk=/^#live-(\w+)$/.exec(location.hash);if(lk)kat=kn(lk[1])?lk[1]:'';kats();gitter();komm();B.maerke&&B.maerke();if(lk&&kat)setTimeout(()=>rul($('#livenu')),60)}
 B.navnFejl=v=>!/^[\wæøå.]{3,18}$/i.test(v)?'Brug 3 til 18 tegn: bogstaver, tal, punktum eller _':bots.includes(v.toLowerCase())?'Det navn er taget. Prøv et andet.':'';
 B.omdoeb=v=>{const g=bruger.navn;S.forEach(s=>{if(s.fo===g)s.fo=v;s.bud.forEach(x=>{if(x[0]===g)x[0]=v})});bruger.navn=v;gem()};
 Object.assign(B,{M:()=>M,synlige,vaek,nyLot:s=>ny(s,s.i+1),KOM,KAT,hvornaar,mail:()=>M.nu,FRAGT:39,f,kr,tal,esc,ro,avS,medie,kn,folger,lagBud,toast,gem,luk,bruger:()=>bruger});
 addEventListener('hashchange',rute);document.addEventListener('DOMContentLoaded',rute);
 })();
 </script>
-<script src="konto/konto.js?v=614f99ca"></script>
-<script src="saelg/saelg.js?v=3e3e6600"></script>
-<script src="kob/kob.js?v=a88d464c"></script>
-<script src="tryg/tryg.js?v=f18fcf67"></script>
-<script src="rum/rum.js?v=65270ab0"></script>
+<script src="konto/konto.js?v=83982596"></script>
+<script src="saelg/saelg.js?v=bf1a65c8"></script>
+<script src="kob/kob.js?v=257404c2"></script>
+<script src="tryg/tryg.js?v=b95d6f08"></script>
+<script src="snart/snart.js?v=7af85542"></script>
+<script src="rum/rum.js?v=6a409af6"></script>
 </body>
 </html>

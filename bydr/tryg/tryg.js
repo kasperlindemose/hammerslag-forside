@@ -18,8 +18,9 @@ B.skjultN=n=>{const s=B.S.find(s=>s.navn===n);return !!s&&B.skjult(s.id)};
 const skriv=(mail,t,tx,h)=>{const u=B.M().konti[mail];if(!u)return;if(u===b())return B.besked('sikker',t,tx,h,'v/0');(u.besk=u.besk||[]).unshift({ty:'sikker',t,tx,h,bi:'v/0',d:Date.now()});B.gem()};
 
 /* ---- sider, der ogsaa kan ses uden at vaere logget ind ---- */
-function side(t,h,k='smal'){if(b())return B.sideH(t,'hjaelp',h,'t-s '+k);document.title=t+' · Bydr';
- return `<header class="ktop"><a class="logo" href="index.html" aria-label="Bydr, til forsiden"><i></i><span>Bydr</span></a><div class="kik t-ude"><a class="btn pink" href="#login">Log ind</a></div></header><main class="kw x-w t-s ${k}">${h.includes('x-til')?'':`<a class="x-til" href="index.html">${IK.tilb}<span>Tilbage til forsiden</span></a>`}${h}</main>`}
+const side=(t,h,k='smal')=>B.ude(t,'hjaelp',h,'t-s '+k);
+B.ude=(t,a,h,k)=>{if(b())return B.sideH(t,a,h,k);document.title=t+' · Bydr';
+ return `<header class="ktop"><a class="logo" href="index.html" aria-label="Bydr, til forsiden"><i></i><span>Bydr</span></a><div class="kik t-ude"><a class="btn pink" href="#login">Log ind</a></div></header><main class="kw x-w ${k}">${h.includes('x-til')?'':`<a class="x-til" href="index.html">${IK.tilb}<span>Tilbage til forsiden</span></a>`}${h}</main>`};
 const tilH=()=>B.til('hjaelp','Tilbage til hjælp'),udkast='<p class="t-ud"><b>Udkast.</b> Reglerne bliver skrevet færdige sammen med en jurist, før Bydr åbner.</p>';
 
 /* ---- hjaelp ---- */
@@ -28,6 +29,7 @@ const HJ=[['bud','Byd og vind',[
  ['Er et bud bindende?','Ja. Når du byder, siger du ja til at købe varen, hvis du vinder. Første gang spørger vi derfor, om du er sikker.'],
  ['Jeg kom til at byde. Hvad gør jeg?','Du kan ikke selv trække et bud tilbage. Skriv til os med det samme herunder, så ser vi på det.'],
  ['Hvad er et loft?','Det er det højeste, du vil give. Vi byder for dig, 25 kr. ad gangen, og stopper ved dit loft. De andre kan ikke se det.'],
+ ['Hvad betyder Near Mint og de andre ord ved samlerkort?','Det er kortets stand. Fra bedst til værst: '+['Mint: helt perfekt','Near Mint: næsten som ny','Excellent: lidt slid','Good: tydeligt slid','Light Played: meget slid','Played: hårdt slidt','Poor: ødelagt'].join('. ')+'. Et graderet kort er bedømt af et firma, fx PSA.'],
  ['Hvorfor får uret mere tid?','Kommer der et bud i de sidste sekunder, går uret op på 7 sekunder. Så kan alle nå at svare.']]],
 ['fragt','Betaling og fragt',[
  ['Hvordan betaler jeg?','Med kort. Du skriver kort og adresse, før du byder første gang. Der bliver kun trukket penge, hvis du vinder.'],

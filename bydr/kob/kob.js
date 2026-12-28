@@ -69,7 +69,7 @@ ${B.trin(o,o.dele[0])}<p class="kfolg">${o.dele.map(d=>`<a class="lnk" href="#ko
 <div class="ksum"><p class="kfr"><span>Varer</span><span class="num">${kr(o.varer)}</span></p><p class="kfr"><span>Fragt</span><span class="num">${o.fragt?kr(o.fragt):'Allerede betalt'}</span></p><p class="kfr kia"><span>I alt</span><span class="num">${kr(o.ialt)}</span></p></div></section></div>
 <p class="kn">Demo: der er ikke trukket penge, og kvitteringen er et eksempel.</p></main>`}
 function ret(hvad){B.klargoer(hvad,()=>{if(hvad!=='adr')delete b().afvist;B.gem();pakke();$('[data-betal]')?.focus()})}
-function betal(k){const u=b();if(!B.klar())return ret(u.adr?'kort':u.kort?'adr':'begge');const r=B.regn();
+function betal(k){const u=b();if(!navigator.onLine){const e=$('.kfejl');e.innerHTML='<b>Du er uden net</b><p>Der er ikke trukket penge. Prøv igen, når nettet virker.</p>';e.scrollIntoView({block:'center'});return}if(!B.klar())return ret(u.adr?'kort':u.kort?'adr':'begge');const r=B.regn();
  k.disabled=true;k.textContent='Betaler…';K.querySelectorAll('[data-ret]').forEach(x=>x.disabled=true);K.laas=1;
  setTimeout(()=>{K.laas=0;if(B.bruger()!==u)return;
   if(u.kort.s==='0002'){u.afvist=u.afvist||Date.now()+864e5;B.gem();if(!K.hidden&&location.hash==='#pakke'){pakke();$('.kfejl [data-ret]').focus();scrollTo({top:0,behavior:'instant'})}return}
@@ -79,7 +79,7 @@ function betal(k){const u=b();if(!B.klar())return ret(u.adr?'kort':u.kort?'adr':
 K.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;if(x.dataset.ret)ret(x.dataset.ret);else if('betal'in x.dataset)betal(x)});
 
 /* ---- maerket ved pakken i toppen ---- */
-B.maerke=()=>{const n=(b()?.pakke||[]).length;document.querySelectorAll('.pklink').forEach(a=>{const e=a.querySelector('b');e.textContent=n;e.hidden=!n;a.setAttribute('aria-label',n?`Din pakke, ${n} ting`:'Din pakke')});const u=(b()?.besk||[]).filter(x=>!x.set).length;document.querySelectorAll('.klokke,.klk').forEach(a=>{const e=a.querySelector('b');e.textContent=u;e.hidden=!u;if(a.matches('a'))a.setAttribute('aria-label',u?`Beskeder, ${u} nye`:'Beskeder')})};
+B.maerke=()=>{const n=(b()?.pakke||[]).length;document.querySelectorAll('.pklink').forEach(a=>{const e=a.querySelector('b');e.textContent=n;e.hidden=!n;a.removeAttribute('aria-label')});const u=(b()?.besk||[]).filter(x=>!x.set).length;document.querySelectorAll('.klokke,.klk').forEach(a=>{const e=a.querySelector('b');e.textContent=u;e.hidden=!u;if(a.matches('a'))a.removeAttribute('aria-label')})};
 function aabn(h){if(D.open)luk();B.lukD();const m=/^#kvit-(.+)/.exec(h),o=m&&(b().ordrer||[]).find(x=>x.nr===m[1]);if(m&&!o)return location.replace('#pakke');B.forlad&&B.forlad(h);document.documentElement.classList.add('iside');K.hidden=false;B.visSide();const t=$('h1');t&&t.focus({preventScroll:true})}
 B.visSide=()=>{const h=location.hash,x=B.sider.find(([r])=>r.test(h));if(x){const t=x[1](...x[0].exec(h).slice(1));if(typeof t==='string')K.innerHTML=t}else{const m=/^#kvit-(.+)/.exec(h),o=m&&(b().ordrer||[]).find(x=>x.nr===m[1]);o?kvit(o):pakke();if(o||!B.regn().antal)K.insertAdjacentHTML('beforeend',B.bar(o?'koeb':''))}B.maerke()};
 Object.assign(B.paa,{kob:aabn,kobud(){if(D.open)luk();B.forlad&&B.forlad('');B.lukD();document.documentElement.classList.remove('iside');K.hidden=true;K.innerHTML='';document.title='Bydr'},

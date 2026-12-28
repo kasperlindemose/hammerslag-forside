@@ -19,7 +19,7 @@
 @media(min-height:850px) and (min-width:1001px){.u .foot{display:block;position:sticky;bottom:0;margin:auto -14px 0;height:170px;flex:none;overflow:hidden;z-index:0}}
 .u .solgt::before{content:"";position:absolute;left:50%;bottom:calc(100% - 12px);width:104px;height:161px;margin-left:-52px;background:url(../img/maskot-hammer.webp) 50% 100%/contain no-repeat;z-index:-1;transform-origin:50% 100%;animation:slaa .7s cubic-bezier(.3,1.5,.5,1)}
 @keyframes slaa{0%{transform:translateY(60px) rotate(0)}45%{transform:rotate(-13deg)}70%{transform:rotate(15deg)}}
-.vaelg{position:fixed;right:20px;bottom:20px;z-index:45;display:flex;gap:2px;padding:4px;border-radius:99px;background:#21393d;color:#fff;font-size:15px;font-weight:600;box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 10px 30px rgba(20,34,37,.35)}
+.vaelg{position:fixed;right:20px;bottom:20px;z-index:45;display:flex;gap:2px;padding:4px;border-radius:99px;background:#21393d;color:#fff;font-size:16px;font-weight:600;box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 10px 30px rgba(20,34,37,.35)}
 .vaelg a{min-width:40px;height:40px;padding:0 12px;border-radius:99px;display:grid;place-items:center}
 .vaelg a:hover{background:rgba(255,255,255,.14)}.vaelg a[aria-current]{background:#fff;color:#21393d}
 .vaelg a:focus-visible{outline-color:#ffc9b4}
@@ -61,9 +61,9 @@
 .u3 .side{background:linear-gradient(#24142f 55%,#5b2c4f)}
 .u3 .row small{color:#d9c6d6}.u3 .row em{color:#eadfe9}.u3 .row .av{box-shadow:0 0 0 2px #24142f,0 0 0 4px #ff8a9f}
 .u3 .foot{height:180px}.u3 .foot{background:url(img/landsby.webp) 33.5% 100%/auto 176px no-repeat}
-.u3 .vindue,.u3 .menu{color:#21393d;--soft:#4b5f63;--line:#f1dcd5;--berry:#8a1d40;background:#fff;color-scheme:light}
+.u3 .vindue,.u3 .menu{color:#21393d;--soft:#34454a;--line:#f1dcd5;--berry:#8a1d40;background:#fff;color-scheme:light}
 .u3 .vindue{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 0 90px rgba(255,176,120,.32)}
-.u3 .nu{color:#21393d;--soft:#4b5f63}.u3 .solgt{color:#21393d}.u3 .solgt.min{color:#fff}
+.u3 .nu{color:#21393d;--soft:#34454a}.u3 .solgt{color:#21393d}.u3 .solgt.min{color:#fff}
 .u3 .kat i{box-shadow:none}.u3 .kat[aria-pressed=true] i{box-shadow:0 0 0 4px #2a1838,0 0 0 7px #ffb27a}
 .u3 .sec .folg{box-shadow:inset 0 0 0 1.5px #fff}.u3 .sec .folg:hover{background:rgba(255,255,255,.12)}.u3 .sec .folg[aria-pressed=true]{box-shadow:none;background:#ffc9b4;color:#3a1c3d}
 .u3 .tom{background:#3a2549}
