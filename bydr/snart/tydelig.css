@@ -65,3 +65,5 @@ html #app .hej h1 span,html #app .sec h2 span{color:#14171a}#app .hej h1{line-he
 @media(max-width:620px){#app .nu{gap:0 6px;padding:7px 9px}#app .nu i{display:none}#app .nu b{font-size:17px}}
 @media(max-width:1000px){#app .slut::before{background:linear-gradient(0deg,rgba(70,6,32,.92),rgba(70,6,32,.78) 46%,rgba(70,6,32,0) 72%);-webkit-mask:none;mask:none}}
 @media(max-width:620px){#app .slut{height:520px}#app .slut>img{height:78%;bottom:22%}#app .slut::before{background:linear-gradient(0deg,#4d0a26 24%,rgba(77,10,38,.86) 42%,rgba(77,10,38,0) 62%)}}
+/* fast plads til tre bud, saa boksen og rebet ikke hopper */
+#app #bl{min-height:135px;align-content:start}
