@@ -119,7 +119,7 @@ a{color:inherit;text-decoration:none}
 .solgt{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;border-radius:18px;padding:13px 22px;font-weight:700;font-size:18px;line-height:1.25;text-align:center;box-shadow:0 14px 40px rgba(20,34,37,.35);width:max-content;max-width:calc(100% - 32px);animation:op .4s cubic-bezier(.3,1.4,.5,1);z-index:3;animation-name:solgt}
 @keyframes solgt{from{transform:translate(-50%,24px);opacity:0}}
 /* vejen ind i live-rummet */
-.indgaa{position:absolute;left:14px;bottom:14px;z-index:2;min-height:46px;padding:0 18px;border-radius:99px;background:#fff;font-weight:600;font-size:16px;box-shadow:0 8px 24px rgba(20,34,37,.28);transition:background .2s}.indgaa:hover{background:#ffe9e1}
+
 .solgt.min{background:var(--pink);color:#fff}
 .panel{display:flex;flex-direction:column;padding:20px 20px 22px;min-width:0}
 .sael{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
@@ -135,8 +135,6 @@ a{color:inherit;text-decoration:none}
 .ur.hot{background:var(--pink);color:#fff}
 .byd{width:100%;min-height:58px;border-radius:17px;background:var(--pink);color:#fff;font-weight:700;font-size:19px;text-align:center;margin-top:16px;transition:background .15s,transform .12s}
 .byd:hover{background:#bd2349}.byd:active{transform:scale(.98)}
-.byd.fo{background:#fde3e9;color:#8a1d40;cursor:default}
-.byd.vent{background:#eef1f1;color:var(--soft);cursor:default}
 .fragt{font-size:14px;color:var(--soft);text-align:center;margin-top:9px}
 .bud{list-style:none;margin:auto 0 0;padding:14px 0 0;font-size:15px;display:grid;gap:5px}
 .bud li{display:flex;justify-content:space-between;background:var(--blush);border-radius:11px;padding:6px 12px}.bud li b{font-weight:700}
@@ -188,14 +186,14 @@ a{color:inherit;text-decoration:none}
 .fstrip button{flex:none;width:68px;text-align:center;font-size:14px;font-weight:600;line-height:1.25}
 .fstrip .av{display:block;width:60px;height:60px;margin:0 auto 8px;box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--pink)}
 .fstrip p{font-size:15px;color:var(--soft)}
-.vindue{grid-template-columns:1fr}.indgaa{bottom:92px}.stage{aspect-ratio:16/10}.sael{position:relative;margin:-80px -6px 0;padding:8px 8px 8px 10px;border:0;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(20,34,37,.2)}.solgt{bottom:80px}
+.vindue{grid-template-columns:1fr}.stage{aspect-ratio:16/10}.sael{position:relative;margin:-80px -6px 0;padding:8px 8px 8px 10px;border:0;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(20,34,37,.2)}.solgt{bottom:80px}
 .bud{padding-top:16px}
 .bar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;z-index:30;background:var(--ink);color:#b9cacc;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 .bar button{display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:600;min-height:54px;align-content:center;border-radius:14px}
 .bar button[aria-current=true]{color:#fff;background:rgba(255,255,255,.13)}
 .toast{bottom:calc(86px + env(safe-area-inset-bottom))}}
 @media(max-width:620px){
-:root{--pad:16px}.indgaa{bottom:auto;top:52px;min-height:44px;padding:0 15px;font-size:15px}
+:root{--pad:16px}
 .gate{padding:128px 16px 70px;align-items:start}.card{padding:32px 22px 26px;border-radius:26px}.card h1{font-size:32px}.kig{width:214px;margin-left:-107px}
 .kode{gap:6px}.kode b{height:54px;font-size:23px;border-radius:13px}
 .top{height:64px;gap:12px}.top .logo span{display:none}.srch input{padding-right:10px}
@@ -211,7 +209,7 @@ a{color:inherit;text-decoration:none}
 @media(max-height:760px) and (min-width:621px){.gate{padding:120px 16px 40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="rum/rum.css?v=0f9682ca">
+<link rel="stylesheet" href="rum/rum.css?v=6c49dd7c">
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
 document.write('<link rel="stylesheet" href="koncepter/live.css?v=6b4304df"><script defer src="koncepter/live.js?v=6b4304df"><\/script>');
@@ -356,20 +354,17 @@ function side(){const a=S.filter(s=>folger(s.id)),b=S.filter(s=>!folger(s.id)).s
 const medie=(s,k)=>medie0(s,k).replace(' src',s.pos?` style="object-position:${s.pos}" src`:' src');
 const medie0=(s,k)=>s.vid&&!ro?`<video class="${k}" src="img/${s.img}.mp4" poster="img/${s.img}.webp" muted loop playsinline autoplay></video>`:`<img class="${k}" src="img/${s.img}.webp" alt="">`;
 function scene(){const s=f(akt)||S[0];
- $('#stage').innerHTML=(s.bred?medie(s,''):`<img class="bag" src="img/${s.img}.webp" alt="">`+medie(s,'frem'))+`<div class="tags"><span class="tag l">Live</span><span class="tag num">${tal(s.s)} ser med</span></div><button class="indgaa" data-se="${s.id}">Gå ind i showet</button><div id="sb"></div>`;
- $('#panel').innerHTML=`<div class="sael"><i class="av" style="${avS(s)}"></i><div><b>${s.navn}</b><small>${s.t}</small></div><button class="folg" id="folg"></button></div><div class="lot"><h2 id="ln" tabindex="-1"></h2><p id="lb"></p></div><div class="pris"><div><small id="pf"></small><strong class="num" id="pp"></strong></div><div class="ur num" id="pu"></div></div><button class="byd num" id="byd"></button><p class="fragt">Du betaler kun fragt én gang pr. show.</p><ol class="bud num" id="bl" aria-label="Seneste bud"></ol>`;
- $('#stage').onclick=e=>{if(!e.target.closest('button'))location.hash='show-'+s.id};$('#byd').onclick=byd;$('#folg').onclick=()=>{const i=bruger.folg.indexOf(s.id);i<0?bruger.folg.push(s.id):bruger.folg.splice(i,1);gem();side();folgK()};folgK();panel()}
+ $('#stage').innerHTML=(s.bred?medie(s,''):`<img class="bag" src="img/${s.img}.webp" alt="">`+medie(s,'frem'))+`<div class="tags"><span class="tag l">Live</span><span class="tag num">${tal(s.s)} ser med</span></div><div id="sb"></div>`;
+ $('#panel').innerHTML=`<div class="sael"><i class="av" style="${avS(s)}"></i><div><b>${s.navn}</b><small>${s.t}</small></div><button class="folg" id="folg"></button></div><div class="lot"><h2 id="ln" tabindex="-1"></h2><p id="lb"></p></div><div class="pris"><div><small id="pf"></small><strong class="num" id="pp"></strong></div><div class="ur num" id="pu"></div></div><button class="byd" data-se="${s.id}">Gå ind i showet</button><p class="fragt">Du kan byde, når du er inde i showet.</p><ol class="bud num" id="bl" aria-label="Seneste bud"></ol>`;
+ $('#stage').onclick=e=>{if(!e.target.closest('button'))location.hash='show-'+s.id};$('#folg').onclick=()=>{const i=bruger.folg.indexOf(s.id);i<0?bruger.folg.push(s.id):bruger.folg.splice(i,1);gem();side();folgK()};folgK();panel()}
 const folgK=()=>{const b=$('#folg'),a=folger(akt);b.textContent=a?'Følger':'Følg';b.setAttribute('aria-pressed',a)};
 const sat=(e,t)=>{if(e&&e.textContent!==t)e.textContent=t};
-function panel(){const s=f(akt),jeg=s.fo===bruger.navn,b=$('#byd');sat($('#ln'),s.lot[0]);sat($('#lb'),s.lot[1]);
+function panel(){const s=f(akt),jeg=s.fo===bruger.navn;sat($('#ln'),s.lot[0]);sat($('#lb'),s.lot[1]);
  sat($('#pf'),s.pause?'Hammerslag':jeg?'Du fører':s.fo?s.fo+(s.bud.some(x=>x[0]===bruger.navn)?' overbød dig':' fører'):'Startbud');$('#pf').className=jeg||(!s.pause&&s.bud.some(x=>x[0]===bruger.navn))?'jeg':'';sat($('#pp'),kr(s.pris));
  sat($('#pu'),s.pause?'Slut':s.tid+' sek');$('#pu').className='ur num'+(!s.pause&&s.tid<=3?' hot':'');
- b.className='byd num'+(s.pause?' vent':jeg?' fo':'');b.setAttribute('aria-disabled',!!(s.pause||jeg));
- sat(b,s.pause?'Næste ting om lidt':jeg?'Du har det højeste bud':'Byd '+kr(s.fo?s.pris+25:s.pris));
  const h=s.bud.slice(0,3).map(x=>`<li><span>${esc(x[0]===bruger.navn?'Dig':x[0])}</span><b>${kr(x[1])}</b></li>`).join('');if($('#bl')._h!==h)$('#bl').innerHTML=$('#bl')._h=h;
  const w=s.pause&&s.fo?(jeg?`Den er din for ${kr(s.pris)}!`:`Solgt til ${esc(s.fo)} for ${kr(s.pris)}`):'';if($('#sb')._h!==w){$('#sb')._h=w;$('#sb').innerHTML=w?`<div class="solgt num${jeg?' min':''}">${w}</div>`:''}}
 function lagBud(s,n){const p=s.fo?s.pris+25:s.pris;const f0=s.fo;s.pris=p;s.fo=n;s.bud.unshift([n,p]);if(s.tid<7)s.tid=7;meld('bud',s,n);if(f0===bruger.navn&&n!==f0&&!(s.loft>=p+25)&&(s.id!==akt||scrollY>400))toast(`${n} overbød dig på ${s.lot[0]}`)}
-function byd(){const s=f(akt);if(s.pause||s.fo===bruger.navn)return;lagBud(s,bruger.navn);s.max=Math.max(s.max,s.pris+25);panel();kort()}
 const kats=()=>{$('#kats').innerHTML=[['','Alle','']].concat(KAT).map(k=>{const n=k[0]?S.filter(s=>s.kat===k[0]).length:S.length;return `<button class="kat" data-kat="${k[0]}" aria-pressed="${kat===k[0]}"><i>${k[2]?`<img src="img/kat-${k[2]}.webp" alt="">`:''}</i>${k[1]}<small>${n?n+' live':'Snart live'}</small></button>`}).join('')};
 function gitter(){const q=sog.toLowerCase(),l=S.filter(s=>(!kat||s.kat===kat)&&(!q||(s.navn+' '+s.t+' '+kn(s.kat)[1]+' '+s.lots.map(x=>x[0]).join(' ')).toLowerCase().includes(q)));
  $('#lh').innerHTML=q?`<span>Søgning:</span> ${esc(sog)}`:kat?`<span>Live nu.</span> ${kn(kat)[1]}`:'<span>Live nu.</span> Tag et kig indenfor.';$('#nulstil').hidden=!(q||kat);
@@ -416,6 +411,6 @@ Object.assign(B,{f,kr,tal,esc,ro,avS,medie,kn,folger,lagBud,toast,gem,luk,bruger
 addEventListener('hashchange',rute);rute();
 })();
 </script>
-<script src="rum/rum.js?v=0f9682ca"></script>
+<script src="rum/rum.js?v=6c49dd7c"></script>
 </body>
 </html>

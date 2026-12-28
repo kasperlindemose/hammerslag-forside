@@ -237,7 +237,7 @@ footer .g{grid-template-columns:1fr 1fr}
 <div class="lot"><div class="n" id="navn">Sneakers i creme og koral, str. 38</div>
 <div class="p num"><small id="hvem">mads92 fører</small><span id="pris">350 kr</span></div>
 <div class="clock num" id="ur">0:09</div>
-<button class="btn pink num" id="byd">Byd 375 kr</button></div>
+<a class="btn pink" href="log-ind.html#show-maya">Gå ind i showet</a></div>
 </div>
 <div class="chat"><b class="h">Chat</b><ul id="chat">
 <li><b>ida_k</b>Er æsken med?</li><li><b>Maya, sælger</b>Ja, den originale</li><li class="bid">mads92 byder 350 kr</li></ul></div>
@@ -314,13 +314,12 @@ const lots=['Sneakers i creme og koral, str. 38','Samme model, str. 39','Samme m
 let lot=0,pris=350,t=9,hvem='mads92',bud=0,pause=0,s=0,seere=1284;
 const say=(html,c)=>{const li=document.createElement('li');if(c)li.className=c;li.append(...html);$('chat').append(li);while($('chat').children.length>6)$('chat').firstChild.remove()};
 const navn=n=>{const b=document.createElement('b');b.textContent=n;return b};
-const draw=()=>{$('pris').textContent=kr(pris);$('hvem').textContent=hvem==='Du'?'Du fører':hvem+' fører';$('ur').textContent='0:'+String(t).padStart(2,'0');$('ur').classList.toggle('hot',t<=3);$('byd').textContent=pause?'Næste vare om lidt':hvem==='Du'?'Du fører':'Byd '+kr(pris+25);$('byd').disabled=!!pause||hvem==='Du'};
-const by=n=>{pris+=25;hvem=n;t=Math.max(t,7);bud++;say([(n==='Du'?'Du byder ':n+' byder ')+kr(pris)],'bid');draw()};
-$('byd').onclick=()=>by('Du');
+const draw=()=>{$('pris').textContent=kr(pris);$('hvem').textContent=hvem+' fører';$('ur').textContent='0:'+String(t).padStart(2,'0');$('ur').classList.toggle('hot',t<=3)};
+const by=n=>{pris+=25;hvem=n;t=Math.max(t,7);bud++;say([n+' byder '+kr(pris)],'bid');draw()};
 const tick=()=>{
  if(pause){if(!--pause){lot=(lot+1)%lots.length;pris=250;t=12;bud=0;hvem=folk[lot];$('navn').textContent=lots[lot];$('sold').classList.remove('on')}draw();return}
  t--;
- if(t<=0){t=0;$('sold').textContent=hvem==='Du'?'Du vandt for '+kr(pris):'Solgt til '+hvem+' for '+kr(pris);$('sold').classList.add('on');pause=5;draw();return}
+ if(t<=0){t=0;$('sold').textContent='Solgt til '+hvem+' for '+kr(pris);$('sold').classList.add('on');pause=5;draw();return}
  if(bud<9&&Math.random()<(t<4?.6:.22)){const f=folk.filter(x=>x!==hvem);by(f[Math.floor(Math.random()*f.length)])}
  else if(Math.random()<.3){const[a,b]=snak[s++%snak.length];say([navn(a),b])}
  seere+=Math.floor(Math.random()*9)-3;$('seere').textContent=seere.toLocaleString('da-DK')+' ser med';draw()};

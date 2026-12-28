@@ -14,7 +14,8 @@ dame:[['Er der pletter?','Nej, jeg har lige tjekket den.'],['Kan du holde den op
 herre:[['Er den stor i størrelsen?','Ja, lidt. Den er løs i ærmerne.'],['Virker lynlåsen?','Ja, den kører fint.']]};
 const HEP=['Den er flot','Hej fra Aarhus','Jeg er med','Den vil jeg have','Første gang her','Jeg venter på den næste','Hej alle','Godt show i aften'],LOG={};
 function sig(id,navn,t,k){const l=LOG[id]=LOG[id]||[];l.push([navn,t,k||'']);if(l.length>60)l.shift();if(s&&s.id===id)linje(l[l.length-1])}
-const FARVE=['#ffd9cd','#dfe6f5','#d9ecdf','#f6e3b8','#ead9f0'],ansigt=(n,k)=>k==='salg'?`<i class="av" style="${B.avS(s)}"></i>`:`<i class="av bog" style="background:${k==='mig'?'#f7c3d0':FARVE[[...n].reduce((x,c)=>x+c.charCodeAt(0),0)%5]}" aria-hidden="true">${esc(n[0]||'')}</i>`;
+/* hver person har et filtvaesen fra universet som ansigt */
+const VAESEN={mads92:1,ida_k:5,'sofie.v':8,retrolars:3,noor_7:2},ansigt=(n,k)=>k==='salg'?`<i class="av" style="${B.avS(s)}"></i>`:`<i class="av bog" style="background-image:url(rum/img/v/${k==='mig'?0:VAESEN[n]??[...n].reduce((x,c)=>x+c.charCodeAt(0),0)%12}.webp)" aria-hidden="true"></i>`;
 function linje([n,t,k]){const c=$('.chat'),ned=c.scrollHeight-c.scrollTop-c.clientHeight<60,e=document.createElement('p');e.className=k;
  e.innerHTML=k==='sys'?esc(t):`${ansigt(n,k)}<span><b>${esc(n)}</b>${k==='salg'?' <em>Sælger</em>':''}<br>${esc(t)}</span>`;c.append(e);while(c.children.length>60)c.firstChild.remove();if(ned)c.scrollTop=c.scrollHeight}
 function snak(){clearTimeout(chatT);if(!B.aaben)return;const id=s.id,n=s.navn;
@@ -29,7 +30,7 @@ const foto=(x,i)=>`<img src="rum/img/t/${x.id}-${i%x.lots.length}.webp" alt="" w
 function aabn(nyt){const skal=s!==nyt;s=nyt;if(!skal&&!R.hidden)return;
  document.documentElement.classList.add('irum');document.title=s.t+' · Bydr';R.hidden=false;spoerg=false;loftA=0;besked='';fane='salg';clearTimeout(visT);R.classList.remove('visvarer');
  const andre=B.S.filter(x=>x!==s).sort((a,b)=>(b.kat===s.kat)-(a.kat===s.kat)||b.s-a.s).slice(0,3);
- R.innerHTML=`<aside class="varer" aria-label="Varer i showet"><a class="tilb" href="#live">${IK.pil}<span>Alle shows</span></a>
+ R.innerHTML=`<aside class="varer" aria-label="Varer i showet"><div class="himmel" aria-hidden="true"><i></i></div><a class="tilb" href="#live">${IK.pil}<span>Alle shows</span></a>
 <div class="om"><h1 tabindex="-1">${s.t}</h1><p>${B.kn(s.kat)[1]}</p><button type="button" class="luk lukv" aria-label="Luk varer">×</button></div>
 <div class="faner" role="group" aria-label="Vis varer"><button type="button" data-fane="salg">Til salg</button><button type="button" data-fane="solgt">Solgt</button></div><ul class="ting"></ul>
 <div class="andre"><h2>Også live nu</h2>${andre.map(x=>`<a href="#show-${x.id}"><i class="av" style="${B.avS(x)}"></i><span><b>${x.t}</b><small class="num">${tal(x.s)} ser med</small></span></a>`).join('')}</div></aside>
@@ -38,7 +39,7 @@ function aabn(nyt){const skal=s!==nyt;s=nyt;if(!skal&&!R.hidden)return;
 <div class="rs" role="status"></div>
 <div class="ikoner"><button type="button" data-del>${IK.del}Del</button><button type="button" class="pk" aria-expanded="false" aria-controls="pakke">${IK.pakke}<b class="num"></b>Pakke</button><button type="button" class="visv">${IK.varer}Varer</button></div>
 <div class="auk"><p class="foerer"></p><div class="vare"><div class="fo2"></div><div class="tx"><h2></h2><p class="note"></p></div><div class="pris"><strong class="num"></strong><span class="tid num"></span></div></div><div class="knap"></div></div></section>
-<aside class="rchat" aria-label="Chat"><h2>Chat</h2><div class="chat" role="log" aria-live="off" aria-label="Beskeder" tabindex="0"></div>
+<aside class="rchat" aria-label="Chat"><div class="chattop"><div class="himmel" aria-hidden="true"><i></i></div><h2>Chat</h2><img class="laener" src="rum/img/laener.webp" alt=""></div><div class="chat" role="log" aria-live="off" aria-label="Beskeder" tabindex="0"></div>
 <form class="skriv"><label class="sr" for="besked">Skriv i chatten</label><input id="besked" maxlength="140" autocomplete="off" placeholder="Skriv en besked"><button class="send">Send</button></form></aside>
 <div class="pakke" id="pakke" role="dialog" aria-label="Din pakke" tabindex="-1" hidden></div>`;
  if(!LOG[s.id]){LOG[s.id]=[['','Chatten er et eksempel','sys']];for(let i=0;i<4;i++)LOG[s.id].push([FOLK[(i*2+s.navn.length)%5],HEP[(i*3+s.navn.length)%HEP.length],'']);const[q,a]=SNAK[s.kat][0];LOG[s.id].splice(3,0,[FOLK[(s.navn.length+1)%5],q,''],[s.navn,a,'salg'])}
@@ -69,6 +70,7 @@ function byd(){if(s.pause||s.fo===mig())return;
  B.bruger().okbud=true;B.gem();spoerg=false;besked='';B.lagBud(s,mig());s.max=Math.max(s.max,s.pris+25);tegn()}
 function saetLoft(){s.loft=loftA;loftA=0;B.bruger().okbud=true;B.gem();if(s.fo!==mig()&&!s.pause&&pris()<=s.loft)B.lagBud(s,mig());sigtil(`Vi byder for dig op til ${kr(s.loft)}.`)}
 function del(){const u=location.href;if(navigator.share)navigator.share({title:s.t,url:u}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>B.toast('Linket er kopieret'),()=>B.toast('Kopiér linket fra adresselinjen'))}
+function hop(){const m=$('.laener');if(!m||B.ro||!m.animate)return;m.animate([{transform:'none'},{transform:'translateY(-9px) rotate(-3deg)',offset:.4},{transform:'none'}],{duration:420,easing:'ease-out'})}
 function kig(t,ms){$('.rs').innerHTML=t;clearTimeout(visT);visT=setTimeout(()=>{if($('.rs'))$('.rs').innerHTML=''},ms)}
 
 /* ---- pakken ---- */
@@ -78,11 +80,11 @@ function pakke(vis){const d=$('.pakke');d.hidden=!vis;$('.pk').setAttribute('ari
 
 /* ---- beskeder fra motoren ---- */
 Object.assign(B.paa,{rum:aabn,ud,tik:tegn,
-bud(x,n){if(x!==s)return;if(n!==mig())skift=performance.now();tegn()},
+bud(x,n){if(x!==s)return;if(n!==mig())skift=performance.now();hop();tegn()},
 slut(x){if(!x.fo)return;const jeg=x.fo===mig(),i=x.i%x.lots.length;(SOLGT[x.id]=SOLGT[x.id]||[]).unshift([i,x.fo,x.pris]);if(SOLGT[x.id].length>12)SOLGT[x.id].pop();if(x!==s)return;
  sig(x.id,'',jeg?`Du vandt ${x.lot[0]} for ${kr(x.pris)}`:`${x.fo} vandt ${x.lot[0]} for ${kr(x.pris)}`,'sys');if(fane==='solgt')ting();
  jeg?kig(`<div class="vundet"><div class="konf" aria-hidden="true">${'<i></i>'.repeat(18)}</div><img src="rum/img/vinder.webp" alt=""><b>Den er din!</b><span>${esc(x.lot[0])} for <span class="num">${kr(x.pris)}</span></span></div>`,3900)
- :kig(`<div class="koebt">${foto(x,i)}<span><b>${esc(x.fo)}</b> købte ${esc(x.lot[0])}</span></div>`,3200);antal();tegn()},
+ :kig(`<div class="koebt"><img src="rum/img/slag.webp" alt=""><span><b>${esc(x.fo)}</b> købte ${esc(x.lot[0])}</span></div>`,3200);antal();tegn()},
 ny(x){const k=x.id+'-'+x.i%x.lots.length;if(SIG.delete(k))B.toast(`Nu er ${x.lot[0]} på hos ${x.navn}`);if(x!==s)return;spoerg=false;loftA=0;besked='';ting();tegn()}});
 
 /* ---- klik ---- */
