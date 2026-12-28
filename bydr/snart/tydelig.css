@@ -35,3 +35,17 @@
 #s2 .btn{width:100%}
 #rum .kortf{display:flex;align-items:center;justify-content:center;gap:10px}#rum .kortf svg{flex:none}
 .fragt .lnk{font-weight:700;color:#a51f44;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+
+/* gennemgang: anmeldelser, faner, smaa tekster og trykflader */
+#kob .t-l>li{display:block;padding:18px 90px 16px 0}#kob .t-l .t-st{display:block}#kob .t-l>li>small{display:block}
+#kob label small,.x-husk small{font-size:16px!important}.foerer{min-height:44px;padding-right:16px}#kob .x-demo .lnk{min-height:44px;padding:0 4px}
+@media(min-width:375px) and (max-width:1000px){.xbar a{font-size:15px;letter-spacing:-.01em}}
+.z-kn .btn{white-space:nowrap}
+@media(max-width:560px){#kob .z-faner{gap:6px}#kob .z-faner svg{display:none}#kob .z-faner a{flex:1 1 auto;justify-content:center;padding:0 12px}.z-faner{margin-right:0!important}
+.z-show{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:16px}.z-show>div{display:contents}.z-show>img{grid-row:1/3}.z-show h1{align-self:end}.z-show .z-kn{grid-column:1/-1}}
+
+/* kun det vigtigste er roedt: foelg og mind mig er hvide, og valgte er lyseroede */
+#kob button.x-folg,#app .folg[aria-pressed]{background:#fff;color:#1d2126;box-shadow:inset 0 0 0 2px #1d2126}#kob button.x-folg:hover,#app .folg[aria-pressed]:hover{background:#f6f3f1}
+#kob button.x-folg[aria-pressed=true],#app .folg[aria-pressed=true]{background:#ffe3dc;color:#8a1537;box-shadow:none}
+.x-ret{margin-top:20px}.x-ret summary{list-style:none;width:max-content;max-width:100%;cursor:pointer}.x-ret summary::-webkit-details-marker{display:none}.x-ret[open] summary{margin-bottom:22px}.x-gen .x-valg{min-height:58px}
+#kob .z-ov .lnk{margin:0;display:inline-flex;align-items:center;min-height:44px}#app .lnk.n-alle{display:inline-flex;align-items:center;min-height:44px}
