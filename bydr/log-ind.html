@@ -209,14 +209,14 @@ a{color:inherit;text-decoration:none}
 @media(max-height:760px) and (min-width:621px){.gate{padding:120px 16px 40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="kob/kob.css?v=257404c2">
-<link rel="stylesheet" href="konto/konto.css?v=83982596">
-<link rel="stylesheet" href="tryg/tryg.css?v=b95d6f08">
+<link rel="stylesheet" href="kob/kob.css?v=d820f404">
+<link rel="stylesheet" href="konto/konto.css?v=2301e8af">
+<link rel="stylesheet" href="tryg/tryg.css?v=57964167">
 <link rel="stylesheet" href="saelg/saelg.css?v=bf1a65c8">
-<link rel="stylesheet" href="rum/rum.css?v=6a409af6">
+<link rel="stylesheet" href="rum/rum.css?v=46a1e047">
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
-document.write('<link rel="stylesheet" href="koncepter/live.css?v=acd5528e"><script defer src="koncepter/live.js?v=acd5528e"><\/script><link rel="stylesheet" href="snart/snart.css?v=7af85542"><link rel="stylesheet" href="snart/tydelig.css?v=7af85542">');
+document.write('<link rel="stylesheet" href="koncepter/live.css?v=acd5528e"><script defer src="koncepter/live.js?v=acd5528e"><\/script><link rel="stylesheet" href="snart/snart.css?v=5ef2880f"><link rel="stylesheet" href="snart/tydelig.css?v=5ef2880f">');
 if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti||{};if(!M.nu||!M.konti[M.nu]){M.nu='demo@bydr.dk';M.konti[M.nu]={navn:'kasper',folg:['maya','laura'],mind:[]};localStorage.setItem('bydr',JSON.stringify(M))}}catch(e){}})()</script>
 </head>
 <body>
@@ -227,25 +227,36 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
     <div class="kig" id="kig" aria-hidden="true"><img src="img/maskot-ojne.webp" alt=""><span class="p p1"></span><span class="p p2"></span></div>
     <form id="s1" novalidate>
       <h1 tabindex="-1"><span>Kom indenfor.</span>Der er bud i luften.</h1>
-      <p class="lead"><b id="maal"></b>Skriv din mail, så sender vi en kode. Er du ny, opretter vi din konto med det samme.</p>
+      <p class="lead"><b id="maal"></b>Skriv din mail. Vi sender en kode, så du kan bekræfte, at den er din.</p>
       <div class="fld"><label for="mail">Din mail</label><input class="inp" id="mail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="navn@mail.dk" aria-describedby="e1"><p class="err" id="e1" role="alert"></p></div>
       <button class="btn pink">Send mig en kode</button>
       <p class="fine">Ingen adgangskode at huske.</p>
     </form>
     <form id="s2" novalidate hidden>
-      <h1 tabindex="-1"><span>Tjek din mail.</span>Der ligger en kode.</h1>
-      <p class="lead">Vi har sendt 6 tal til <b id="til"></b>. <button type="button" class="lnk" id="ret">Ret mail</button></p>
+      <h1 tabindex="-1"><span>Bekræft din mail.</span>Skriv koden.</h1>
+      <p class="lead">Der ligger 6 tal i din indbakke hos <b id="til"></b>. <button type="button" class="lnk" id="ret">Ret mail</button></p>
       <div class="fld"><label for="kode">Din kode</label><div class="kode" id="kb"><input id="kode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="e2"><b></b><b></b><b></b><b></b><b></b><b></b></div><p class="err" id="e2" role="alert"></p></div>
       <div class="demo"><span>Udkast: der sendes ingen mail. Koden er <b class="num">123456</b>.</span><button type="button" id="fyld">Udfyld</button></div>
+      <button class="btn pink">Bekræft mail</button>
       <p class="fine"><button type="button" class="lnk num" id="igen" disabled></button></p>
     </form>
     <form id="s3" novalidate hidden>
+      <p class="bekr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Din mail er bekræftet</p>
       <h1 tabindex="-1"><span>Du er ny her.</span>Hvad skal vi kalde dig?</h1>
       <p class="lead">Det er navnet, de andre ser, når du byder.</p>
       <div class="fld"><label for="navn">Brugernavn</label><input class="inp" id="navn" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="18" placeholder="fx fund_ida" aria-describedby="e3"><p class="err" id="e3" role="alert"></p></div>
       <label class="chk"><input type="checkbox" id="atten"> Jeg er fyldt 18 år</label>
       <button class="btn pink">Opret min konto</button>
       <p class="fine t-samtyk">Når du opretter en konto, siger du ja til <a class="lnk" href="#regler" target="_blank">reglerne</a>. Læs også, <a class="lnk" href="#privatliv" target="_blank">hvordan vi passer på dine oplysninger</a>.</p>
+    </form>
+    <form id="s5" novalidate hidden>
+      <p class="bekr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Din mail er bekræftet</p>
+      <h1 tabindex="-1"><span>Næsten klar.</span>Tilføj dit kort.</h1>
+      <p class="lead">Så kan du byde. Der trækkes først penge, når du har vundet noget.</p>
+      <div id="s5f"></div>
+      <button class="btn pink">Gem kort</button>
+      <button type="button" class="btn senere" id="senere">Spring over</button>
+      <p class="fine">Uden kort kan du kigge med, men ikke byde.</p>
     </form>
     <div id="s4" class="inde" hidden><img src="img/maskot-hammer.webp" alt=""><h1 tabindex="-1"><span>Så er du inde,</span><b id="vn" style="font-weight:700"></b></h1></div>
   </div></div>
@@ -276,7 +287,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
 <div id="rum" hidden></div>
 <div id="kob" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="snart/data.js?v=7af85542"></script>
+<script src="snart/data.js?v=5ef2880f"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -294,8 +305,8 @@ const seFelt=i=>{const l=i.id==='kode'?i.value.length/6:Math.min(i.value.length/
 const nej=()=>{kig.classList.remove('nej');void kig.offsetWidth;kig.classList.add('nej')};
 document.addEventListener('pointermove',e=>{if($('#login').hidden||document.activeElement.matches('.card input:not([type=checkbox])')&&e.pointerType!=='mouse')return;
  const r=kig.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(d/160,1)*34;se(dx/d*k,dy/d*k)});
-function visTrin(n){trin=n;for(let i=1;i<5;i++)$('#s'+i).hidden=i!==n;kig.classList.toggle('ned',n===4);kig.style.visibility=n===4?'hidden':'';
- const f={1:'#mail',2:'#kode',3:'#navn'}[n];if(f){const i=$(f);i.focus({preventScroll:true});seFelt(i)}else $('#s4 h1').focus({preventScroll:true})}
+function visTrin(n){trin=n;if(n!==5)$('#s5f').innerHTML='';for(let i=1;i<6;i++)$('#s'+i).hidden=i!==n;kig.classList.toggle('ned',n===4);kig.style.visibility=n===4?'hidden':'';
+ const f={1:'#mail',2:'#kode',3:'#navn'}[n];if(f){const i=$(f);i.focus({preventScroll:true});seFelt(i)}else $('#s'+n+' h1').focus({preventScroll:true})}
 function fejl(i,e,t){$(e).textContent=t;i.setAttribute('aria-invalid',!!t);if(t){nej();i.focus()}}
 $$('.card input').forEach(i=>{if(i.type!=='checkbox'){i.addEventListener('focus',()=>seFelt(i));i.addEventListener('input',()=>seFelt(i))}});
 $('#mail').oninput=()=>fejl($('#mail'),'#e1','');
@@ -311,12 +322,17 @@ $('#kode').oninput=()=>{const i=$('#kode');i.value=i.value.replace(/\D/g,'').sli
 $('#s2').onsubmit=e=>{e.preventDefault();tjek()};
 $('#fyld').onclick=()=>{$('#kode').value='123456';tegn();seFelt($('#kode'));setTimeout(tjek,350)};
 function tjek(){const i=$('#kode');if(i.value!=='123456'){$('#kb').classList.add('bad');fejl(i,'#e2',i.value.length<6?'Koden er på 6 tal.':'Den kode passer ikke. Prøv igen.');i.select();return}
- clearInterval(nedT);if(M.konti[mail])ind(M.konti[mail].navn);else visTrin(3)}
+ clearInterval(nedT);if(M.konti[mail])kortTrin();else visTrin(3)}
+/* efter mailen kommer kortet. Man kan springe det over og kigge med, men ikke byde */
+function kortTrin(){const u=M.konti[mail];if(u.kort)return ind(u.navn);$('#s5f').innerHTML=B.kortF();visTrin(5)}
+const kortSlut=()=>{$('#s5f').innerHTML='';ind(M.konti[mail].navn)};
+$('#s5').onsubmit=e=>{e.preventDefault();const k=B.laesKort($('#s5'));if(!k)return nej();M.konti[mail].kort=k;kortSlut()};
+$('#senere').onclick=kortSlut;$('#s5').addEventListener('focusin',e=>{if(e.target.matches('.inp'))seFelt(e.target)});$('#s5').addEventListener('input',e=>{if(e.target.matches('.inp'))seFelt(e.target)});
 $('#navn').oninput=()=>fejl($('#navn'),'#e3','');
 $('#s3').onsubmit=e=>{e.preventDefault();const i=$('#navn'),v=i.value.trim();
  if(B.navnFejl(v))return fejl(i,'#e3',B.navnFejl(v));
  if(!$('#atten').checked){$('#e3').textContent='Du skal være fyldt 18 år for at byde.';nej();$('#atten').focus();return}
- M.konti[mail]={navn:v,folg:['maya','laura'],mind:[],ok:{regler:'udkast-1',d:Date.now()}};ind(v)};
+ M.konti[mail]={navn:v,folg:['maya','laura'],mind:[],ok:{regler:'udkast-1',d:Date.now()}};gem();kortTrin()};
 function ind(n){$('#vn').textContent=n+'.';visTrin(4);M.nu=mail;gem();setTimeout(()=>{const u=M.konti[mail];if(B.mindEfter){if(!u.mind.includes(B.mindEfter))u.mind.push(B.mindEfter);B.mindEfter='';gem();toast('Vi siger til, når showet starter')}if(B.efter){location.hash=B.efter;B.efter=''}if(!/^#(live-|snart|bliv|slut-|show-|pakke$|kvit-|koeb|profil$|folger$|beskeder$|saelg|hjaelp|beskyt$|regler|privatliv$|kontrol)/.test(location.hash))location.hash='live';rute()},ro?900:1700)}
 
 /* ---- eksempeldata ---- */
@@ -359,7 +375,7 @@ const medie=(s,k)=>medie0(s,k).replace(' src',s.pos?` style="object-position:${s
 const medie0=(s,k)=>s.vid&&!ro?`<video class="${k}" src="img/${s.img}.mp4" poster="img/${s.img}.webp" muted loop playsinline autoplay></video>`:`<img class="${k}" src="img/${s.img}.webp" alt="">`;
 function scene(){if(B.skjult(akt))akt=(synlige()[0]||S[0]).id;const s=f(akt);
  $('#stage').innerHTML=(s.bred?medie(s,''):`<img class="bag" src="img/${s.img}.webp" alt="">`+medie(s,'frem'))+`<div class="tags"><span class="tag l">Live</span><span class="tag num">${tal(s.s)} ser med</span></div><div id="sb"></div>`;
- $('#panel').innerHTML=`<div class="sael"><i class="av" style="${avS(s)}"></i><div><b>${s.navn}</b><small>${s.t}</small></div><button class="folg" id="folg"></button></div><div class="lot"><h2 id="ln" tabindex="-1"></h2><p id="lb"></p></div><div class="pris"><div><small id="pf"></small><strong class="num" id="pp"></strong></div><div class="ur num" id="pu"></div></div><button class="byd" data-se="${s.id}">Gå ind i showet</button><p class="fragt">Du kan byde, når du er inde i showet.</p><ol class="bud num" id="bl" aria-label="Seneste bud"></ol>`;
+ $('#panel').innerHTML=`<div class="sael"><i class="av" style="${avS(s)}"></i><div><b>${s.navn}</b><small>${s.t}</small></div><button class="folg" id="folg"></button></div><div class="lot"><h2 id="ln" tabindex="-1"></h2><p id="lb"></p></div><div class="pris"><div><small id="pf"></small><strong class="num" id="pp"></strong></div><div class="ur num" id="pu"></div></div><button class="byd" data-se="${s.id}">Gå ind i showet</button><p class="fragt">${bruger.kort?'Du kan byde, når du er inde i showet.':'<button type="button" class="lnk" data-kortm>Tilføj dit kort</button>, så du kan byde.'}</p><ol class="bud num" id="bl" aria-label="Seneste bud"></ol>`;
  $('#stage').onclick=e=>{if(!e.target.closest('button'))location.hash='show-'+s.id};$('#folg').onclick=()=>{const i=bruger.folg.indexOf(s.id);i<0?bruger.folg.push(s.id):bruger.folg.splice(i,1);gem();side();folgK()};folgK();panel()}
 const folgK=()=>{const b=$('#folg'),a=folger(akt);b.textContent=a?'Følger':'Følg';b.setAttribute('aria-pressed',a)};
 const sat=(e,t)=>{if(e&&e.textContent!==t)e.textContent=t};
@@ -419,11 +435,11 @@ Object.assign(B,{M:()=>M,synlige,vaek,nyLot:s=>ny(s,s.i+1),KOM,KAT,hvornaar,mail
 addEventListener('hashchange',rute);document.addEventListener('DOMContentLoaded',rute);
 })();
 </script>
-<script src="konto/konto.js?v=83982596"></script>
+<script src="konto/konto.js?v=2301e8af"></script>
 <script src="saelg/saelg.js?v=bf1a65c8"></script>
-<script src="kob/kob.js?v=257404c2"></script>
-<script src="tryg/tryg.js?v=b95d6f08"></script>
-<script src="snart/snart.js?v=7af85542"></script>
-<script src="rum/rum.js?v=6a409af6"></script>
+<script src="kob/kob.js?v=d820f404"></script>
+<script src="tryg/tryg.js?v=57964167"></script>
+<script src="snart/snart.js?v=5ef2880f"></script>
+<script src="rum/rum.js?v=46a1e047"></script>
 </body>
 </html>

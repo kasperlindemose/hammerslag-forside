@@ -1,6 +1,6 @@
 /* Kommende shows, "Saelg paa Bydr", showet er slut, sider der ikke findes, og naar nettet ryger. Alt starter med n- */
 (()=>{const B=window.Bydr,K=document.querySelector('#kob'),{f,kr,tal,esc,G,IK}=B,b=()=>B.bruger(),$=(s,r=K)=>r.querySelector(s),TID=window.BydrTid,MERE=window.BydrMERE,plads=B.plads;
-IK.tjek=B.ik('<path d="m5 12.500 4.500 4.500L19 7.500"/>',20);IK.kal=B.ik('<rect x="4" y="5.500" width="16" height="15" rx="3"/><path d="M4 10.500h16M8.500 3.500v4M15.500 3.500v4"/>',22);IK.del=B.ik('<path d="M12 15V3.500M7.500 8 12 3.500 16.500 8M5 13v6.500h14V13"/>',22);
+IK.kal=B.ik('<rect x="4" y="5.500" width="16" height="15" rx="3"/><path d="M4 10.500h16M8.500 3.500v4M15.500 3.500v4"/>',22);IK.del=B.ik('<path d="M12 15V3.500M7.500 8 12 3.500 16.500 8M5 13v6.500h14V13"/>',22);
 const side=(t,h,k='',a='live')=>B.ude(t,a,h,'n-s '+k),stor=t=>t[0].toUpperCase()+t.slice(1);
 
 /* et show til visning: enten et af eksemplerne eller et, man selv har planlagt */

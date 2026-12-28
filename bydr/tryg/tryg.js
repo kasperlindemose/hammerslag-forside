@@ -32,7 +32,7 @@ const HJ=[['bud','Byd og vind',[
  ['Hvad betyder Near Mint og de andre ord ved samlerkort?','Det er kortets stand. Fra bedst til værst: '+['Mint: helt perfekt','Near Mint: næsten som ny','Excellent: lidt slid','Good: tydeligt slid','Light Played: meget slid','Played: hårdt slidt','Poor: ødelagt'].join('. ')+'. Et graderet kort er bedømt af et firma, fx PSA.'],
  ['Hvorfor får uret mere tid?','Kommer der et bud i de sidste sekunder, går uret op på 7 sekunder. Så kan alle nå at svare.']]],
 ['fragt','Betaling og fragt',[
- ['Hvordan betaler jeg?','Med kort. Du skriver kort og adresse, før du byder første gang. Der bliver kun trukket penge, hvis du vinder.'],
+ ['Hvordan betaler jeg?','Med kort. Du tilføjer det, når du opretter dig, og du kan ikke byde uden. Der bliver kun trukket penge, hvis du vinder.'],
  ['Hvad koster fragten?',`${B.FRAGT} kr. pr. sælger. Vinder du flere ting hos den samme sælger samme dag, betaler du kun fragt én gang.`],
  ['Hvornår kommer pakken?','Sælgeren skal sende den senest 2 hverdage efter købet. Du følger den under <a href="#koeb">Mine køb</a>.'],
  ['Mit kort blev afvist','Så er der ikke trukket noget. Du har 24 timer til at bruge et andet kort, før varen går videre.']]],

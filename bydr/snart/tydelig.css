@@ -30,3 +30,8 @@
 #kob .z-stf{margin:10px 0 0;min-height:46px;font-size:16px;color:#3d434a;line-height:1.4}.z-chips span{font-weight:700!important;box-shadow:inset 0 0 0 1.5px #8d8481}.z-chips :checked+span{box-shadow:none}
 #kob .btn[href="#saelg-nyt"]{white-space:nowrap}
 @media(max-width:1000px){.u .toast{bottom:auto;top:74px}}
+/* bekraeftet mail og kort ved login */
+.bekr{display:flex;align-items:center;gap:8px;color:#1f6a43;font-weight:700;font-size:16px;line-height:1.3;margin:0 0 12px}.bekr svg{flex:none}.x-hvem .bekr{margin:6px 0 0;color:#1f6a43!important}
+#s2 .btn,#s5 .btn{width:100%}#s5 .senere{background:#fff;box-shadow:inset 0 0 0 2px #1d2126;margin-top:10px}#s5 .senere:hover{background:#ffe3dc}#s5 .fld{margin-top:14px}
+#rum .kortf{display:flex;align-items:center;justify-content:center;gap:10px}#rum .kortf svg{flex:none}
+.fragt .lnk{font-weight:700;color:#a51f44;text-decoration:underline;text-underline-offset:3px;min-height:44px}
