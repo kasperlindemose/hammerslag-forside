@@ -21,7 +21,7 @@ const skriv=(mail,t,tx,h)=>{const u=B.M().konti[mail];if(!u)return;if(u===b())re
 const side=(t,h,k='smal')=>B.ude(t,'hjaelp',h,'t-s '+k);
 B.ude=(t,a,h,k)=>{if(b())return B.sideH(t,a,h,k);document.title=t+' · Bydr';
  return `<header class="ktop"><a class="logo" href="index.html" aria-label="Bydr, til forsiden"><i></i><span>Bydr</span></a><div class="kik t-ude"><a class="btn pink" href="#login">Log ind</a></div></header><main class="kw x-w ${k}">${h.includes('x-til')?'':`<a class="x-til" href="index.html">${IK.tilb}<span>Tilbage til forsiden</span></a>`}${h}</main>`};
-const tilH=()=>B.til('hjaelp','Tilbage til hjælp'),udkast='<p class="t-ud"><b>Udkast.</b> Reglerne bliver skrevet færdige sammen med en jurist, før Bydr åbner.</p>';
+const tilH=()=>B.tilb('hjaelp','Tilbage til hjælp'),udkast='<p class="t-ud"><b>Udkast.</b> Reglerne bliver skrevet færdige sammen med en jurist, før Bydr åbner.</p>';
 
 /* ---- hjaelp ---- */
 const HJ=[['bud','Byd og vind',[
@@ -104,7 +104,7 @@ let valgA={};const sA=id=>({ty:'saelger',navn:f(id).navn,hvem:f(id).navn,ref:id,
 /* listen paa profilen */
 B.blokListe=()=>{const l=blok();return l.length?`<section class="x-kort x-blok"><h2>Blokeret</h2>${l.map(k=>`<div class="x-kom">${k[0]==='s'?B.av(f(k.slice(2))):''}<span><b>${esc(navnB(k))}</b><small>${k[0]==='s'?'Sælger':'I chatten'}</small></span><button type="button" class="x-folg x-lys" data-g="ophaev" data-v="${esc(k)}" aria-label="Fjern blokering af ${esc(navnB(k))}">Fjern</button></div>`).join('')}</section>`:''};
 /* en blokeret eller stoppet saelger */
-function skjultS(id){const s=f(id),st=stop(id);return B.sideH(s.navn,'folger',B.til('live','Tilbage til shows')+(st?B.tom(st.ty==='show'?'Showet er stoppet':`${s.navn} er sat på pause`,'Vi har stoppet det, fordi reglerne ikke blev fulgt. Har du købt noget her, gælder køberbeskyttelsen stadig.','live','Se andre shows'):`<div class="x-tom"><img src="img/maskot-kig.webp" alt=""><h2>Du har blokeret ${s.navn}</h2><p>Derfor ser du ikke shows herfra.</p><button type="button" class="btn pink" data-g="ophaev" data-v="s/${id}">Fjern blokeringen</button></div>`),'smal').replace('<div class="x-tom">','<h1 class="sr" tabindex="-1">'+s.navn+'</h1><div class="x-tom">')}
+function skjultS(id){const s=f(id),st=stop(id);return B.sideH(s.navn,'folger',B.tilb('live','Tilbage til shows')+(st?B.tom(st.ty==='show'?'Showet er stoppet':`${s.navn} er sat på pause`,'Vi har stoppet det, fordi reglerne ikke blev fulgt. Har du købt noget her, gælder køberbeskyttelsen stadig.','live','Se andre shows'):`<div class="x-tom"><img src="img/maskot-kig.webp" alt=""><h2>Du har blokeret ${s.navn}</h2><p>Derfor ser du ikke shows herfra.</p><button type="button" class="btn pink" data-g="ophaev" data-v="s/${id}">Fjern blokeringen</button></div>`),'smal').replace('<div class="x-tom">','<h1 class="sr" tabindex="-1">'+s.navn+'</h1><div class="x-tom">')}
 
 /* ---- anmeldelser af saelgere ----
    f: antal med 5, 4, 3, 2 og 1 stjerne. l: [navn, stjerner, tekst, hvornaar, svar] */
@@ -176,7 +176,7 @@ G.genaabn=v=>{if(v[0]==='@'){const m=v.slice(1);delete B.M().konti[m].butik.stop
 G.afsag=v=>{const i=v.indexOf('|'),til=v.slice(0,i),x=aabneS().find(s=>s.id===v.slice(i+1)),k=til==='koeber';spoerg(k?'Giv køberen pengene tilbage?':'Giv sælgeren pengene?',`${kr(x.belob)} for ${esc(x.vare)}.`,'Forklaring til dem begge','Afgør sagen',t=>{
  if(x.dl){const d=x.dl;d.lukket=d.sag.h;delete d.sag;d.grund=t;if(k)d.ref=x.belob;else d.st=4,d.tabt=1;const q=Q();(q.log=q.log||[]).unshift({vare:x.vare,afg:til,grund:t});skriv(x.mail,k?'Du får pengene tilbage':'Din sag er afgjort',t,`koeb-${x.o.nr}-${x.dl.id}`)}else{x.afg=til;x.grund=t}})};
 /* egen butik, der er sat paa pause */
-const paus=()=>B.sideH('Din butik','saelg',B.til('live','Tilbage til shows')+`<h1 class="sr" tabindex="-1">Din butik</h1><div class="x-tom"><img src="img/maskot-kig.webp" alt=""><h2>Din butik er sat på pause</h2><p>${esc(b().butik.stop.h)}</p><p>Du skal stadig sende de pakker, der er betalt. Er du uenig, så skriv til os.</p><a class="btn pink" href="#hjaelp-kontakt">Skriv til Bydr</a> <a class="btn x-lys" href="#saelg-send">Se dine pakker</a></div>`,'smal');
+const paus=()=>B.sideH('Din butik','saelg',B.tilb('live','Tilbage til shows')+`<h1 class="sr" tabindex="-1">Din butik</h1><div class="x-tom"><img src="img/maskot-kig.webp" alt=""><h2>Din butik er sat på pause</h2><p>${esc(b().butik.stop.h)}</p><p>Du skal stadig sende de pakker, der er betalt. Er du uenig, så skriv til os.</p><a class="btn pink" href="#hjaelp-kontakt">Skriv til Bydr</a> <a class="btn x-lys" href="#saelg-send">Se dine pakker</a></div>`,'smal');
 const naar=(r,ok)=>({test:h=>{const m=r.exec(h);return !!m&&ok(m)},exec:h=>r.exec(h)});
 B.sider.unshift([naar(/^#saelger-(\w+)$/,m=>m[1]!=='mig'&&f(m[1])&&B.skjult(m[1])),skjultS],[naar(/^#saelg($|-(?!send))/,()=>!!((b()||{}).butik||{}).stop),()=>paus()],[/^#hjaelp(?:-(\w+))?$/,hjaelp],[/^#beskyt$/,()=>beskyt()],[/^#regler(?:-(\w+))?$/,regler],[/^#privatliv$/,()=>privat()],[/^#kontrol(?:-(\w+))?$/,kontrol]);
 })();
