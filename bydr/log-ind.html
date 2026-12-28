@@ -317,9 +317,9 @@ $('#navn').oninput=()=>fejl($('#navn'),'#e3','');
 $('#s3').onsubmit=e=>{e.preventDefault();const i=$('#navn'),v=i.value.trim();
  if(B.navnFejl(v))return fejl(i,'#e3',B.navnFejl(v));
  if(!$('#atten').checked){$('#e3').textContent='Du skal være fyldt 18 år for at byde.';nej();$('#atten').focus();return}
- M.konti[mail]={navn:v,mailok:false,folg:['maya','laura'],mind:[],ok:{regler:'udkast-1',d:Date.now()}};ind(v,1)};
+ M.konti[mail]={navn:v,mailok:false,folg:['maya','laura'],mind:[],ok:{regler:'udkast-1',d:Date.now()}};ind(v)};
 /* ny: mail og kort popper op, saa snart man er inde paa siden */
-function ind(n,ny){$('#vn').textContent=n+'.';visTrin(4);M.nu=mail;gem();setTimeout(()=>{const u=M.konti[mail];if(B.mindEfter){if(!u.mind.includes(B.mindEfter))u.mind.push(B.mindEfter);B.mindEfter='';gem();toast('Vi siger til, når showet starter')}if(B.efter){location.hash=B.efter;B.efter=''}if(!/^#(live-|snart|bliv|slut-|show-|pakke$|kvit-|koeb|profil$|folger$|beskeder$|saelg|hjaelp|beskyt$|regler|privatliv$|kontrol)/.test(location.hash))location.hash='live';rute();if(ny)setTimeout(()=>{if(bruger)B.nyKonto()},ro?50:600)},ro?900:1700)}
+function ind(n){$('#vn').textContent=n+'.';visTrin(4);M.nu=mail;gem();setTimeout(()=>{const u=M.konti[mail];if(B.mindEfter){if(!u.mind.includes(B.mindEfter))u.mind.push(B.mindEfter);B.mindEfter='';gem();toast('Vi siger til, når showet starter')}if(B.efter){location.hash=B.efter;B.efter=''}if(!/^#(live-|snart|bliv|slut-|show-|pakke$|kvit-|koeb|profil$|folger$|beskeder$|saelg|hjaelp|beskyt$|regler|privatliv$|kontrol)/.test(location.hash))location.hash='live';rute();spoerg(1)},ro?900:1700)}
 
 /* ---- eksempeldata ---- */
 const KAT=[['dame','Dametøj','kjole'],['kort','Samlerkort','kort'],['sko','Sko og sneakers','sneaker'],['skoenhed','Skønhed','skoenhed'],['herre','Herretøj','jakke'],['elektronik','Elektronik','elektronik'],['smykker','Smykker og ure','ur'],['bolig','Bolig','bolig']];
@@ -418,7 +418,11 @@ function rute(){const inde=M.nu&&M.konti[M.nu]&&location.hash!=='#login',rs=inde
 B.navnFejl=v=>!/^[\wæøå.]{3,18}$/i.test(v)?'Brug 3 til 18 tegn: bogstaver, tal, punktum eller _':bots.includes(v.toLowerCase())?'Det navn er taget. Prøv et andet.':'';
 B.omdoeb=v=>{const g=bruger.navn;S.forEach(s=>{if(s.fo===g)s.fo=v;s.bud.forEach(x=>{if(x[0]===g)x[0]=v})});bruger.navn=v;gem()};
 Object.assign(B,{M:()=>M,synlige,vaek,nyLot:s=>ny(s,s.i+1),KOM,KAT,hvornaar,mail:()=>M.nu,FRAGT:39,f,kr,tal,esc,ro,avS,medie,kn,folger,lagBud,toast,gem,luk,bruger:()=>bruger});
-addEventListener('hashchange',rute);document.addEventListener('DOMContentLoaded',rute);
+/* mail og kort popper op, naar siden aabnes, indtil begge dele er paa plads (ikke oven paa kassen eller butikken) */
+function spoerg(nyInde){setTimeout(()=>{if(bruger&&M.nu&&M.nu!=='demo@bydr.dk'&&(nyInde||B.aaben||!$('#app').hidden)&&!document.querySelector('dialog[open]'))B.nyKonto()},ro?50:600)}
+/* konti fra foer 28. dec. har aldrig bekraeftet mail; de skal igennem begge trin en gang */
+Object.values(M.konti).forEach(u=>{if(u.mailok===undefined){u.mailok=false;delete u.kort}});
+addEventListener('hashchange',rute);document.addEventListener('DOMContentLoaded',()=>{rute();spoerg()});
 })();
 </script>
 <script src="konto/konto.js?v=9920704e"></script>
