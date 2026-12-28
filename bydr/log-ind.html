@@ -209,14 +209,14 @@ a{color:inherit;text-decoration:none}
 @media(max-height:760px) and (min-width:621px){.gate{padding:120px 16px 40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="kob/kob.css?v=e274ace8">
-<link rel="stylesheet" href="konto/konto.css?v=e073caa9">
-<link rel="stylesheet" href="tryg/tryg.css?v=f603543c">
+<link rel="stylesheet" href="kob/kob.css?v=9ea9c94d">
+<link rel="stylesheet" href="konto/konto.css?v=3819023e">
+<link rel="stylesheet" href="tryg/tryg.css?v=545029cd">
 <link rel="stylesheet" href="saelg/saelg.css?v=1edd97a4">
-<link rel="stylesheet" href="rum/rum.css?v=1ccf412a">
+<link rel="stylesheet" href="rum/rum.css?v=1be8d624">
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
-document.write('<link rel="stylesheet" href="koncepter/live.css?v=8de6e99d"><script defer src="koncepter/live.js?v=8de6e99d"><\/script><link rel="stylesheet" href="snart/snart.css?v=704c7f11"><link rel="stylesheet" href="snart/tydelig.css?v=704c7f11">');
+document.write('<link rel="stylesheet" href="koncepter/live.css?v=8de6e99d"><script defer src="koncepter/live.js?v=8de6e99d"><\/script><link rel="stylesheet" href="snart/snart.css?v=f816be30"><link rel="stylesheet" href="snart/tydelig.css?v=f816be30">');
 if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti||{};if(!M.nu||!M.konti[M.nu]){M.nu='demo@bydr.dk';M.konti[M.nu]={navn:'kasper',folg:['maya','laura'],mind:[]};localStorage.setItem('bydr',JSON.stringify(M))}}catch(e){}})()</script>
 </head>
 <body>
@@ -277,7 +277,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
 <div id="rum" hidden></div>
 <div id="kob" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="snart/data.js?v=704c7f11"></script>
+<script src="snart/data.js?v=f816be30"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -370,6 +370,7 @@ function panel(){const s=f(akt),jeg=s.fo===bruger.navn;sat($('#ln'),s.lot[0]);sa
  sat($('#pu'),s.pause?'Slut':s.tid+' sek');$('#pu').className='ur num'+(!s.pause&&s.tid<=3?' hot':'');
  const h=s.bud.slice(0,3).map(x=>`<li><span>${esc(x[0]===bruger.navn?'Dig':x[0])}</span><b>${kr(x[1])}</b></li>`).join('');if($('#bl')._h!==h)$('#bl').innerHTML=$('#bl')._h=h;
  const w=s.pause&&s.fo?(jeg?`Den er din for ${kr(s.pris)}!`:`Solgt til ${esc(s.fo)} for ${kr(s.pris)}`):'';if($('#sb')._h!==w){$('#sb')._h=w;$('#sb').innerHTML=w?`<div class="solgt num${jeg?' min':''}">${w}</div>`:''}}
+B.udenLoft=()=>S.forEach(s=>s.loft=0);
 function lagBud(s,n){const p=s.fo?s.pris+25:s.pris;const f0=s.fo;s.pris=p;s.fo=n;s.bud.unshift([n,p]);if(s.tid<7)s.tid=7;meld('bud',s,n);if(f0===bruger.navn&&n!==f0&&!(s.loft>=p+25)&&B.aaben!==s){toast(`${n} overbød dig på ${s.lot[0]}`);meld('overbudt',s,n)}}
 const kats=()=>{$('#kats').innerHTML=[['','Alle','']].concat(KAT).map(k=>{const l=synlige(),n=k[0]?l.filter(s=>s.kat===k[0]).length:l.length;return `<button class="kat" data-kat="${k[0]}" aria-pressed="${kat===k[0]}"><i>${k[2]?`<img src="img/kat-${k[2]}.webp" alt="">`:''}</i>${k[1]}<small>${n?n+' live':'Snart live'}</small></button>`}).join('')};
 function gitter(){const q=sog.toLowerCase(),l=synlige().filter(s=>(!kat||s.kat===kat)&&(!q||(s.navn+' '+s.t+' '+kn(s.kat)[1]+' '+s.lots.map(x=>x[0]).join(' ')).toLowerCase().includes(q)));
@@ -386,7 +387,7 @@ let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clea
 setInterval(()=>{if(!bruger||!$('#login').hidden||document.hidden)return;if(!navigator.onLine){meld('tik');return}
  S.forEach(s=>{if(s.pause){if(!--s.pause){ny(s,s.i+1);meld('ny',s)}return}
   s.tid--;if(s.loft&&s.fo!==bruger.navn&&s.loft>=(s.fo?s.pris+25:s.pris)&&s.tid>0)lagBud(s,bruger.navn);else if(s.pris<s.max&&Math.random()<(s.fo===bruger.navn?.13:s.tid<6?.3:.2)&&s.tid>0)lagBud(s,bot(s.fo));
-  if(s.tid<=0){s.tid=0;s.pause=4;if(s.fo===bruger.navn){(bruger.pakke=bruger.pakke||[]).push([s.id,s.lot[0],s.pris,s.kat]);gem();meld('vandt',s)}meld('slut',s);if(s.fo===bruger.navn&&B.aaben!==s)toast(`Du vandt ${s.lot[0]} for ${kr(s.pris)}`)}});
+  if(s.tid<=0){s.tid=0;s.pause=4;if(s.fo===bruger.navn){(bruger.pakke=bruger.pakke||[]).push([s.id,s.lot[0],s.pris,s.kat]);gem();s.tr=B.traek();meld('vandt',s,s.tr)}meld('slut',s);if(s.fo===bruger.navn&&B.aaben!==s)toast(s.tr?`Du vandt ${s.lot[0]}. ${kr(s.tr.sum)} er trukket på dit kort`:`Du vandt ${s.lot[0]}, men kortet blev afvist`)}});
  if(!$('#app').hidden){panel();kort()}meld('tik');meld('kobtik')},1000);
 
 /* ---- klik ---- */
@@ -425,11 +426,11 @@ Object.values(M.konti).forEach(u=>{if(u.mailok===undefined){u.mailok=false;delet
 addEventListener('hashchange',rute);document.addEventListener('DOMContentLoaded',()=>{rute();spoerg()});
 })();
 </script>
-<script src="konto/konto.js?v=e073caa9"></script>
+<script src="konto/konto.js?v=3819023e"></script>
 <script src="saelg/saelg.js?v=1edd97a4"></script>
-<script src="kob/kob.js?v=e274ace8"></script>
-<script src="tryg/tryg.js?v=f603543c"></script>
-<script src="snart/snart.js?v=704c7f11"></script>
-<script src="rum/rum.js?v=1ccf412a"></script>
+<script src="kob/kob.js?v=9ea9c94d"></script>
+<script src="tryg/tryg.js?v=545029cd"></script>
+<script src="snart/snart.js?v=f816be30"></script>
+<script src="rum/rum.js?v=1be8d624"></script>
 </body>
 </html>

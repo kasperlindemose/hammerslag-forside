@@ -87,3 +87,12 @@ html #app .hej h1 span,html #app .sec h2 span{color:#14171a}#app .hej h1{line-he
 #rum .bjaelke .x-til{margin:0;flex:none;min-height:44px;padding:4px 18px 4px 4px}#rum .bjaelke .x-til svg{width:36px;height:36px;padding:8px}
 #kob .z-over .x-til,#kob .z-vejt .x-til{margin:0}#kob .z-over .x-til{box-shadow:0 0 0 2px #fff}
 @media(max-width:400px){#kob .z-over .x-til{gap:7px;padding-right:12px}}
+
+/* pengene traekkes af sig selv: pakken viser kun, at det er betalt */
+.kst{margin-left:auto;font-style:normal;font:700 15px "Albert Sans",system-ui,sans-serif;letter-spacing:0;color:#14633f;background:#e2f4ea;border-radius:99px;padding:6px 12px;display:inline-flex;align-items:center;gap:5px;flex:none}.kst svg{width:16px;height:16px}.kst.nej{color:#8a1538;background:#ffe3e4}
+.kd1 .kia{border:0;margin:0;padding:4px 0 0;color:#14171a;font-weight:700;font-size:18px}.kln{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px}#kob .kln .lnk{margin:0;display:inline-flex;align-items:center}
+.kbt{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}.kbt strong{display:block;font-size:34px;letter-spacing:-.03em;line-height:1.2}.kbt p{color:#3a3f46;line-height:1.45;margin-top:4px}
+.vundet>em{font-style:normal;font-weight:700;font-size:16px;color:#14633f;margin-top:8px}.vundet>em.nej{color:#8a1538}
+#rum .tilbet:not(.pink){background:#fff;color:#14171a;box-shadow:inset 0 0 0 2px #14171a}a.byd{text-decoration:none}
+#kob .kf2{grid-row:1/3;grid-column:2;display:flex;flex-wrap:wrap;gap:10px}.kf2 .lys{background:#fff;color:#14171a;box-shadow:inset 0 0 0 2px #14171a}.kfejl .kf2 button{margin-top:0}@media(max-width:860px){#kob .kf2{grid-row:auto;grid-column:auto;margin-top:12px}}
+.vundet .afv{padding-top:20px;color:#8a1538}

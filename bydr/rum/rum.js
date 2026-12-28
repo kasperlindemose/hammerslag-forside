@@ -61,12 +61,13 @@ function ting(){R.querySelectorAll('[data-fane]').forEach(b=>b.setAttribute('ari
 const pris=()=>s.fo?s.pris+25:s.pris;let besked='',beskedT,loftA=0,dia='',aabner;
 function tegn(){if(!s||R.hidden)return;const jeg=s.fo===mig(),med=s.bud.some(x=>x[0]===mig());if(s.pause||jeg)spoerg=false;if(s.pause)loftA=0;if(loftA&&loftA<pris())loftA=pris();
  html($('.fo2'),foto(s,s.i));sat($('.vare h2'),s.lot[0]);
- const n=$('.note');n.className='note'+(besked||spoerg||loftA?' vigtig':'');sat(n,besked||(loftA?'Vi byder for dig op til dit loft. Det er bindende.':spoerg?`Buddet er bindende. Fragt ${FRAGT} kr.`:`${s.lot[1]} · Fragt ${FRAGT} kr`));
+ const n=$('.note');n.className='note'+(besked||spoerg||loftA?' vigtig':'');sat(n,besked||(loftA?'Vi byder for dig op til dit loft. Det er bindende.':spoerg?`Bindende bud. Vinder du, trækker vi beløbet og ${FRAGT} kr i fragt på dit kort.`:`${s.lot[1]} · Fragt ${FRAGT} kr`));
  const w=s.pause?(s.fo?`<b>${jeg?'Du':esc(s.fo)}</b> vandt`:'Ikke solgt'):s.fo?`<b>${jeg?'Du':esc(s.fo)}</b> fører${med&&!jeg?', du er overbudt':''}`:'Ingen bud endnu';html($('.foerer'),(s.fo?ansigt(s.fo,jeg?'mig':''):'')+`<span>${w}</span>`+(s.bud.length?`<span class="antal num">${s.bud.length} bud</span>`:''));html($('.budt ol'),s.bud.length?budrk(s.bud.slice(0,3)):'<li>Ingen har budt endnu</li>');const ba=$('[data-bude]');sat(ba,`Se alle ${s.bud.length}`);ba.hidden=s.bud.length<4;if(dia==='bud')budliste();$('.foerer').classList.toggle('jeg',jeg);
  sat($('.auk .pris strong'),kr(s.pris));sat($('.tid'),s.pause?'Slut':'0:'+String(s.tid).padStart(2,'0'));$('.tid').className='tid num'+(!s.pause&&s.tid<=5?' hot':'');$('.tid').setAttribute('aria-label',s.pause?'Slut':s.tid+' sekunder tilbage');
  html($('.knap'),!navigator.onLine?'<span class="byd vent">Venter på nettet</span>':s.pause?'<span class="byd vent">Næste ting om lidt</span>'
  :loftA?`<button type="button" class="sek" data-nejl>Fortryd</button><div class="trin"><button type="button" data-l="-25" aria-label="25 kr mindre">−</button><b class="num" aria-live="polite">${kr(loftA)}</b><button type="button" data-l="25" aria-label="25 kr mere">+</button></div><button type="button" class="byd" data-saet>Sæt loft</button>`
  :spoerg?`<button type="button" class="sek" data-nej>Fortryd</button><button type="button" class="byd num" data-b>Ja, byd ${kr(pris())}</button>`
+ :B.bruger().afvist&&!jeg?`<a class="byd kortf" href="#pakke">${B.IK.kort}Skift kort for at byde</a>`
  :!B.klar()&&!jeg?`<button type="button" class="byd kortf" data-b>${B.bruger().mailok===false?B.IK.mail+'Bekræft mail for at byde':B.bruger().kort?B.IK.pakke+'Tilføj adresse for at byde':B.IK.kort+'Tilføj kort for at byde'}</button>`
  :`<button type="button" class="sek num" data-aabnl>${s.loft?'Loft '+kr(s.loft):'Sæt loft'}</button>`+(jeg?'<span class="byd fo">Du har det højeste bud</span>':`<button type="button" class="byd num" data-b>Byd ${kr(pris())}</button>`))}
 const budrk=l=>l.map(([n,p],k)=>`<li>${ansigt(n,n===mig()?'mig':'')}<span>${n===mig()?'Dig':esc(n)}</span><b>${kr(p)}</b></li>`).join('');
@@ -74,7 +75,7 @@ function budliste(){html($('.bl'),s.bud.length?budrk(s.bud):'<li>Ingen har budt 
 function bude(fra){aabner=fra;dia='bud';const d=$('.pakke');d.setAttribute('aria-label','Alle bud');d.innerHTML='<div class="ph"><h2>Alle bud</h2><button type="button" class="luk" aria-label="Luk">×</button></div><p class="lille bln"></p><ol class="bl num"></ol>';d.hidden=false;budliste();d.focus({preventScroll:true})}
 function lukDia(){const v=dia==='bud'?aabner:'.pk';pakke(false);$(v).focus()}
 function sigtil(t){besked=t;clearTimeout(beskedT);beskedT=setTimeout(()=>{besked='';tegn()},3000);tegn()}
-function byd(){if(s.pause||s.fo===mig())return;
+function byd(){if(s.pause||s.fo===mig()||B.bruger().afvist)return;
  if(!B.klar()){const x=s;return B.klargoer('begge',()=>{if(s!==x)return;spoerg=true;tegn();($('[data-b]')||$('.foerer')).focus()})}
  if(!spoerg&&!B.bruger().okbud){spoerg=true;tegn();$('[data-b]').focus();return}
  /* aldrig et andet beloeb end det, der stod, da man trykkede */
@@ -86,16 +87,16 @@ function del(){const u=location.href;if(navigator.share)navigator.share({title:s
 function kig(t,ms){$('.rs').innerHTML=t;clearTimeout(visT);visT=setTimeout(()=>{if($('.rs'))$('.rs').innerHTML=''},ms)}
 
 /* ---- pakken ---- */
-const antal=()=>{const n=(B.bruger().pakke||[]).length,b=$('.pk b');b.textContent=n;b.hidden=!n};
-function pakke(vis){const d=$('.pakke');d.hidden=!vis;dia=vis?'pakke':'';d.setAttribute('aria-label','Din pakke');$('.pk').setAttribute('aria-expanded',vis);if(!vis)return;const r=B.regn();
- d.innerHTML=`<div class="ph"><h2>Din pakke</h2><button type="button" class="luk" aria-label="Luk">×</button></div>`+(r.antal?r.dele.map(g=>`<section><h3>Fra ${f(g.id).navn}</h3>${g.varer.map(x=>`<p><span>${esc(x[0])}</span><b class="num">${kr(x[1])}</b></p>`).join('')}<p class="fr"><span>Fragt</span><b class="num">${g.fragt?kr(g.fragt):'Allerede betalt'}</b></p></section>`).join('')+`<p class="alt"><span>I alt</span><b class="num">${kr(r.ialt)}</b></p><a class="btn pink tilbet" href="#pakke">Se og betal</a><p class="lille">Eller se videre. Vi trækker beløbet samlet, når showet slutter.</p>`:`<p class="lille">Den er tom endnu. Det, du vinder, lægger sig her.</p>${(B.bruger().ordrer||[]).length?'<a class="btn pink tilbet" href="#koeb">Se det, du har betalt</a>':''}`);d.focus({preventScroll:true})}
+const antal=()=>{const n=(B.bruger().pakke||[]).length+(B.bruger().nyp||0),b=$('.pk b');b.textContent=n;b.hidden=!n};
+function pakke(vis){const d=$('.pakke');d.hidden=!vis;dia=vis?'pakke':'';d.setAttribute('aria-label','Din pakke');$('.pk').setAttribute('aria-expanded',vis);if(!vis)return;const r=B.regn(),a=B.aabne(),u=B.bruger(),sek=(g,x)=>`<section><h3>Fra ${f(g.id).navn}</h3>${g.varer.map(x=>`<p><span>${esc(x[0])}</span><b class="num">${kr(x[1])}</b></p>`).join('')}<p class="fr"><span>Fragt</span><b class="num">${g.fragt?kr(g.fragt):'Allerede betalt'}</b></p></section>`;u.nyp=0;B.gem();antal();
+ d.innerHTML=`<div class="ph"><h2>Din pakke</h2><button type="button" class="luk" aria-label="Luk">×</button></div>`+(r.antal?r.dele.map(sek).join('')+`<p class="alt"><span>Ikke betalt</span><b class="num">${kr(r.ialt)}</b></p><p class="lille">Banken sagde nej til dit kort.</p><a class="btn pink tilbet" href="#pakke">Skift kort</a>`:a.length?a.map(x=>sek(x.d)).join('')+`<p class="alt"><span>Betalt</span><b class="num">${kr(a.reduce((q,x)=>q+x.sum,0))}</b></p><p class="lille">Trukket på dit kort. Du skal ikke gøre mere.</p><a class="btn tilbet" href="#pakke">Se din pakke</a>`:`<p class="lille">Den er tom endnu. Det, du vinder, lægger sig her.</p>${(u.ordrer||[]).length?'<a class="btn tilbet" href="#koeb">Se dine tidligere køb</a>':''}`);d.focus({preventScroll:true})}
 
 /* ---- beskeder fra motoren ---- */
 Object.assign(B.paa,{rum:aabn,ud,tik:tegn,
 bud(x,n){if(x!==s)return;if(n!==mig())skift=performance.now();tegn()},
 slut(x){if(!x.fo)return;const jeg=x.fo===mig(),i=x.i%x.lots.length;(SOLGT[x.id]=SOLGT[x.id]||[]).unshift([i,x.fo,x.pris]);if(SOLGT[x.id].length>12)SOLGT[x.id].pop();if(x!==s)return;
  sig(x.id,'',jeg?`Du vandt ${x.lot[0]} for ${kr(x.pris)}`:`${x.fo} vandt ${x.lot[0]} for ${kr(x.pris)}`,'sys');if(fane==='solgt')ting();
- jeg?kig(`<div class="vundet"><div class="konf" aria-hidden="true">${'<i></i>'.repeat(18)}</div><img src="rum/img/vinder.webp" alt=""><b>Den er din!</b><span>${esc(x.lot[0])} for <span class="num">${kr(x.pris)}</span></span></div>`,3900)
+ jeg?kig(`<div class="vundet">${x.tr?`<div class="konf" aria-hidden="true">${'<i></i>'.repeat(18)}</div><img src="rum/img/vinder.webp" alt=""><b>Den er din!</b>`:'<b class="afv">Dit kort blev afvist</b>'}<span>${esc(x.lot[0])} for <span class="num">${kr(x.pris)}</span></span><em class="${x.tr?'':'nej'}">${x.tr?`${kr(x.tr.sum)}${x.tr.fragt?' med fragt':''} er trukket på dit kort`:'Skift kort under Pakke, før showet slutter'}</em></div>`,4600)
  :kig(`<div class="koebt"><img src="rum/img/slag.webp" alt=""><span><b>${esc(x.fo)}</b> købte ${esc(x.lot[0])}</span></div>`,3200);antal();tegn()},
 ny(x){const k=x.id+'-'+x.i%x.lots.length;if(SIG.delete(k)){B.toast(`Nu er ${x.lot[0]} på hos ${x.navn}`);B.besked('ting',`${x.lot[0]} er på nu`,`Hos ${x.navn}. Startbud ${kr(x.lot[2])}.`,'show-'+x.id,'t/'+k)}if(x!==s)return;spoerg=false;loftA=0;besked='';ting();tegn()}});
 

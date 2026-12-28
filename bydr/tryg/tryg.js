@@ -32,10 +32,10 @@ const HJ=[['bud','Byd og vind',[
  ['Hvad betyder Near Mint og de andre ord ved samlerkort?','Det er kortets stand. Fra bedst til værst: '+['Mint: helt perfekt','Near Mint: næsten som ny','Excellent: lidt slid','Good: tydeligt slid','Light Played: meget slid','Played: hårdt slidt','Poor: ødelagt'].join('. ')+'. Et graderet kort er bedømt af et firma, fx PSA.'],
  ['Hvorfor får uret mere tid?','Kommer der et bud i de sidste sekunder, går uret op på 7 sekunder. Så kan alle nå at svare.']]],
 ['fragt','Betaling og fragt',[
- ['Hvordan betaler jeg?','Med kort. Du kan ikke byde, før du har bekræftet din mail og tilføjet et kort. Der bliver kun trukket penge, hvis du vinder.'],
+ ['Hvordan betaler jeg?','Med kort. Du kan ikke byde, før du har bekræftet din mail og tilføjet et kort. Vinder du, trækker vi selv beløbet på dit kort med det samme. Du skal ikke gøre noget.'],
  ['Hvad koster fragten?',`${B.FRAGT} kr. pr. sælger. Vinder du flere ting hos den samme sælger samme dag, betaler du kun fragt én gang.`],
  ['Hvornår kommer pakken?','Sælgeren skal sende den senest 2 hverdage efter købet. Du følger den under <a href="#koeb">Mine køb</a>.'],
- ['Mit kort blev afvist','Så er der ikke trukket noget. Du har 24 timer til at bruge et andet kort, før varen går videre.']]],
+ ['Mit kort blev afvist','Så er der ikke trukket noget. Skift kort eller prøv igen under Din pakke, før showet slutter. Ellers går varen videre. Du kan ikke byde imens.']]],
 ['galt','Når noget går galt',[
  ['Varen er ikke kommet, eller der er noget galt med den','Gå til <a href="#koeb">Mine køb</a>, vælg pakken, og tryk på "Noget er galt". Pengene bliver holdt tilbage, til det er løst. <a href="#beskyt">Se, hvordan du er dækket</a>.'],
  ['Kan jeg fortryde et køb?','Køber du af en virksomhed, har du 14 dages fortrydelsesret. Køber du af en privat, kan du ikke fortryde, fordi du har skiftet mening. Der står altid ved sælgeren, hvad de er.'],
