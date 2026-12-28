@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Bydr</title>
 <link rel="icon" href="img/maskot.webp">
+<meta name="udgave" content="fcced300">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -213,7 +214,7 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="konto/konto.css?v=9ddb5d1b">
 <link rel="stylesheet" href="tryg/tryg.css?v=af12e0e0">
 <link rel="stylesheet" href="saelg/saelg.css?v=fd75fb56">
-<link rel="stylesheet" href="rum/rum.css?v=91d8a3fa">
+<link rel="stylesheet" href="rum/rum.css?v=263c36b0">
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
 document.write('<link rel="stylesheet" href="koncepter/live.css?v=8de6e99d"><script defer src="koncepter/live.js?v=8de6e99d"><\/script><link rel="stylesheet" href="snart/snart.css?v=013f37c8"><link rel="stylesheet" href="snart/tydelig.css?v=013f37c8">');
@@ -436,7 +437,13 @@ Object.assign(B,{M:()=>M,synlige,vaek,nyLot:s=>ny(s,s.i+1),KOM,KAT,hvornaar,mail
 function spoerg(nyInde){setTimeout(()=>{if(bruger&&M.nu&&M.nu!=='demo@bydr.dk'&&(nyInde||B.aaben||!$('#app').hidden)&&!document.querySelector('dialog[open]'))B.nyKonto()},ro?50:600)}
 /* konti fra foer 28. dec. har aldrig bekraeftet mail; de skal igennem begge trin en gang */
 Object.values(M.konti).forEach(u=>{if(u.mailok===undefined){u.mailok=false;delete u.kort}});
-addEventListener('hashchange',rute);document.addEventListener('DOMContentLoaded',()=>{rute();spoerg()});
+addEventListener('hashchange',rute);
+/* ny udgave paa nettet: hent den selv, men aldrig midt i et show, en formular eller et vindue */
+let tjekket=0,nyere='';const udg=t=>(/name="udgave" content="(\w+)"/.exec(t)||[])[1]||'',MIN=document.querySelector('[name=udgave]').content,
+ optaget=()=>/^#(show-|saelg-|login)/.test(location.hash)||document.querySelector('dialog[open]')||!M.nu||[...document.querySelectorAll('input,textarea')].some(e=>e.checkVisibility()&&e.type!=='checkbox'&&e.type!=='radio'&&e.value!==e.defaultValue),
+ hentNy=()=>{if(!nyere||optaget()||sessionStorage.getItem('udgave')===nyere)return;sessionStorage.setItem('udgave',nyere);location.reload()},
+ seNy=()=>{if(nyere)return hentNy();if(document.hidden||Date.now()-tjekket<2e4)return;tjekket=Date.now();fetch(location.pathname+'?u='+tjekket,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const u=udg(t);if(u&&u!==MIN){nyere=u;hentNy()}}).catch(()=>{})};
+['hashchange','focus','load'].forEach(e=>addEventListener(e,()=>setTimeout(seNy)));document.addEventListener('visibilitychange',seNy);setInterval(seNy,6e4);document.addEventListener('DOMContentLoaded',()=>{rute();spoerg()});
 })();
 </script>
 <script src="konto/konto.js?v=9ddb5d1b"></script>
@@ -444,6 +451,6 @@ addEventListener('hashchange',rute);document.addEventListener('DOMContentLoaded'
 <script src="kob/kob.js?v=29a95168"></script>
 <script src="tryg/tryg.js?v=af12e0e0"></script>
 <script src="snart/snart.js?v=013f37c8"></script>
-<script src="rum/rum.js?v=91d8a3fa"></script>
+<script src="rum/rum.js?v=263c36b0"></script>
 </body>
 </html>

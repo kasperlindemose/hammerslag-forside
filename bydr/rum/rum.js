@@ -96,7 +96,7 @@ Object.assign(B.paa,{rum:aabn,ud,tik:tegn,
 bud(x,n){if(x!==s)return;if(n!==mig())skift=performance.now();tegn()},
 slut(x){if(!x.fo)return;const jeg=x.fo===mig(),i=x.i%x.lots.length;(SOLGT[x.id]=SOLGT[x.id]||[]).unshift([i,x.fo,x.pris]);if(SOLGT[x.id].length>12)SOLGT[x.id].pop();if(x!==s)return;
  sig(x.id,'',jeg?`Du vandt ${x.lot[0]} for ${kr(x.pris)}`:`${x.fo} vandt ${x.lot[0]} for ${kr(x.pris)}`,'sys');if(fane==='solgt')ting();
- jeg?kig(`<div class="vundet">${x.tr?`<div class="konf" aria-hidden="true">${'<i></i>'.repeat(18)}</div><img src="rum/img/vinder.webp" alt=""><b>Den er din!</b>`:'<b class="afv">Dit kort blev afvist</b>'}<span>${esc(x.lot[0])} for <span class="num">${kr(x.pris)}</span></span><em class="${x.tr?'':'nej'}">${x.tr?`${kr(x.tr.sum)}${x.tr.fragt?' med fragt':''} er trukket på dit kort`:'Skift kort under Pakke, før showet slutter'}</em></div>`,4600)
+ jeg?kig(`<div class="vundet">${x.tr?`<div class="konf" aria-hidden="true">${'<i></i>'.repeat(18)}</div><img src="rum/img/vinder.webp" alt=""><b>Den er din!</b>`:'<b class="afv">Dit kort blev afvist</b>'}<span>${esc(x.lot[0])} for <span class="num">${kr(x.pris)}</span></span><em class="${x.tr?'':'nej'}">${x.tr?`${kr(x.tr.sum)}${x.tr.fragt?' med fragt':''} er trukket på dit kort`:'Skift kort under Mine køb, før showet slutter'}</em></div>`,4600)
  :kig(`<div class="koebt"><img src="rum/img/slag.webp" alt=""><span><b>${esc(x.fo)}</b> købte ${esc(x.lot[0])}</span></div>`,3200);antal();tegn()},
 ny(x){const k=x.id+'-'+x.i%x.lots.length;if(SIG.delete(k)){B.toast(`Nu er ${x.lot[0]} på hos ${x.navn}`);B.besked('ting',`${x.lot[0]} er på nu`,`Hos ${x.navn}. Startbud ${kr(x.lot[2])}.`,'show-'+x.id,'t/'+k)}if(x!==s)return;spoerg=false;loftA=0;besked='';ting();tegn()}});
 
