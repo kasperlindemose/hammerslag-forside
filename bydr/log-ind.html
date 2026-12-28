@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Bydr</title>
 <link rel="icon" href="img/maskot.webp">
-<meta name="udgave" content="8d67102d">
+<meta name="udgave" content="b895379e">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -211,13 +211,13 @@ a{color:inherit;text-decoration:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="kob/kob.css?v=29a95168">
-<link rel="stylesheet" href="konto/konto.css?v=64e85e47">
+<link rel="stylesheet" href="konto/konto.css?v=c2fc8e16">
 <link rel="stylesheet" href="tryg/tryg.css?v=af12e0e0">
 <link rel="stylesheet" href="saelg/saelg.css?v=fd75fb56">
 <link rel="stylesheet" href="rum/rum.css?v=263c36b0">
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
-document.write('<link rel="stylesheet" href="koncepter/live.css?v=8de6e99d"><script defer src="koncepter/live.js?v=8de6e99d"><\/script><link rel="stylesheet" href="snart/snart.css?v=013f37c8"><link rel="stylesheet" href="snart/tydelig.css?v=013f37c8">');
+document.write('<link rel="stylesheet" href="koncepter/live.css?v=8de6e99d"><script defer src="koncepter/live.js?v=8de6e99d"><\/script><link rel="stylesheet" href="snart/snart.css?v=1492826d"><link rel="stylesheet" href="snart/tydelig.css?v=1492826d">');
 if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti||{};if(!M.nu||!M.konti[M.nu]){M.nu='demo@bydr.dk';M.konti[M.nu]={navn:'kasper',folg:['maya','laura'],mind:[]};localStorage.setItem('bydr',JSON.stringify(M))}}catch(e){}})()</script>
 </head>
 <body>
@@ -278,7 +278,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
 <div id="rum" hidden></div>
 <div id="kob" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="snart/data.js?v=013f37c8"></script>
+<script src="snart/data.js?v=1492826d"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -381,7 +381,7 @@ function gitter(){const q=sog.toLowerCase(),l=synlige().filter(s=>(!kat||s.kat==
  :`<div class="tom"><img src="img/maskot-kig.webp" alt=""><b>${q?'Den kan jeg ikke finde':'Her er stille lige nu'}</b><p>${q?'Prøv et andet ord, eller se alt, der er live.':nx?`Næste show er ${hvornaar(nx)}: ${nx[3]}.`:'Kig forbi senere.'}</p><button class="btn pink" data-kat="">Se alt, der er live</button></div>`;kort()}
 function kort(){$$('[data-k]').forEach(e=>{const s=f(e.dataset.k);sat(e.querySelector('.kl'),s.lot[0]);sat(e.querySelector('.kp'),kr(s.pris));const u=e.querySelector('.ku');sat(u,s.pause?(s.fo?'Solgt':'Slut'):s.tid+' sek');u.className='num ku'+(!s.pause&&s.tid<=3?' hot':'')})}
 function hvornaar(k){const n=new Date();const t=window.BydrTid(k).d.toDateString()!==n.toDateString();return (t?'i morgen':'i dag')+' kl. '+k[1]+'.'+String(k[2]).padStart(2,'0')}
-function komm(){$('#komm').innerHTML=(bruger.shows||[]).filter(x=>x.st==='plan').map(x=>`<div class="k"><i><img src="${x.img||(x.lots.find(l=>l.img)||{}).img||`img/kat-${kn(x.kat)[2]}.webp`}" alt=""></i><div><small class="num">${B.naar(x.dato)}</small><b>${esc(x.t)}</b><span>Dit show</span></div><a class="folg" href="#saelg-show-${x.id}" style="display:flex;align-items:center">Åbn</a></div>`).join('')+KOM.filter(k=>!B.skjultN(k[4])).map(k=>{const a=bruger.mind.includes(k[0]),h=hvornaar(k);return `<div class="k"><a href="#snart-${k[0]}"><i><img src="img/kat-${kn(k[5])[2]}.webp" alt=""></i><div><small class="num">${h[0].toUpperCase()+h.slice(1)}</small><b>${k[3]}</b><span>${k[4]}</span></div></a><button class="folg" data-mind="${k[0]}" aria-pressed="${a}" aria-label="${a?'Du får besked':'Mind mig'} om ${k[3]}">${a?(B.IK.tjek||'')+'Du får besked':B.IK.klokke+'Mind mig'}</button></div>`}).join('')}
+function komm(){$('#komm').innerHTML=(bruger.shows||[]).filter(x=>x.st==='plan').map(x=>`<div class="k"><i><img src="${x.img||(x.lots.find(l=>l.img)||{}).img||`img/kat-${kn(x.kat)[2]}.webp`}" alt=""></i><div><small class="num">${B.naar(x.dato)}</small><b>${esc(x.t)}</b><span>Dit show</span></div><a class="folg" href="#saelg-show-${x.id}" style="display:flex;align-items:center">Åbn</a></div>`).join('')+KOM.filter(k=>!B.skjultN(k[4])).map(k=>{const a=bruger.mind.includes(k[0]),h=hvornaar(k);return `<div class="k"><a href="#snart-${k[0]}"><i><img src="img/kat-${kn(k[5])[2]}.webp" alt=""></i><div><small class="num">${h[0].toUpperCase()+h.slice(1)}</small><b>${k[3]}</b><span>${k[4]}</span></div></a><button class="folg" data-mind="${k[0]}" aria-pressed="${a}" aria-label="${a?'Du får besked':'Påmind mig'} om ${k[3]}">${a?(B.IK.tjek||'')+'Du får besked':B.IK.klokke+'Påmind mig'}</button></div>`}).join('')}
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3500)}
 
 /* ---- auktionerne kører ---- */
@@ -446,11 +446,11 @@ let tjekket=0,nyere='';const udg=t=>(/name="udgave" content="(\w+)"/.exec(t)||[]
 ['hashchange','focus','load'].forEach(e=>addEventListener(e,()=>setTimeout(seNy)));document.addEventListener('visibilitychange',seNy);setInterval(seNy,6e4);document.addEventListener('DOMContentLoaded',()=>{rute();spoerg()});
 })();
 </script>
-<script src="konto/konto.js?v=64e85e47"></script>
+<script src="konto/konto.js?v=c2fc8e16"></script>
 <script src="saelg/saelg.js?v=fd75fb56"></script>
 <script src="kob/kob.js?v=29a95168"></script>
 <script src="tryg/tryg.js?v=af12e0e0"></script>
-<script src="snart/snart.js?v=013f37c8"></script>
+<script src="snart/snart.js?v=1492826d"></script>
 <script src="rum/rum.js?v=263c36b0"></script>
 </body>
 </html>

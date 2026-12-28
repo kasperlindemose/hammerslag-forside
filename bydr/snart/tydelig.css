@@ -123,3 +123,9 @@ html #app .hej h1 span,html #app .sec h2 span{color:#14171a}#app .hej h1{line-he
 .kik :is(.me,.x-me,.mig2){margin:0 0 0 8px!important;flex:none}.kik .mig2 .av{width:46px;height:46px}
 #rum .ikoner .pk{display:none}}
 @media(max-width:1000px){.kik:not(.t-ude){display:none}}
+/* Foelger: saelgerne som kort med banner og ansigt */
+.x-kons{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}.x-kon{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden}
+.x-kon>a{display:grid;justify-items:center;text-align:center;padding:0 18px;flex:1;align-content:start}.x-kb{display:block;justify-self:stretch;margin:0 -18px;height:96px;background:#ffe3dc 50% 50%/cover}
+.x-kon .av{width:92px;height:92px;margin-top:-46px;box-shadow:0 0 0 5px #fff}.x-kon b{font-family:"Rubik","Albert Sans",sans-serif;font-size:21px;line-height:1.2;margin-top:10px;color:#14171a}.x-kon>a:hover b{text-decoration:underline;text-underline-offset:3px}.x-kon>a>span:not(.x-kb),.x-kon small{color:#3a3f46;font-size:16px;line-height:1.4}.x-kon small{margin-top:6px}
+.x-kon>div{display:flex;gap:8px;padding:16px 18px 18px}.x-kon .x-folg{flex:1 1 auto;margin:0;padding:0 12px;white-space:nowrap}
+@media(max-width:560px){#kob summary.btn{width:100%;justify-content:center;text-align:center;padding:0 6px;font-size:16px;white-space:nowrap;letter-spacing:-.01em}}
