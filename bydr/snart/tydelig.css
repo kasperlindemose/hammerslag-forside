@@ -98,3 +98,9 @@ html #app .hej h1 span,html #app .sec h2 span{color:#14171a}#app .hej h1{line-he
 .vundet .afv{padding-top:20px;color:#8a1538}
 /* ét sted til pakke og kvittering */
 .kkv.kuden{margin-top:0;padding-top:36px}#kob .kuden .z-kvt{position:static;margin-bottom:0}.kkv .x-hj{margin-top:20px}.kkv .ktak.x-stor h1{font-size:40px}@media(max-width:560px){.kkv .ktak.x-stor h1{font-size:32px}}
+/* bakkerne toner ud i siden, og maskotten gaar hen over kassen */
+.kland{height:33vw;background:url(../koncepter/img/slut-vogn.webp) 50% -4.5vw/100% auto no-repeat;-webkit-mask:linear-gradient(#000 58%,transparent);mask:linear-gradient(#000 58%,transparent)}
+#kob .kkv:not(.kuden){margin-top:-9vw;padding-top:0}#kob .kkv .ktak{position:relative;z-index:1;box-shadow:0 4px 18px rgba(138,29,64,.07)}
+@media(max-width:560px){.kland{height:345px;background-position:calc(50vw - 585px) 0;background-size:848px 360px}#kob .kkv:not(.kuden){margin-top:-99px}}
+.kting.en img[src*="live-sneakers"]{object-fit:cover;object-position:50% 78%}
+#kob .x-hj .x-priv{padding:16px 0;margin:0}
