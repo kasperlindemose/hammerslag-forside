@@ -11,7 +11,7 @@
 .tsaelg{gap:8px;font-size:17px}.menu a,.menu button{gap:12px;display:flex!important;align-items:center}.menu svg{width:22px;height:22px;color:#a51f44;flex:none}
 #app .klokke,#app .pklink,#kob .klokke,#kob .pklink{width:auto;min-width:76px;height:54px;border-radius:14px;padding:3px 6px;display:grid;justify-items:center;align-content:center;gap:1px}.klokke>span,.pklink>span{font-size:15px;font-weight:600;line-height:1.1}
 #app .klokke b,#app .pklink b,#kob .klokke b,#kob .pklink b{right:auto;left:calc(50% + 3px);top:0}
-#app .tsaelg+.klokke,#app .klokke+.pklink{margin-left:-8px}
+
 .inp:not(:focus):not([aria-invalid=true]){border-color:#8d8481}
 @media(max-width:1000px){#kob .klokke,#app .top .klokke:not(:only-child){display:none}.xbar a{font-size:14px;color:#1d2126}.xbar a[aria-current]{color:#a51f44;background:#ffe3dc}}
 @media(min-width:1001px) and (max-width:1180px){.knav{margin-left:4px}.knav a{padding:0 10px;font-size:16px;gap:6px}}
@@ -107,5 +107,19 @@ html #app .hej h1 span,html #app .sec h2 span{color:#14171a}#app .hej h1{line-he
 /* antal nye koeb staar ved Mine koeb i menuen */
 .knav .nkb{min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#d62f5a;color:#fff;font-size:15px;line-height:22px;text-align:center}.nkb[hidden]{display:none!important}
 .xbar i{position:relative}.xbar .nkb{position:absolute;left:calc(100% - 9px);top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#d62f5a;color:#fff;font-size:14px;line-height:20px;text-align:center;font-style:normal}
-#app .pklink{min-width:84px}#app .pklink>span{white-space:nowrap}#kob .x-mere{margin:14px 6px 0}@media(max-width:1000px){#app .pklink{display:none}}
+#kob .x-mere{margin:14px 6px 0}
 #rum .ikoner button{width:68px;white-space:nowrap}#rum .pk b{right:9px}
+/* toppen: logo til venstre og de samme genveje paa praecis samme plads til hoejre paa alle sider */
+.genv{display:contents}
+@media(min-width:1001px){#app .top,#kob .ktop,#rum .bjaelke{height:62px;padding-right:24px}#app .side{padding-top:10px}
+.kik{gap:4px!important;margin-left:auto;flex:none}#rum .bjaelke .soeg+.kik{margin-left:0}
+:is(#app,#kob,#rum) .kik :is(.tsaelg,.klokke,.pklink){position:relative;box-sizing:border-box;width:84px!important;min-width:0;height:54px;min-height:0;margin:0!important;padding:3px 0;border-radius:14px;display:grid;justify-items:center;align-content:center;gap:1px;background:none;color:#14171a;font-size:15px;font-weight:600!important;line-height:1.1;text-align:center}
+.kik :is(.tsaelg,.klokke,.pklink)>span{color:#14171a;font-size:15px;font-weight:600;line-height:1.1;white-space:nowrap}
+:is(#app,#kob,#rum) .kik :is(.tsaelg,.klokke,.pklink) svg{width:26px;height:26px}
+:is(#app,#kob,#rum) .kik :is(.klokke,.pklink) b{position:absolute;right:auto;left:calc(50% + 3px);top:0;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:#d62f5a;color:#fff;font-size:15px;line-height:21px;text-align:center;text-shadow:none;display:block}
+:is(#app,#kob,#rum) .kik b.num[hidden]{display:none}
+.kik :is(.tsaelg,.klokke,.pklink):hover{background:rgba(214,47,90,.1)!important}
+#kob .kik [aria-current]{background:#ffe3dc!important}#kob .kik [aria-current],#kob .kik [aria-current]>span{color:#8a1d40!important}
+.kik :is(.me,.x-me,.mig2){margin:0 0 0 8px!important;flex:none}.kik .mig2 .av{width:46px;height:46px}
+#rum .ikoner .pk{display:none}}
+@media(max-width:1000px){.kik:not(.t-ude){display:none}}

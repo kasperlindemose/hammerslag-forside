@@ -26,8 +26,10 @@ K.addEventListener('click',klik);D.addEventListener('click',klik);
 /* ---- topmenuen paa alle sider ---- */
 const LINKS=()=>[['profil','Min profil',IK.bruger],['koeb','Mine køb',IK.pose],['folger','Følger og påmindelser',IK.hjerte],['saelg',b().butik?'Din butik':'Sælg på Bydr',IK.butik],['hjaelp','Hjælp',IK.hj]];
 B.menu=()=>LINKS().map(([h,t,i])=>`<a href="#${h}">${i}${t}</a>`).join('');
-B.hoved=a=>`<header class="ktop"><a class="logo" href="#live" aria-label="Bydr, til alle shows"><i></i><span>Bydr</span></a><nav class="knav" aria-label="Hovedmenu">${[['live','Live nu',IK.live],['koeb','Mine køb',IK.pose],['folger','Følger',IK.hjerte],['saelg',b().butik?'Din butik':'Sælg',IK.butik]].map(([h,t,i])=>`<a href="#${h}"${h===a?' aria-current="page"':''}>${i}${t}${h==='koeb'?'<b class="num nkb" hidden></b>':''}</a>`).join('')}</nav>
-<div class="kik"><a class="klokke" href="#beskeder" aria-label="Beskeder">${IK.klokke}<b class="num" hidden></b><span>Beskeder</span></a><div class="x-me"><button type="button" data-g="menu" aria-expanded="false" aria-label="Din konto">${vaesen(B.mitV())}</button><div class="menu" hidden><p><b>${esc(b().navn)}</b></p>${B.menu()}<button type="button" data-g="logud">${IK.ud}Log ud</button></div></div></div></header>`;
+/* samme tre genveje, samme plads til hoejre paa alle sider */
+B.genv=a=>[['saelg','tsaelg',IK.butik,'',b().butik?'Din butik':'Sælg'],['beskeder','klokke',IK.klokke,'<b class="num" hidden></b>','Beskeder'],['koeb','pklink',IK.pose,'<b class="num nkb" hidden></b>','Mine køb']].map(([h,c,i,n,t])=>`<a class="${c}" href="#${h}"${h===a?' aria-current="page"':''}>${i}${n}<span>${t}</span></a>`).join('');
+B.hoved=a=>`<header class="ktop"><a class="logo" href="#live" aria-label="Bydr, til alle shows"><i></i><span>Bydr</span></a><nav class="knav" aria-label="Hovedmenu"><a href="#live">${IK.live}Live nu</a></nav>
+<div class="kik">${B.genv(a)}<div class="x-me"><button type="button" data-g="menu" aria-expanded="false" aria-label="Din konto">${vaesen(B.mitV())}</button><div class="menu" hidden><p><b>${esc(b().navn)}</b></p>${B.menu()}<button type="button" data-g="logud">${IK.ud}Log ud</button></div></div></div></header>`;
 G.menu=(v,x)=>{const m=x.nextElementSibling;m.hidden=!m.hidden;x.setAttribute('aria-expanded',!m.hidden)};
 G.logud=()=>document.querySelector('#ud').click();
 const lukM=()=>{const m=$('.x-me .menu');if(m&&!m.hidden){m.hidden=true;m.previousElementSibling.setAttribute('aria-expanded',false);return 1}};

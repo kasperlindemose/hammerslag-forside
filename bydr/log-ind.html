@@ -210,13 +210,13 @@ a{color:inherit;text-decoration:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="kob/kob.css?v=28a2632a">
-<link rel="stylesheet" href="konto/konto.css?v=a91e34d0">
+<link rel="stylesheet" href="konto/konto.css?v=676c7ba2">
 <link rel="stylesheet" href="tryg/tryg.css?v=7090e3aa">
 <link rel="stylesheet" href="saelg/saelg.css?v=1edd97a4">
-<link rel="stylesheet" href="rum/rum.css?v=6afe6934">
+<link rel="stylesheet" href="rum/rum.css?v=91d8a3fa">
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
-document.write('<link rel="stylesheet" href="koncepter/live.css?v=8de6e99d"><script defer src="koncepter/live.js?v=8de6e99d"><\/script><link rel="stylesheet" href="snart/snart.css?v=2156555b"><link rel="stylesheet" href="snart/tydelig.css?v=2156555b">');
+document.write('<link rel="stylesheet" href="koncepter/live.css?v=8de6e99d"><script defer src="koncepter/live.js?v=8de6e99d"><\/script><link rel="stylesheet" href="snart/snart.css?v=b8f99bd0"><link rel="stylesheet" href="snart/tydelig.css?v=b8f99bd0">');
 if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti||{};if(!M.nu||!M.konti[M.nu]){M.nu='demo@bydr.dk';M.konti[M.nu]={navn:'kasper',folg:['maya','laura'],mind:[]};localStorage.setItem('bydr',JSON.stringify(M))}}catch(e){}})()</script>
 </head>
 <body>
@@ -257,7 +257,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
   <header class="top" id="top">
     <div class="logo"><i></i><span>Bydr</span></div>
     <div class="srch"><svg width="20" height="20" fill="none" stroke="#21393d" stroke-width="2.2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6.5"/><path d="M13.5 13.5 18 18"/></svg><label class="sr" for="q">Søg</label><input id="q" type="search" placeholder="Søg efter noget" autocomplete="off"></div>
-    <a class="tsaelg" href="#saelg">Sælg</a><a class="klokke" href="#beskeder" aria-label="Beskeder"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg><b class="num" hidden></b><span>Beskeder</span></a><a class="pklink" href="#koeb"><svg width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12.5H6zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg><b class="num nkb" hidden></b><span>Mine køb</span></a><div class="me"><button id="mig" aria-expanded="false" aria-label="Din konto"></button><div class="menu" id="menu" hidden><p><b id="mnavn"></b><span id="mmail"></span></p><div id="mlinks"></div><button id="ud">Log ud</button></div></div>
+    <div class="kik"><div class="genv" id="genv"></div><div class="me"><button id="mig" aria-expanded="false" aria-label="Din konto"></button><div class="menu" id="menu" hidden><p><b id="mnavn"></b><span id="mmail"></span></p><div id="mlinks"></div><button id="ud">Log ud</button></div></div></div>
   </header>
   <main>
     <section class="hero" id="storskaerm"><div class="land"><img src="img/bakker.webp" alt=""></div>
@@ -277,7 +277,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
 <div id="rum" hidden></div>
 <div id="kob" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="snart/data.js?v=2156555b"></script>
+<script src="snart/data.js?v=b8f99bd0"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -415,7 +415,7 @@ function rute(){const inde=M.nu&&M.konti[M.nu]&&location.hash!=='#login',rs=inde
  if(fraRum){B.aaben=null;meld('ud')}$('#app').hidden=!inde;scrollTo({top:inde&&(fraRum||fraSide)?B.y||0:0,behavior:'instant'});
  if(!inde){const hm=location.hash;$('#maal').textContent=B.mindEfter?'Log ind, så siger vi til, når showet starter. ':/^#saelg/.test(hm)?'Log ind, så åbner vi din butik bagefter. ':/^#show-/.test(hm)?'Log ind, så går du direkte ind i showet. ':/^#(pakke|koeb|kvit)/.test(hm)?'Log ind for at se dine køb. ':'';$('#mail').value='';$('#navn').value='';$('#atten').checked=false;visTrin(1);return}
  bruger=M.konti[M.nu];if(B.skjult(akt))akt=(synlige()[0]||S[0]).id;hils();$('#hnavn').textContent=bruger.navn[0].toUpperCase()+bruger.navn.slice(1)+'.';
- $('#mig').innerHTML=B.vaesen?B.vaesen(B.mitV()):'';$('#mlinks').innerHTML=B.menu?B.menu():'';$('#bar').innerHTML=B.bar?B.bar('live'):'';$('.tsaelg').innerHTML=B.IK.butik+(bruger.butik?'Din butik':'Sælg');$('#mnavn').textContent=bruger.navn;$('#mmail').textContent=M.nu;side();scene();const lk=/^#live-(\w+)$/.exec(location.hash);if(lk)kat=kn(lk[1])?lk[1]:'';kats();gitter();komm();B.maerke&&B.maerke();if(lk&&kat)setTimeout(()=>rul($('#livenu')),60)}
+ $('#mig').innerHTML=B.vaesen?B.vaesen(B.mitV()):'';$('#mlinks').innerHTML=B.menu?B.menu():'';$('#bar').innerHTML=B.bar?B.bar('live'):'';$('#genv').innerHTML=B.genv('');$('#mnavn').textContent=bruger.navn;$('#mmail').textContent=M.nu;side();scene();const lk=/^#live-(\w+)$/.exec(location.hash);if(lk)kat=kn(lk[1])?lk[1]:'';kats();gitter();komm();B.maerke&&B.maerke();if(lk&&kat)setTimeout(()=>rul($('#livenu')),60)}
 B.navnFejl=v=>!/^[\wæøå.]{3,18}$/i.test(v)?'Brug 3 til 18 tegn: bogstaver, tal, punktum eller _':bots.includes(v.toLowerCase())?'Det navn er taget. Prøv et andet.':'';
 B.omdoeb=v=>{const g=bruger.navn;S.forEach(s=>{if(s.fo===g)s.fo=v;s.bud.forEach(x=>{if(x[0]===g)x[0]=v})});bruger.navn=v;gem()};
 Object.assign(B,{M:()=>M,synlige,vaek,nyLot:s=>ny(s,s.i+1),KOM,KAT,hvornaar,mail:()=>M.nu,FRAGT:39,f,kr,tal,esc,ro,avS,medie,kn,folger,lagBud,toast,gem,luk,bruger:()=>bruger});
@@ -426,11 +426,11 @@ Object.values(M.konti).forEach(u=>{if(u.mailok===undefined){u.mailok=false;delet
 addEventListener('hashchange',rute);document.addEventListener('DOMContentLoaded',()=>{rute();spoerg()});
 })();
 </script>
-<script src="konto/konto.js?v=a91e34d0"></script>
+<script src="konto/konto.js?v=676c7ba2"></script>
 <script src="saelg/saelg.js?v=1edd97a4"></script>
 <script src="kob/kob.js?v=28a2632a"></script>
 <script src="tryg/tryg.js?v=7090e3aa"></script>
-<script src="snart/snart.js?v=2156555b"></script>
-<script src="rum/rum.js?v=6afe6934"></script>
+<script src="snart/snart.js?v=b8f99bd0"></script>
+<script src="rum/rum.js?v=91d8a3fa"></script>
 </body>
 </html>
