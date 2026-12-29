@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Bydr</title>
 <link rel="icon" href="img/maskot.webp">
-<meta name="udgave" content="0cb011b6">
+<meta name="udgave" content="733fa2bb">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,7 +144,7 @@ a{color:inherit;text-decoration:none}
 .sec{scroll-margin-top:60px;padding:46px var(--pad) 0}
 .sec h2{font-size:32px}.sec h2 span{color:var(--rose)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;min-height:44px}
-.kats{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
+.kats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
 .kat{text-align:center;font-weight:600;font-size:16px;line-height:1.25;padding:4px 0}
 .kat i{display:grid;place-items:center;width:min(100%,104px);aspect-ratio:1;margin:0 auto 10px;border-radius:50%;background:#ffd9cd;box-shadow:0 0 0 4px #fff,0 0 0 4px #fff;transition:box-shadow .2s,transform .25s cubic-bezier(.3,1.5,.5,1)}
 .kat:nth-child(even) i{background:#fbccd8}
@@ -213,11 +213,11 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="kob/kob.css?v=29a95168">
 <link rel="stylesheet" href="konto/konto.css?v=b99004a8">
 <link rel="stylesheet" href="tryg/tryg.css?v=af12e0e0">
-<link rel="stylesheet" href="saelg/saelg.css?v=28d489ff">
-<link rel="stylesheet" href="rum/rum.css?v=263c36b0">
+<link rel="stylesheet" href="saelg/saelg.css?v=969c3e06">
+<link rel="stylesheet" href="rum/rum.css?v=34a8a5d1">
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
-document.write('<link rel="stylesheet" href="koncepter/live.css?v=8de6e99d"><script defer src="koncepter/live.js?v=8de6e99d"><\/script><link rel="stylesheet" href="snart/snart.css?v=a68583ad"><link rel="stylesheet" href="snart/tydelig.css?v=a68583ad">');
+document.write('<link rel="stylesheet" href="koncepter/live.css?v=8de6e99d"><script defer src="koncepter/live.js?v=8de6e99d"><\/script><link rel="stylesheet" href="snart/snart.css?v=6112fd9e"><link rel="stylesheet" href="snart/tydelig.css?v=6112fd9e">');
 if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti||{};if(!M.nu||!M.konti[M.nu]){M.nu='demo@bydr.dk';M.konti[M.nu]={navn:'kasper',folg:['maya','laura'],mind:[]};localStorage.setItem('bydr',JSON.stringify(M))}}catch(e){}})()</script>
 </head>
 <body>
@@ -278,7 +278,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
 <div id="rum" hidden></div>
 <div id="kob" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="snart/data.js?v=a68583ad"></script>
+<script src="snart/data.js?v=6112fd9e"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -323,7 +323,7 @@ $('#s3').onsubmit=e=>{e.preventDefault();const i=$('#navn'),v=i.value.trim();
 function ind(n){$('#vn').textContent=n+'.';visTrin(4);M.nu=mail;gem();setTimeout(()=>{const u=M.konti[mail];if(B.mindEfter){if(!u.mind.includes(B.mindEfter))u.mind.push(B.mindEfter);B.mindEfter='';gem();toast('Vi siger til, når showet starter')}if(B.efter){location.hash=B.efter;B.efter=''}if(!/^#(live-|snart|bliv|slut-|show-|pakke$|kvit-|koeb|profil$|folger$|beskeder$|saelg|hjaelp|beskyt$|regler|privatliv$|kontrol)/.test(location.hash))location.hash='live';rute();spoerg(1)},ro?900:1700)}
 
 /* ---- eksempeldata ---- */
-const KAT=[['dame','Dametøj','kjole'],['kort','Samlerkort','kort'],['sko','Sko og sneakers','sneaker'],['skoenhed','Skønhed','skoenhed'],['herre','Herretøj','jakke'],['elektronik','Elektronik','elektronik'],['smykker','Smykker og ure','ur'],['bolig','Bolig','bolig']];
+const KAT=[['dame','Dametøj','kjole'],['kort','Samlerkort','kort'],['sko','Sko og sneakers','sneaker'],['skoenhed','Skønhed','skoenhed'],['herre','Herretøj','jakke'],['elektronik','Elektronik','elektronik'],['smykker','Smykker og ure','ur'],['bolig','Bolig','bolig'],['andet','Andet','andet']];
 const kn=id=>KAT.find(k=>k[0]===id);
 /* av: zoom %, x %, y % */
 const S=[
@@ -373,7 +373,7 @@ function panel(){const s=f(akt),jeg=s.fo===bruger.navn;sat($('#ln'),s.lot[0]);sa
  const w=s.pause&&s.fo?(jeg?`Den er din for ${kr(s.pris)}!`:`Solgt til ${esc(s.fo)} for ${kr(s.pris)}`):'';if($('#sb')._h!==w){$('#sb')._h=w;$('#sb').innerHTML=w?`<div class="solgt num${jeg?' min':''}">${w}</div>`:''}}
 B.udenLoft=()=>S.forEach(s=>s.loft=0);
 function lagBud(s,n){const p=s.fo?s.pris+25:s.pris;const f0=s.fo;s.pris=p;s.fo=n;s.bud.unshift([n,p]);if(s.tid<7)s.tid=7;meld('bud',s,n);if(f0===bruger.navn&&n!==f0&&!(s.loft>=p+25)&&B.aaben!==s){toast(`${n} overbød dig på ${s.lot[0]}`);meld('overbudt',s,n)}}
-const kats=()=>{$('#kats').innerHTML=[['','Alle','']].concat(KAT).map(k=>{const l=synlige(),n=k[0]?l.filter(s=>s.kat===k[0]).length:l.length;return `<button class="kat" data-kat="${k[0]}" aria-pressed="${kat===k[0]}"><i>${k[2]?`<img src="img/kat-${k[2]}.webp" alt="">`:''}</i>${k[1]}<small>${n?n+' live':'Snart live'}</small></button>`}).join('')};
+const kats=()=>{$('#kats').innerHTML=[['','Alle','']].concat(KAT).map(k=>{const l=synlige(),n=k[0]?l.filter(s=>s.kat===k[0]).length:l.length;return `<button class="kat" data-kat="${k[0]}" aria-pressed="${kat===k[0]}"><i>${k[2]?`<img src="img/kat-${k[2]}.webp" alt="">`:''}</i>${k[1]}<small>${n?n+' live':!k[0]||KOM.some(x=>x[5]===k[0])?'Snart live':'Ingen live'}</small></button>`}).join('')};
 function gitter(){const q=sog.toLowerCase(),l=synlige().filter(s=>(!kat||s.kat===kat)&&(!q||(s.navn+' '+s.t+' '+kn(s.kat)[1]+' '+s.lots.map(x=>x[0]).join(' ')).toLowerCase().includes(q)));
  $('#lh').innerHTML=q?`<span>Søgning:</span> ${esc(sog)}`:kat?`<span>Live nu.</span> ${kn(kat)[1]}`:'<span>Live nu.</span> Tag et kig indenfor.';$('#nulstil').hidden=!(q||kat);
  const nx=KOM.find(k=>k[5]===kat);
@@ -449,10 +449,10 @@ let tjekket=0,nyere='';const udg=t=>(/name="udgave" content="(\w+)"/.exec(t)||[]
 })();
 </script>
 <script src="konto/konto.js?v=b99004a8"></script>
-<script src="saelg/saelg.js?v=28d489ff"></script>
+<script src="saelg/saelg.js?v=969c3e06"></script>
 <script src="kob/kob.js?v=29a95168"></script>
 <script src="tryg/tryg.js?v=af12e0e0"></script>
-<script src="snart/snart.js?v=a68583ad"></script>
-<script src="rum/rum.js?v=263c36b0"></script>
+<script src="snart/snart.js?v=6112fd9e"></script>
+<script src="rum/rum.js?v=34a8a5d1"></script>
 </body>
 </html>

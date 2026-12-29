@@ -143,3 +143,4 @@ html #app .hej h1 span,html #app .sec h2 span{color:#14171a}#app .hej h1{line-he
 @media(max-width:760px){.s-ingen{flex-wrap:wrap;gap:14px;padding:18px 20px 20px;margin-bottom:28px}.s-ingen img{width:84px;height:84px}#kob .s-ingen h2{font-size:23px}.s-ingen p{font-size:16px}#kob .s-ingen .x-folg{width:100%}}
 /* mobil: tilbage oeverst, banner-knappen nederst til hoejre, saa lange tekster faar plads */
 @media(max-width:560px){#kob .z-pan .z-over{inset:0;padding:14px 16px;flex-direction:column;justify-content:space-between}#kob .z-over .z-bk{align-self:flex-end;flex-direction:row}}
+@media(min-width:1241px){#app .kat i{width:min(90%,104px)}}

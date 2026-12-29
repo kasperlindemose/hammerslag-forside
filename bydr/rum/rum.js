@@ -4,7 +4,8 @@ const rnd=a=>a[Math.random()*a.length|0],mig=()=>B.bruger().navn,FOLK=['mads92',
 let s,skift=0,chatT,visT,spoerg=false;
 
 /* ---- eksempler til chatten ---- */
-const SNAK={sko:[['Er de små i størrelsen?','De er normale. Tag din egen størrelse.'],['Må vi se sålen?','Ja, kig her. Næsten intet slid.'],['Er æsken med?','Ja, æsken følger med.']],
+const SNAK={andet:[['Kan du vise den fra alle sider?','Ja, kig her.'],['Fejler den noget?','Nej, den er i fin stand.']],
+sko:[['Er de små i størrelsen?','De er normale. Tag din egen størrelse.'],['Må vi se sålen?','Ja, kig her. Næsten intet slid.'],['Er æsken med?','Ja, æsken følger med.']],
 kort:[['Er hjørnerne pæne?','Jeg holder det helt tæt på nu.'],['Bliver de sendt i plast?','Altid. Plast og hård pap.']],
 skoenhed:[['Er den uåbnet?','Ja, forseglingen er hel. Se her.'],['Hvornår udløber den?','Om to år, det står i bunden.']],
 bolig:[['Tåler den opvaskemaskine?','Ja, men i hånden holder den længst.'],['Har du selv lavet den?','Ja, på værkstedet i sidste uge.']],

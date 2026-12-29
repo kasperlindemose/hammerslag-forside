@@ -177,3 +177,5 @@
 @media(max-width:560px){#kob .z-naeste:has(.z-scene){flex-direction:column;align-items:stretch;gap:16px;padding:22px 20px 18px}#kob .z-naeste .z-scene{width:min(100%,270px);margin:0 auto}#kob .z-naeste:has(.z-scene) .btn{width:100%}}
 #kob .z-pkg li b{white-space:normal;overflow-wrap:anywhere}
 .z-hik{flex:none;width:52px;height:52px;border-radius:50%;background:#ffe3dc;color:#a51f44;display:grid;place-items:center}.z-hik svg{width:26px;height:26px}
+/* ni kategorier: tre raekker med tre, ogsaa paa mobil */
+#kob .z-kat{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:560px){#kob .z-kat{gap:8px}#kob .z-kat label{padding:12px 4px 10px;font-size:15px;overflow-wrap:break-word}#kob .z-kat img{width:52px;height:52px}}
