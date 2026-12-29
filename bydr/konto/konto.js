@@ -19,7 +19,7 @@ B.fejl=(id,t,r=document)=>{const i=r.querySelector('#'+id);r.querySelector('#'+i
 /* dialog til valg og bekraeftelser */
 const D=document.createElement('dialog');D.className='kd x-d';D.setAttribute('aria-labelledby','xdt');document.body.append(D);
 B.dialog=h=>{D.innerHTML=`<div class="x-di"><div class="kdh"><button type="button" class="kluk" data-luk aria-label="Luk">×</button></div>${h}</div>`;if(!D.open)D.showModal();const t=$('h2',D);t.id='xdt';t.tabIndex=-1;t.focus();return D};
-B.lukD=()=>D.open&&D.close();D.addEventListener('close',()=>D.innerHTML='');
+B.lukD=()=>D.open&&D.close();D.addEventListener('close',()=>{if(!D.open)D.innerHTML=''}); /* et nyt vindue kan vaere aabnet, foer det gamle melder lukket */
 const klik=e=>{if(e.target===D||e.target.closest('[data-luk]'))return B.lukD();const x=e.target.closest('[data-g]');if(x&&G[x.dataset.g]){if(x.tagName!=='INPUT')e.preventDefault();G[x.dataset.g](x.dataset.v,x,e)}};
 K.addEventListener('click',klik);D.addEventListener('click',klik);
 
