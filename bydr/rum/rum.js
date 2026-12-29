@@ -16,9 +16,9 @@ herre:[['Er den stor i størrelsen?','Ja, lidt. Den er løs i ærmerne.'],['Virk
 const HEP=['Den er flot','Hej fra Aarhus','Jeg er med','Den vil jeg have','Første gang her','Jeg venter på den næste','Hej alle','Godt show i aften'],LOG={};
 function sig(id,navn,t,k){const l=LOG[id]=LOG[id]||[];l.push([navn,t,k||'']);if(l.length>60)l.shift();if(s&&s.id===id)linje(l[l.length-1])}
 /* hver person har et filtvaesen fra universet som ansigt */
-const VAESEN={mads92:1,ida_k:5,'sofie.v':8,retrolars:3,noor_7:2},ansigt=(n,k)=>k==='salg'?`<i class="av" style="${B.avS(s)}"></i>`:`<i class="av bog" style="background-image:url(${B.vsrc(k==='mig'?B.mitV():VAESEN[n]??[...n].reduce((x,c)=>x+c.charCodeAt(0),0)%12)})" aria-hidden="true"></i>`;
+const VAESEN={mads92:1,ida_k:5,'sofie.v':8,retrolars:3,noor_7:2},ansigt=(n,k)=>k==='salg'?`<i class="av" style="${B.avS(s)}"></i>`:`<i class="av bog" style="background-image:url(${B.vsrc(k==='mig'?B.mitV():B.figur(n))})" aria-hidden="true"></i>`;
 function linje([n,t,k]){const c=$('.chat'),ned=c.scrollHeight-c.scrollTop-c.clientHeight<60,e=document.createElement('p');if(!k&&n&&B.blokeret('p/'+n))return;e.className=k;
- e.innerHTML=k==='sys'?esc(t):`${ansigt(n,k)}<span><b>${esc(n)}</b>${k==='salg'?' <em>Sælger</em>':''}<br>${esc(t)}</span>${k?'':`<button type="button" class="t-prik" data-mere aria-label="Anmeld eller bloker ${esc(n)}">${T('<path d="M5 12h.01M12 12h.01M19 12h.01"/>')}</button>`}`;e._m=[n,t];c.append(e);while(c.children.length>60)c.firstChild.remove();if(ned)c.scrollTop=c.scrollHeight}
+ e.innerHTML=k==='sys'?esc(t):`${ansigt(n,k)}<span><b>${esc(n)}</b>${k==='salg'?' <em>Sælger</em>':''}<br>${esc(t)}</span>${k?'':`<button type="button" class="t-prik" data-mere aria-label="Gå til profil, anmeld eller bloker ${esc(n)}">${T('<path d="M5 12h.01M12 12h.01M19 12h.01"/>')}</button>`}`;e._m=[n,t];if(k!=='mig'&&k!=='sys')e.classList.add('c-kan');c.append(e);while(c.children.length>60)c.firstChild.remove();if(ned)c.scrollTop=c.scrollHeight}
 B.tegnChat=()=>{if(!s||R.hidden)return;const c=$('.chat');c.innerHTML='';LOG[s.id].forEach(linje);c.scrollTop=c.scrollHeight};
 B.sletB=(n,t)=>{for(const i in LOG)LOG[i]=LOG[i].filter(x=>x[0]!==n||x[1]!==t);B.tegnChat()};
 function snak(){clearTimeout(chatT);if(!B.aaben)return;const id=s.id,n=s.navn;
@@ -104,6 +104,7 @@ ny(x){const k=x.id+'-'+x.i%x.lots.length;if(SIG.delete(k)){B.toast(`Nu er ${x.lo
 /* ---- klik ---- */
 const visVarer=v=>{R.classList.toggle('visvarer',v);v?$(".lukv").focus({preventScroll:true}):$('.visv').focus()};
 R.addEventListener('click',e=>{if(!s)return;const b=e.target.closest('button'),d=b?b.dataset:{};if(!e.target.closest('.pakke,.pk,.foerer,[data-bude]')&&!$('.pakke').hidden)pakke(false);
+ const cp=!b&&e.target.closest('.chat .c-kan');if(cp){const[n,t]=cp._m;return cp.classList.contains('salg')?B.mere(n,'','',{saelger:s.id,blok:'s/'+s.id,img:B.avS(s).match(/url\(([^)]+)\)/)?.[1].replace(/['"]/g,'')}):B.mere(n,t,s.id)}
  if(!b){if(R.classList.contains('visvarer')&&!e.target.closest('.varer'))visVarer(false);return}
  if('b'in d)byd();else if('nej'in d){spoerg=false;tegn();const x=$('[data-b]');x&&x.focus()}
  else if('aabnl'in d){loftA=Math.max(s.loft,pris()+(s.fo===mig()?25:50));spoerg=false;besked='';tegn();$('[data-saet]').focus()}
