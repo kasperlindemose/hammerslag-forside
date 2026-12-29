@@ -19,7 +19,7 @@ function liste(){const l=alle(),dage=[...new Set(l.map(x=>x.d.toDateString()))],
 
 /* ---- et show, foer det starter ---- */
 function et(id){const x=hent(id);if(!x)return fejl('snart');const andre=alle().filter(y=>y.id!==id&&!y.mig).slice(0,3),s=x.s;setTimeout(()=>dato(x));
- return side(x.t.replace(/&#39;/g,"'"),`${x.mig?B.til('saelg-show-'+id,'Tilbage til showet'):B.tilb('snart','Alle kommende shows')}${x.mig?'<p class="x-hint z-ses">Sådan ser køberne dit show, før det starter.</p>':''}
+ return side(x.t.replace(/&#39;/g,"'"),`${x.mig?B.tilb('saelg-show-'+id,'Tilbage til dit show'):B.tilb('snart','Alle kommende shows')}${x.mig?'<p class="x-hint z-ses">Sådan ser køberne dit show, før det starter.</p>':''}
 <section class="n-top"><div class="n-bi"><img src="${x.img}" alt=""${x.pos?` style="object-position:${x.pos}"`:''}><em class="num" data-om>${om(x)}</em></div>
 <div class="n-tx"><p class="n-naar">${B.naar(x.d)}</p><h1 tabindex="-1">${x.t}</h1>${x.om?`<p class="n-om">${x.om}</p>`:''}
 <div class="n-sa">${s?B.av(s):B.vaesen(B.mitV())}<div>${s&&b()?`<a href="#saelger-${s.id}"><b>${x.navn}</b></a>`:`<b>${x.navn}</b>`}<small>${s?(B.firma(s.id)?'Virksomhed':'Privat sælger')+' · '+B.snit(s.id):'Dig'}</small></div>${s&&b()?B.folgK(s.id):''}</div>
