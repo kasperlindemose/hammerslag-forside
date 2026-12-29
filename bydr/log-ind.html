@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Bydr</title>
 <link rel="icon" href="img/maskot.webp">
-<meta name="udgave" content="1d23fbb0">
+<meta name="udgave" content="7f907562">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -217,7 +217,7 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="rum/rum.css?v=1485770a">
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
-document.write('<link rel="stylesheet" href="koncepter/live.css?v=8de6e99d"><script defer src="koncepter/live.js?v=8de6e99d"><\/script><link rel="stylesheet" href="snart/snart.css?v=0ebcabca"><link rel="stylesheet" href="snart/tydelig.css?v=0ebcabca"><link rel="stylesheet" href="snart/system.css?v=0ebcabca">');
+document.write('<link rel="stylesheet" href="koncepter/live.css?v=8de6e99d"><script defer src="koncepter/live.js?v=8de6e99d"><\/script><link rel="stylesheet" href="snart/snart.css?v=2f502b61"><link rel="stylesheet" href="snart/tydelig.css?v=2f502b61"><link rel="stylesheet" href="snart/system.css?v=2f502b61">');
 if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti||{};if(!M.nu||!M.konti[M.nu]){M.nu='demo@bydr.dk';M.konti[M.nu]={navn:'kasper',folg:['maya','laura'],mind:[]};localStorage.setItem('bydr',JSON.stringify(M))}}catch(e){}})()</script>
 </head>
 <body>
@@ -269,7 +269,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
       </div></section>
     <section class="sec" id="kategorier"><div class="wrap"><div class="hd"><h2><span>Hvad er du</span> på jagt efter?</h2></div><div class="kats" id="kats"></div></div></section>
     <section class="sec" id="livenu"><div class="wrap"><div class="hd"><h2 id="lh"></h2><button class="lnk" id="nulstil" hidden>Vis alle</button></div><div id="gitter"></div></div></section>
-    <section class="sec" id="kommende"><div class="wrap"><div class="hd"><h2><span>Snart live.</span> Find en god plads.</h2><a class="lnk n-alle" href="#snart">Se alle</a></div><div class="n-g" id="komm"></div></div></section>
+    <section class="sec" id="kommende"><div class="wrap"><div class="hd"><h2><span>Snart live.</span> Find en god plads.</h2><a class="lnk n-alle" href="#snart">Se alle</a></div><div class="komm" id="komm"></div></div></section>
     <footer class="slut"><img src="img/bund.webp" alt="" loading="lazy"><div><h2>Ikke flere shows hernede.</h2><p>Bydr er på vej. Navne, priser og shows er eksempler, og flere af personerne er lavet med AI.</p><nav class="t-links" aria-label="Hjælp og regler"><a href="#hjaelp">Hjælp</a><a href="#beskyt">Køberbeskyttelse</a><a href="#regler">Regler</a><a href="#privatliv">Privatliv</a></nav></div></footer>
   </main>
   <div id="bar"></div>
@@ -278,7 +278,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
 <div id="rum" hidden></div>
 <div id="kob" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="snart/data.js?v=0ebcabca"></script>
+<script src="snart/data.js?v=2f502b61"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -328,17 +328,17 @@ const kn=id=>KAT.find(k=>k[0]===id);
 /* av: zoom %, x %, y % */
 const S=[
 {id:'maya',live:1,navn:'Maya',t:'Sneakers med Maya',kat:'sko',s:1284,img:'live-sneakers',bred:1,av:'600% auto;49% 21%',lots:[['Retro løbesko, str. 39','Brugt få gange',150,475],['Høje basketsko, str. 42','Som ny',200,650],['Hvide sneakers, str. 40','Lidt slid på hælen',75,250],['Beige løbesko, str. 38','Helt nye, i æske',250,700]]},
-{id:'laura',navn:'Laura',t:'Lauras klædeskab',kat:'dame',s:948,img:'show-laura',vid:1,av:'100% auto;50% 50%',avi:'av-laura',lots:[['Rosa satinnederdel','Str. 36',75,300],['Strikket cardigan','Str. S/M',100,325],['Lyse jeans','Str. 28',75,275]]},
-{id:'nanna',navn:'Nanna',t:"Kort fra 90'erne",kat:'kort',s:862,img:'live-kort',av:'260% auto;45% 58%',lots:[['Fem holokort','Near Mint',100,375],['Uåbnet kortpakke','Uåbnet',150,525],['Mappe med 60 kort','Good',75,300]]},
-{id:'freja',navn:'Freja',t:'Skønhed med Freja',kat:'skoenhed',s:573,img:'show-freja',vid:1,pos:'50% 0',av:'100% auto;50% 50%',avi:'av-freja',lots:[['Ansigtscreme, 50 ml','Uåbnet',50,225],['Rens og serum','Uåbnet sæt',75,300],['Tre læbestifter','Nye i æske',50,200]]},
-{id:'elias',navn:'Elias',t:'Vintage jakker',kat:'herre',s:390,img:'live-jakke',av:'310% auto;38% 13%',lots:[['Vindjakke i fire farver','Str. L',100,350],['Collegejakke med striber','Str. M',150,425],['Skijakke fra 1988','Str. M, lun',125,400]]},
-{id:'karla',navn:'Karla',t:'Keramik fra værkstedet',kat:'bolig',s:312,img:'show-karla',vid:1,av:'100% auto;50% 50%',avi:'av-karla',lots:[['Kop i grøn glasur','Håndlavet',50,225],['Skålesæt, 3 stk.','Håndlavet',125,425],['Lille vase','Uden skår',50,200]]},
-{id:'sara',navn:'Sara',t:'Næsten nyt tøj',kat:'dame',s:264,img:'show-sara',av:'100% auto;50% 50%',avi:'av-sara',lots:[['Koralfarvet bluse','Str. S',50,200],['Grøn strikbluse','Str. M',50,225],['Sommertop','Aldrig brugt',25,150]]},
-{id:'jonas',navn:'Jonas',t:'Skjorter fra butikken',kat:'herre',s:233,img:'show-jonas',vid:1,av:'100% auto;50% 50%',avi:'av-jonas',lots:[['Grøn overskjorte','Str. M',50,200],['Denimvest','Str. L',50,175],['Stribet skjorte','Str. S, ny',25,150]]},
-{id:'clara',navn:'Clara',t:'Kjoler med historie',kat:'dame',s:178,img:'show-clara',av:'100% auto;50% 50%',avi:'av-clara',lots:[['Mønstret sommerkjole','Str. 38',75,275],['Hørkjole','Str. 40',50,200],['Silketørklæde','Uden pletter',25,125]]},
-{id:'oskar',navn:'Oskar',t:'Kameraer, der virker',kat:'elektronik',s:146,img:'show-kamera',av:'230% auto;50% 62%',lots:[['Spejlrefleks, 50 mm','Testet med film',200,575],['Kompaktkamera','Nyt batteri',75,300],['Objektiv, 135 mm','Klart glas',100,325]]},
-{id:'ida',navn:'Ida',t:'Guld og smykker',kat:'smykker',s:121,img:'show-ida',av:'100% auto;50% 50%',avi:'av-ida',lots:[['Halskæde med vedhæng','Forgyldt',100,375],['Bred ring','Str. 54',75,300],['Kæde og ring','Sælges samlet',150,450]]},
-{id:'alma',navn:'Alma',t:'Lommeure på kæde',kat:'smykker',s:96,img:'show-ure',av:'260% auto;50% 18%',lots:[['Lommeur med låg','Går, taber lidt tid',100,375],['Ur med mønster','Skal have ny fjeder',50,225],['Vækkeur i messing','Ringer højt',50,175]]}];
+{id:'laura',live:1,navn:'Laura',t:'Lauras klædeskab',kat:'dame',s:948,img:'show-laura',vid:1,av:'100% auto;50% 50%',avi:'av-laura',lots:[['Rosa satinnederdel','Str. 36',75,300],['Strikket cardigan','Str. S/M',100,325],['Lyse jeans','Str. 28',75,275]]},
+{id:'nanna',live:1,navn:'Nanna',t:"Kort fra 90'erne",kat:'kort',s:862,img:'live-kort',av:'260% auto;45% 58%',lots:[['Fem holokort','Near Mint',100,375],['Uåbnet kortpakke','Uåbnet',150,525],['Mappe med 60 kort','Good',75,300]]},
+{id:'freja',live:1,navn:'Freja',t:'Skønhed med Freja',kat:'skoenhed',s:573,img:'show-freja',vid:1,pos:'50% 0',av:'100% auto;50% 50%',avi:'av-freja',lots:[['Ansigtscreme, 50 ml','Uåbnet',50,225],['Rens og serum','Uåbnet sæt',75,300],['Tre læbestifter','Nye i æske',50,200]]},
+{id:'elias',live:1,navn:'Elias',t:'Vintage jakker',kat:'herre',s:390,img:'live-jakke',av:'310% auto;38% 13%',lots:[['Vindjakke i fire farver','Str. L',100,350],['Collegejakke med striber','Str. M',150,425],['Skijakke fra 1988','Str. M, lun',125,400]]},
+{id:'karla',live:1,navn:'Karla',t:'Keramik fra værkstedet',kat:'bolig',s:312,img:'show-karla',vid:1,av:'100% auto;50% 50%',avi:'av-karla',lots:[['Kop i grøn glasur','Håndlavet',50,225],['Skålesæt, 3 stk.','Håndlavet',125,425],['Lille vase','Uden skår',50,200]]},
+{id:'sara',live:1,navn:'Sara',t:'Næsten nyt tøj',kat:'dame',s:264,img:'show-sara',av:'100% auto;50% 50%',avi:'av-sara',lots:[['Koralfarvet bluse','Str. S',50,200],['Grøn strikbluse','Str. M',50,225],['Sommertop','Aldrig brugt',25,150]]},
+{id:'jonas',live:1,navn:'Jonas',t:'Skjorter fra butikken',kat:'herre',s:233,img:'show-jonas',vid:1,av:'100% auto;50% 50%',avi:'av-jonas',lots:[['Grøn overskjorte','Str. M',50,200],['Denimvest','Str. L',50,175],['Stribet skjorte','Str. S, ny',25,150]]},
+{id:'clara',live:1,navn:'Clara',t:'Kjoler med historie',kat:'dame',s:178,img:'show-clara',av:'100% auto;50% 50%',avi:'av-clara',lots:[['Mønstret sommerkjole','Str. 38',75,275],['Hørkjole','Str. 40',50,200],['Silketørklæde','Uden pletter',25,125]]},
+{id:'oskar',live:1,navn:'Oskar',t:'Kameraer, der virker',kat:'elektronik',s:146,img:'show-kamera',av:'230% auto;50% 62%',lots:[['Spejlrefleks, 50 mm','Testet med film',200,575],['Kompaktkamera','Nyt batteri',75,300],['Objektiv, 135 mm','Klart glas',100,325]]},
+{id:'ida',live:1,navn:'Ida',t:'Guld og smykker',kat:'smykker',s:121,img:'show-ida',av:'100% auto;50% 50%',avi:'av-ida',lots:[['Halskæde med vedhæng','Forgyldt',100,375],['Bred ring','Str. 54',75,300],['Kæde og ring','Sælges samlet',150,450]]},
+{id:'alma',live:1,navn:'Alma',t:'Lommeure på kæde',kat:'smykker',s:96,img:'show-ure',av:'260% auto;50% 18%',lots:[['Lommeur med låg','Går, taber lidt tid',100,375],['Ur med mønster','Skal have ny fjeder',50,225],['Vækkeur i messing','Ringer højt',50,175]]}];
 const vaek=(s,i)=>((M.kontrol||{}).vaek||[]).includes(s.id+'-'+i%s.lots.length);
 const ny=(s,i)=>{for(let n=1;n<s.lots.length&&vaek(s,i);n++)i++;const l=s.lots[i%s.lots.length];s.i=i;s.lot=l;s.pris=l[2];s.bud=[];s.fo='';s.loft=0;s.max=l[3];s.tid=20;s.pause=0};
 S.forEach((s,i)=>{ny(s,0);s.tid=8+(i*5)%12;const n=1+i%3;for(let k=0;k<n;k++){s.pris+=25;s.fo=''}});
@@ -358,8 +358,8 @@ const synlige=()=>S.filter(s=>!B.skjult(s.id));
 /* kun de saelgere, der er live nu. De andre har deres egen side, men ligger ikke fremme som shows */
 const iLuften=()=>synlige().filter(s=>s.live);
 const stille=s=>`<a class="row ro" href="#saelger-${s.id}"><i class="av" style="${avS(s)}"></i><span><b>${s.navn}</b><small>Ikke live</small></span></a>`;
-function side(){const a=synlige().filter(s=>folger(s.id)).sort((x,y)=>!!y.live-!!x.live),b=iLuften().filter(s=>!folger(s.id)).slice(0,8);
- $('#sideliste').innerHTML=(a.length?`<h2>Du følger</h2>`+a.map(s=>(s.live?raekke:stille)(s)).join(''):`<div class="tomside"><img src="img/maskot-kig.webp" alt=""><b>Du følger ingen endnu</b>Tryk på Følg ved en sælger, du kan lide. Så ligger de her, når de er live.</div><h2 hidden></h2>`)+(b.length?`<h2>${a.some(s=>s.live)?'Også live':'Live nu'}</h2>`+b.map(raekke).join(''):'');
+function side(){const a=synlige().filter(s=>folger(s.id)).sort((x,y)=>!!y.live-!!x.live),b=iLuften().filter(s=>!folger(s.id)).slice(0,a.length?Math.max(2,8-a.length):5);
+ $('#sideliste').innerHTML=(a.length?`<h2>Du følger</h2>`+a.map(s=>(s.live?raekke:stille)(s)).join(''):`<div class="tomside"><img src="img/maskot-kig.webp" alt=""><b>Du følger ingen endnu</b>Tryk på Følg ved en sælger, du kan lide. Så ligger de her, når de er live.</div><h2 hidden></h2>`)+(b.length?`<h2>Også live</h2>`+b.map(raekke).join(''):'');
  $('#fstrip').innerHTML=a.length?a.map(s=>s.live?`<button data-se="${s.id}"><i class="av" style="${avS(s)}"></i>${s.navn}</button>`:`<a class="ro" href="#saelger-${s.id}"><i class="av" style="${avS(s)}"></i>${s.navn}</a>`).join(''):'<p>Følg en sælger, så ligger de her, når de er live.</p>'}
 const medie=(s,k)=>medie0(s,k).replace(' src',s.pos?` style="object-position:${s.pos}" src`:' src');
 const medie0=(s,k)=>s.vid&&!ro?`<video class="${k}" src="img/${s.img}.mp4" poster="img/${s.img}.webp" muted loop playsinline autoplay></video>`:`<img class="${k}" src="img/${s.img}.webp" alt="">`;
@@ -385,9 +385,7 @@ function gitter(){const q=sog.toLowerCase(),l=iLuften().filter(s=>(!kat||s.kat==
  :`<div class="tom"><img src="img/maskot-kig.webp" alt=""><b>${q?'Den kan jeg ikke finde':'Her er stille lige nu'}</b><p>${q?'Prøv et andet ord, eller se alt, der er live.':nx?`Næste show er ${hvornaar(nx)}: ${nx[3]}.`:'Kig forbi senere.'}</p><button class="btn pink" data-kat="">Se alt, der er live</button></div>`;kort()}
 function kort(){$$('[data-k]').forEach(e=>{const s=f(e.dataset.k);sat(e.querySelector('.kl'),s.lot[0]);sat(e.querySelector('.kp'),kr(s.pris));const u=e.querySelector('.ku');sat(u,s.pause?(s.fo?'Solgt':'Slut'):s.tid+' sek');u.className='num ku'+(!s.pause&&s.tid<=3?' hot':'')})}
 function hvornaar(k){const n=new Date();const t=window.BydrTid(k).d.toDateString()!==n.toDateString();return (t?'i morgen':'i dag')+' kl. '+k[1]+'.'+String(k[2]).padStart(2,'0')}
-function komm(){const kt=(href,img,pos,t,h2,un,kn)=>`<article class="n-k"><a href="${href}"><span class="n-b"><img src="${img}" alt="" loading="lazy" style="object-position:${pos||'50% 50%'}"><em class="num">${t}</em></span><b>${h2}</b><small>${un}</small></a>${kn}</article>`;
- $('#komm').innerHTML=(bruger.shows||[]).filter(x=>x.st==='plan').map(x=>kt('#saelg-show-'+x.id,x.img||(x.lots.find(l=>l.img)||{}).img||`img/kat-${kn(x.kat)[2]}.webp`,'',B.naar(x.dato),esc(x.t),'Dit show',`<a class="x-folg" href="#saelg-show-${x.id}">Åbn</a>`)).join('')
- +KOM.filter(k=>!B.skjultN(k[4])).map(k=>({k,d:window.BydrTid(k).d})).sort((x,y)=>x.d-y.d).map(({k})=>{const a=bruger.mind.includes(k[0]),h=hvornaar(k),m=window.BydrMERE[k[0]];return kt('#snart-'+k[0],m.img,m.pos,h[0].toUpperCase()+h.slice(1),k[3],k[4]+' · '+kn(k[5])[1],`<button class="folg" data-mind="${k[0]}" aria-pressed="${a}" aria-label="${a?'Du får besked':'Påmind mig'} om ${k[3]}">${a?'Du får besked':'Påmind mig'}</button>`)}).join('')}
+function komm(){$('#komm').innerHTML=(bruger.shows||[]).filter(x=>x.st==='plan').map(x=>`<div class="k"><i><img src="${x.img||(x.lots.find(l=>l.img)||{}).img||`img/kat-${kn(x.kat)[2]}.webp`}" alt=""></i><div><small class="num">${B.naar(x.dato)}</small><b>${esc(x.t)}</b><span>Dit show</span></div><a class="folg" href="#saelg-show-${x.id}" style="display:flex;align-items:center">Åbn</a></div>`).join('')+KOM.filter(k=>!B.skjultN(k[4])).map(k=>{const a=bruger.mind.includes(k[0]),h=hvornaar(k);return `<div class="k"><a href="#snart-${k[0]}"><i><img src="img/kat-${kn(k[5])[2]}.webp" alt=""></i><div><small class="num">${h[0].toUpperCase()+h.slice(1)}</small><b>${k[3]}</b><span>${k[4]}</span></div></a><button class="folg" data-mind="${k[0]}" aria-pressed="${a}" aria-label="${a?'Du får besked':'Påmind mig'} om ${k[3]}">${a?(B.IK.tjek||'')+'Du får besked':B.IK.klokke+'Påmind mig'}</button></div>`}).join('')}
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3500)}
 
 /* ---- auktionerne kører ---- */
@@ -458,7 +456,7 @@ let tjekket=0,nyere='';const udg=t=>(/name="udgave" content="(\w+)"/.exec(t)||[]
 <script src="saelg/saelg.js?v=72ad619d"></script>
 <script src="kob/kob.js?v=4e1a38b1"></script>
 <script src="tryg/tryg.js?v=a8d174b4"></script>
-<script src="snart/snart.js?v=0ebcabca"></script>
+<script src="snart/snart.js?v=2f502b61"></script>
 <script src="rum/rum.js?v=1485770a"></script>
 </body>
 </html>

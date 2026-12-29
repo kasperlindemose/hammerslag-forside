@@ -213,7 +213,7 @@ footer .g{grid-template-columns:1fr 1fr}
 footer li a{display:inline-flex;align-items:center;min-height:36px;font-size:17px}@media(max-width:1000px){footer li{padding:0}footer li a{min-height:44px}}
 header nav a,footer a{display:inline-flex;align-items:center;min-height:44px}header .logo{min-height:44px}#hvem{font-size:16px}
 </style>
-<link rel="stylesheet" href="snart/system.css?v=0ebcabca">
+<link rel="stylesheet" href="snart/system.css?v=2f502b61">
 </head>
 <body>
 <header class="nav" id="nav"><div class="wrap">
@@ -306,7 +306,7 @@ header nav a,footer a{display:inline-flex;align-items:center;min-height:44px}hea
 <div><b>Hjælp</b><ul><li><a href="log-ind.html#hjaelp">Kundeservice</a></li><li><a href="log-ind.html#beskyt">Køberbeskyttelse</a></li><li><a href="log-ind.html#regler">Regler</a></li><li><a href="log-ind.html#privatliv">Privatliv</a></li></ul></div></div></div>
 </footer>
 
-<script src="snart/data.js?v=0ebcabca"></script>
+<script src="snart/data.js?v=2f502b61"></script>
 <script>
 {
 const $=id=>document.getElementById(id),kr=n=>n.toLocaleString('da-DK')+' kr';
@@ -337,11 +337,11 @@ draw();if(!still)setInterval(()=>{if(!document.hidden)tick()},1000);
 if(!still)$('scene').onpointermove=e=>{const r=$('scene').getBoundingClientRect();$('card').style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*22+'deg');$('card').style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*14+'deg')};
 
 /* kategorier */
-const K=[['kjole','Dametøj',0,64,66,'dame'],['sneaker','Sko og sneakers',1,76,40,'sko'],['skoenhed','Skønhed',0,88,18,'skoenhed'],['kort','Samlerkort',0,98,0,'kort'],['','',0],['jakke','Herretøj',0,98,0,'herre'],['elektronik','Elektronik',0,88,18,'elektronik'],['ur','Smykker og ure',0,76,40,'smykker'],['bolig','Bolig',0,64,66,'bolig']];
+const K=[['kjole','Dametøj',3,64,66,'dame'],['sneaker','Sko og sneakers',1,76,40,'sko'],['skoenhed','Skønhed',1,88,18,'skoenhed'],['kort','Samlerkort',1,98,0,'kort'],['','',0],['jakke','Herretøj',2,98,0,'herre'],['elektronik','Elektronik',1,88,18,'elektronik'],['ur','Smykker og ure',2,76,40,'smykker'],['bolig','Bolig',1,64,66,'bolig']];
 const naeste=k=>{const x=BydrKOM.find(x=>x[5]===k);if(!x)return 'Ingen live lige nu.';const d=BydrTid(x).d;return 'Næste show er '+(d.toDateString()===new Date().toDateString()?'i dag':'i morgen')+' kl. '+d.getHours()+'.'+String(d.getMinutes()).padStart(2,'0')+'.'};
 const vis=i=>{$('pill').textContent=K[i][1];$('kat').innerHTML='<b>'+(K[i][2]?K[i][2]+(K[i][2]===1?' show':' shows')+' live lige nu.':naeste(K[i][5]))+'</b><a class="btn pink" href="log-ind.html#live-'+K[i][5]+'">Se '+K[i][1].toLowerCase()+'</a>';document.querySelectorAll('#arc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
 $('arc').innerHTML=K.map(([f,n,,z,y],i)=>i===4?'<div class="pill" id="pill"></div>':`<button data-i="${i}" aria-label="${n}" style="--s:clamp(${Math.round(z*.6)}px,${(z/12.4).toFixed(1)}vw,${z}px);--y:${y}px"><img src="img/kat-${f}.webp" alt=""></button>`).join('');
-$('arc').onclick=e=>{const b=e.target.closest('button');if(b)vis(+b.dataset.i)};vis(1);
+$('arc').onclick=e=>{const b=e.target.closest('button');if(b)vis(+b.dataset.i)};vis(0);
 
 /* kommende shows: samme liste som paa de andre sider */
 const SH=BydrKOM.map(k=>({k,...BydrTid(k)})).filter(x=>!x.igang).sort((a,b)=>a.d-b.d).slice(0,4),ks=d=>d.getHours()+'.'+String(d.getMinutes()).padStart(2,'0'),idag=d=>d.toDateString()===new Date().toDateString();
