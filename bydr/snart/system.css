@@ -1,7 +1,8 @@
 /* DESIGNSYSTEM. Hentes allersidst paa alle sider. Laget "sys" vinder over alt andet, saa en knap ser ens ud, uanset hvor den staar.
    1. hindbaer  = det vigtigste paa skaermen. Kun én ad gangen
-   2. rolig     = alle andre knapper: lysegraa (--q), og hvid oven paa billeder og farvede felter. Ingen streger
-   3. link      = sort med tynd streg under
+   2. sort      = ud herfra: tilbage og afslut
+   3. rolig     = alle andre knapper: lysegraa (--q), og hvid oven paa billeder og farvede felter. Ingen streger
+   4. link      = sort med tynd streg under
    Stoerrelser: 44 (lille), 52 (almindelig), 56 (sidens eller vinduets store knap). Tekst 16 eller 17. Altid helt rund.
    Valgt = hindbaer ring paa lyseroed. Faner = lyst spor med hvid markering. */
 :root{--q:#f3f0ee;--q2:#e8e3e0;--spor:#f3f0ee;--kant:0 0 0 1px rgba(20,23,26,.07),0 1px 2px rgba(20,23,26,.03),0 10px 30px rgba(20,23,26,.045)}
@@ -33,7 +34,10 @@ h1,h2,h3{font-family:"Figtree",system-ui,sans-serif!important;font-weight:650!im
 :is(.x-folg,.folg){display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;white-space:nowrap}
 .x-folg[hidden],.folg[hidden]{display:none!important}
 
-/* tilbage: altid den samme rolige knap */
+/* sort = ud herfra: tilbage og afslut. Aldrig hindbaer, for den er til det naeste skridt */
+.x-til.x-til.x-til,.z-af:not(.y-laas),.z-udk .btn.x-lys[data-g=afslut]{background:#14171a!important;color:#fff!important;box-shadow:none!important}
+.x-til.x-til.x-til:hover,.z-af:not(.y-laas):hover,.z-udk .btn.x-lys[data-g=afslut]:hover{background:#33383d!important}
+/* tilbage: altid den samme sorte knap */
 .x-til{gap:6px!important;padding-left:12px!important}
 .x-til svg{width:20px!important;height:20px!important;padding:0!important;background:none!important;color:inherit!important}
 
@@ -90,10 +94,10 @@ h1,h2,h3{font-family:"Figtree",system-ui,sans-serif!important;font-weight:650!im
 .x-til.x-til{margin-bottom:28px}
 #kob .x-kort,#kob .x-liste,.x-kon,.n-top,.s-show,.z-huskp,.z-guide,.n-tryg,.t-gen a,.x-husk{border-radius:24px;box-shadow:var(--kant)!important;background-color:#fff}
 .zlive #kob .x-kort,#kob .x-kort .x-liste,.x-d .x-liste,.x-d .x-kort{box-shadow:none!important}#kob .x-kort .x-liste{border-radius:0}
-#kob:has(.kland) .x-til{--q:#fff;--q2:#fff3ee}
 /* nye beskeder: en lille prik i stedet for et farvet felt */
 #kob .x-besk{padding:8px}#kob .x-besk a,#kob .x-besk a.ny{background:none;position:relative}#kob .x-besk a:hover{background:#f7f5f3}
 #kob .x-besk a.ny{padding-left:30px}#kob .x-besk a.ny::before{content:"";position:absolute;left:12px;top:50%;width:9px;height:9px;margin-top:-4px;border-radius:50%;background:#d62f5a}
+#rum .hjem{border-radius:50%;background:#14171a;color:#fff}
 .xbar b,.nkb{font-style:normal!important}
 #app .row[aria-current=true],#app .row.on,#app .row[aria-pressed=true]{background:#f3f0ee}
 #app .sec{padding-top:64px}#app .sec h2{font-size:36px}
