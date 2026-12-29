@@ -1,0 +1,103 @@
+/* DESIGNSYSTEM. Hentes allersidst paa alle sider. Laget "sys" vinder over alt andet, saa en knap ser ens ud, uanset hvor den staar.
+   1. hindbaer  = det vigtigste paa skaermen. Kun én ad gangen
+   2. rolig     = alle andre knapper: lysegraa (--q), og hvid oven paa billeder og farvede felter. Ingen streger
+   3. link      = sort med tynd streg under
+   Stoerrelser: 44 (lille), 52 (almindelig), 56 (sidens eller vinduets store knap). Tekst 16 eller 17. Altid helt rund.
+   Valgt = hindbaer ring paa lyseroed. Faner = lyst spor med hvid markering. */
+:root{--q:#f3f0ee;--q2:#e8e3e0;--spor:#f3f0ee;--kant:0 0 0 1px rgba(20,23,26,.07),0 1px 2px rgba(20,23,26,.03),0 10px 30px rgba(20,23,26,.045)}
+.hero,.cta,.slut{--q:#fff;--q2:#fff3ee}.sael,.win,.card{--q:#f3f0ee;--q2:#e8e3e0}
+.z-over,.z-naeste,.z-slut,.s-ingen,.z-kam,.kfejl,.y-pause,.cats,.end{--q:#fff;--q2:#fff3ee}
+@layer sys{
+/* skrift: én familie, taet og rolig i overskrifterne */
+h1,h2,h3{font-family:"Figtree",system-ui,sans-serif!important;font-weight:650!important;letter-spacing:-.03em!important}
+#app h3,#kob h3,.kd h2,.x-d h2{letter-spacing:-.02em!important}
+
+/* alle knapper: form, vaegt og bevaegelse */
+.btn,.x-folg,.folg,.byd,.x-til,.z-bknap,.z-kknap button,.z-af,.sek,.kf2 button{border-radius:999px!important;font-weight:600!important;letter-spacing:-.005em!important;line-height:1.15!important;transition:background-color .3s cubic-bezier(.2,.7,.2,1),color .3s,transform .15s!important}
+.btn:active,.x-folg:active,.folg:active,.byd:active,.x-til:active,.z-bknap:active{transform:scale(.98)!important}
+/* stoerrelser */
+.btn{min-height:52px;font-size:17px!important}
+.byd,.kd .btn,.x-d .btn,.card .btn,.z-form>.btn,.kknap .btn,.z-vf .btn{min-height:56px!important;font-size:17px!important}
+.x-folg,.folg,.z-bknap,.x-til,.x-h .btn,.t-ude .btn,.nav .btn,.kf2 button{min-height:44px!important;font-size:16px!important;padding-left:18px!important;padding-right:18px!important}
+/* rolig */
+.btn:not(.pink),.btn.pink.n-gk,.btn.pink[aria-pressed=true],.x-folg,#app .folg,.x-til,.z-bknap,.kf2 .lys,.z-kknap button,.x-ret[open]>summary.btn{background:var(--q)!important;color:#14171a!important;box-shadow:none!important}
+.btn:not(.pink):hover,.btn.pink.n-gk:hover,.btn.pink[aria-pressed=true]:hover,.x-folg:hover,#app .folg:hover,.x-til:hover,.z-bknap:hover,.kf2 .lys:hover,.z-kknap button:hover,.x-ret[open]>summary.btn:hover{background:var(--q2)!important}
+/* hindbaer */
+.btn.pink:not(.n-gk,[aria-pressed=true],:disabled,.x-ret[open]>summary),.nav .btn,#app .byd,.n-s a.x-folg:not(.n-gk),.s-ingen .x-folg[aria-pressed=false],.kf2 button:not(.lys){background:#d62f5a!important;color:#fff!important;box-shadow:none!important}
+.btn.pink:not(.n-gk,[aria-pressed=true],:disabled,.x-ret[open]>summary):hover,.nav .btn:hover,#app .byd:hover,.n-s a.x-folg:not(.n-gk):hover,.s-ingen .x-folg[aria-pressed=false]:hover,.kf2 button:not(.lys):hover{background:#bd2349!important}
+.btn:disabled{background:#e6dedb!important;color:#5f5855!important}
+/* paa varesiden er "Gaa live" vigtigst, naar der er varer. Indtil da er det "Tilfoej varen" */
+.z-to:has(.z-vid .pink) .z-vf .btn.pink{background:var(--q)!important;color:#14171a!important}.z-to:has(.z-vid .pink) .z-vf .btn.pink:hover{background:var(--q2)!important}
+/* slaaet til: samme knap med et flueben */
+:is(.x-folg,#app .folg)[aria-pressed=true]:not(:has(svg))::before{content:"";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:var(--ok) 50%/contain no-repeat;mask:var(--ok) 50%/contain no-repeat}
+:is(.x-folg,.folg){display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;white-space:nowrap}
+.x-folg[hidden],.folg[hidden]{display:none!important}
+
+/* tilbage: altid den samme rolige knap */
+.x-til{gap:6px!important;padding-left:12px!important}
+.x-til svg{width:20px!important;height:20px!important;padding:0!important;background:none!important;color:inherit!important}
+
+/* faner: lyst spor, hvid markering */
+.z-faner,.faner,.y-fan{display:flex!important;width:max-content!important;max-width:100%!important;gap:0!important;padding:4px!important;border:0!important;border-radius:999px!important;background:var(--spor)!important}
+.z-faner a,.faner button,.y-fan button{flex:1 1 auto!important;min-height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:0 20px!important;border:0!important;border-radius:999px!important;font-weight:600!important;font-size:16px!important;color:#494f56!important;background:none!important;box-shadow:none!important;transition:background-color .3s,color .3s!important}
+.z-faner a:hover,.faner button:hover,.y-fan button:hover{color:#14171a!important}
+.z-faner a[aria-current],.faner [aria-pressed=true],.y-fan [aria-pressed=true]{background:#fff!important;color:#14171a!important;box-shadow:0 1px 3px rgba(20,23,26,.14),0 1px 1px rgba(20,23,26,.05)!important}
+
+/* i de smalle sider i live fylder fanerne hele bredden */
+.faner,.y-fan{width:auto!important;margin:12px 14px 6px!important}.faner button,.y-fan button{padding:0 8px!important}
+/* trinene: samme hindbaer hele vejen */
+.z-trin b,.z-trin [aria-current] b{font-weight:600!important}
+.z-guide{border:0!important}
+#app .sael .folg::before{display:none!important}
+
+/* links og smaa tekstknapper */
+.lnk,.kdemo button,.demo button,.y-vis,.sig,.budh button,.z-guide button:not(.pink),.n-demo button{color:#14171a!important;font-weight:600!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:4px!important}
+.lnk:hover,.kdemo button:hover,.y-vis:hover,.sig:hover{text-decoration-thickness:2px!important}
+.ks{font-weight:600!important}
+.z-huskp{border:0!important}.z-huskp em{color:#14171a!important;font-weight:600!important}
+
+/* farve kun hvor den betyder noget: smaa tekster er graa, ikoner og tilstande er hindbaer */
+.hej h1 span,.sec h2 span,.card h1 span,.hero h1 span,h1 span,h2 span:not(.num){color:inherit!important}
+.k small,.x-r,.n-naar,.s-show small,.t-kt b,.y-sl small{color:#50565d!important;font-weight:500!important}
+.t-gen svg,.z-foto svg,.n-tryg>svg:first-child{color:#d62f5a!important}.z-foto{color:#14171a!important;font-weight:600}
+.p-tilb{color:#14171a!important;font-weight:600!important}.t-s p a:not(.btn):not(.lnk){color:#14171a!important}
+.z-trin .z-ok>*{color:#14171a!important}.z-trin .z-er i{background:#d62f5a!important;color:#fff!important}
+#rum .sek{background:rgba(255,255,255,.2)!important;box-shadow:none!important}#rum .sek:hover{background:rgba(255,255,255,.3)!important}
+
+/* oven paa video: samme matte glas, ingen streger */
+.z-sek{background:rgba(255,255,255,.2)!important;box-shadow:none!important}.z-sek button{font-weight:600!important}
+@media(max-width:1000px){.skriv input,#svarf{background:rgba(18,20,24,.62)!important;box-shadow:none!important}}
+.z-hj{background:var(--q)!important;box-shadow:none!important;color:#14171a!important;font-weight:600!important}.z-hj:hover{background:var(--q2)!important}.z-hj i{background:none!important;color:inherit!important;width:20px!important;height:20px!important;font-size:17px!important}
+
+/* valgt */
+.z-chips span{background:#f2eeeb!important;color:#14171a!important;box-shadow:none!important;font-weight:600!important}
+.z-chips :checked+span{background:#ffe3dc!important;box-shadow:inset 0 0 0 2px #d62f5a!important}
+.x-vaes [aria-pressed=true]{box-shadow:0 0 0 3px #d62f5a!important}
+
+/* menuen: sorte ikoner, og der hvor man er, staar paa lysegraa */
+.menu svg{color:#14171a!important}.menu a,.menu button,.knav a{font-weight:600!important}
+.knav a[aria-current],.kik [aria-current],.xbar a[aria-current]{background:#f2eeeb!important;color:#14171a!important}
+.kik [aria-current]>span{color:#14171a!important}.kik :is(.tsaelg,.klokke,.pklink):hover{background:#f2eeeb!important}
+#app .kik :is(.tsaelg,.klokke,.pklink):hover{background:rgba(255,255,255,.6)!important}
+.toast{background:#14171a!important}
+.kluk:not(.ks){display:grid!important;place-items:center!important}.luk svg,.kluk svg{display:block;margin:auto}
+.send,.y-send{font-weight:600!important}@media(min-width:1001px){.send,.y-send{color:#14171a!important}}
+}
+:root{--ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.500 4.500L19 7.500'/%3E%3C/svg%3E")}
+/* ro og luft: hvid side, stoerre overskrifter og hvide kasser med en helt fin kant */
+#kob{background:#fff}.zlive #kob,.z-live,#rum{background:#f7f5f3}#app,#app .sec{background-color:#fff}
+#kob .kw{padding-top:44px}#kob .kw h1{font-size:44px;line-height:1.06}#kob .kw h2.x-o{font-size:26px;margin:48px 0 18px}#kob .x-h{margin-bottom:28px}#kob .x-mig h1,#kob .z-show h1{font-size:28px;line-height:1.15}#kob .z-form h1{font-size:36px}
+.x-til.x-til{margin-bottom:28px}
+#kob .x-kort,#kob .x-liste,.x-kon,.n-top,.s-show,.z-huskp,.z-guide,.n-tryg,.t-gen a,.x-husk{border-radius:24px;box-shadow:var(--kant)!important;background-color:#fff}
+.zlive #kob .x-kort,#kob .x-kort .x-liste,.x-d .x-liste,.x-d .x-kort{box-shadow:none!important}#kob .x-kort .x-liste{border-radius:0}
+#kob:has(.kland) .x-til{--q:#fff;--q2:#fff3ee}
+/* nye beskeder: en lille prik i stedet for et farvet felt */
+#kob .x-besk{padding:8px}#kob .x-besk a,#kob .x-besk a.ny{background:none;position:relative}#kob .x-besk a:hover{background:#f7f5f3}
+#kob .x-besk a.ny{padding-left:30px}#kob .x-besk a.ny::before{content:"";position:absolute;left:12px;top:50%;width:9px;height:9px;margin-top:-4px;border-radius:50%;background:#d62f5a}
+.xbar b,.nkb{font-style:normal!important}
+#app .row[aria-current=true],#app .row.on,#app .row[aria-pressed=true]{background:#f3f0ee}
+#app .sec{padding-top:64px}#app .sec h2{font-size:36px}
+.x-besk a:not(.ny),.x-besk a{border-radius:16px}
+@media(max-width:1000px){#rum .chat .salg em,.zlive .z-log em{color:#ffdcd3}#rum .chat p>span,#rum .chat .sys{background:rgba(18,20,24,.72)}}
+@media(max-width:560px){#kob .kw{padding-top:22px}#kob .kw h1{font-size:34px}#kob .kw h2.x-o{font-size:23px;margin:38px 0 14px}#kob .x-h{margin-bottom:20px}.x-til.x-til{margin-bottom:20px}#app .sec{padding-top:46px}#app .sec h2{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.btn,.x-folg,.folg,.byd,.x-til{transition:none!important}}

@@ -52,7 +52,7 @@
 
 /* den indloggede side: sort skrift, én overskriftsskrift, og en top hvor alt staar paa linje */
 html #app#app{--ink:#14171a;--soft:#3a3f46;--rose:#14171a}
-#app h1,#app h2,#app h1 *,#app h2 *,#kob h1,#kob h2,#rum h1,#rum h2,.kd h2{font-family:"Rubik","Albert Sans",system-ui,sans-serif;font-weight:700!important;letter-spacing:-.015em}
+#app h1,#app h2,#app h1 *,#app h2 *,#kob h1,#kob h2,#rum h1,#rum h2,.kd h2{font-family:"Figtree",system-ui,sans-serif;font-weight:700!important;letter-spacing:-.015em}
 html #app .hej h1 span,html #app .sec h2 span{color:#14171a}#app .hej h1{line-height:1.1}
 #app .top .srch{flex:0 1 270px;max-width:270px}#app .srch input{height:44px;padding-left:42px;font-size:16px}#app .srch svg{left:15px;top:12px}#app .srch input::placeholder{color:#4a4f57}
 #app .top .tsaelg{display:grid;justify-items:center;align-content:center;gap:1px;min-width:76px;height:54px;padding:3px 6px;border-radius:14px;font-size:15px;font-weight:600!important;line-height:1.1}
@@ -88,7 +88,7 @@ html #app .hej h1 span,html #app .sec h2 span{color:#14171a}#app .hej h1{line-he
 @media(max-width:400px){#kob .z-over .x-til{gap:7px;padding-right:12px}}
 
 /* pengene traekkes af sig selv: pakken viser kun, at det er betalt */
-.kst{margin-left:auto;font-style:normal;font:700 15px "Albert Sans",system-ui,sans-serif;letter-spacing:0;color:#14633f;background:#e2f4ea;border-radius:99px;padding:6px 12px;display:inline-flex;align-items:center;gap:5px;flex:none}.kst svg{width:16px;height:16px}.kst.nej{color:#8a1538;background:#ffe3e4}
+.kst{margin-left:auto;font-style:normal;font:700 15px "Figtree",system-ui,sans-serif;letter-spacing:0;color:#14633f;background:#e2f4ea;border-radius:99px;padding:6px 12px;display:inline-flex;align-items:center;gap:5px;flex:none}.kst svg{width:16px;height:16px}.kst.nej{color:#8a1538;background:#ffe3e4}
 .kd1 .kia{border:0;margin:0;padding:4px 0 0;color:#14171a;font-weight:700;font-size:18px}.kln{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px}#kob .kln .lnk{margin:0;display:inline-flex;align-items:center}
 .kbt{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}.kbt strong{display:block;font-size:34px;letter-spacing:-.03em;line-height:1.2}.kbt p{color:#3a3f46;line-height:1.45;margin-top:4px}
 .vundet>em{font-style:normal;font-weight:700;font-size:16px;color:#14633f;margin-top:8px}.vundet>em.nej{color:#8a1538}
@@ -125,7 +125,7 @@ html #app .hej h1 span,html #app .sec h2 span{color:#14171a}#app .hej h1{line-he
 /* Foelger: saelgerne som kort med banner og ansigt */
 .x-kons{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}.x-kon{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden}
 .x-kon>a{display:grid;justify-items:center;text-align:center;padding:0 18px;flex:1;align-content:start}.x-kb{display:block;justify-self:stretch;margin:0 -18px;height:96px;background:#ffe3dc 50% 50%/cover}
-.x-kon .av{width:92px;height:92px;margin-top:-46px;box-shadow:0 0 0 5px #fff}.x-kon b{font-family:"Rubik","Albert Sans",sans-serif;font-size:21px;line-height:1.2;margin-top:10px;color:#14171a}.x-kon>a:hover b{text-decoration:underline;text-underline-offset:3px}.x-kon>a>span:not(.x-kb),.x-kon small{color:#3a3f46;font-size:16px;line-height:1.4}.x-kon small{margin-top:6px}
+.x-kon .av{width:92px;height:92px;margin-top:-46px;box-shadow:0 0 0 5px #fff}.x-kon b{font-family:"Figtree",sans-serif;font-size:21px;line-height:1.2;margin-top:10px;color:#14171a}.x-kon>a:hover b{text-decoration:underline;text-underline-offset:3px}.x-kon>a>span:not(.x-kb),.x-kon small{color:#3a3f46;font-size:16px;line-height:1.4}.x-kon small{margin-top:6px}
 .x-kon>div{display:flex;gap:8px;padding:16px 18px 18px}.x-kon .x-folg{flex:1 1 auto;margin:0;padding:0 12px;white-space:nowrap}
 @media(max-width:560px){#kob summary.btn{width:100%;justify-content:center;text-align:center;padding:0 6px;font-size:16px;white-space:nowrap;letter-spacing:-.01em}}
 /* saelgerens side: fylder skaermen, med banner i fuld bredde, showet til venstre og anmeldelser til hoejre i samme hoejde */
@@ -133,7 +133,7 @@ html #app .hej h1 span,html #app .sec h2 span{color:#14171a}#app .hej h1{line-he
 .s-top .z-id{padding-bottom:26px}.s-top .z-id .z-ans{width:140px;height:140px;border-radius:50%;margin-top:-64px}.s-hv{flex:1}.s-hv .t-sl{margin-top:2px;display:inline-flex}#kob .s-hv .s-om{font-size:18px;line-height:1.45;margin:6px 0 0;color:#14171a;max-width:60ch}.s-kn{display:flex;gap:10px;padding-top:20px;flex:none}.s-kn .x-folg{margin:0;min-height:48px;padding:0 20px}
 .s-to{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:stretch}.s-to>div{display:flex;flex-direction:column}#kob .s-to .x-o{margin-top:0}.s-to .t-anm{flex:1;margin-bottom:0}
 .s-show{flex:1;display:flex;flex-direction:column;background:#fff;border-radius:24px;overflow:hidden}.s-show>a{position:relative;display:block;flex:1;min-height:320px}.s-show>a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.s-show em{position:absolute;left:16px;top:16px;background:#d62f5a;color:#fff;font-style:normal;font-weight:700;font-size:16px;line-height:1;padding:8px 11px;border-radius:9px}
-.s-show>div{padding:22px 28px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}.s-show>div>*{grid-column:1}.s-show small{color:#8a1d40;font-weight:700;font-size:16px}.s-show h3{font-family:"Rubik","Albert Sans",sans-serif;font-size:27px;line-height:1.15;margin:4px 0 6px;color:#14171a}.s-show p{font-size:17px;line-height:1.45;color:#2b3036}.s-show>div>.btn{grid-column:2;grid-row:1/4}
+.s-show>div{padding:22px 28px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}.s-show>div>*{grid-column:1}.s-show small{color:#8a1d40;font-weight:700;font-size:16px}.s-show h3{font-family:"Figtree",sans-serif;font-size:27px;line-height:1.15;margin:4px 0 6px;color:#14171a}.s-show p{font-size:17px;line-height:1.45;color:#2b3036}.s-show>div>.btn{grid-column:2;grid-row:1/4}
 @media(max-width:1000px){.s-to{grid-template-columns:minmax(0,1fr);gap:30px}.s-show>a{flex:none;height:400px}}
 @media(max-width:760px){#kob .s-top .z-pan{height:200px}.s-top .z-id{flex-wrap:wrap}.s-top .z-id .z-ans{width:96px;height:96px;margin-top:-30px}.s-hv{flex:1 1 0}.s-kn{width:100%;padding-top:4px}.s-kn .x-folg{flex:1 1 auto}.s-show>a{height:280px;min-height:0}.s-show>div{display:block;padding:20px}.s-show h3{font-size:24px}.s-show .btn{width:100%;margin-top:18px}}
 /* saelger uden kommende shows: en rolig linje oeverst, og anmeldelserne i fuld bredde */

@@ -76,7 +76,7 @@
 @media(max-width:560px){.z-rk{display:block}.z-rk>div{padding:0 16px 10px 76px;margin-top:-6px}}
 
 /* oversigten: et kort til det naeste show, saa lister */
-.z-naeste>div:first-child{min-width:0}.z-naeste h3{font-size:30px;line-height:1.15;color:#14171a;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere;margin:0}.z-naeste h3{font-family:Rubik,"Albert Sans",sans-serif}
+.z-naeste>div:first-child{min-width:0}.z-naeste h3{font-size:30px;line-height:1.15;color:#14171a;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere;margin:0}.z-naeste h3{font-family:Rubik,"Figtree",sans-serif}
 #kob .z-naeste .z-nfoto{width:200px;height:200px;margin:0;border-radius:22px;object-fit:cover;background:#fff}
 .z-genv{display:flex;gap:22px;margin:10px 0 -10px}#kob .z-genv .lnk,#kob .z-rk .lnk{margin:0;display:inline-flex;align-items:center;min-height:44px}#kob .z-rk .lnk{padding:0 8px}
 .z-huskp{display:flex;align-items:center;gap:16px;background:#fff;border:2px solid var(--pink);border-radius:20px;padding:12px 20px;color:#14171a}.z-huskp img{height:52px;flex:none}.z-huskp span{flex:1;min-width:0}.z-huskp b,.z-huskp small{display:block}.z-huskp b{font-size:18px}.z-huskp small{font-size:16px;color:#3a3f46}.z-huskp em{font-style:normal;font-weight:700;color:#a51f44;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
@@ -227,7 +227,7 @@
 /* salget staar ved varerne */
 .y-salg{display:flex;gap:8px;padding:4px 16px 6px}.y-salg p{flex:1;min-width:0;margin:0;padding:9px 12px 10px;border-radius:14px;background:#f6f3f1;font-size:15px;line-height:1.25;color:#3a3f46}.y-salg b{display:block;font-size:20px;line-height:1.25;color:#14171a;white-space:nowrap}
 /* pause */
-.y-pause:not(:empty){position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#14171a;background:#ffe3dc url(../koncepter/img/fjern.webp) 50% 100%/auto 46% repeat-x}.y-pause>div{padding:0 20px 12vh;max-width:380px}.y-pause b{font:700 25px/1.2 Rubik,sans-serif}.y-pause p{font-size:17px;line-height:1.4;margin:6px 0 16px}.y-paa .z-skaer{background:linear-gradient(rgba(18,20,24,0) 58%,rgba(18,20,24,.82) 80%,rgba(18,20,24,.92))}.z-vaerk button:disabled{opacity:.45}
+.y-pause:not(:empty){position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#14171a;background:#ffe3dc url(../koncepter/img/fjern.webp) 50% 100%/auto 46% repeat-x}.y-pause>div{padding:0 20px 12vh;max-width:380px}.y-pause b{font:700 25px/1.2 Figtree,sans-serif}.y-pause p{font-size:17px;line-height:1.4;margin:6px 0 16px}.y-paa .z-skaer{background:linear-gradient(rgba(18,20,24,0) 58%,rgba(18,20,24,.82) 80%,rgba(18,20,24,.92))}.z-vaerk button:disabled{opacity:.45}
 @media(min-width:1001px) and (max-height:760px){.z-koe .ban{height:56px}.y-salg p{padding:6px 10px}}
 @media(max-width:1000px){.z-vaerk{gap:4px}#svarf{margin-right:6px}}
 @media(max-width:1000px) and (max-height:560px){.y-salg{display:none}.y-pause>div{padding:0 380px 0 0}.y-pause p{margin:4px 0 10px;font-size:16px}}
