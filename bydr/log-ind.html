@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Bydr</title>
 <link rel="icon" href="img/maskot.webp">
-<meta name="udgave" content="d1aca993">
+<meta name="udgave" content="bde5a195">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -213,7 +213,7 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="kob/kob.css?v=29a95168">
 <link rel="stylesheet" href="konto/konto.css?v=b99004a8">
 <link rel="stylesheet" href="tryg/tryg.css?v=af12e0e0">
-<link rel="stylesheet" href="saelg/saelg.css?v=d6ae296b">
+<link rel="stylesheet" href="saelg/saelg.css?v=a36fe93c">
 <link rel="stylesheet" href="rum/rum.css?v=34a8a5d1">
 <script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
 (()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
@@ -424,7 +424,7 @@ B.tilb=(h,t)=>{const f=B.forrige();return f?B.til((f.h||'#live').slice(1),'Tilba
 /* inde i butikken: et skridt tilbage, hvis det gaar til h, til butikken eller ud af den. Ellers altid til h */
 B.tilS=(h,t)=>{const p=her>0?vejen[her-1]||'':null,ind=p!=null&&gruppe(p),n=p===null?'':p==='#'+h?t:ind&&p!=='#saelg'?'':sted(p)&&'Tilbage til '+sted(p);return n?B.til((p||'#live').slice(1),n).replace('<a ',`<a data-skridt="${her-1}" `):B.til(h,t)};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-skridt]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();history.go(a.dataset.skridt-her)});
-function rute(){skridt();const inde=M.nu&&M.konti[M.nu]&&location.hash!=='#login',rs=inde&&S.find(s=>location.hash==='#show-'+s.id),fraRum=B.aaben,fraSide=B.side,sd=inde&&/^#(pakke$|kvit-|koeb|profil$|folger$|beskeder$|saelg|kontrol|slut-)/.test(location.hash)||/^#(hjaelp|beskyt$|regler|privatliv$|snart|bliv|fejl$)/.test(location.hash)||/^#show-/.test(location.hash)&&!S.some(s=>location.hash==='#show-'+s.id)||!!location.hash&&!/^#(live(-|$)|login$|top$|show-|pakke$|kvit-|koeb|profil$|folger$|beskeder$|saelg|kontrol|slut-)/.test(location.hash);if(rs&&B.skjult(rs.id)){B.skift('#saelger-'+rs.id);return}$('#login').hidden=!!(inde||sd);
+function rute(){if(B.laas&&B.laas()){history.pushState({skridt:her},'',vejen[her]);return}skridt();const inde=M.nu&&M.konti[M.nu]&&location.hash!=='#login',rs=inde&&S.find(s=>location.hash==='#show-'+s.id),fraRum=B.aaben,fraSide=B.side,sd=inde&&/^#(pakke$|kvit-|koeb|profil$|folger$|beskeder$|saelg|kontrol|slut-)/.test(location.hash)||/^#(hjaelp|beskyt$|regler|privatliv$|snart|bliv|fejl$)/.test(location.hash)||/^#show-/.test(location.hash)&&!S.some(s=>location.hash==='#show-'+s.id)||!!location.hash&&!/^#(live(-|$)|login$|top$|show-|pakke$|kvit-|koeb|profil$|folger$|beskeder$|saelg|kontrol|slut-)/.test(location.hash);if(rs&&B.skjult(rs.id)){B.skift('#saelger-'+rs.id);return}$('#login').hidden=!!(inde||sd);
  if(fraSide&&!sd){B.side='';meld('kobud')}
  if(sd){if(!inde)B.efter=/^#(snart|bliv)/.test(location.hash)?location.hash:'';if(!fraRum&&!fraSide){B.y=$('#app').hidden?0:scrollY;B.fra=''}if(fraRum){B.fra=fraRum.id;B.aaben=null;meld('ud')}$('#app').hidden=true;bruger=M.konti[M.nu];B.side=location.hash;meld('kob',B.side);scrollTo({top:0,behavior:'instant'});return}
  if(rs){if(!fraRum&&!fraSide)B.y=$('#app').hidden?0:scrollY;$('#app').hidden=true;bruger=M.konti[M.nu];akt=rs.id;B.aaben=rs;meld('rum',rs);return}
@@ -449,7 +449,7 @@ let tjekket=0,nyere='';const udg=t=>(/name="udgave" content="(\w+)"/.exec(t)||[]
 })();
 </script>
 <script src="konto/konto.js?v=b99004a8"></script>
-<script src="saelg/saelg.js?v=d6ae296b"></script>
+<script src="saelg/saelg.js?v=a36fe93c"></script>
 <script src="kob/kob.js?v=29a95168"></script>
 <script src="tryg/tryg.js?v=af12e0e0"></script>
 <script src="snart/snart.js?v=6112fd9e"></script>
