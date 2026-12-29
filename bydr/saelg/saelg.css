@@ -189,3 +189,8 @@
 .z-kpaa strong,.z-sbel b,.z-ktal strong{white-space:nowrap}
 #kob .z-kasse li b,#kob .z-pkg li b{white-space:normal;overflow-wrap:anywhere}#kob .z-kasse li .z-sbel b{white-space:nowrap}
 #kob .z-kasse .z-senest{padding:6px 28px 4px}#kob .z-kasse .z-saad{padding:14px 28px 28px}#kob .z-saad li{align-items:flex-start}@media(max-width:560px){#kob .z-kasse .z-senest{padding:6px 20px 4px}#kob .z-kasse .z-saad{padding:14px 20px 24px}}
+/* faerre maskotter: tallene staar ved siden af beloebet */
+.z-hik{flex:none;width:52px;height:52px;border-radius:50%;background:#ffe3dc;color:#a51f44;display:grid;place-items:center}.z-hik svg{width:26px;height:26px}
+#kob .z-ktop{align-items:center;padding:26px 28px;border-bottom:1px solid #ebe5e2}#kob .z-kpaa{padding:0;flex:1}#kob .z-ktal{border:0;display:flex;flex:none}#kob .z-ktal>div{padding:6px 24px;border-left:1px solid #ebe5e2}#kob .z-ktal>div:last-child{padding-right:0}
+@media(max-width:860px){#kob .z-ktop{display:block;padding:22px 0 0}#kob .z-kpaa{padding:0 28px 20px}#kob .z-ktal{display:grid;border-top:1px solid #ebe5e2}#kob .z-ktal>div{padding:16px 28px}#kob .z-ktal>div:first-child{border-left:0}}
+@media(max-width:560px){#kob .z-kpaa{padding:0 20px 18px}#kob .z-ktal>div{padding:14px 8px 14px 16px}#kob .z-ktal>div:first-child{padding-left:20px}}
