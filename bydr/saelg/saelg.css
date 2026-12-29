@@ -179,3 +179,8 @@
 .z-hik{flex:none;width:52px;height:52px;border-radius:50%;background:#ffe3dc;color:#a51f44;display:grid;place-items:center}.z-hik svg{width:26px;height:26px}
 /* ni kategorier: tre raekker med tre, ogsaa paa mobil */
 #kob .z-kat{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:560px){#kob .z-kat{gap:8px}#kob .z-kat label{padding:12px 4px 10px;font-size:15px;overflow-wrap:break-word}#kob .z-kat img{width:52px;height:52px}}
+/* siden med varer: showet i en smal linje, knapperne under varerne */
+#kob .z-shk{display:flex;align-items:center;gap:20px;padding:18px 28px 18px 18px;min-height:0}#kob .z-shk>img{width:84px;height:84px;flex:none;margin:0;object-fit:cover;border-radius:16px}#kob .z-shk>div{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}#kob .z-shk h1{font-size:28px;margin:0;flex:1 1 100%;overflow-wrap:anywhere}#kob .z-shk p{margin:0;flex:1 1 auto}#kob .z-shk .z-kn{margin:0}
+#kob .z-naar{border-top:1px solid #ebe5e2;margin-top:20px;padding-top:20px}#kob .z-naar h3{font-size:19px;margin:0 0 12px;color:#14171a}
+@media(max-width:560px){#kob .z-shk{padding:16px;gap:16px}#kob .z-shk h1{font-size:23px}}
+.z-guide~.z-to .z-top-kig{display:none}
