@@ -129,8 +129,8 @@ const OM={maya:'Jeg har samlet på sneakers, siden jeg var 14. Alt er renset, og
 /* andres sider: banner i fuld bredde, naeste show til venstre og anmeldelser til hoejre.
    Kommer man fra "Dem, du foelger", vises saelgeren som ikke live og uden kommende shows (Kaspers oenske) */
 const TOP={laura:8,elias:0,maya:8,karla:12,sara:5,jonas:42,clara:22,ida:62,alma:45,freja:8,oskar:50};
-function saelger(id){const s=f(id);if(!s)return B.skift('#folger');const fr=B.forrige(),hoej=q=>TOP[id]===undefined?q||'50% 50%':(q||'50%').split(' ')[0]+' '+TOP[id]+'%',live=!!fr&&fr.h!=='#folger',n=s.navn,ban=B.banner(id),
- kk=live?B.KOM.filter(x=>x[4]===n&&!BydrTid(x).igang):[],k=kk[0],m=k&&BydrMERE[k[0]];
+function saelger(id){const s=f(id);if(!s)return B.skift('#folger');const fr=B.forrige(),hoej=q=>TOP[id]===undefined?q||'50% 50%':(q||'50%').split(' ')[0]+' '+TOP[id]+'%',aaben=!!fr&&fr.h!=='#folger',live=aaben&&(!!s.live||fr.h==='#show-'+id),n=s.navn,ban=B.banner(id),
+ kk=aaben?B.KOM.filter(x=>x[4]===n&&!BydrTid(x).igang):[],k=kk[0],m=k&&BydrMERE[k[0]];
  const top=`<div class="z-top2 s-top"><div class="z-pan"><img class="z-ban" src="${ban?`rum/img/stor/b-${id}.webp`:'konto/img/eng.webp'}" alt=""><div class="z-over">${B.tilb('folger','Tilbage til dem, du følger')}</div></div>
 <div class="z-id"><i class="av z-ans" style="${B.avS(s)}"></i><div class="s-hv"><h1 tabindex="-1">${n}</h1><p>${firma(id)?'Virksomhed':'Privat sælger'} · ${B.kn(s.kat)[1]}</p><a class="t-sl" href="#saelger-${id}" data-g="tilanm">${B.snit(id)}</a>${B.foelgT(id)}<p class="s-om">${OM[id]}</p></div><div class="s-kn">${live||k?paam(s):''}${B.folgK(id)}</div></div></div>`;
  const show=live?`<section class="s-show"><a href="#show-${id}" tabindex="-1" aria-hidden="true"><img src="img/${s.img}.webp" alt="" style="object-position:${hoej(s.pos)}"><em class="num">Live · ${tal(s.s)}</em></a><div><h3>${s.t}</h3><p>${B.kn(s.kat)[1]} · ${s.lots.length} varer i showet</p><a class="btn pink" href="#show-${id}">Gå ind i showet</a></div></section>`

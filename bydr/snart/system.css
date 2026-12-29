@@ -105,3 +105,28 @@ h1,h2,h3{font-family:"Figtree",system-ui,sans-serif!important;font-weight:650!im
 @media(max-width:1000px){#rum .chat .salg em,.zlive .z-log em{color:#ffdcd3}#rum .chat p>span,#rum .chat .sys{background:rgba(18,20,24,.72)}}
 @media(max-width:560px){#kob .kw{padding-top:22px}#kob .kw h1{font-size:34px}#kob .kw h2.x-o{font-size:23px;margin:38px 0 14px}#kob .x-h{margin-bottom:20px}.x-til.x-til{margin-bottom:20px}#app .sec{padding-top:46px}#app .sec h2{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.btn,.x-folg,.folg,.byd,.x-til{transition:none!important}}
+/* den store skaerm er det eneste, der er live. Resten af siden er det, der kommer */
+.row.ro .av{box-shadow:none!important;filter:grayscale(.35);opacity:.85}
+.fstrip a.ro{flex:none;width:68px;text-align:center;font-size:16px;font-weight:600;line-height:1.25;color:#50565d}.fstrip a.ro .av{box-shadow:none;filter:grayscale(.35)}
+#app #komm .folg{margin-top:auto}#app #komm small{color:#50565d}
+.vindue.ingen{display:block}.vindue.ingen .stage{display:none}.vindue.ingen .panel{padding:56px 32px;text-align:center;display:grid;justify-items:center;gap:12px}.vindue.ingen .btn{margin-top:10px}
+#livenu[hidden]+#kommende{padding-top:56px}
+#app #kommende{padding-bottom:80px}
+@media(max-width:560px){#app #kommende{padding-bottom:56px}#app #komm{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}#komm .n-b em{left:8px;top:8px;padding:7px 9px;font-size:15px;letter-spacing:-.01em}#komm .n-k b{font-size:16px}#komm .n-b img{aspect-ratio:1}}
+/* skrift oven paa video staar altid paa moerkt glas, saa den kan laeses paa alle videoer */
+#rum .ikoner{background:rgba(18,20,24,.66);border-radius:20px;padding:10px 4px;margin:0 14px 8px 0;gap:10px}#rum .ikoner button,#rum .saelg small,#rum .saelg b{text-shadow:none}#rum .ikoner svg{filter:none}
+#rum .saelg .av{position:relative;z-index:1}#rum .saelg>div{background:rgba(18,20,24,.66);border-radius:99px;padding:4px 16px 5px 54px;margin-left:-54px;line-height:1.25}
+.fstrip a.ro{color:#14171a!important}
+@media(max-width:1000px){#rum .ikoner{margin:0 8px 14px 0;padding:8px 0}#rum .chat{-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}#rum .chat p>span,#rum .chat .sys{background:rgba(18,20,24,.8)}}
+@media(max-height:500px) and (max-width:1000px){#rum .ikoner{padding:4px 8px;margin:0 8px 8px 0}}
+#rum .saelg>div{flex:none}
+#rum .chat .t-prik{opacity:1}
+@media(max-width:1000px){#rum .chat .t-prik{color:#fff;background:radial-gradient(circle 15px,rgba(18,20,24,.72) 97%,transparent)}}
+@media(max-height:500px) and (max-width:1000px){#rum .ikoner button{font-size:0;width:44px;min-height:44px;place-content:center;gap:0}}
+@media(min-width:1001px){#rum:has(.flere[hidden]) .tre{--h:max(calc(100dvh - 86px),540px)}}
+/* laesbar skrift overalt: mindst 16 px paa computer, 15 paa mobil, og moerk nok hjaelpetekst i felterne */
+#login input::placeholder,.kd input::placeholder,.x-d input::placeholder,.x-d textarea::placeholder,#kob input::placeholder,#kob textarea::placeholder,#app input::placeholder,.card input::placeholder{color:#565c63!important;opacity:1!important}
+.arc .pill{box-shadow:inset 0 0 0 200px rgba(94,10,42,.34)}
+.bekr{color:#17573a!important}
+@media(min-width:1001px){.kik,.kik a,.kik button,.kik span{font-size:16px}.z-hj i{font-size:13px!important}.xbar .nkb,.nkb{font-size:14px!important}}
+@media(max-width:1000px){.zlive #kob #svarf input::placeholder,#rum .skriv input::placeholder{color:#fff!important}.zlive #kob .z-log p>span,.zlive #kob .z-log .sys{background:rgba(18,20,24,.8)}}
