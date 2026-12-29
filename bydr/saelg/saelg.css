@@ -196,3 +196,6 @@
 #kob .z-trin li>*{flex:none!important}#kob .z-trin li>*>span{flex:none}
 #kob .z-trin li{gap:0}
 @media(max-width:560px){#kob .z-vejt{column-gap:10px}#kob .z-vejt .z-hj{font-size:0;gap:0;padding:0;width:48px;justify-content:center}}
+/* listen er gode raad, ikke krav: ingen tomme cirkler */
+#kob .z-raadh{font-size:22px;margin:0}.z-raadp{color:#3a3f46;font-size:16px;line-height:1.4;margin:4px 0 10px}.z-tjek li:not(.ok) em{visibility:hidden}.z-mgl{text-align:center;font-size:16px;font-weight:600;color:#3a3f46;margin-top:10px}
+@media(min-width:1001px){#kob .z-klar .x-kort{padding:22px 26px}#kob .z-tjek li{padding:8px 0!important}#kob .z-klar .z-lyd{margin:8px 0 16px}#kob .z-klar .btn{min-height:54px}.z-klar .kn{margin-top:10px}}
