@@ -1,6 +1,8 @@
 /* Kommende shows (eksempler). Bruges af baade forsiden og de indloggede sider, saa de altid passer sammen.
    [id, time, minut, titel, saelger, kategori, 1 = altid i morgen] */
-window.BydrKOM=[['u1',19,30,'Uåbnede kortpakker fra 90’erne','Nanna','kort'],['u2',20,15,'Vinterjakker til hende','Laura','dame'],['u5',21,0,'Høretelefoner og højttalere','Oskar','elektronik'],['u6',18,0,'Parfumer og gaveæsker','Freja','skoenhed',1],['u4',20,0,'Sneakers i alle størrelser','Maya','sko',1],['u7',20,30,'Lamper og keramik','Karla','bolig',1]];
+/* Siden er aegte: ingen opdigtede shows eller saelgere. De gamle eksempler vises kun med ?eksempler=1 (og i testene) */
+window.BydrEKS=/[?&]eksempler/.test(location.search)||(()=>{try{return !!localStorage.bydreks}catch(e){return false}})();
+window.BydrKOM=!window.BydrEKS?[]:[['u1',19,30,'Uåbnede kortpakker fra 90’erne','Nanna','kort'],['u2',20,15,'Vinterjakker til hende','Laura','dame'],['u5',21,0,'Høretelefoner og højttalere','Oskar','elektronik'],['u6',18,0,'Parfumer og gaveæsker','Freja','skoenhed',1],['u4',20,0,'Sneakers i alle størrelser','Maya','sko',1],['u7',20,30,'Lamper og keramik','Karla','bolig',1]];
 window.BydrMERE={
 u1:{img:'img/live-kort.webp',pos:'50% 60%',om:'Jeg har fundet en kasse med pakker, der aldrig er blevet åbnet. Vi tager dem én ad gangen.',ting:[['Forseglet kortpakke','Uåbnet',100],['Kasse med pakker','Uåbnet, sælges samlet',400],['Holokort i hård plast','Near Mint',75]]},
 u2:{img:'img/show-laura.webp',pos:'50% 40%',om:'Varme jakker og frakker, der har hængt for længe i skabet. Jeg viser for og lynlås på dem alle.',ting:[['Lang uldfrakke','Str. 38',150],['Parka med hætte','Str. M',150],['Teddyjakke','Str. S, som ny',75]]},

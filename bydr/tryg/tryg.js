@@ -12,7 +12,7 @@ const T=36e5,Q=()=>{const M=B.M();if(!M.kontrol){const n=Date.now();M.kontrol={s
  sager:[{id:'k1',koeber:'ida_k',saelger:'clara',vare:'Hørkjole',belob:289,h:'Den er ikke som beskrevet',t:'Der er et hul ved lommen, som ikke blev vist.',svar:'Jeg viste hullet i showet.',bydr:1,d:n-70*T,eks:1},{id:'k2',koeber:'noor_7',saelger:'karla',vare:'Skålesæt, 3 stk.',belob:364,h:'Den er gået i stykker',t:'Den ene skål er knækket.',d:n-9*T,eks:1}]};B.gem()}return M.kontrol};
 const stop=id=>((B.M().kontrol||{}).stop||{})[id],blok=()=>{const u=b();return u?u.blok=u.blok||[]:[]};
 B.blokeret=n=>((b()||{}).blok||[]).includes(n);
-B.skjult=id=>!!stop(id)||B.blokeret('s/'+id);
+B.skjult=id=>!window.BydrEKS&&id!=='bydr'||!!stop(id)||B.blokeret('s/'+id);
 B.skjultN=n=>{const s=B.S.find(s=>s.navn===n);return !!s&&B.skjult(s.id)};
 /* besked til en konto, ogsaa hvis det ikke er den, der er logget ind */
 const skriv=(mail,t,tx,h)=>{const u=B.M().konti[mail];if(!u)return;if(u===b())return B.besked('sikker',t,tx,h,'v/0');(u.besk=u.besk||[]).unshift({ty:'sikker',t,tx,h,bi:'v/0',d:Date.now()});B.gem()};

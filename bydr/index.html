@@ -110,7 +110,7 @@ h1{font-size:clamp(40px,5.7vw,82px)}
 .seven .t p{text-wrap:balance;max-width:50ch;margin:18px auto 0;color:var(--soft)}
 .scene{position:relative;height:max(560px,calc(34vw + 24px));margin-top:26px;perspective:1200px}
 .rope{position:absolute;left:50%;top:50%;width:max(100%,1000px);max-width:none;transform:translate(-50%,-44%);pointer-events:none}
-.card{position:absolute;z-index:2;left:50%;top:50%;width:328px;height:436px;margin:-218px 0 0 -164px;border-radius:30px;padding:22px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(rgba(110,20,48,0) 28%,rgba(110,20,48,.88) 68%),url(img/live-jakke.webp) 62% 0/cover;box-shadow:0 40px 80px rgba(110,20,48,.36);transform:rotate(-4deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;transform-style:preserve-3d}
+.card{position:absolute;z-index:2;left:50%;top:50%;width:328px;height:436px;margin:-218px 0 0 -164px;border-radius:30px;padding:22px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(rgba(110,20,48,0) 28%,rgba(110,20,48,.88) 68%),url(snart/img/u2-2.webp) 62% 0/cover;box-shadow:0 40px 80px rgba(110,20,48,.36);transform:rotate(-4deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;transform-style:preserve-3d}
 .card h3{font:700 24px/1.15 var(--disp);letter-spacing:-.02em}
 .card svg{width:100%;height:84px;margin:12px 0 4px;overflow:visible}
 .card .row{display:flex;justify-content:space-between;font-size:16px}
@@ -212,42 +212,45 @@ footer .g{grid-template-columns:1fr 1fr}
 .cats p{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 20px;font-size:18px}.end h2 .nx{color:inherit;font-weight:inherit}
 footer li a{display:inline-flex;align-items:center;min-height:36px;font-size:17px}@media(max-width:1000px){footer li{padding:0}footer li a{min-height:44px}}
 header nav a,footer a{display:inline-flex;align-items:center;min-height:44px}header .logo{min-height:44px}#hvem{font-size:16px}
+.scenen{display:block;margin-top:clamp(40px,5vw,64px);border-radius:32px;overflow:hidden}.scenen img{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 62%;transition:transform .5s}.scenen:hover img{transform:scale(1.015)}
+.side li:first-child{background:none}.side li img{object-fit:contain;background:#ffe3dc;height:40px;padding:4px}.side ul{display:grid;gap:8px}
+@media(max-width:600px){.scenen{border-radius:22px}.scenen img{aspect-ratio:4/3}}
+.hero .cta .btn{gap:9px}
 </style>
-<link rel="stylesheet" href="snart/system.css?v=2f502b61">
+<link rel="stylesheet" href="snart/system.css?v=aec1baf3">
 </head>
 <body>
 <header class="nav" id="nav"><div class="wrap">
 <a class="logo" href="#top"><i></i>Bydr</a>
-<nav class="links" aria-label="Hovedmenu"><a href="#live">Live nu</a><a href="log-ind.html#snart">Kommende shows</a><a href="#kategorier">Kategorier</a><a href="log-ind.html#bliv">Sælg</a><a href="#syv">Sådan virker det</a></nav>
+<nav class="links" aria-label="Hovedmenu"><a href="#live">Prøv at byde</a><a href="#kategorier">Kategorier</a><a href="log-ind.html#bliv">Sælg</a><a href="#syv">Sådan virker det</a></nav>
 <div class="r"><a class="login" href="log-ind.html">Log ind</a><a class="btn" id="opret" href="log-ind.html">Opret profil</a></div>
 </div></header>
 
 <main>
 <section class="hero" id="top">
 <div class="wrap t">
-<h1><span>Auktionen er i gang.</span>Kom ind og byd med.</h1>
-<p>Se sælgeren vise varen frem live, stil spørgsmål i chatten og byd, før hammeren falder.</p>
-<div class="cta"><a class="btn pink" href="#live">Se live auktioner</a><a class="btn ghost" href="log-ind.html#bliv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 10.500V20h15v-9.500M3 8.500 5 4h14l2 4.500a2.500 2.500 0 0 1-4.500 1 2.500 2.500 0 0 1-4.500 0 2.500 2.500 0 0 1-4.500 0A2.500 2.500 0 0 1 3 8.500zM9.500 20v-5.500h5V20"/></svg>Bliv sælger</a></div>
+<h1><span>Hold auktion live.</span>Lige fra telefonen.</h1>
+<p>Vis dine ting på video, svar i chatten, og lad folk byde, til hammeren falder.</p>
+<div class="cta"><a class="btn pink" href="log-ind.html#saelg"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 10.500V20h15v-9.500M3 8.500 5 4h14l2 4.500a2.500 2.500 0 0 1-4.500 1 2.500 2.500 0 0 1-4.500 0 2.500 2.500 0 0 1-4.500 0A2.500 2.500 0 0 1 3 8.500zM9.500 20v-5.500h5V20"/></svg>Start et liveshow</a><a class="btn ghost" href="log-ind.html#show-bydr">Prøv at byde</a></div>
 </div>
 <div class="stage" id="live">
 <div class="win">
-<div class="side"><b>Live nu</b><ul>
-<li><a href="log-ind.html#show-maya"><img src="img/live-sneakers.webp" alt=""><span>Sneakers med Maya<small>1.284 ser med</small></span></a></li>
-<li><a href="log-ind.html#show-laura"><img src="img/show-laura.webp" alt="" style="object-position:60% 22%"><span>Lauras klædeskab<small>948 ser med</small></span></a></li>
-<li><a href="log-ind.html#show-nanna"><img src="img/live-kort.webp" alt=""><span>Kort fra 90'erne<small>862 ser med</small></span></a></li>
-<li><a href="log-ind.html#show-elias"><img src="img/live-jakke.webp" alt=""><span>Vintage jakker<small>390 ser med</small></span></a></li>
+<div class="side"><b>Sådan foregår det</b><ul>
+<li><img src="img/kat-sneaker.webp" alt=""><span>Se varen live<small>Fra alle sider</small></span></li>
+<li><img src="img/kat-andet.webp" alt=""><span>Spørg i chatten<small>Få svar med det samme</small></span></li>
+<li><img src="img/kat-ur.webp" alt=""><span>Byd, før tiden går<small>Højeste bud vinder</small></span></li>
 </ul></div>
 <div>
-<div class="vid"><img src="img/live-sneakers.webp" alt="Sælgeren Maya holder et par sneakers op foran kameraet">
-<div class="tag"><span><i></i>Live</span><span class="num" id="seere">1.284 ser med</span></div>
+<div class="vid"><img src="img/oeve.webp" style="object-position:50% 34%" alt="Bydr-maskotten viser en sneaker i filt foran en telefon">
+<div class="tag"><span><i></i>Øveauktion</span></div>
 <div class="sold" id="sold" role="status"></div></div>
-<div class="lot"><div class="n" id="navn">Sneakers i creme og koral, str. 38</div>
+<div class="lot"><div class="n" id="navn">Sneakers i filt</div>
 <div class="p num"><small id="hvem">mads92 fører</small><span id="pris">350 kr</span></div>
 <div class="clock num" id="ur">0:09</div>
-<a class="btn pink" href="log-ind.html#show-maya">Gå ind i showet</a></div>
+<a class="btn pink" href="log-ind.html#show-bydr">Prøv at byde</a></div>
 </div>
 <div class="chat"><b class="h">Chat</b><ul id="chat">
-<li><b>ida_k</b>Er æsken med?</li><li><b>Maya, sælger</b>Ja, den originale</li><li class="bid">mads92 byder 350 kr</li></ul></div>
+<li><b>ida_k</b>Er æsken med?</li><li><b>Bydr</b>Ja, den er også af filt</li><li class="bid">mads92 byder 350 kr</li></ul></div>
 </div>
 <img class="gavel" src="img/maskot-hammer.webp" alt="Bydr-maskotten svinger en auktionshammer">
 <img class="hills" src="img/bakker.webp" alt="">
@@ -260,7 +263,7 @@ header nav a,footer a{display:inline-flex;align-items:center;min-height:44px}hea
 <article><h3>Byd i realtid</h3><p>Du ser varen i hænderne på sælgeren og byder med ét tryk, mens uret tæller ned.</p>
 <div class="pic"><img src="img/kort-byd.webp" alt=""><div class="glass">Aktuelt bud<strong class="num">1.150 kr</strong><ul><li><span>mads92</span><span class="num">1.150 kr</span></li><li><span>ida_k</span><span class="num">1.125 kr</span></li><li><span>Dig</span><span class="num">1.100 kr</span></li></ul></div></div></article>
 <article><h3>Gå live fra telefonen</h3><p>Stil telefonen på et stativ, vis varerne frem, og lad køberne sætte prisen.</p>
-<div class="pic"><img src="img/kort-saelg.webp" alt=""><div class="glass pe">Solgt i aften, 23 varer<strong class="num">8.460 kr</strong><div class="bars" role="img" aria-label="Salget stiger gennem aftenen"><i style="height:22%"></i><i style="height:34%"></i><i style="height:30%"></i><i style="height:52%"></i><i style="height:46%"></i><i style="height:68%"></i><i style="height:80%"></i><i style="height:100%"></i></div></div></div></article>
+<div class="pic"><img src="img/kort-saelg.webp" alt=""><div class="glass pe">Eksempel: 23 varer solgt<strong class="num">8.460 kr</strong><div class="bars" role="img" aria-label="Salget stiger gennem aftenen"><i style="height:22%"></i><i style="height:34%"></i><i style="height:30%"></i><i style="height:52%"></i><i style="height:46%"></i><i style="height:68%"></i><i style="height:80%"></i><i style="height:100%"></i></div></div></div></article>
 <article><h3>Betal og få det sendt</h3><p>Betalingen går gennem Bydr, og sælger får pengene, når pakken er fremme.</p>
 <div class="pic"><img src="img/kort-fragt.webp" alt=""><div class="glass te">Din pakke<strong>På vej</strong><ul><li><i></i><span>Betalt</span><span>i går</span></li><li><i></i><span>Pakket</span><span>i dag</span></li><li class="wait"><i></i><span>Leveret</span><span>i morgen</span></li></ul></div></div></article>
 </div></div></section>
@@ -268,11 +271,11 @@ header nav a,footer a{display:inline-flex;align-items:center;min-height:44px}hea
 <section class="seven" id="syv">
 <div class="wrap t"><h2>Syv sekunder kan afgøre det hele</h2><p>Kommer der et bud til sidst, får alle syv sekunder mere. Så vinder den, der vil have varen mest, og ikke den med det hurtigste net.</p></div>
 <div class="scene" id="scene"><img class="rope" src="img/reb.webp" alt="">
-<div class="card" id="card"><h3>Vindjakke fra 1992, str. L</h3>
+<div class="card" id="card"><h3>Teddyjakke, str. S</h3>
 <svg viewBox="0 0 284 84" aria-label="Buddet stiger fra 100 til 450 kr" role="img"><path d="M0 78H40V68H78V60H108V46H150V38H182V24H226V10H284" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M0 78H40V68H78V60H108V46H150V38H182V24H226V10H284V84H0Z" fill="#fff" opacity=".16"/><circle cx="284" cy="10" r="7" fill="#f4b49c" stroke="#fff" stroke-width="3"/></svg>
 <div class="row"><span>Start 100 kr</span><b class="num">450 kr</b></div>
 <div class="chip a"><small>Du fører med</small><strong class="num">450 kr</strong></div>
-<div class="chip b"><small>ida_k</small>Åh nej, nu går hun all in</div></div></div>
+<div class="chip b"><small>ida_k</small>Åh nej, nu bliver det spændende</div></div></div>
 </section>
 
 <section class="cats" id="kategorier"><div class="wrap">
@@ -288,25 +291,20 @@ header nav a,footer a{display:inline-flex;align-items:center;min-height:44px}hea
 </div></section>
 
 <section class="end" id="slut"><div class="wrap">
-<h2><span>Sæt dig <img src="img/show-sara.webp" alt="" style="object-position:50% 9%"> på første række.</span>Næste show <img src="img/live-kort.webp" alt="" style="object-position:50% 60%"> <span class="nx" id="nx">starter 19.30.</span></h2>
-<div class="cta"><a class="btn pink" id="opret2" href="log-ind.html">Opret gratis profil</a><a class="btn ghost" href="log-ind.html#snart">Se kommende shows</a></div>
-<ul class="shows" id="shows">
-<li><img src="img/live-kort.webp" alt=""><span><b>I aften 19.30</b>Uåbnede kortpakker fra 90'erne</span></li>
-<li><img src="img/show-laura.webp" alt="" style="object-position:60% 22%"><span><b>I aften 20.15</b>Vinterjakker til hende</span></li>
-<li><img src="img/live-jakke.webp" alt=""><span><b>I morgen 18.00</b>Vindjakker i vilde farver</span></li>
-<li><img src="img/live-sneakers.webp" alt="" style="object-position:58% 50%"><span><b>I morgen 20.00</b>Sneakers i alle størrelser</span></li>
-</ul></div></section>
+<h2><span>Har du noget <img src="snart/img/u2-1.webp" alt=""> derhjemme?</span>Så er <img src="img/scene.webp" alt="" style="object-position:38% 50%"> scenen din.</h2>
+<div class="cta"><a class="btn pink" href="log-ind.html#saelg">Start et liveshow</a><a class="btn ghost" id="opret2" href="log-ind.html">Opret gratis profil</a></div>
+<a class="scenen" href="log-ind.html#saelg" aria-label="Start et liveshow"><img src="img/scene.webp" alt="Maskotten står på en scene og peger på en ledig plads i lyset" loading="lazy"></a>
+</div></section>
 </main>
 
 <footer>
 <div class="scape"><img src="img/bund.webp" alt="Bydr-maskotten hviler på toppen af en pelset bakke"></div>
-<div class="base"><div class="wrap g"><div><h2>Skriv, hvis du<br>er i tvivl</h2><p class="note">Bydr er på vej. Navne, priser og shows er eksempler, og flere af personerne er genereret med AI.</p></div>
-<div><b>Køb</b><ul><li><a href="#live">Live nu</a></li><li><a href="log-ind.html#snart">Kommende shows</a></li><li><a href="#kategorier">Kategorier</a></li><li><a href="log-ind.html#hjaelp-bud">Sådan byder du</a></li></ul></div>
+<div class="base"><div class="wrap g"><div><h2>Skriv, hvis du<br>er i tvivl</h2><p class="note">Bydr er på vej. Du kan allerede åbne din butik og gøre dit show klar. Tal og priser på siden er eksempler.</p></div>
+<div><b>Køb</b><ul><li><a href="log-ind.html#show-bydr">Prøv at byde</a></li><li><a href="#kategorier">Kategorier</a></li><li><a href="log-ind.html#hjaelp-bud">Sådan byder du</a></li></ul></div>
 <div><b>Sælg</b><ul><li><a href="log-ind.html#bliv">Bliv sælger</a></li><li><a href="log-ind.html#bliv-pris">Gebyrer</a></li><li><a href="log-ind.html#hjaelp-fragt">Fragt</a></li></ul></div>
 <div><b>Hjælp</b><ul><li><a href="log-ind.html#hjaelp">Kundeservice</a></li><li><a href="log-ind.html#beskyt">Køberbeskyttelse</a></li><li><a href="log-ind.html#regler">Regler</a></li><li><a href="log-ind.html#privatliv">Privatliv</a></li></ul></div></div></div>
 </footer>
 
-<script src="snart/data.js?v=2f502b61"></script>
 <script>
 {
 const $=id=>document.getElementById(id),kr=n=>n.toLocaleString('da-DK')+' kr';
@@ -317,9 +315,9 @@ const top=()=>$('nav').classList.toggle('on',scrollY>30);addEventListener('scrol
 try{const m=JSON.parse(localStorage.getItem('bydr')||'{}');if(m.nu&&m.konti&&m.konti[m.nu]){document.querySelector('.login').hidden=true;$('opret').textContent=$('opret2').textContent='Gå til live'}}catch(e){}
 
 /* live-auktion */
-const folk=['mads92','ida_k','sofie.v','retrolars','noor_7'],snak=[['ida_k','De er jo helt nye'],['retrolars','Vildt flot farve'],['Maya, sælger','Sålen er næsten ikke brugt'],['noor_7','Sender du til Bornholm?'],['Maya, sælger','Ja, i hele landet'],['sofie.v','Vis lige hælen'],['mads92','De skal med hjem']];
-const lots=['Sneakers i creme og koral, str. 38','Samme model, str. 39','Samme model, str. 40'];
-let lot=0,pris=350,t=9,hvem='mads92',bud=0,pause=0,s=0,seere=1284;
+const folk=['mads92','ida_k','sofie.v','retrolars','noor_7'],snak=[['ida_k','Den er jo helt blød'],['retrolars','Vildt flot farve'],['Bydr','Mærk lige den filt'],['noor_7','Kan den vaskes?'],['Bydr','Kun i hånden'],['sofie.v','Vis lige bagsiden'],['mads92','Den skal med hjem']];
+const lots=['Sneakers i filt','Jakke i filt','Lampe i filt'];
+let lot=0,pris=350,t=9,hvem='mads92',bud=0,pause=0,s=0;
 const say=(html,c)=>{const li=document.createElement('li');if(c)li.className=c;li.append(...html);$('chat').append(li);while($('chat').children.length>6)$('chat').firstChild.remove()};
 const navn=n=>{const b=document.createElement('b');b.textContent=n;return b};
 const draw=()=>{$('pris').textContent=kr(pris);$('hvem').textContent=hvem+' fører';$('ur').textContent='0:'+String(t).padStart(2,'0');$('ur').classList.toggle('hot',t<=3)};
@@ -330,7 +328,7 @@ const tick=()=>{
  if(t<=0){t=0;$('sold').textContent='Solgt til '+hvem+' for '+kr(pris);$('sold').classList.add('on');pause=5;draw();return}
  if(bud<9&&Math.random()<(t<4?.6:.22)){const f=folk.filter(x=>x!==hvem);by(f[Math.floor(Math.random()*f.length)])}
  else if(Math.random()<.3){const[a,b]=snak[s++%snak.length];say([navn(a),b])}
- seere+=Math.floor(Math.random()*9)-3;$('seere').textContent=seere.toLocaleString('da-DK')+' ser med';draw()};
+ draw()};
 draw();if(!still)setInterval(()=>{if(!document.hidden)tick()},1000);
 
 /* kortet følger musen */
@@ -338,15 +336,9 @@ if(!still)$('scene').onpointermove=e=>{const r=$('scene').getBoundingClientRect(
 
 /* kategorier */
 const K=[['kjole','Dametøj',3,64,66,'dame'],['sneaker','Sko og sneakers',1,76,40,'sko'],['skoenhed','Skønhed',1,88,18,'skoenhed'],['kort','Samlerkort',1,98,0,'kort'],['','',0],['jakke','Herretøj',2,98,0,'herre'],['elektronik','Elektronik',1,88,18,'elektronik'],['ur','Smykker og ure',2,76,40,'smykker'],['bolig','Bolig',1,64,66,'bolig']];
-const naeste=k=>{const x=BydrKOM.find(x=>x[5]===k);if(!x)return 'Ingen live lige nu.';const d=BydrTid(x).d;return 'Næste show er '+(d.toDateString()===new Date().toDateString()?'i dag':'i morgen')+' kl. '+d.getHours()+'.'+String(d.getMinutes()).padStart(2,'0')+'.'};
-const vis=i=>{$('pill').textContent=K[i][1];$('kat').innerHTML='<b>'+(K[i][2]?K[i][2]+(K[i][2]===1?' show':' shows')+' live lige nu.':naeste(K[i][5]))+'</b><a class="btn pink" href="log-ind.html#live-'+K[i][5]+'">Se '+K[i][1].toLowerCase()+'</a>';document.querySelectorAll('#arc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
+const vis=i=>{$('pill').textContent=K[i][1];$('kat').innerHTML='<b>Vær den første, der går live med '+K[i][1].toLowerCase()+'.</b><a class="btn pink" href="log-ind.html#saelg">Start et show</a>';document.querySelectorAll('#arc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
 $('arc').innerHTML=K.map(([f,n,,z,y],i)=>i===4?'<div class="pill" id="pill"></div>':`<button data-i="${i}" aria-label="${n}" style="--s:clamp(${Math.round(z*.6)}px,${(z/12.4).toFixed(1)}vw,${z}px);--y:${y}px"><img src="img/kat-${f}.webp" alt=""></button>`).join('');
 $('arc').onclick=e=>{const b=e.target.closest('button');if(b)vis(+b.dataset.i)};vis(0);
-
-/* kommende shows: samme liste som paa de andre sider */
-const SH=BydrKOM.map(k=>({k,...BydrTid(k)})).filter(x=>!x.igang).sort((a,b)=>a.d-b.d).slice(0,4),ks=d=>d.getHours()+'.'+String(d.getMinutes()).padStart(2,'0'),idag=d=>d.toDateString()===new Date().toDateString();
-$('nx').textContent='starter '+(idag(SH[0].d)?'':'i morgen ')+ks(SH[0].d)+'.';
-$('shows').innerHTML=SH.map(({k,d})=>{const m=BydrMERE[k[0]];return `<li><a href="log-ind.html#snart-${k[0]}"><img src="${m.img}" alt=""${m.pos?` style="object-position:${m.pos}"`:''}><span><b>${idag(d)?'I dag':'I morgen'} ${ks(d)}</b>${k[3]}</span></a></li>`}).join('');
 
 /* tabel */
 $('rows').innerHTML=[['Du ser varen fra alle sider','Kun billeder'],['Du får svar, mens du kigger','Når der er tid'],['Prisen er fair for begge','I prutter'],['Betalingen er beskyttet','Aftal selv'],['Fragten er klaret','Aftal selv']].map(([a,b])=>`<tr><td>${a}</td><td><svg viewBox="0 0 26 26" role="img" aria-label="Ja"><circle cx="13" cy="13" r="13" fill="#d62f5a"/><path d="M7.5 13.5l3.7 3.7 7.3-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>${b}</td></tr>`).join('');

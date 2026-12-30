@@ -36,10 +36,10 @@ G.sbank=()=>{U.bank=true;B.gen('[data-g="sbank"]')};
 const husk=()=>{if(!$('#startf'))return;const v=s=>($(s)||{}).value;if(trin===1){U.type=v('[name=type]:checked')||'';U.cvr=v('#s-cvr')||''}if(trin===2){U.navn=v('#s-navn').trim();U.kat=v('[name=kat]:checked')||''}if(trin===3)U.ok=$('#s-ok').checked};
 function startVidere(){husk();$('#s-e').textContent='';const e=(t,s)=>{$('#s-e').textContent=t;$(s).focus()};
  if(trin===1){if(!U.type)return e('Vælg privat eller virksomhed.','[name=type]');if(U.type==='firma'&&!/^\d{8}$/.test(U.cvr)){B.fejl('s-cvr','CVR-nummeret er på 8 tal.');return $('#s-cvr').focus()}}
- if(trin===2){if(U.navn.length<3){B.fejl('s-navn','Navnet skal være på mindst 3 tegn.');return $('#s-navn').focus()}if(B.S.some(s=>s.navn.toLowerCase()===U.navn.toLowerCase())){B.fejl('s-navn','Det navn er taget. Prøv et andet.');return $('#s-navn').focus()}if(!U.kat)return e('Vælg en kategori. Du kan sælge andet også.','[name=kat]')}
+ if(trin===2){if(U.navn.length<3){B.fejl('s-navn','Navnet skal være på mindst 3 tegn.');return $('#s-navn').focus()}if(B.synlige().some(s=>s.navn.toLowerCase()===U.navn.toLowerCase())){B.fejl('s-navn','Det navn er taget. Prøv et andet.');return $('#s-navn').focus()}if(!U.kat)return e('Vælg en kategori. Du kan sælge andet også.','[name=kat]')}
  if(trin===3&&!U.ok)return e('Sæt flueben, hvis du er med på det.','#s-ok');if(trin===4&&!U.bank)return e('Forbind testkontoen først.','[data-g="sbank"]');
  if(trin<4)return G.strin(trin+1);
- b().butik={type:U.type,cvr:U.type==='firma'?U.cvr:'',navn:U.navn,kat:U.kat,om:'',dato:Date.now()};B.gem();trin=0;U=null;B.skift('#saelg');B.toast('Din butik er åben')}
+ b().butik={type:U.type,cvr:U.type==='firma'?U.cvr:'',navn:U.navn,kat:U.kat,om:'',dato:Date.now()};B.gem();trin=0;U=null;B.skift(b().ide?'#saelg-nyt':'#saelg');B.toast('Din butik er åben')}
 K.addEventListener('change',e=>{if(e.target.name==='type')$('#cvrb').hidden=e.target.value!=='firma'});
 
 /* ---- butikken ---- */
@@ -53,7 +53,7 @@ const rVis=()=>{q('.z-rb').innerHTML=rFoto();D.querySelectorAll('[data-g=rfig]')
 G.rfig=v=>{R2.foto='';R2.v=+v;rVis()};
 D.addEventListener('change',e=>{const f=e.target.id==='r-foto'&&e.target.files[0];if(f)B.beskaer(f,240,240).then(d=>{R2.foto=d;q('.z-rb')&&rVis()},()=>B.toast('Det kan vi ikke læse. Prøv et andet.'))});
 D.addEventListener('input',e=>{if(e.target.id==='r-navn'&&e.target.getAttribute('aria-invalid')==='true')B.fejl('r-navn','')});
-D.addEventListener('submit',e=>{if(e.target.id!=='redf')return;e.preventDefault();const m=b(),n=q('#r-navn').value.trim(),f=n.length<3?'Navnet skal være på mindst 3 tegn.':B.S.some(s=>s.navn.toLowerCase()===n.toLowerCase())?'Det navn er taget. Prøv et andet.':'';if(B.fejl('r-navn',f))return q('#r-navn').focus();
+D.addEventListener('submit',e=>{if(e.target.id!=='redf')return;e.preventDefault();const m=b(),n=q('#r-navn').value.trim(),f=n.length<3?'Navnet skal være på mindst 3 tegn.':B.synlige().some(s=>s.navn.toLowerCase()===n.toLowerCase())?'Det navn er taget. Prøv et andet.':'';if(B.fejl('r-navn',f))return q('#r-navn').focus();
  const foer={foto:m.foto,v:m.v,navn:m.butik.navn,om:m.butik.om};m.v=R2.v;R2.foto?m.foto=R2.foto:delete m.foto;m.butik.navn=n;m.butik.om=q('#r-om').value.trim();if(!B.gemt()){m.v=foer.v;foer.foto?m.foto=foer.foto:delete m.foto;m.butik.navn=foer.navn;m.butik.om=foer.om;B.gem();return B.toast('Der er ikke plads til flere billeder i demoen')}B.lukD();B.gen('[data-g="rediger"]');B.toast('Din butik er opdateret')});
 const raekke=x=>`<a class="x-kom" href="#saelg-${x.st==='slut'?'slut':'show'}-${x.id}"><img src="${dk(x)}" alt="" width="64" height="64"><span><b>${esc(x.t)}</b><small>${x.st==='slut'?`${solgt(x).length} af ${x.lots.length} solgt for ${kr(sum(solgt(x)))}`:`${B.naar(x.dato)} · ${x.lots.length?ting(x.lots.length):'ingen varer endnu'}`}</small></span>${IK.pil}</a>`;
 function butik(){if(!b().butik)return start();const l=shows().filter(x=>x.st==='plan').sort((a,b)=>a.dato-b.dato),sl=shows().filter(x=>x.st==='slut').reverse(),live=shows().find(x=>x.st==='live'),ps=pakker().filter(x=>!x.p.st),p=penge(),n=l[0];
@@ -74,7 +74,8 @@ G.nulja=()=>{delete b().butik;delete b().shows;B.gem();B.lukD();B.visSide();$('h
 
 /* ---- planlaeg ---- */
 let P;const ymd=d=>`${d.getFullYear()}-${B.plads(d.getMonth()+1)}-${B.plads(d.getDate())}`;
-function plan(id){if(!b().butik)return B.skift('#saelg');const x=id&&find(id);if(id&&!x)return B.skift('#saelg');if(!P||P.id!==(id||'')){const d=new Date(x?x.dato:Date.now()+DAG);if(!x)d.setHours(19,0,0,0);P={id:id||'',t:x?x.t:'',d:ymd(d),k:B.plads(d.getHours())+':'+B.plads(d.getMinutes()),kat:x?x.kat:b().butik.kat,img:x?x.img:''}}
+B.nyPlan=()=>P=null;
+function plan(id){if(!b().butik)return B.skift('#saelg');const x=id&&find(id);if(id&&!x)return B.skift('#saelg');if(!P||P.id!==(id||'')){const u=b(),i=!x&&u.ide||{},d=new Date(x?x.dato:i.d>Date.now()?i.d:Date.now()+DAG);if(!x&&!(i.d>Date.now()))d.setHours(19,0,0,0);delete u.ide;P={id:id||'',t:x?x.t:i.t||'',d:ymd(d),k:B.plads(d.getHours())+':'+B.plads(d.getMinutes()),kat:x?x.kat:i.k||b().butik.kat,img:x?x.img:''}}
  return side(x?'Rediger show':'Planlæg et show',vej(1,x,x?'saelg-show-'+id:'saelg',x?'Tilbage til dit show':'Tilbage til din butik')+tip('Først navn og tidspunkt','Skriv, hvad folk får at se. “Vinterjakker fra 90’erne” siger mere end “Mit show”. Giv dig selv et par dage til at finde varerne frem.')+`<form class="x-kort z-form" id="planf" novalidate><img class="z-paa" src="konto/img/ur.webp" alt=""><h1 tabindex="-1">${x?'Rediger dit show':'Planlæg et show'}</h1>
 ${B.felt('pl-t','Hvad skal det hedde?','maxlength="40" placeholder="fx Vinterjakker fra 90’erne"',P.t)}<div class="to">${B.felt('pl-d','Dag',`type="date" min="${ymd(new Date())}"`,P.d)}${B.felt('pl-k','Klokken','type="time"',P.k)}</div><p class="x-hint z-tip">Om aftenen har folk tid til at kigge med. Showet starter først, når du selv trykker på Gå live.</p>
 <fieldset class="z-kat"><legend>Kategori</legend>${B.KAT.map(k=>`<label><input type="radio" name="kat" value="${k[0]}"${P.kat===k[0]?' checked':''}><img src="img/kat-${k[2]}.webp" alt=""><span>${k[1]}</span></label>`).join('')}</fieldset>
