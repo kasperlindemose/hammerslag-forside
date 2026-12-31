@@ -382,3 +382,12 @@ body.uden-side main,body.uden-side.lille main{margin-left:0}
 .fod a{color:var(--mut);min-height:24px;display:inline-flex;align-items:center}
 .fod a:hover{color:var(--ink);text-decoration:underline}
 @media (max-width:640px){.grid-live.faa{grid-template-columns:1fr}}
+/* Scene-tekst i firkanten med maskotten */
+a.skelet.med-kig{display:block;color:inherit;text-decoration:none;border-radius:var(--r-kort)}
+.scene-cta{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:var(--s3);transition:background var(--hurtig),box-shadow var(--hurtig)}
+.scene-cta b{font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.scene-cta>span:not(.knap){font-size:13px;color:var(--mut)}
+.scene-cta .knap{margin-top:var(--s2)}
+a.med-kig:hover .scene-cta{background:var(--blush);box-shadow:inset 0 0 0 1.5px var(--pink)}
+a.med-kig:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.med-kig .scene-cta{animation:none!important}

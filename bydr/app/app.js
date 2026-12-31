@@ -101,7 +101,7 @@
     const n = live.length, tomme = 3 - n, kigPaa = n ? 0 : 1; /* ingen live: maskotten i midten */
     const status = n ? `${n} er live lige nu. <a href="#saelg">Der er plads til flere</a>` : 'Ingen er live lige nu.';
     return `<section><div class="sek-top"><h2>Live nu <span class="status">· ${status}</span></h2></div>
-      <div class="grid-live faa">${live.map(skort).join('')}${Array.from({length: tomme}, (_, i) => `<div class="skelet${i === kigPaa ? ' med-kig' : ''}" aria-hidden="true">${i === kigPaa ? KIG : ''}<i class="sk-bil"></i><div class="sk-info"><i class="sk-av"></i><div><i class="sk-l"></i><i class="sk-l k"></i></div></div></div>`).join('')}</div></section>`;
+      <div class="grid-live faa">${live.map(skort).join('')}${Array.from({length: tomme}, (_, i) => (i === kigPaa ? `<a class="skelet med-kig" href="#saelg">${KIG}<span class="sk-bil scene-cta"><b>Scenen er ledig</b><span>Hop op og vis dine ting frem.</span><span class="knap acc lille">Gå live</span></span>` : `<div class="skelet" aria-hidden="true"><i class="sk-bil"></i>`)+`<div class="sk-info" aria-hidden="true"><i class="sk-av"></i><div><i class="sk-l"></i><i class="sk-l k"></i></div></div>${i === kigPaa ? '</a>' : '</div>'}`).join('')}</div></section>`;
   };
   S.hjem = () => {
     const n = D.live.length;
