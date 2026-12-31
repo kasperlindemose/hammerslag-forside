@@ -62,10 +62,6 @@
     <a class="skort-info" href="#kanal-${esc(s.bruger)}" style="padding:0 0 12px">${av(s.navn)}<p style="align-self:center">${esc(s.navn)}</p></a>${skift('Påmind mig', 'Påmindet', 'klokke')}</div>`;
   const katGrid = () => `<div class="grid-kat">${KAT.map(([k, n]) => `<a class="katkort" href="#kategori-${k}"><div class="kat-flade">${katImg(k)}</div><h3>${n}</h3><p>${(D.live.filter(s => s.kategori === k).length || 'Ingen')} live</p></a>`).join('')}</div>`;
 
-  const trin = () => `<ol class="trin" aria-label="Sådan går du live">
-    <li><img src="app/img/trin-live.webp" alt="" width="600" height="480" loading="lazy"><div><b>1. Tænd kameraet</b><span>Telefonen er nok.</span></div></li>
-    <li><img src="app/img/trin-varer.webp" alt="" width="600" height="480" loading="lazy"><div><b>2. Vis dine ting</b><span>Én ad gangen, tæt på.</span></div></li>
-    <li><img src="app/img/trin-byd.webp" alt="" width="600" height="480" loading="lazy"><div><b>3. Hammeren falder</b><span>Højeste bud vinder.</span></div></li></ol>`;
 
   /* Fremhævet felt øverst på Hjem, bygget som Twitch' karrusel */
   const karrusel = () => {
@@ -87,31 +83,32 @@
   /* ---------- Sider ---------- */
   const S = {};
 
-  /* Når ingen er live: den store scene fra den forrige forside */
-  const sceneTop = () => `<div class="scene-top">
-      <img src="img/scene.webp" alt="Bydr-maskotten står klar på en scene med kamera, ringlys og lyskæder" width="1700" height="1133" loading="lazy">
-      <div class="st-tekst"><p class="st-tom">Her er tomt lige nu.</p>
-        <h2>Har du noget derhjemme? Så er scenen din.</h2>
-        <p>En telefon og et par ting fra skabet. Mere skal der ikke til.</p>
-        <div class="knapper"><a class="knap acc stor" href="#saelg">${ik('video')}Start et liveshow</a><a class="knap stor" href="#saelg-nyt">Planlæg et show</a></div></div></div>`;
-  /* Kort med scenen, der står ved siden af streams, til rækken er fuld */
-  const sceneKort = () => `<a class="skort scene-kort" href="#saelg">
-    <div class="billede" style="background-image:url('img/scene.webp')"><span class="maerke off">SCENEN ER DIN</span></div>
-    <div class="skort-info"><div><h3>Har du noget derhjemme? Så er scenen din.</h3><p class="link">Start et liveshow ${ik('hoejre')}</p></div></div></a>`;
-  /* Tomme pladser i Live på Bydr, så man kan se, hvor streams kommer til at stå. Ingen falske streams. */
-  const pladser = n => Array.from({length: Math.max(0, 4 - n)}, (_, i) => `<a class="plads${i ? '' : ' forst'}" href="#saelg"${i ? ' aria-hidden="true" tabindex="-1"' : ''}>
-    <div class="billede">${ik('video')}${i === 0 ? '<b>Din stream kan stå her</b><span>Gå live</span>' : ''}</div>
-    <div class="skort-info"><i class="p-av"></i><div><i class="p-linje"></i><i class="p-linje kort"></i></div></div></a>`).join('');
-  const FULD = 4; /* fra så mange streams forsvinder scene-kortet og trinene */
+  /* Grå skeletkort: viser kun, hvor streams kommer til at stå. Ingen tekst, ingen tal. */
+  const skelet = n => Array.from({length: n}, () => `<div class="skelet" aria-hidden="true"><i class="sk-bil"></i><div class="sk-info"><i class="sk-av"></i><div><i class="sk-l"></i><i class="sk-l k"></i></div></div></div>`).join('');
+  let filt = ''; /* valgt kategorichip på Hjem */
+  const liveGrid = () => {
+    const live = [...D.live].filter(s => !filt || s.kategori === filt).sort((a, b) => (b.seere || 0) - (a.seere || 0));
+    return live.length ? `<div class="grid-live">${live.slice(0, 12).map(skort).join('')}</div>${live.length > 12 ? '<div class="vis-flere"><a href="#gennemse/live">Vis flere</a></div>' : ''}`
+      : `<p class="mut">Ingen er live i ${esc(katNavn(filt))} lige nu. <button class="link-knap" type="button" data-chip="">Vis alle</button></p>`;
+  };
+  const chips = () => {
+    const k = KAT.filter(([id]) => D.live.some(s => s.kategori === id));
+    return `<div class="chips" role="group" aria-label="Filtrér efter kategori">${[['', 'Alle']].concat(k).map(([id, n]) => `<button class="chip-k" type="button" data-chip="${id}" aria-pressed="${filt === id}">${n}</button>`).join('')}</div>`;
+  };
   S.hjem = () => {
     const n = D.live.length;
-    const live = [...D.live].sort((a, b) => (b.seere || 0) - (a.seere || 0));
-    return [
+    if (!n) return [
       karrusel(),
       sek('<a href="#gennemse">Kategorier</a>, vi tror, du vil kunne lide', katGrid()),
-      sek('<a href="#gennemse/live">Live</a> på Bydr', `<div class="grid-live">${live.slice(0, 8).map(skort).join('')}${pladser(n)}</div>${n > 8 ? '<div class="vis-flere"><a href="#gennemse/live">Vis flere</a></div>' : ''}`),
-      sek('Kommende shows', D.kommende.length ? `<div class="grid-live">${D.kommende.slice(0, 4).map(kkort).join('')}</div>` : `<div class="boks ingen-komm">${ik('kalender')}<div><h3>Ingen shows planlagt endnu</h3><p class="mut">Planlagte shows står her med dato, tid og "Påmind mig".</p></div><a class="knap" href="#saelg-nyt">Planlæg et show</a></div>`),
-      n < FULD ? sek('Sådan går du live', trin()) : ''
+      sek('Live nu', `<div class="grid-live">${skelet(8)}</div>`)
+    ].join('');
+    const fulgt = D.live.filter(s => D.foelger.some(f => f.bruger === s.bruger));
+    return [
+      karrusel(),
+      sek('<a href="#gennemse/live">Live</a> nu', `${chips()}<div id="live-grid">${liveGrid()}</div>`),
+      fulgt.length ? sek('Fra sælgere, du følger', `<div class="grid-live">${fulgt.slice(0, 4).map(skort).join('')}</div>`) : '',
+      D.kommende.length ? sek('Kommende shows', `<div class="grid-live">${D.kommende.slice(0, 4).map(kkort).join('')}</div>`) : '',
+      `<div class="kat-lille">${sek('<a href="#gennemse">Kategorier</a>', katGrid())}</div>`
     ].join('');
   };
 
@@ -316,6 +313,8 @@
   /* ---------- Klik ---------- */
   document.addEventListener('click', e => {
     const t = e.target;
+    const c = t.closest('[data-chip]');
+    if (c) { filt = c.dataset.chip; const g = $('#live-grid'); if (g) g.innerHTML = liveGrid(); document.querySelectorAll('.chip-k').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.chip === filt))); return; }
     const k = t.closest('[data-skift]');
     if (k) {
       const span = k.querySelector('span'), til = k.dataset.skift;
