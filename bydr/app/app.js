@@ -304,7 +304,8 @@
     else if (S[r]) { side = r.startsWith('saelg') ? 'saelg' : r; html = S[r](); }
     else if (r === 'login' || r === 'snart' || r === 'ud') { location.replace('kom-ind.html'); return; }
     else { side = 'hjem'; html = S.hjem(); }
-    $('#v').innerHTML = fuld ? html : `<div class="indhold">${html}</div>`;
+    const fod = `<footer class="fod"><nav aria-label="Hjælp og regler"><a href="#hjaelp">Hjælp</a><a href="#beskyt">Tryg handel</a><a href="#regler">Regler</a><a href="#privatliv">Privatliv</a></nav><span>© ${new Date().getFullYear()} Bydr</span></footer>`;
+    $('#v').innerHTML = (fuld ? html : `<div class="indhold">${html}</div>`) + fod;
     document.querySelectorAll('[data-side]').forEach(a => a.dataset.side === side ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     const navne = {hjem: 'Hjem', gennemse: 'Gennemse', foelger: 'Følger', saelg: 'Sælg', koeb: 'Mine køb', beskeder: 'Beskeder', paamindelser: 'Påmindelser', profil: 'Indstillinger', hjaelp: 'Hjælp', beskyt: 'Tryg handel', regler: 'Regler', privatliv: 'Privatliv'};
     document.title = (navne[side] ? navne[side] + ' · ' : '') + 'Bydr';
