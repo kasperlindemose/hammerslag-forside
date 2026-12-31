@@ -98,10 +98,10 @@
   const KIG = `<div class="kig-m" aria-hidden="true"><img src="img/maskot-ojne.webp" alt="" width="800" height="483"><span class="p p1"></span><span class="p p2"></span></div>`;
   /* Få streams: de fylder firkanterne én efter én, og maskotten kigger op over den næste ledige plads */
   const faa = live => {
-    const n = live.length, tomme = 4 - n;
+    const n = live.length, tomme = 3 - n, kigPaa = n ? 0 : 1; /* ingen live: maskotten i midten */
     const status = n ? `${n} er live lige nu. <a href="#saelg">Der er plads til flere</a>` : 'Ingen er live lige nu.';
     return `<section><div class="sek-top"><h2>Live nu <span class="status">· ${status}</span></h2></div>
-      <div class="grid-live faa">${live.map(skort).join('')}${Array.from({length: tomme}, (_, i) => `<div class="skelet${i === 0 ? ' med-kig' : ''}" aria-hidden="true">${i === 0 ? KIG : ''}<i class="sk-bil"></i><div class="sk-info"><i class="sk-av"></i><div><i class="sk-l"></i><i class="sk-l k"></i></div></div></div>`).join('')}</div></section>`;
+      <div class="grid-live faa">${live.map(skort).join('')}${Array.from({length: tomme}, (_, i) => `<div class="skelet${i === kigPaa ? ' med-kig' : ''}" aria-hidden="true">${i === kigPaa ? KIG : ''}<i class="sk-bil"></i><div class="sk-info"><i class="sk-av"></i><div><i class="sk-l"></i><i class="sk-l k"></i></div></div></div>`).join('')}</div></section>`;
   };
   S.hjem = () => {
     const n = D.live.length;
@@ -110,7 +110,7 @@
     const fulgt = D.live.filter(s => D.foelger.some(f => f.bruger === s.bruger));
     return [
       karrusel(),
-      n < 4 ? faa(live) : sek('<a href="#gennemse/live">Live</a> nu', `${chips()}<div id="live-grid">${liveGrid()}</div>`),
+      n < 3 ? faa(live) : sek('<a href="#gennemse/live">Live</a> nu', `${chips()}<div id="live-grid">${liveGrid()}</div>`),
       fulgt.length ? sek('Fra sælgere, du følger', `<div class="grid-live">${fulgt.slice(0, 4).map(skort).join('')}</div>`) : '',
       D.kommende.length ? sek('Kommende shows', `<div class="grid-live">${D.kommende.slice(0, 4).map(kkort).join('')}</div>`) : '',
       `<div class="kat-lille">${sek('<a href="#gennemse">Kategorier</a>', katGrid())}</div>`
