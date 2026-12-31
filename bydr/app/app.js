@@ -28,7 +28,8 @@
   };
   const ik = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 
-  const KAT = [['samlerkort', 'Samlerkort'], ['sneakers', 'Sneakers'], ['vintage', 'Vintage'], ['smykker', 'Smykker'], ['legetoej', 'Legetøj'], ['kunst', 'Kunst']];
+  const KAT = [['samlerkort', 'Samlerkort', 'kort'], ['sneakers', 'Sneakers', 'sneaker'], ['toej', 'Tøj', 'jakke'], ['ure', 'Ure', 'ur'], ['skoenhed', 'Skønhed', 'skoenhed'], ['elektronik', 'Elektronik', 'elektronik'], ['bolig', 'Bolig', 'bolig'], ['legetoej', 'Legetøj', 'andet']];
+  const katBillede = k => (KAT.find(x => x[0] === k) || [])[2];
   const katNavn = k => (KAT.find(x => x[0] === k) || [k, k])[1];
   const forbogstav = n => (n || '').trim() ? esc(n.trim().charAt(0).toUpperCase()) : ik('bruger');
   const mig = D.mig || {};
@@ -49,7 +50,7 @@
     <a class="hvem" href="#kanal-${esc(s.bruger)}"><span class="avatar">${forbogstav(s.navn)}</span>${esc(s.navn)}</a>
     <button class="knap lys" type="button" aria-pressed="false" data-skift="Påmindet">${ik('klokke')}<span>Påmind mig</span></button></article>`;
 
-  const katGrid = () => `<div class="grid-kat">${KAT.map(([k, n]) => `<a class="katkort" href="#kategori-${k}"><div class="kat-flade">${ik(k)}</div><h3>${n}</h3></a>`).join('')}</div>`;
+  const katGrid = () => `<div class="grid-kat">${KAT.map(([k, n, b]) => `<a class="katkort" href="#kategori-${k}"><div class="kat-flade"><img src="app/img/kat-${b}.webp" alt="" width="240" height="240" loading="lazy"></div><h3>${n}</h3></a>`).join('')}</div>`;
 
   const sektion = (titel, indhold, link) => `<section><div class="sek-top"><h2>${titel}</h2>${link || ''}</div>${indhold}</section>`;
 
@@ -57,7 +58,12 @@
     <div class="banner-tekst"><h1 id="b-h">Ingen er live lige nu. <span>Men det kan du være.</span></h1>
       <p>Tænd kameraet, vis dine ting frem, og lad buddene komme.</p>
       <div class="knapper"><a class="knap acc stor" href="#saelg">${ik('video')}Gå live</a><a class="knap stor" href="#gennemse">Gennemse</a></div></div>
-    <div class="scene" aria-hidden="true"><span class="scene-prik"><i></i>Scenen er ledig</span><div class="scene-ring">${ik('video')}</div></div></section>`;
+    <div class="scene"><img src="app/img/scene.webp" alt="Bydr-maskotten står klar på en scene med kamera og lys" width="1200" height="800"><span class="scene-prik"><i></i>Scenen er ledig</span></div>
+    <ol class="trin" aria-label="Sådan går du live">
+      <li><img src="app/img/trin-live.webp" alt="" width="600" height="480" loading="lazy"><div><b>1. Tænd kameraet</b><span>Telefonen er nok.</span></div></li>
+      <li><img src="app/img/trin-varer.webp" alt="" width="600" height="480" loading="lazy"><div><b>2. Vis dine ting</b><span>Én ad gangen, tæt på.</span></div></li>
+      <li><img src="app/img/trin-byd.webp" alt="" width="600" height="480" loading="lazy"><div><b>3. Hammeren falder</b><span>Højeste bud vinder.</span></div></li>
+    </ol></section>`;
 
   const fremhaev = s => `<section class="fremhaev" aria-label="Største live-show">
     <a class="billede" href="#show-${esc(s.bruger)}"${s.billede ? ` style="background-image:url('${esc(s.billede)}')"` : ''}><span class="live-maerke">LIVE</span><span class="seere">${Number(s.seere || 0).toLocaleString('da-DK')} ser med</span></a>
@@ -96,14 +102,14 @@
     },
     saelg() {
       return `<h1 class="titel">Sælg på Bydr</h1><div class="valg">
-        <div class="boks">${ik('video')}<h2>Gå live nu</h2><p>Start et show med det samme, og sælg dine ting på auktion.</p><div><button class="knap acc stor" type="button">Gå live</button></div></div>
+        <img class="saelg-bill" src="app/img/saelg.webp" alt="Bydr-maskotten viser en sneaker frem foran sin telefon" width="700" height="700"><div class="boks">${ik('video')}<h2>Gå live nu</h2><p>Start et show med det samme, og sælg dine ting på auktion.</p><div><button class="knap acc stor" type="button">Gå live</button></div></div>
         <div class="boks">${ik('kalender')}<h2>Planlæg et show</h2><p>Vælg dag og tid, så kan købere få en påmindelse.</p><div><button class="knap stor" type="button">Planlæg</button></div></div></div>`;
     },
     kategori(k) {
       const n = katNavn(k), live = (D.live || []).filter(s => s.kategori === k);
       return `<h1 class="titel">${esc(n)}</h1>` + (live.length
         ? `<div class="grid-live">${live.map(skort).join('')}</div>`
-        : `<div class="tom">${ik(KAT.some(x => x[0] === k) ? k : 'kompas')}<h2>Ingen er live i ${esc(n)} lige nu</h2><p>Vær den første, eller kig forbi en anden kategori.</p><div class="knapper"><a class="knap acc" href="#saelg">Gå live</a><a class="knap" href="#gennemse">Alle kategorier</a></div></div>`);
+        : `<div class="tom">${katBillede(k) ? `<img class="tom-bill" src="app/img/kat-${katBillede(k)}.webp" alt="" width="240" height="240">` : ik('kompas')}<h2>Ingen er live i ${esc(n)} lige nu</h2><p>Vær den første, eller kig forbi en anden kategori.</p><div class="knapper"><a class="knap acc" href="#saelg">Gå live</a><a class="knap" href="#gennemse">Alle kategorier</a></div></div>`);
     },
     show(b) {
       const egen = b === 'mig' || b === mig.bruger;
