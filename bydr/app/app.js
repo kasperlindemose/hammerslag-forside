@@ -87,16 +87,27 @@
   /* ---------- Sider ---------- */
   const S = {};
 
-  const ledig = () => `<div class="ledig"><img src="app/img/saelg.webp" alt="Bydr-maskotten viser en sneaker frem foran sin telefon" width="700" height="700" loading="lazy">
-      <div><span class="off-tag">SCENEN ER LEDIG</span><h3>Bliv den første, der går live i dag.</h3><p>Når en sælger går live, står showet her med det samme.</p>
-      <div class="knapper"><a class="knap acc stor" href="#saelg">${ik('video')}Gå live</a><a class="knap stor" href="#saelg-proeve">Prøv en generalprøve</a></div></div></div>`;
-  S.hjem = () => [
-    karrusel(),
-    sek('<a href="#gennemse">Kategorier</a>, vi tror, du vil kunne lide', katGrid()),
-    sek('<a href="#gennemse/live">Live</a> på Bydr', D.live.length ? `<div class="grid-live">${D.live.slice(0, 8).map(skort).join('')}</div>${D.live.length > 8 ? '<div class="vis-flere"><a href="#gennemse/live">Vis flere</a></div>' : ''}` : ledig()),
-    sek('Kommende shows', D.kommende.length ? `<div class="grid-live">${D.kommende.slice(0, 4).map(kkort).join('')}</div>` : `<div class="boks ingen-komm">${ik('kalender')}<div><h3>Ingen shows planlagt endnu</h3><p class="mut">Planlagte shows står her med dato, tid og "Påmind mig".</p></div><a class="knap acc" href="#saelg-nyt">Planlæg det første show</a></div>`),
-    D.live.length ? '' : sek('Sådan går du live', trin())
-  ].join('');
+  /* Når ingen er live: den store scene fra den forrige forside */
+  const sceneTop = () => `<section class="scene-top">
+      <h1>Har du noget derhjemme? Så er scenen din.</h1>
+      <div class="knapper"><a class="knap acc stor" href="#saelg">${ik('video')}Start et liveshow</a><a class="knap stor" href="#saelg-nyt">Planlæg et show</a></div>
+      <img src="img/scene.webp" alt="Bydr-maskotten står klar på en scene med kamera, ringlys og lyskæder" width="1700" height="1133"></section>`;
+  /* Kort med scenen, der står ved siden af streams, til rækken er fuld */
+  const sceneKort = () => `<a class="skort scene-kort" href="#saelg">
+    <div class="billede" style="background-image:url('img/scene.webp')"><span class="maerke off">SCENEN ER DIN</span></div>
+    <div class="skort-info"><div><h3>Har du noget derhjemme? Så er scenen din.</h3><p class="link">Start et liveshow ${ik('hoejre')}</p></div></div></a>`;
+  const FULD = 4; /* fra så mange streams forsvinder scene-kortet og trinene */
+  S.hjem = () => {
+    const n = D.live.length;
+    const live = [...D.live].sort((a, b) => (b.seere || 0) - (a.seere || 0));
+    return [
+      n ? karrusel() : sceneTop(),
+      sek('<a href="#gennemse">Kategorier</a>, vi tror, du vil kunne lide', katGrid()),
+      n ? sek('<a href="#gennemse/live">Live</a> på Bydr', `<div class="grid-live">${live.slice(0, 8).map(skort).join('')}${n < FULD ? sceneKort() : ''}</div>${n > 8 ? '<div class="vis-flere"><a href="#gennemse/live">Vis flere</a></div>' : ''}`) : '',
+      sek('Kommende shows', D.kommende.length ? `<div class="grid-live">${D.kommende.slice(0, 4).map(kkort).join('')}</div>` : `<div class="boks ingen-komm">${ik('kalender')}<div><h3>Ingen shows planlagt endnu</h3><p class="mut">Planlagte shows står her med dato, tid og "Påmind mig".</p></div><a class="knap acc" href="#saelg-nyt">Planlæg det første show</a></div>`),
+      n < FULD ? sek('Sådan går du live', trin()) : ''
+    ].join('');
+  };
 
   S.gennemse = fane => {
     fane = fane === 'live' ? 'live' : 'kat';

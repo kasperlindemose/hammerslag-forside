@@ -346,3 +346,14 @@ h1.titel{font-size:24px;font-weight:800;letter-spacing:-.01em}
 /* Ingen sidebjælke, før man følger nogen (sættes i app.js) */
 body.uden-side .side{display:none}
 body.uden-side main,body.uden-side.lille main{margin-left:0}
+
+/* Scenen fra den forrige forside, når ingen er live */
+.scene-top{text-align:center;padding:var(--s6) 0 var(--s2)}
+.scene-top h1{max-width:900px;margin:0 auto;font-size:clamp(32px,4.6vw,60px);font-weight:800;line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
+.scene-top .knapper{justify-content:center;margin:var(--s5) 0 var(--s6)}
+.scene-top img{display:block;width:100%;max-width:1100px;height:auto;margin:0 auto;border-radius:28px}
+.scene-kort .billede{background-size:cover;background-position:center 40%}
+.scene-kort h3{white-space:normal}
+.scene-kort .link{display:inline-flex;align-items:center;gap:4px;color:var(--pink);font-weight:700}
+.scene-kort .link svg{width:14px;height:14px}
+@media (max-width:640px){.scene-top{padding-top:var(--s4)}.scene-top .knapper{margin:var(--s4) 0 var(--s5)}.scene-top .knapper .knap{flex:1}.scene-top img{border-radius:18px}}
