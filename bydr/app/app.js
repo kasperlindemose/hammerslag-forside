@@ -105,7 +105,7 @@
     return [
       karrusel(),
       sek('<a href="#gennemse">Kategorier</a>, vi tror, du vil kunne lide', katGrid()),
-      sek('<a href="#gennemse/live">Live</a> på Bydr', n ? `<div class="grid-live">${live.slice(0, 8).map(skort).join('')}${n < FULD ? sceneKort() : ''}</div>${n > 8 ? '<div class="vis-flere"><a href="#gennemse/live">Vis flere</a></div>' : ''}` : sceneTop()),
+      n ? sek('<a href="#gennemse/live">Live</a> på Bydr', `<div class="grid-live">${live.slice(0, 8).map(skort).join('')}</div>${n > 8 ? '<div class="vis-flere"><a href="#gennemse/live">Vis flere</a></div>' : ''}`) : '',
       sek('Kommende shows', D.kommende.length ? `<div class="grid-live">${D.kommende.slice(0, 4).map(kkort).join('')}</div>` : `<div class="boks ingen-komm">${ik('kalender')}<div><h3>Ingen shows planlagt endnu</h3><p class="mut">Planlagte shows står her med dato, tid og "Påmind mig".</p></div><a class="knap" href="#saelg-nyt">Planlæg et show</a></div>`),
       n < FULD ? sek('Sådan går du live', trin()) : ''
     ].join('');
