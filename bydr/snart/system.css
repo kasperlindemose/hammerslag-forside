@@ -5,6 +5,10 @@
    4. link      = sort med tynd streg under
    Stoerrelser: 44 (lille), 52 (almindelig), 56 (sidens eller vinduets store knap). Tekst 16 eller 17. Altid helt rund.
    Valgt = hindbaer ring paa lyseroed. Faner = lyst spor med hvid markering. */
+/* maalene. Brug dem her i stedet for loese tal */
+:root{--m1:4px;--m2:8px;--m3:12px;--m4:16px;--m5:24px;--m6:32px;--m7:48px;--m8:64px;--sek:clamp(72px,9vw,128px);
+--r1:12px;--r2:20px;--r3:28px;--skygge:0 14px 40px rgba(20,23,26,.2);
+--t1:16px;--t2:18px;--t3:22px;--t4:clamp(28px,2.9vw,40px);--t5:clamp(34px,4.2vw,56px);--t6:clamp(40px,5.7vw,82px)}
 :root{--q:#f3f0ee;--q2:#e8e3e0;--spor:#f3f0ee;--kant:0 0 0 1px rgba(20,23,26,.07),0 1px 2px rgba(20,23,26,.03),0 10px 30px rgba(20,23,26,.045)}
 .hero,.cta,.slut{--q:#fff;--q2:#fff3ee}.sael,.win,.card{--q:#f3f0ee;--q2:#e8e3e0}
 .z-over,.z-naeste,.z-slut,.s-ingen,.z-kam,.kfejl,.y-pause,.cats,.end{--q:#fff;--q2:#fff3ee}

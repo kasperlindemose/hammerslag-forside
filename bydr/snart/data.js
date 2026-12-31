@@ -3,6 +3,10 @@
 window.BYDR_DATA=Object.assign({
 aaben:false,      /* false: kun oeverum, planlaegning og generalproeve. true: rigtige shows, bud, mails og betaling. Kraever databasen */
 kontakt:'',       /* [UDFYLD] mailadresse til kundeservice. Er den tom, staar der, at vi svarer, naar Bydr aabner */
+gebyr:6,          /* [BEKRAEFT] procent, Bydr tager af et salg */
+fragt:39,         /* [BEKRAEFT] kr pr. saelger pr. dag. Koeberen betaler */
+cvr:'',by:'',     /* [UDFYLD] vises nederst paa forsiden, naar de er skrevet */
+sociale:[],       /* [UDFYLD] fx [['Instagram','https://...']] */
 saelgere:[],      /* saelgere og deres shows */
 kommende:[],      /* planlagte shows */
 mere:{},om:{},top:{},banner:[],foelgere:{},anmeldelser:{}

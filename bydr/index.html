@@ -2,9 +2,15 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<title>Bydr</title>
+<title>Bydr. Byd live, og vind det, du jagter</title>
+<meta name="description" content="Se tingene på video, spørg sælgeren, og byd, før tiden går. Bydr er danske live-auktioner lige fra telefonen.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bydr"><meta property="og:locale" content="da_DK">
+<meta property="og:title" content="Byd live. Vind det, du jagter."><meta property="og:description" content="Danske live-auktioner lige fra telefonen. Bydr åbner snart.">
+<meta property="og:url" content="https://kasperlindemose.github.io/hammerslag-forside/bydr/"><meta property="og:image" content="https://kasperlindemose.github.io/hammerslag-forside/bydr/img/deling.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Bydr-maskotten med en auktionshammer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/maskot.webp">
-<meta name="robots" content="noindex">
+<!-- LANCERING: slet linjen herunder, naar siden maa findes paa Google --><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap">
 <style>
@@ -87,22 +93,6 @@ h1{font-size:clamp(40px,5.7vw,82px)}
 .sheet{position:relative;z-index:5;margin-top:-38px;border-radius:38px 38px 0 0;background:#fff;padding-top:clamp(64px,8vw,112px)}
 .head{display:grid;grid-template-columns:1.5fr 1fr;gap:24px 60px;align-items:end}
 .head p{color:var(--soft);max-width:44ch}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(36px,4vw,56px)}
-.three h3{font:700 22px/1.2 var(--disp);letter-spacing:-.015em}
-.three p{margin:8px 0 20px;color:var(--soft);font-size:16px;min-height:4.65em}
-.pic{position:relative;padding-bottom:64px}
-.pic>img{width:100%;aspect-ratio:4/4.5;object-fit:cover;object-position:50% 0;border-radius:26px}
-.glass{position:absolute;left:9%;right:9%;bottom:0;padding:18px;border-radius:22px;color:#fff;background:linear-gradient(rgba(138,29,64,.5),rgba(138,29,64,.9));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);font-size:16px;min-height:206px}
-.glass.pe{color:#4a2418;background:linear-gradient(rgba(255,236,226,.72),rgba(255,226,212,.97))}
-.glass.te{background:linear-gradient(rgba(33,57,61,.45),rgba(33,57,61,.94))}
-.glass strong{display:block;font:800 34px/1.05 var(--disp);letter-spacing:-.03em;margin:3px 0 12px}
-.glass li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.22)}
-.glass.te li{justify-content:flex-start;align-items:center}
-.glass.te li span:last-child{margin-left:auto;opacity:.8}
-.glass.te li i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--peach);box-shadow:inset 0 0 0 5px var(--ink)}
-.glass.te li.wait i{background:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
-.bars{display:flex;align-items:flex-end;gap:5px;height:70px}
-.bars i{flex:1;border-radius:6px 6px 3px 3px;background:var(--pink)}
 
 /* syv sekunder */
 .seven{position:relative;overflow:clip;padding:clamp(80px,9vw,130px) 0 max(60px,12vw)}
@@ -132,23 +122,6 @@ h1{font-size:clamp(40px,5.7vw,82px)}
 .pill{flex:none;display:grid;place-items:center;width:clamp(200px,25vw,320px);height:104px;border-radius:999px;color:#fff;font:700 clamp(22px,2.3vw,30px)/1 var(--disp);letter-spacing:-.02em;background:linear-gradient(rgba(90,16,40,.42),rgba(90,16,40,.42)),url(img/aften.webp) 50% 88%/170%}
 .cats p{color:var(--soft)}
 .cats p b{color:var(--ink)}
-
-/* sammenligning */
-.cmp{position:relative;overflow:clip;color:#fff;padding:clamp(80px,9vw,128px) 0 clamp(90px,11vw,170px);background:#a82a50 url(img/aften.webp) 50% 100%/cover}
-.cmp h2,.cmp .s{text-align:center}
-.cmp h2 span{color:#ffc4b4}
-.cmp .s{text-wrap:balance;max-width:46ch;margin:18px auto 0}
-.tbl{position:relative;max-width:900px;margin:clamp(120px,15vw,190px) auto 0}
-.peek{position:absolute;left:7%;z-index:2;bottom:calc(100% - 9px);width:clamp(170px,24vw,264px);pointer-events:none}
-table{width:100%;border-collapse:separate;border-spacing:0;border-radius:26px;background:rgba(74,12,33,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-th,td{padding:17px 22px;text-align:left;font-weight:500;line-height:1.35}
-tbody tr>*{border-top:1px solid rgba(255,255,255,.16)}
-thead th{font:700 20px var(--disp)}
-th:nth-child(2),td:nth-child(2){width:25%;text-align:center;background:#fff4ef;color:var(--ink);border-color:#f3d8ce;font-weight:700}
-thead th:nth-child(2){border-radius:20px 20px 0 0;box-shadow:0 -14px 0 #fff4ef}
-tbody tr:last-child td:nth-child(2){border-radius:0 0 20px 20px;box-shadow:0 14px 0 #fff4ef}
-th:nth-child(3),td:nth-child(3){width:27%;text-align:center;color:#ffd9ce}
-td svg{display:block;margin:auto;width:26px;height:26px}
 
 /* slut */
 .end{text-align:center;padding:clamp(84px,10vw,140px) 0 0}
@@ -216,22 +189,61 @@ header nav a,footer a{display:inline-flex;align-items:center;min-height:44px}hea
 .side li:first-child{background:none}.side li img{object-fit:contain;background:#ffe3dc;height:40px;padding:4px}.side ul{display:grid;gap:8px}
 @media(max-width:600px){.scenen{border-radius:22px}.scenen img{aspect-ratio:4/3}}
 .hero .cta .btn{gap:9px}
+
+/* ---- fase 3: rolig base som paa Homehold, med Bydrs egne farver ---- */
+.nav.on{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(20,23,26,.07)}
+h2{font-size:var(--t5);line-height:1.08}
+.sek{padding:var(--sek) 0;background:#fff}.midt{text-align:center;max-width:720px;margin:0 auto}.midt p,.head p,.faq>div>p,.seven .t p{color:var(--soft);font-size:18px;margin-top:16px;text-wrap:balance}
+.sheet{padding-bottom:0}.head{grid-template-columns:1fr auto;align-items:end}
+.skift{display:flex;padding:4px;border-radius:999px;background:#f3f0ee}.skift button{min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;color:#494f56;white-space:nowrap;transition:background .25s}.skift [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,23,26,.14)}
+.trin{display:grid;gap:clamp(64px,8vw,112px);margin-top:clamp(40px,6vw,88px)}
+.trin>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);gap:clamp(32px,6vw,96px);align-items:center}
+.trin>li:nth-child(even) .bi{order:-1}.trin>li:nth-child(even){grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+.tx small{display:block;font-size:17px;color:#50565d;margin-bottom:10px}.tx h3{font-size:clamp(28px,2.9vw,40px);line-height:1.1}.tx>p{margin-top:14px;font-size:18px;color:var(--soft)}
+.tx ul{margin-top:24px;border-top:1px solid #ebe7e5}.tx li{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #ebe7e5;line-height:1.4}
+.tx svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--pink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bi{position:relative;border-radius:28px;overflow:hidden;background:#f3f0ee}.bi>img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}
+.gl{position:absolute;left:24px;bottom:24px;width:min(290px,calc(100% - 48px));padding:18px;border-radius:22px;background:rgba(255,255,255,.94);box-shadow:0 14px 40px rgba(20,23,26,.2);font-size:16px;line-height:1.35}
+.gl small{display:block;font-size:16px;color:#50565d}.gl strong{display:block;font-size:20px;line-height:1.2;margin-top:2px}
+.gl p{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #ebe7e5;margin:0}.gl small+p,.gl strong+p,.gl .bu+p{margin-top:10px}.gl p b{font-weight:600}.gl .su{font-weight:700;font-size:18px}.gl .su b{font-weight:700}
+.kb{display:grid;place-items:center;min-height:46px;margin-top:8px;border-radius:999px;background:#f3f0ee;font-weight:600}.kb.pi{background:var(--pink);color:#fff;margin-top:14px}
+.bu{display:flex;justify-content:space-between;align-items:center;margin-top:4px}.bu strong{font-size:30px;margin:0}.bu em{font-style:normal;font-weight:700;font-size:17px;padding:6px 11px;border-radius:10px;background:#fde3e9;color:#a51f44}
+.gl:has(.bo){display:grid;gap:8px;padding:0;background:none;box-shadow:none}.bo{justify-self:start;padding:12px 16px;border-radius:18px 18px 18px 5px;background:#fff;box-shadow:0 8px 24px rgba(20,23,26,.16)}.bo.dig{justify-self:end;background:var(--pink);color:#fff;border-radius:18px 18px 5px 18px}
+.trin-cta{margin-top:clamp(48px,6vw,80px)}
+.regn{max-width:1000px;margin:clamp(36px,4vw,56px) auto 0;padding:clamp(28px,4.500vw,56px);border-radius:32px;background:#fff6f3;text-align:center}.regn label{font-size:18px;color:var(--soft)}
+.tal{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start;gap:12px;margin-top:20px}.tal b{display:block;font-size:clamp(34px,5vw,64px);line-height:1.1;letter-spacing:-.035em;font-weight:650;color:#7b6f6b}.tal .til b{color:var(--ink)}.tal span{font-size:17px;color:var(--soft)}.tal .til span{font-weight:600;color:var(--ink)}.tal i{font-style:normal;font-size:clamp(26px,3.500vw,44px);color:#7b6f6b;line-height:1.5}
+.regn input{-webkit-appearance:none;appearance:none;display:block;width:min(520px,100%);height:44px;margin:24px auto 0;background:none;cursor:pointer}
+.regn input::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--pink) var(--n),#f1d9d1 var(--n))}.regn input::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--pink) var(--n),#f1d9d1 var(--n))}
+.regn input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--pink),0 4px 12px rgba(20,23,26,.2)}.regn input::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--pink)}
+.regn ul{display:grid;grid-template-columns:repeat(3,1fr);max-width:720px;margin:28px auto 0;padding-top:28px;border-top:1px solid #f1dcd5}.regn li+li{border-left:1px solid #f1dcd5}.regn li b{display:block;font-size:24px}.regn li span{color:var(--soft)}
+#tryghed{padding-top:0}.seks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px;margin:clamp(40px,5vw,64px) 0 clamp(40px,4vw,56px)}.seks li{text-align:center;max-width:300px;margin:0 auto}.seks svg{width:32px;height:32px;margin:0 auto 14px;fill:none;stroke:var(--pink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.seks p{color:var(--soft)}.seks b{color:var(--ink)}
+.end{padding:var(--sek) 0 0;background:#fff}.end h2{font-size:var(--t5);line-height:1.08;max-width:22ch;margin:0 auto}.tx p,.note{text-wrap:pretty}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:40px clamp(40px,7vw,110px);align-items:start}.faq .btn{margin-top:26px}
+#svar{padding-bottom:clamp(40px,5vw,72px)}#faq{border-top:1px solid #ebe7e5}#faq details{border-bottom:1px solid #ebe7e5}#faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding:12px 0;font-weight:600;font-size:18px;cursor:pointer;list-style:none}#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) 50%/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 100% no-repeat;transition:transform .25s}#faq [open] summary::after{transform:rotate(45deg)}#faq details p{padding:0 40px 22px 0;color:var(--soft);max-width:60ch}
+.cats{padding:var(--sek) 0;background:#fff}.seven{padding-top:var(--sek)}
+footer .logo{color:#fff}footer .g{grid-template-columns:2fr 1fr 1fr 1fr}.cvr{margin-top:32px;padding-top:22px;border-top:1px solid rgba(255,255,255,.2);color:#ffdcd6;font-size:16px}.soc{display:flex;gap:18px;margin-top:14px;font-weight:600}
+@media(max-width:1000px){.bi{overflow:visible;background:none}.bi>img{border-radius:24px}.gl{position:relative;left:auto;bottom:auto;width:min(300px,calc(100% - 32px));margin:-60px auto 0}.gl:has(.bo){margin-top:-76px}.head{grid-template-columns:minmax(0,1fr)}.skift{justify-self:start}footer .g{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.trin>li,.trin>li:nth-child(even){grid-template-columns:minmax(0,1fr);gap:24px}.trin>li:nth-child(even) .bi{order:0}
+.seks{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}.faq{grid-template-columns:minmax(0,1fr)}
+.regn{margin-left:-6px;margin-right:-6px;padding:28px 16px}.tal{gap:4px}.tal b{font-size:clamp(24px,7.200vw,34px)}.tal span{font-size:16px;display:block;line-height:1.25;margin-top:4px}.tal i{font-size:22px;line-height:1.7}}
+@media(max-width:480px){.skift{justify-self:stretch}.skift button{flex:1;padding:0 8px}.seks{grid-template-columns:minmax(0,1fr);gap:26px}.seks li{display:flex;gap:16px;text-align:left;max-width:none}.seks svg{flex:none;margin:2px 0 0}.regn ul{grid-template-columns:1fr;gap:12px}.regn li+li{border:0}.regn li{display:flex;gap:10px;justify-content:center;align-items:baseline}footer .g{grid-template-columns:1fr 1fr}}
 </style>
-<link rel="stylesheet" href="snart/system.css?v=1a66994f">
+<link rel="stylesheet" href="snart/system.css?v=84d51365">
 </head>
 <body>
 <header class="nav" id="nav"><div class="wrap">
 <a class="logo" href="#top"><i></i>Bydr</a>
-<nav class="links" aria-label="Hovedmenu"><a href="#live">Prøv at byde</a><a href="#kategorier">Kategorier</a><a href="log-ind.html#bliv">Sælg</a><a href="#syv">Sådan virker det</a></nav>
+<nav class="links" aria-label="Hovedmenu"><a href="#saadan">Sådan virker det</a><a href="#pris">Pris</a><a href="#tryghed">Tryghed</a><a href="#svar">Spørgsmål</a></nav>
 <div class="r"><a class="login" href="log-ind.html">Log ind</a><a class="btn" id="opret" href="log-ind.html">Opret profil</a></div>
 </div></header>
 
 <main>
 <section class="hero" id="top">
 <div class="wrap t">
-<h1><span>Hold auktion live.</span>Lige fra telefonen.</h1>
-<p>Vis dine ting på video, svar i chatten, og lad folk byde, til hammeren falder. Bydr åbner snart, og du kan gøre dit første show klar allerede nu.</p>
-<div class="cta"><a class="btn pink" href="log-ind.html#saelg"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 10.500V20h15v-9.500M3 8.500 5 4h14l2 4.500a2.500 2.500 0 0 1-4.500 1 2.500 2.500 0 0 1-4.500 0 2.500 2.500 0 0 1-4.500 0A2.500 2.500 0 0 1 3 8.500zM9.500 20v-5.500h5V20"/></svg>Start et liveshow</a><a class="btn ghost" href="log-ind.html#show-bydr">Prøv at byde</a></div>
+<h1><span>Byd live.</span>Vind det, du jagter.</h1>
+<p>Se tingene på video, spørg sælgeren, og byd, før tiden går. Bydr åbner snart, og du kan prøve det allerede nu.</p>
+<div class="cta"><a class="btn pink" href="#saadan" data-vaelg="koeb">Jeg vil købe</a><a class="btn ghost" href="#saadan" data-vaelg="saelg">Jeg vil sælge</a></div>
 </div>
 <div class="stage" id="live">
 <div class="win">
@@ -257,19 +269,15 @@ header nav a,footer a{display:inline-flex;align-items:center;min-height:44px}hea
 </div>
 </section>
 
-<section class="sheet" id="funktioner"><div class="wrap">
-<div class="head"><h2>Byd fra sofaen. Sælg fra spisebordet.</h2><p>Bydr samler video, bud, betaling og fragt ét sted, så både køber og sælger kan koncentrere sig om varen.</p></div>
-<div class="three">
-<article><h3>Byd i realtid</h3><p>Du ser varen i hænderne på sælgeren og byder med ét tryk, mens uret tæller ned.</p>
-<div class="pic"><img src="img/kort-byd.webp" alt=""><div class="glass">Sådan stiger et bud<strong class="num">+25 kr</strong><ul><li><span>Startbud</span><span class="num">100 kr</span></li><li><span>Næste bud</span><span class="num">125 kr</span></li><li><span>Og så</span><span class="num">150 kr</span></li></ul></div></div></article>
-<article><h3>Gå live fra telefonen</h3><p>Stil telefonen på et stativ, vis varerne frem, og lad køberne sætte prisen.</p>
-<div class="pic"><img src="img/kort-saelg.webp" alt=""><div class="glass pe">Du sælger for 500 kr<strong class="num">470 kr til dig</strong><ul><li><span>Hammerslag</span><span class="num">500 kr</span></li><li><span>Bydr, 6 %</span><span class="num">−30 kr</span></li></ul></div></div></article>
-<article><h3>Betal og få det sendt</h3><p>Betalingen går gennem Bydr, og sælger får pengene, når pakken er fremme.</p>
-<div class="pic"><img src="img/kort-fragt.webp" alt=""><div class="glass te">Sådan følger du den<strong>Trin for trin</strong><ul><li><i></i><span style="margin-right:auto">Betalt</span></li><li><i></i><span style="margin-right:auto">Sendt</span></li><li class="wait"><i></i><span style="margin-right:auto">Hos dig</span></li></ul></div></div></article>
-</div></div></section>
+<section class="sheet" id="saadan"><div class="wrap">
+<div class="head"><div><h2 id="s-h"></h2><p id="s-p"></p></div>
+<div class="skift" role="group" aria-label="Vælg køb eller salg"><button type="button" data-vaelg="koeb">Jeg vil købe</button><button type="button" data-vaelg="saelg">Jeg vil sælge</button></div></div>
+<ol class="trin" id="trin"></ol>
+<div class="cta trin-cta" id="s-cta"></div>
+</div></section>
 
 <section class="seven" id="syv">
-<div class="wrap t"><h2>Syv sekunder kan afgøre det hele</h2><p>Kommer der et bud til sidst, får alle syv sekunder mere. Så vinder den, der vil have varen mest, og ikke den med det hurtigste net.</p></div>
+<div class="wrap t"><h2>Syv sekunder kan afgøre det hele.</h2><p>Kommer der et bud til sidst, får alle syv sekunder mere. Så vinder den, der vil have varen mest, og ikke den med det hurtigste net.</p></div>
 <div class="scene" id="scene"><img class="rope" src="img/reb.webp" alt="">
 <div class="card" id="card"><h3>Teddyjakke, str. S</h3>
 <svg viewBox="0 0 284 84" aria-label="Buddet stiger fra 100 til 450 kr" role="img"><path d="M0 78H40V68H78V60H108V46H150V38H182V24H226V10H284" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M0 78H40V68H78V60H108V46H150V38H182V24H226V10H284V84H0Z" fill="#fff" opacity=".16"/><circle cx="284" cy="10" r="7" fill="#f4b49c" stroke="#fff" stroke-width="3"/></svg>
@@ -283,28 +291,41 @@ header nav a,footer a{display:inline-flex;align-items:center;min-height:44px}hea
 <div class="arc" id="arc"></div>
 <p id="kat"></p></div></section>
 
-<section class="cmp"><div class="wrap">
-<h2><span>Er den stadig til salg?</span>Her får du svar med det samme.</h2>
-<p class="s">Du ser varen live, spørger direkte og kender prisen, når hammeren falder.</p>
-<div class="tbl"><img class="peek" src="img/maskot-kig.webp" alt="">
-<table><thead><tr><th>Når du køber brugt</th><th>Bydr</th><th>En annonce</th></tr></thead><tbody id="rows"></tbody></table></div>
+<section class="sek pris" id="pris"><div class="wrap">
+<div class="midt"><h2>Du ved altid, hvad du får.</h2><p>Det er gratis at åbne en butik og holde shows. Vi tager kun en del af det, du sælger.</p></div>
+<div class="regn"><label for="salg">Du sælger en vare for</label>
+<div class="tal"><div><b class="num" id="r-s"></b><span>hammerslag</span></div><i aria-hidden="true">−</i><div><b class="num" id="r-g"></b><span id="r-gt"></span></div><i aria-hidden="true">=</i><div class="til" aria-live="polite"><b class="num" id="r-d"></b><span>til dig</span></div></div>
+<input type="range" id="salg" min="50" max="2000" step="50" value="500">
+<ul><li><b class="num">0 kr</b><span>at åbne en butik</span></li><li><b class="num">0 kr</b><span>at holde et show</span></li><li><b class="num" id="r-f"></b><span>i fragt. Køberen betaler</span></li></ul></div>
+</div></section>
+
+<section class="sek" id="tryghed"><div class="wrap">
+<div class="midt"><h2>Trygt for jer begge.</h2><p>Pengene bliver holdt tilbage, til varen er kommet frem, og køberen har sagt god for den.</p></div>
+<ul class="seks" id="seks"></ul>
+<p class="midt"><a class="btn ghost" href="log-ind.html#beskyt">Læs om køberbeskyttelse</a></p>
 </div></section>
 
 <section class="end" id="slut"><div class="wrap">
-<h2><span>Har du noget <img src="snart/img/u2-1.webp" alt=""> derhjemme?</span>Så er <img src="img/scene.webp" alt="" style="object-position:38% 50%"> scenen din.</h2>
+<h2>Har du noget derhjemme? Så er scenen din.</h2>
 <div class="cta"><a class="btn pink" href="log-ind.html#saelg">Start et liveshow</a><a class="btn ghost" id="opret2" href="log-ind.html">Opret gratis profil</a></div>
 <a class="scenen" href="log-ind.html#saelg" aria-label="Start et liveshow"><img src="img/scene.webp" alt="Maskotten står på en scene og peger på en ledig plads i lyset" loading="lazy"></a>
 </div></section>
+<section class="sek" id="svar"><div class="wrap faq">
+<div><h2>Spørgsmål og svar.</h2><p>Finder du ikke dit svar her, ligger der flere under Hjælp.</p><a class="btn ghost" href="log-ind.html#hjaelp">Flere svar i Hjælp</a></div>
+<div id="faq"></div></div></section>
+
 </main>
 
 <footer>
 <div class="scape"><img src="img/bund.webp" alt="Bydr-maskotten hviler på toppen af en pelset bakke"></div>
-<div class="base"><div class="wrap g"><div><h2>Er du<br>i tvivl?</h2><p class="note">Bydr er på vej. Du kan allerede åbne din butik, gøre dit show klar og øve dig i at byde.</p></div>
-<div><b>Køb</b><ul><li><a href="log-ind.html#show-bydr">Prøv at byde</a></li><li><a href="#kategorier">Kategorier</a></li><li><a href="log-ind.html#hjaelp-bud">Sådan byder du</a></li></ul></div>
-<div><b>Sælg</b><ul><li><a href="log-ind.html#bliv">Bliv sælger</a></li><li><a href="log-ind.html#bliv-pris">Gebyrer</a></li><li><a href="log-ind.html#hjaelp-fragt">Fragt</a></li></ul></div>
-<div><b>Hjælp</b><ul><li><a href="log-ind.html#hjaelp">Hjælp og svar</a></li><li><a href="log-ind.html#beskyt">Køberbeskyttelse</a></li><li><a href="log-ind.html#regler">Regler</a></li><li><a href="log-ind.html#privatliv">Privatliv</a></li></ul></div></div></div>
+<div class="base"><div class="wrap g"><div><a class="logo" href="#top"><i></i>Bydr</a><p class="note">Danske live-auktioner lige fra telefonen. Vi åbner snart.</p><p class="soc" id="soc"></p></div>
+<div><b>Bydr</b><ul><li><a href="#saadan">Sådan virker det</a></li><li><a href="#pris">Pris</a></li><li><a href="log-ind.html#bliv">Sælg på Bydr</a></li><li><a href="log-ind.html#show-bydr">Prøv at byde</a></li></ul></div>
+<div><b>Kontakt</b><ul id="kont"><li><a href="log-ind.html#hjaelp">Hjælp og svar</a></li></ul></div>
+<div><b>Juridisk</b><ul><li><a href="log-ind.html#regler">Regler</a></li><li><a href="log-ind.html#privatliv">Privatliv</a></li><li><a href="log-ind.html#beskyt">Køberbeskyttelse</a></li></ul></div></div>
+<div class="wrap"><p class="cvr" id="cvr"></p></div></div>
 </footer>
 
+<script src="snart/data.js?v=84d51365"></script>
 <script>
 {
 const $=id=>document.getElementById(id),kr=n=>n.toLocaleString('da-DK')+' kr';
@@ -340,8 +361,38 @@ const vis=i=>{$('pill').textContent=K[i][1];$('kat').innerHTML='<b>Vær en af de
 $('arc').innerHTML=K.map(([f,n,,z,y],i)=>i===4?'<div class="pill" id="pill"></div>':`<button data-i="${i}" aria-label="${n}" style="--s:clamp(${Math.round(z*.6)}px,${(z/12.4).toFixed(1)}vw,${z}px);--y:${y}px"><img src="img/kat-${f}.webp" alt=""></button>`).join('');
 $('arc').onclick=e=>{const b=e.target.closest('button');if(b)vis(+b.dataset.i)};vis(0);
 
-/* tabel */
-$('rows').innerHTML=[['Du ser varen fra alle sider','Kun billeder'],['Du får svar, mens du kigger','Når der er tid'],['Prisen er fair for begge','I prutter'],['Betalingen er beskyttet','Aftal selv'],['Fragten er klaret','Aftal selv']].map(([a,b])=>`<tr><td>${a}</td><td><svg viewBox="0 0 26 26" role="img" aria-label="Ja"><circle cx="13" cy="13" r="13" fill="#d62f5a"/><path d="M7.5 13.5l3.7 3.7 7.3-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>${b}</td></tr>`).join('');
+/* sådan virker det: samme fire trin for køb og salg */
+const D=window.BYDR_DATA,ok='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>',ra=(a,b,c)=>`<p${c?` class="${c}"`:''}><span>${a}</span><b class="num">${b}</b></p>`,geb=n=>Math.round(n*D.gebyr/100);
+const T={koeb:{h:'Fra første bud til pakken i hånden.',p:'Fire trin, og det hele foregår på Bydr. Du betaler kun, hvis du vinder.',c:'<a class="btn pink" href="log-ind.html#show-bydr">Prøv at byde</a><a class="btn ghost" href="log-ind.html">Opret profil</a>',t:[
+['find','Find et show.','Vælg det, du er på jagt efter, og se, hvem der snart går live.',['Ni kategorier, fra sneakers til samlerkort','Følg de sælgere, du godt kan lide','Det koster ikke noget at kigge med'],'Maskotten sidder med en lygte foran en lille by om aftenen',`<small>Kommende show</small><strong>Dametøj fra klædeskabet</strong>${ra('Starter','kl. 19.00')}<span class="kb">Påmind mig</span>`],
+['se','Se varen, og spørg.','Sælgeren viser den på video og svarer, mens du kigger.',['Du ser varen fra alle sider','Spørg om størrelse, slid og mål','Fejl skal vises, før der bydes'],'En telefon viser en jakke i filt',`<span class="bo dig">Må jeg se bagsiden?</span><span class="bo">Ja, kig her. Den er helt fin.</span>`],
+['byd','Byd, før tiden går.','Ét tryk er nok. Det højeste bud vinder, når uret rammer nul.',['Prisen stiger 25 kr ad gangen','Sæt et loft, så byder vi for dig','Et bud til sidst giver alle 7 sekunder mere'],'En auktionshammer i filt på en bakke',`<small>Jakke, str. M</small><div class="bu"><strong class="num">225 kr</strong><em class="num">0:07</em></div><span class="kb pi">Byd 250 kr</span>`],
+['pakke','Få den sendt hjem.','Vinder du, trækker vi beløbet på dit kort, og sælgeren sender pakken.',['Følg pakken fra start til slut','Flere ting fra samme sælger samme dag, én fragt','Er noget galt, holder vi pengene tilbage'],'To gaver i filt på en mørkegrøn bakke',`<small>Du vandt</small>${ra('Jakke, str. M','250 kr')}${ra('Fragt',kr(D.fragt))}${ra('I alt',kr(250+D.fragt),'su')}`]]},
+saelg:{h:'Fra klædeskab til første salg.',p:'Du skal bruge en telefon og nogle ting, du vil af med. Vi hjælper dig trin for trin.',c:'<a class="btn pink" href="log-ind.html#saelg">Åbn din butik</a><a class="btn ghost" href="log-ind.html#bliv">Læs om at sælge</a>',t:[
+['butik','Åbn din butik.','Vælg et navn, et billede og det, du vil sælge. Så er butikken din.',['Det er gratis','Sælg som privat eller virksomhed','Du kan altid ændre det'],'Maskotten vinker fra sin egen lille butik',`<small>Din butik</small>${ra('Navn','Dit valg')}${ra('Pris','0 kr')}<span class="kb pi">Åbn butik</span>`],
+['varer','Læg varer i dit show.','Tag et billede, skriv en startpris, og vælg, hvornår du går live.',['Du bestemmer selv startprisen','Skift rækkefølge, også mens du er live','Hold en generalprøve først'],'Et tøjstativ, et par sneakers og en lampe i filt',`<small>Varer i showet</small>${ra('Kjole, str. S','fra 100 kr')}${ra('Bluse, str. S','fra 75 kr')}<span class="kb">Tilføj vare</span>`],
+['live','Gå live fra telefonen.','Stil telefonen på et stativ, vis varen, og start auktionen.',['Svar på spørgsmål i chatten','Du starter hver auktion selv','Hold pause, når du har brug for det'],'En telefon på stativ og et ringlys i filt',`<small>Kjole, str. S</small><div class="bu"><strong class="num">225 kr</strong><em class="num">0:07</em></div>${ra('Du får',kr(225-geb(225)))}`],
+['send','Send, og få dine penge.','Send pakken senest 2 hverdage efter. Så er pengene på vej til dig.',['Køberen betaler fragten','Pengene kommer, når køberen siger god for varen','Du kan følge det hele i din butik'],'Maskotten trækker en vogn fuld af pakker',`<small>Solgt</small>${ra('Kjole, str. S','250 kr')}${ra('Bydr, '+D.gebyr+' %','−'+kr(geb(250)))}${ra('Til dig',kr(250-geb(250)),'su')}`]]}};
+const Q={koeb:[['Hvad koster det at købe?',`Du betaler dit vinderbud og ${D.fragt} kr i fragt pr. sælger. Vinder du flere ting hos den samme sælger samme dag, betaler du kun fragt én gang.`],['Hvordan betaler jeg?','Med kort. Vinder du, trækker vi selv beløbet. Du skal ikke gøre noget.'],['Er et bud bindende?','Ja. Når du byder, siger du ja til at købe varen, hvis du vinder. Første gang spørger vi, om du er sikker.'],['Hvad er et loft?','Det er det højeste, du vil give. Vi byder for dig og stopper ved dit loft. De andre kan ikke se det.'],['Hvad gør jeg, hvis der er noget galt med varen?','Tryk på "Noget er galt" under Mine køb. Så holder vi pengene tilbage, til det er løst.'],['Kan jeg fortryde?','Køber du af en virksomhed, har du 14 dages fortrydelsesret. Køber du af en privat, kan du ikke fortryde, fordi du har skiftet mening.']],
+saelg:[['Hvad koster det at sælge?',`Det er gratis at åbne en butik og holde shows. Vi tager ${D.gebyr} % af det, du sælger for. Køberen betaler fragten.`],['Hvornår får jeg mine penge?','Når køberen har sagt, at alt er fint. Hører vi ikke fra køberen, får du pengene 3 dage efter, at pakken er fremme.'],['Hvad skal jeg bruge for at gå live?','En telefon eller computer med kamera og noget at sælge. Et stativ og godt lys hjælper, men du kan sagtens starte uden.'],['Kan jeg øve mig først?','Ja. Du kan holde en generalprøve, hvor kun du kan se videoen, og computere byder på dine varer.'],['Hvad hvis ingen byder?','Så bliver varen hos dig, og du kan tage den med i dit næste show. Det koster ikke noget.'],['Hvad må jeg ikke sælge?','Blandt andet kopivarer, våben, medicin og levende dyr.']]};
+const vaelg=k=>{const v=T[k];$('s-h').textContent=v.h;$('s-p').textContent=v.p;$('s-cta').innerHTML=v.c;
+ $('trin').innerHTML=v.t.map(([f,n,p,l,alt,kort],i)=>`<li><div class="tx"><small>Trin ${i+1}</small><h3>${n}</h3><p>${p}</p><ul>${l.map(x=>`<li>${ok}${x}</li>`).join('')}</ul></div><div class="bi"><img src="img/trin/${f}.webp" alt="${alt}" width="1200" height="960" loading="lazy"><div class="gl" aria-hidden="true">${kort}</div></div></li>`).join('');
+ $('faq').innerHTML=Q[k].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+ document.querySelectorAll('.skift button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vaelg===k))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vaelg]');if(b)vaelg(b.dataset.vaelg)});vaelg('koeb');
+
+/* regneeksempel */
+const regn=()=>{const n=+$('salg').value;$('r-s').textContent=kr(n);$('r-g').textContent=kr(geb(n));$('r-d').textContent=kr(n-geb(n));$('salg').style.setProperty('--n',(n-50)/19.5+'%');$('salg').setAttribute('aria-valuetext',kr(n))};
+$('r-gt').textContent='til Bydr, '+D.gebyr+' %';$('r-f').textContent=kr(D.fragt);$('salg').oninput=regn;regn();
+
+/* tryghed */
+$('seks').innerHTML=[['M12 3 5 6v5.500c0 4.500 3 7.500 7 9.500 4-2 7-5 7-9.500V6zM9 12l2.200 2.200L15.500 10','Køberbeskyttelse.','Kommer varen ikke, eller er den forkert, hjælper vi dig.'],['M3 6.500h18v11H3zM3 10.500h18M6.500 14.500h3','Betaling på Bydr.','Du betaler med kort og aldrig direkte til sælgeren.'],['M3 7.500 12 3l9 4.500v9L12 21l-9-4.500zM3 7.500l9 4.500 9-4.500M12 12v9','Pakken kan følges.','Du ser, hvornår den er sendt, og hvornår den er fremme.'],['M3 3l18 18M10 6.200A9 9 0 0 1 21 12a14 14 0 0 1-2.500 3M6.500 7.500A13 13 0 0 0 3 12c2 3.500 5 6 9 6 1.500 0 2.800-.3 4-.9M10 10a2.800 2.800 0 0 0 4 4','Skjult adresse.','Kun den sælger, du har købt af, kan se din adresse.'],['m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1.100 5.900L12 16.900l-5.300 2.800 1.100-5.900L3.500 9.700l5.900-.8z','Ærlige anmeldelser.','Kun købere, der har fået deres vare, kan anmelde.'],['M5 21V4M5 4.500h12.500L15 9l2.500 4.500H5','Klare regler.','Kopivarer og snyd er forbudt. Du kan altid anmelde.']].map(([d,t,p])=>`<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><p><b>${t}</b> ${p}</p></li>`).join('');
+
+/* det, der mangler i data.js, bliver ikke vist */
+const es=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+if(D.kontakt)$('kont').insertAdjacentHTML('beforeend',`<li><a href="mailto:${es(D.kontakt)}">${es(D.kontakt)}</a></li>`);
+$('soc').innerHTML=D.sociale.map(([n,u])=>`<a href="${es(u)}">${es(n)}</a>`).join('');$('soc').hidden=!D.sociale.length;
+$('cvr').textContent=['© 2026 Bydr',D.cvr&&'CVR '+D.cvr,D.by].filter(Boolean).join(' · ');
 }
 </script>
 </body>
