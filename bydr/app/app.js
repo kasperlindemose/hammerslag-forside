@@ -223,7 +223,7 @@
       <div class="felt"><label for="p-mail">Mail</label><input id="p-mail" type="email" value="${esc(mig.mail)}" placeholder="dig@eksempel.dk"><small>Vi sender en kode hertil, når du logger ind.</small></div>
       <div class="felt"><label for="p-adr">Adresse</label><input id="p-adr" placeholder="Vej, nummer, postnummer og by"><small>Bruges kun til at sende det, du vinder.</small></div>
       <div class="felt"><span class="lbl">Betalingskort</span><button class="knap kant stor" type="button">${ik('penge')}Tilføj kort</button></div>
-      <div class="knapper"><button class="knap acc stor" type="submit">Gem</button><button class="knap stor" type="button" data-login>${ik('ud')}Log ud</button></div></form>`);
+      <div class="knapper"><button class="knap acc stor" type="submit">Gem</button><a class="knap stor" href="index.html">${ik('ud')}Log ud</a></div></form>`);
 
   /* Hjælp, tryg handel, regler og privatliv (tekster fra den gamle side) */
   const infoMenu = a => `<nav class="sidemenu" aria-label="Hjælp">${[['hjaelp', 'Hjælp'], ['beskyt', 'Tryg handel'], ['regler', 'Regler på Bydr'], ['privatliv', 'Dit privatliv']].map(([h, n]) => `<a href="#${h}"${h === a ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
@@ -257,7 +257,7 @@
     $('#menu').innerHTML = `<div class="menu-hoved">${av(mig.navn, 'm')}<div><b>${esc(mig.navn || 'Din profil')}</b><small>${esc(mig.mail || '')}</small></div></div><hr>
       <a href="#kanal-mig">${ik('bruger')}Kanal</a><a href="#saelg">${ik('video')}Sælg</a><a href="#koeb">${ik('pose')}Mine køb</a><a href="#paamindelser">${ik('klokke')}Påmindelser</a><a href="#beskeder">${ik('post')}Beskeder</a><hr>
       <a href="#profil">${ik('tandhjul')}Indstillinger</a><a href="#beskyt">${ik('skjold')}Tryg handel</a><a href="#hjaelp">${ik('hjaelp')}Hjælp</a><hr>
-      <button class="punkt" type="button" data-login>${ik('ud')}Log ud</button>`;
+      <a href="index.html">${ik('ud')}Log ud</a>`;
   }
   let loginTrin = 0;
   function login() {
