@@ -90,7 +90,7 @@
   /* Når ingen er live: den store scene fra den forrige forside */
   const sceneTop = () => `<div class="scene-top">
       <img src="img/scene.webp" alt="Bydr-maskotten står klar på en scene med kamera, ringlys og lyskæder" width="1700" height="1133" loading="lazy">
-      <div class="st-tekst"><span class="off-tag">SCENEN ER DIN</span>
+      <div class="st-tekst"><p class="st-tom">Her er tomt lige nu.</p>
         <h2>Har du noget derhjemme? Så er scenen din.</h2>
         <p>En telefon og et par ting fra skabet. Mere skal der ikke til.</p>
         <div class="knapper"><a class="knap acc stor" href="#saelg">${ik('video')}Start et liveshow</a><a class="knap stor" href="#saelg-nyt">Planlæg et show</a></div></div></div>`;

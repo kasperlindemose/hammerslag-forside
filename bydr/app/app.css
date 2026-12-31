@@ -369,3 +369,5 @@ body.uden-side main,body.uden-side.lille main{margin-left:0}
 @media (max-width:900px){.scene-top{grid-template-columns:1fr;gap:var(--s3)}.st-tekst{padding:var(--s2) var(--s2) var(--s3)}}
 @media (max-width:640px){.st-tekst .knapper .knap{flex:1}.trin{grid-template-columns:1fr}}
 @media (min-width:901px){.scene-top{grid-template-columns:minmax(0,480px) minmax(0,1fr)}.scene-top img{aspect-ratio:16/9}}
+.st-tekst .st-tom{margin:0;color:var(--pink);font-weight:800;font-size:15px}
+.st-tekst h2{margin-top:var(--s1)}
