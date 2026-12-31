@@ -144,7 +144,7 @@ window.BYDR_SAELG = function (U) {
   ];
   const varekort = v => `<div class="vk">${v.billeder && v.billeder[0] ? `<img src="${v.billeder[0]}" alt="">` : `<span class="vk-tom">${ik('pose')}</span>`}
     <div class="vk-info"><b>${esc(v.titel || 'Titel på varen')}</b><small>${esc(v.stand || 'Stand')} · ${esc(katNavn(v.kat) || 'Kategori')}</small>
-    <span class="vk-pris">${v.type === 'fast' ? 'Fast pris' : 'Startbud'} <b>${v.pris ? kr(v.pris) : '0 kr.'}</b></span>${v.auktion === 'sidste' ? `<span class="sidste">${ik('klokke')}Sidste chance</span>` : ''}</div></div>`;
+    <span class="vk-pris">Startbud <b>${v.pris ? kr(v.pris) : '0 kr.'}</b></span>${v.auktion === 'sidste' ? `<span class="sidste">${ik('klokke')}Sidste chance</span>` : ''}</div></div>`;
   const showkort = s => `<div class="sk-kort"><div class="sk-cover" ${s.cover ? `style="background-image:url(${s.cover})"` : ''}>${s.cover ? '' : katImg(s.kat)}<span class="sk-tid">${s.tid ? U.tid(s.tid) : 'Dato og tid'}</span></div>
     <div class="skort-info">${avatar('s')}<div><h3>${esc(s.titel || 'Titel på showet')}</h3><p>${esc(B.navn || 'Din butik')}</p><p>${esc(katNavn(s.kat) || '')}</p></div></div></div>`;
   const tomt = (img, h, p, knap) => `<div class="tom pæn"><img src="${img}" alt="" width="160" height="160"><h2>${h}</h2><p>${p}</p>${knap}</div>`;
@@ -153,7 +153,7 @@ window.BYDR_SAELG = function (U) {
     if (!B.faerdig) return `<div class="flow">${velkomst()}</div>`;
     fane = fane || 'shows';
     const P = punkter(), gjort = P.filter(p => p[1]).length, naeste = P.find(p => !p[1]);
-    const F = [['shows', 'Kommende shows'], ['varer', 'Varer'], ['ordrer', 'Ordrer']];
+    const F = [['shows', 'Kommende shows'], ['varer', 'Varer til shows'], ['ordrer', 'Ordrer']];
     const ind = {
       shows: B.shows.length ? `<div class="grid-live">${B.shows.map(showkort).join('')}</div><div class="knapper"><a class="knap" href="#saelg-show">${ik('plus')}Planlæg et show</a></div>`
         : tomt('app/img/trin-live.webp', 'Ingen shows planlagt.', 'Vælg en aften, så kan købere få en påmindelse.', `<a class="knap acc stor" href="#saelg-show">${ik('kalender')}Planlæg et show</a>`),
@@ -196,7 +196,7 @@ window.BYDR_SAELG = function (U) {
   let V = null;
   const nyVare = () => ({titel: '', kat: B.kat[0] || '', stand: '', type: 'auktion', pris: '', auktion: 'normal', billeder: []});
   S['saelg-vare'] = () => { V = V || nyVare(); return `<div class="flow bred"><a class="link" href="#saelg/varer">${ik('venstre')}Min butik</a>
-    <h1 class="trin-h">Læg en vare op.</h1>
+    <h1 class="trin-h">Læg en vare op.</h1><p class="mut">Læg den klar til dit næste show.</p>
     <div class="med-preview"><form class="form" id="vareform" novalidate>
       <div class="felt"><span class="lbl">Billeder <small class="mut">(op til 8)</small></span>
         <div class="billed-raekke" id="v-bil">${V.billeder.map((b, i) => `<span class="bil"><img src="${b}" alt="Billede ${i + 1}"><button type="button" class="fjern" data-fjern="${i}" aria-label="Fjern billede ${i + 1}">${ik('luk')}</button></span>`).join('')}
@@ -204,12 +204,11 @@ window.BYDR_SAELG = function (U) {
       <div class="felt"><label for="v-titel">Titel</label><input id="v-titel" maxlength="60" value="${esc(V.titel)}" placeholder="Fx Nike Air Max 90, str. 42" aria-describedby="v-titel-f">${fejl('v-titel')}</div>
       <div class="to"><div class="felt"><label for="v-kat">Kategori</label><select id="v-kat">${KAT.map(([k, n]) => `<option value="${k}"${k === V.kat ? ' selected' : ''}>${n}</option>`).join('')}</select></div>
         <div class="felt"><label for="v-stand">Stand</label><select id="v-stand" aria-describedby="v-stand-f"><option value="">Vælg stand</option>${['Ny', 'Som ny', 'God', 'Brugt', 'Til reparation'].map(s => `<option${s === V.stand ? ' selected' : ''}>${s}</option>`).join('')}</select>${fejl('v-stand')}</div></div>
-      <div class="felt"><span class="lbl">Sådan sælger du den</span><div class="seg" role="radiogroup" aria-label="Pris">
-        <button type="button" role="radio" data-vtype="auktion" aria-checked="${V.type === 'auktion'}">Auktion med startbud</button><button type="button" role="radio" data-vtype="fast" aria-checked="${V.type === 'fast'}">Fast pris</button></div></div>
-      <div class="felt"><label for="v-pris">${V.type === 'fast' ? 'Pris' : 'Startbud'} i kr.</label><input id="v-pris" inputmode="numeric" value="${esc(V.pris)}" placeholder="${V.type === 'fast' ? 'Fx 450' : 'Fx 1'}" aria-describedby="v-pris-f">${fejl('v-pris')}</div>
-      ${V.type === 'auktion' ? `<div class="felt"><span class="lbl">Auktionstype</span><div class="seg" role="radiogroup" aria-label="Auktionstype">
+      <div class="felt"><label for="v-pris">Startbud i kr.</label><input id="v-pris" inputmode="numeric" value="${esc(V.pris)}" placeholder="Fx 1" aria-describedby="v-pris-f">${fejl('v-pris')}</div>
+      <div class="felt"><span class="lbl">Auktionstype</span><div class="seg" role="radiogroup" aria-label="Auktionstype">
         <button type="button" role="radio" data-vauk="normal" aria-checked="${V.auktion === 'normal'}">Normal</button><button type="button" role="radio" data-vauk="sidste" aria-checked="${V.auktion === 'sidste'}">${ik('klokke')}Sidste chance</button></div>
-        <small>${V.auktion === 'sidste' ? 'Uret starter forfra, hver gang nogen byder i de sidste sekunder.' : 'Hammeren falder, når uret når 0.'}</small></div>` : ''}
+        <small>${V.auktion === 'sidste' ? 'Uret starter forfra, hver gang nogen byder i de sidste sekunder.' : 'Hammeren falder, når uret når 0.'}</small></div>
+      <p class="mut lille-t">Varen sælges på auktion i dit show. Den kan ikke købes direkte i butikken.</p>
       <div class="knapper"><button class="knap acc stor" type="submit">Læg varen op</button><a class="knap stor" href="#saelg/varer">Annuller</a></div>
     </form><div class="preview-kol"><p class="lbl">Sådan ser den ud i showet</p><div id="v-prev" class="vk-show">${varekort(V)}</div></div></div></div>`; };
 
@@ -251,10 +250,10 @@ window.BYDR_SAELG = function (U) {
   S.butik = fane => {
     if (!B.faerdig) return `<div class="flow">${velkomst()}</div>`;
     fane = fane || 'shows';
-    const F = [['shows', 'Shows'], ['butik', 'Butik'], ['om', 'Om']];
+    const F = [['shows', 'Shows'], ['om', 'Om']];
+    if (fane === 'butik') fane = 'shows';
     const ind = {
       shows: B.shows.length ? `<div class="grid-live">${B.shows.map(showkort).join('')}</div>` : tomt('app/img/trin-live.webp', 'Ingen shows planlagt.', `Følg ${esc(B.navn)}, så får du besked, når der er et show.`, ''),
-      butik: B.varer.length ? `<div class="vare-grid">${B.varer.map(varekort).join('')}</div>` : tomt('app/img/trin-varer.webp', 'Ingen varer endnu.', 'Varerne fra næste show står her.', ''),
       om: `<div class="tekst"><p>${esc(B.om || '')}</p><h3>Sælger</h3><div class="bk-kat">${B.kat.map(k => `<span>${katNavn(k)}</span>`).join('')}</div><h3>Sender med</h3><p>${esc((FIRMA.find(f => f[0] === B.firma) || [0, ''])[1])}</p></div>`
     }[fane];
     return `<section class="b-banner" ${banner()}></section>
@@ -288,8 +287,7 @@ window.BYDR_SAELG = function (U) {
     if (fi) { B.firma = fi.dataset.firma; document.querySelectorAll('[data-firma]').forEach(b => b.setAttribute('aria-checked', String(b === fi))); $('#firma-f').hidden = true; gem(); return; }
     const pa = t.closest('[data-pakke]');
     if (pa) { const id = pa.dataset.pakke, i = B.pakker.indexOf(id); if (i > -1) B.pakker.splice(i, 1); else B.pakker.push(id); pa.setAttribute('aria-pressed', String(i < 0)); $('#pakke-f').hidden = true; gem(); return; }
-    const vt = t.closest('[data-vtype]'); if (vt) { lesVare(); V.type = vt.dataset.vtype; rerender(); return; }
-    const va = t.closest('[data-vauk]'); if (va) { lesVare(); V.auktion = va.dataset.vauk; rerender(); return; }
+        const va = t.closest('[data-vauk]'); if (va) { lesVare(); V.auktion = va.dataset.vauk; rerender(); return; }
     const fj = t.closest('[data-fjern]'); if (fj) { lesVare(); V.billeder.splice(+fj.dataset.fjern, 1); rerender(); return; }
     const pp = t.closest('[data-papir]');
     if (pp) {
@@ -342,7 +340,7 @@ window.BYDR_SAELG = function (U) {
       if (!V.billeder.length) { visFejl('v-fil', 'Tilføj mindst ét billede.'); ok = false; }
       krav('v-titel', V.titel.trim().length >= 3, 'Skriv en titel på mindst 3 tegn.');
       krav('v-stand', V.stand, 'Vælg varens stand.');
-      krav('v-pris', +V.pris >= 1, V.type === 'fast' ? 'Skriv en pris på mindst 1 kr.' : 'Skriv et startbud på mindst 1 kr.');
+      krav('v-pris', +V.pris >= 1, 'Skriv et startbud på mindst 1 kr.');
       if (!ok) return;
       B.varer.push(V); V = null; gem(true); toast('Varen er lagt op'); location.hash = 'saelg/varer';
     } else if (f.id === 'showform') {
