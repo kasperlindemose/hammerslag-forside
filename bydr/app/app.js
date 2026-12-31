@@ -88,10 +88,10 @@
   const S = {};
 
   /* Når ingen er live: den store scene fra den forrige forside */
-  const sceneTop = () => `<section class="scene-top">
-      <h1>Har du noget derhjemme? Så er scenen din.</h1>
+  const sceneTop = () => `<div class="scene-top">
+      <h2>Har du noget derhjemme? Så er scenen din.</h2>
       <div class="knapper"><a class="knap acc stor" href="#saelg">${ik('video')}Start et liveshow</a><a class="knap stor" href="#saelg-nyt">Planlæg et show</a></div>
-      <img src="img/scene.webp" alt="Bydr-maskotten står klar på en scene med kamera, ringlys og lyskæder" width="1700" height="1133"></section>`;
+      <img src="img/scene.webp" alt="Bydr-maskotten står klar på en scene med kamera, ringlys og lyskæder" width="1700" height="1133"></div>`;
   /* Kort med scenen, der står ved siden af streams, til rækken er fuld */
   const sceneKort = () => `<a class="skort scene-kort" href="#saelg">
     <div class="billede" style="background-image:url('img/scene.webp')"><span class="maerke off">SCENEN ER DIN</span></div>
@@ -101,9 +101,9 @@
     const n = D.live.length;
     const live = [...D.live].sort((a, b) => (b.seere || 0) - (a.seere || 0));
     return [
-      n ? karrusel() : sceneTop(),
+      n ? karrusel() : '',
       sek('<a href="#gennemse">Kategorier</a>, vi tror, du vil kunne lide', katGrid()),
-      n ? sek('<a href="#gennemse/live">Live</a> på Bydr', `<div class="grid-live">${live.slice(0, 8).map(skort).join('')}${n < FULD ? sceneKort() : ''}</div>${n > 8 ? '<div class="vis-flere"><a href="#gennemse/live">Vis flere</a></div>' : ''}`) : '',
+      sek('<a href="#gennemse/live">Live</a> på Bydr', n ? `<div class="grid-live">${live.slice(0, 8).map(skort).join('')}${n < FULD ? sceneKort() : ''}</div>${n > 8 ? '<div class="vis-flere"><a href="#gennemse/live">Vis flere</a></div>' : ''}` : sceneTop()),
       sek('Kommende shows', D.kommende.length ? `<div class="grid-live">${D.kommende.slice(0, 4).map(kkort).join('')}</div>` : `<div class="boks ingen-komm">${ik('kalender')}<div><h3>Ingen shows planlagt endnu</h3><p class="mut">Planlagte shows står her med dato, tid og "Påmind mig".</p></div><a class="knap acc" href="#saelg-nyt">Planlæg det første show</a></div>`),
       n < FULD ? sek('Sådan går du live', trin()) : ''
     ].join('');
