@@ -342,3 +342,7 @@ h1.titel{font-size:24px;font-weight:800;letter-spacing:-.01em}
 .ingen-komm>div{flex:1}
 .ingen-komm h3{margin:0}
 @media (max-width:640px){.ledig{grid-template-columns:1fr;gap:var(--s4);padding:var(--s4)}.ledig h3{font-size:19px}.ingen-komm{flex-wrap:wrap}.ingen-komm .knap{width:100%}}
+
+/* Ingen sidebjælke, før man følger nogen (sættes i app.js) */
+body.uden-side .side{display:none}
+body.uden-side main,body.uden-side.lille main{margin-left:0}

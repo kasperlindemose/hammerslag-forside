@@ -249,6 +249,8 @@
   const fRad = f => { const s = D.live.find(x => x.bruger === f.bruger); return `<li><a href="#${s ? 'show' : 'kanal'}-${esc(f.bruger)}" title="${esc(f.navn)}">${av(f.navn, s ? 'live' : '')}<span class="navn">${esc(f.navn)}<small>${s ? esc(katNavn(s.kategori)) : 'Offline'}</small></span>${s ? `<span class="tal"><i></i>${Number(s.seere || 0).toLocaleString('da-DK')}</span>` : ''}</a></li>`; };
   function sidebjaelke() {
     const fol = D.foelger, live = D.live.filter(s => !fol.some(f => f.bruger === s.bruger));
+    /* Sidebjælken vises først, når man følger mindst én sælger */
+    document.body.classList.toggle('uden-side', !fol.length);
     $('#side-ind').innerHTML = `<h3>Kanaler, du følger</h3>${fol.length ? `<ul class="kliste">${fol.map(fRad).join('')}</ul>` : '<p class="side-tom">Følg sælgere, så står de her.</p>'}
       ${live.length ? `<h3>Livekanaler</h3><ul class="kliste">${live.slice(0, 10).map(s => fRad(s)).join('')}</ul>` : ''}
       <h3>Kategorier</h3>${KAT.map(([k, n]) => `<a class="kat-link" href="#kategori-${k}" title="${n}">${katImg(k)}<span>${n}</span></a>`).join('')}`;
