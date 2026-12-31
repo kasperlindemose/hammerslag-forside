@@ -46,3 +46,6 @@
 - Betaling: Stripe (Connect), pengene holdes til køberen har fået varen.
 - Jurist-emner: markedsplads vs. part i handlen, auktionsloven, fortrydelsesret (privat vs. firma-sælger), DSA, DAC7-indberetning og moms, Stripe/Finanstilsynet, **Pokémon "breaks"/mystery boxes kan være spil efter spilleloven**, GDPR for video, Koda-musik, falske bud, markedsføringsloven, vilkår, aldersgrænse, ApS og varemærke.
 - Tryg Forsikring: ingen fast pris for partnerskab; tag kontakt, når der er tal at vise.
+
+## Bydr: billeder Kasper er glad for
+- **`bydr/img/scene.webp`** (maskotten på scenen med lyskæder, ringlys og kamera). Kasper: "husk det her billede det er rigtig godt." Brugt på forsiden og efter login (stor skærm øverst på Hjem, kanalbanner, Sælg). Behold det som hovedbillede.
