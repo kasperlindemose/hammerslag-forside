@@ -71,7 +71,7 @@
       ? `<a class="k-scene" href="#show-${esc(s.bruger)}"${s.billede ? ` style="background:url('${esc(s.billede)}') center/cover"` : ''}><span class="maerke live">LIVE</span><span class="seere">${seere(s.seere)}</span></a>
          <div class="k-info"><div class="skort-info" style="padding:0">${av(s.navn, 'm live')}<div><h3>${esc(s.navn)}</h3><p>${esc(katNavn(s.kategori))}</p></div></div><h2>${esc(s.titel)}</h2><div class="knapper"><a class="knap acc stor" href="#show-${esc(s.bruger)}">Se med</a></div></div>`
       : `<div class="k-scene"><img src="app/img/scene.webp" alt="Bydr-maskotten står klar på en scene med kamera og lys" width="1200" height="800"><span class="maerke off">SCENEN ER LEDIG</span></div>
-         <div class="k-info"><h2>Ingen er live lige nu. <span>Men det kan du være.</span></h2><p>Tænd kameraet, vis dine ting frem, og lad buddene komme.</p><div class="knapper"><a class="knap acc stor" href="#saelg">${ik('video')}Gå live</a><a class="knap stor" href="#saelg-nyt">Planlæg et show</a></div></div>`;
+         <div class="k-info"><h2>Har du noget derhjemme? <span>Så er scenen din.</span></h2><p>Gå live fra sofaen, vis dine ting frem, og lad buddene komme.</p><div class="knapper"><a class="knap acc stor" href="#saelg">${ik('video')}Gå live</a><a class="knap stor" href="#saelg-nyt">Planlæg et show</a></div></div>`;
     return `<section class="karrusel" aria-label="Fremhævet">
       <button class="ikon-knap k-pil" type="button" aria-label="Forrige">${ik('venstre')}</button>
       <div class="k-side" style="background-image:url(app/img/trin-varer.webp)" aria-hidden="true"></div>
