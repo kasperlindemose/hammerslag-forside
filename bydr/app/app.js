@@ -101,7 +101,8 @@
       karrusel(),
       sek('<a href="#gennemse">Kategorier</a>, vi tror, du vil kunne lide', katGrid()),
       sek('Live nu', `<div class="tom-live"><div class="kig-m" aria-hidden="true"><img src="img/maskot-ojne.webp" alt="" width="800" height="483"><span class="p p1"></span><span class="p p2"></span></div>
-        <h3>Ingen er live lige nu.</h3><p>Når nogen går live, står de her.</p></div>`)
+        <h3>Ingen er live lige nu.</h3><p>Når nogen går live, står de her.</p>
+        <div class="grid-live tom-pladser">${skelet(4)}</div></div>`)
     ].join('');
     const fulgt = D.live.filter(s => D.foelger.some(f => f.bruger === s.bruger));
     return [

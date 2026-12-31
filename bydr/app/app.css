@@ -371,3 +371,9 @@ body.uden-side main,body.uden-side.lille main{margin-left:0}
 @keyframes kig-op{from{transform:translateY(40px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.kig-m .p{transition:none}}
 @media (max-width:640px){.tom-live{margin-top:80px;padding:var(--s6) var(--s4) var(--s5)}.kig-m{width:160px;margin-left:-80px}.tom-live h3{font-size:19px}}
+/* Live-firkanterne inde i kortet */
+.tom-pladser{margin-top:var(--s5);text-align:left}
+.tom-pladser .sk-bil,.tom-pladser .sk-av,.tom-pladser .sk-l{background:#fff}
+.tom-pladser .sk-bil{box-shadow:inset 0 0 0 1px var(--line)}
+.tom-live{padding-bottom:var(--s5)}
+@media (min-width:1025px){.tom-pladser{grid-template-columns:repeat(4,minmax(0,1fr))}}
