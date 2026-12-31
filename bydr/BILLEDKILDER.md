@@ -1,8 +1,7 @@
-# Billedkilder
+# Billedkilder – Bydr
 
-| Billeder | Kilde |
-|---|---|
-| `nyt/img/*.webp` (coverbilleder til kategorierne) | Lavet til Bydr med Higgsfield. Ingen rigtige mærker eller personer |
-| `img/`, `img/trin/`, `konto/img/`, `tryg/img/`, `koncepter/img/` (maskotten og filtverdenen) | Lavet til Bydr med Higgsfield |
+## Forsiden (`index.html`)
+Billederne i `img/` og `forside/img/` er lavet i Higgsfield (filt-verdenen og maskotten).
 
-Der er ingen fotos fra Unsplash eller Pexels på de indloggede sider.
+## Efter login (`log-ind.html`)
+Siden efter login bruger **ingen fotos**. Kategorier, banner og avatarer er tegnet med farveflader og ikoner fra Lucide (ISC-licens, https://lucide.dev).
