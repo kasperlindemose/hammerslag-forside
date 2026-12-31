@@ -100,7 +100,9 @@
     if (!n) return [
       karrusel(),
       sek('<a href="#gennemse">Kategorier</a>, vi tror, du vil kunne lide', katGrid()),
-      sek('Live nu', `<div class="grid-live">${skelet(8)}</div>`)
+      sek('Live nu', `<p class="tom-linje">Ingen er live lige nu. Når nogen går live, står de her.</p>
+        <div class="tom-live"><div class="kig-m" aria-hidden="true"><img src="img/maskot-ojne.webp" alt="" width="800" height="483"><span class="p p1"></span><span class="p p2"></span></div>
+        <div class="grid-live">${skelet(4)}</div></div>`)
     ].join('');
     const fulgt = D.live.filter(s => D.foelger.some(f => f.bruger === s.bruger));
     return [
@@ -311,6 +313,12 @@
   }
 
   /* ---------- Klik ---------- */
+  /* Maskotten i Live nu kigger efter musen */
+  document.addEventListener('pointermove', e => {
+    const m = document.querySelector('.kig-m'); if (!m) return;
+    const r = m.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(d / 160, 1) * 34;
+    m.style.setProperty('--x', (dx / d * k) + '%'); m.style.setProperty('--y', (dy / d * k) + '%');
+  });
   document.addEventListener('click', e => {
     const t = e.target;
     const c = t.closest('[data-chip]');

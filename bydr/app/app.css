@@ -344,7 +344,7 @@ body.uden-side main,body.uden-side.lille main{margin-left:0}
 .sk-l.k{width:45%}
 @media (prefers-reduced-motion:no-preference){.skelet i{animation:sk 1.8s ease-in-out infinite}}
 @keyframes sk{50%{opacity:.55}}
-@media (max-width:640px){.skelet:nth-child(n+5){display:none}}
+@media (max-width:640px){.skelet:nth-child(n+3){display:none}}
 
 /* Kategorichips, der filtrerer Live nu */
 .chips{display:flex;gap:var(--s2);overflow-x:auto;margin:0 0 var(--s4);padding-bottom:2px;scrollbar-width:none}
@@ -358,3 +358,18 @@ body.uden-side main,body.uden-side.lille main{margin-left:0}
 .kat-lille .katkort h3{font-size:13px}
 .kat-lille .katkort p{display:none}
 @media (min-width:1025px){.grid-live{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Live nu uden streams: én række, en kort linje og maskotten, der kigger op over kanten */
+.tom-linje{margin:calc(-1 * var(--s1)) 0 var(--s4);color:var(--mut);font-size:14px}
+.tom-live{position:relative;padding-top:var(--s2)}
+.tom-live .grid-live{position:relative;z-index:1}
+.skelet .sk-bil,.sk-av,.sk-l{background:#f3f1f1}
+.kig-m{position:absolute;z-index:2;right:12%;bottom:calc(100% - 22px);width:150px;pointer-events:none}
+.kig-m img{display:block;width:100%;height:auto}
+.kig-m .p{position:absolute;width:14.75%;aspect-ratio:1;background:url(../img/pupil.webp) center/100%;transform:translate(-50%,-50%) translate(var(--x,-9%),var(--y,34%));transition:transform .22s ease-out}
+.kig-m .p1{left:36.75%;top:48.9%}.kig-m .p2{left:65.25%;top:49.5%}
+@media (prefers-reduced-motion:no-preference){.kig-m{animation:kig-op .5s cubic-bezier(.3,1.5,.5,1) both}}
+@keyframes kig-op{from{transform:translateY(30px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.kig-m .p{transition:none}}
+@media (max-width:640px){.kig-m{width:110px;right:8%;bottom:calc(100% - 18px)}}
+@media (max-width:640px){.tom-linje{padding-right:140px;min-height:48px}}
