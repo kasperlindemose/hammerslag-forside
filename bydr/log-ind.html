@@ -7,34 +7,37 @@
 <meta name="theme-color" content="#ffffff">
 <title>Bydr</title>
 <meta name="description" content="Live-auktioner på Bydr. Se med, byd og sælg.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d62f5a'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='800' font-size='20' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="app/img/maskot-logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap">
 <link rel="stylesheet" href="app/app.css">
 </head>
 <body>
 <a class="spring" href="#v">Gå til indhold</a>
 
 <header class="top">
-  <a class="logo" href="#live" aria-label="Bydr, til hjem"><b aria-hidden="true">B</b>Bydr</a>
+  <a class="logo" href="#live" aria-label="Bydr, til hjem"><i></i></a>
   <nav class="topnav" aria-label="Hovedmenu">
     <a href="#foelger" data-side="foelger">Følger</a>
     <a href="#gennemse" data-side="gennemse">Gennemse</a>
   </nav>
-  <form class="soeg" role="search" onsubmit="return false">
-    <label><span data-ik="soeg"></span><span class="skjult">Søg</span><input type="search" placeholder="Søg efter sælgere, shows og ting"></label>
-  </form>
+  <form class="soeg" role="search" onsubmit="return false"><div>
+    <input type="search" placeholder="Søg" aria-label="Søg efter sælgere, shows og ting">
+    <button type="submit" aria-label="Søg" data-ik="soeg"></button>
+  </div></form>
   <div class="hoejre">
     <button class="ikon-knap mobil-soeg" type="button" aria-label="Søg" data-ik="soeg"></button>
-    <a class="knap saelg-knap" href="#saelg" data-side="saelg" data-ik="video">Sælg</a>
-    <a class="profil-knap" href="#kanal-mig" aria-label="Din profil"><span class="avatar mig"></span></a>
+    <a class="ikon-knap skjul-mobil" href="#beskeder" id="post-knap" aria-label="Beskeder" data-ik="post"></a>
+    <a class="knap acc skjul-mobil" href="#saelg" data-ik="video">Gå live</a>
+    <button class="av-knap" id="av-knap" type="button" aria-label="Din menu" aria-haspopup="true" aria-expanded="false"></button>
   </div>
 </header>
+<div class="menu" id="menu" role="menu" aria-label="Din menu"></div>
 
-<aside class="side" aria-label="Følger">
-  <div class="side-top"><h2>Følger</h2><button class="ikon-knap" id="klap" type="button"></button></div>
-  <div id="foelger"></div>
+<aside class="side" aria-label="Kanaler og kategorier">
+  <div class="side-top"><h2>Til dig</h2><button class="ikon-knap" id="klap" type="button" data-ik="klap"></button></div>
+  <div id="side-ind"></div>
 </aside>
 
 <main id="v" tabindex="-1"></main>
@@ -44,8 +47,12 @@
   <a href="#gennemse" data-side="gennemse" data-ik="kompas">Gennemse</a>
   <a class="plus" href="#saelg" data-side="saelg" aria-label="Sælg" data-ik="plus"></a>
   <a href="#aktivitet" data-side="aktivitet" data-ik="klokke">Aktivitet</a>
-  <a href="#kanal-mig" data-side="profil" data-ik="bruger">Profil</a>
+  <a href="#kanal-mig" data-side="profilside" data-ik="bruger">Profil</a>
 </nav>
+
+<div class="modal-bag" id="login" role="dialog" aria-modal="true" aria-label="Log ind">
+  <div class="modal"><button class="ikon-knap luk" type="button" aria-label="Luk" data-ik="luk"></button><div id="login-ind"></div></div>
+</div>
 
 <script src="app/data.js"></script>
 <script src="app/app.js"></script>

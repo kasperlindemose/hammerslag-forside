@@ -1,19 +1,29 @@
 /* BYDR EFTER LOGIN: DATA
    Siden viser kun det, der står her. Alt er tomt, indtil den rigtige database er koblet på.
-   Skriv aldrig opdigtede shows, sælgere, seertal, bud eller chat her.
+   Skriv aldrig opdigtede shows, sælgere, seertal, bud, beskeder eller chat her.
 
    Format, når data findes:
-   live:     [{bruger:'navn', navn:'Visningsnavn', titel:'...', kategori:'samlerkort', seere:123, billede:'sti.webp', bud:250, slut:'2027-01-05T19:30:00'}]
-   kommende: [{bruger:'navn', navn:'Visningsnavn', titel:'...', kategori:'sneakers', tid:'2027-01-05T19:00:00'}]
-   foelger:  [{bruger:'navn', navn:'Visningsnavn', kategori:'vintage', live:false}]
+   live:        [{bruger:'navn', navn:'Visningsnavn', titel:'...', kategori:'samlerkort', seere:123, billede:'sti.webp', bud:250}]
+   kommende:    [{bruger:'navn', navn:'Visningsnavn', titel:'...', kategori:'sneakers', tid:'2027-01-05T19:00:00'}]
+   foelger:     [{bruger:'navn', navn:'Visningsnavn', kategori:'toej', live:false}]
+   koeb:        [{vare:'...', saelger:'navn', pris:250, dato:'2027-01-05', status:'På vej'}]
+   beskeder:    [{fra:'navn', tekst:'...', tid:'2027-01-05T19:00:00'}]
+   paamindelser:[{bruger:'navn', navn:'Visningsnavn', titel:'...', tid:'2027-01-05T19:00:00'}]
 */
 window.BYDR_APP = {
   mig: {
-    navn: '',   /* [UDFYLD] brugerens navn efter login */
-    bruger: '', /* [UDFYLD] brugernavn, fx "sofie" */
-    om: ''      /* [UDFYLD] brugerens egen tekst om sin kanal */
+    navn: '',    /* [UDFYLD] brugerens navn efter login */
+    bruger: '',  /* [UDFYLD] brugernavn, fx "sofie" */
+    mail: '',    /* [UDFYLD] brugerens mail */
+    om: ''       /* [UDFYLD] brugerens egen tekst om sin kanal */
   },
+  gebyr: 6,      /* [BEKRÆFT] procent, Bydr tager af et salg (samme tal som forsiden) */
+  fragt: 39,     /* [BEKRÆFT] kr. pr. sælger pr. dag, køberen betaler (samme tal som forsiden) */
+  kontakt: '',   /* [UDFYLD] mail til kundeservice */
   live: [],
   kommende: [],
-  foelger: []
+  foelger: [],
+  koeb: [],
+  beskeder: [],
+  paamindelser: []
 };
