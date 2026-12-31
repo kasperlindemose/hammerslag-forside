@@ -87,11 +87,15 @@
   /* ---------- Sider ---------- */
   const S = {};
 
+  const ledig = () => `<div class="ledig"><img src="app/img/saelg.webp" alt="Bydr-maskotten viser en sneaker frem foran sin telefon" width="700" height="700" loading="lazy">
+      <div><span class="off-tag">SCENEN ER LEDIG</span><h3>Bliv den første, der går live i dag.</h3><p>Når en sælger går live, står showet her med det samme.</p>
+      <div class="knapper"><a class="knap acc stor" href="#saelg">${ik('video')}Gå live</a><a class="knap stor" href="#saelg-proeve">Prøv en generalprøve</a></div></div></div>`;
   S.hjem = () => [
     karrusel(),
-    D.live.length ? sek('<a href="#gennemse/live">Live</a> på Bydr', `<div class="grid-live">${D.live.slice(0, 8).map(skort).join('')}</div>${D.live.length > 8 ? '<div class="vis-flere"><a href="#gennemse/live">Vis flere</a></div>' : ''}`) : sek('Sådan går du live', trin()),
-    D.kommende.length ? sek('Kommende shows', `<div class="grid-live">${D.kommende.slice(0, 4).map(kkort).join('')}</div>`) : '',
-    sek('<a href="#gennemse">Kategorier</a>, vi tror, du vil kunne lide', katGrid())
+    D.live.length ? '' : sek('Sådan går du live', trin()),
+    sek('<a href="#gennemse">Kategorier</a>, vi tror, du vil kunne lide', katGrid()),
+    sek('<a href="#gennemse/live">Live</a> på Bydr', D.live.length ? `<div class="grid-live">${D.live.slice(0, 8).map(skort).join('')}</div>${D.live.length > 8 ? '<div class="vis-flere"><a href="#gennemse/live">Vis flere</a></div>' : ''}` : ledig()),
+    sek('Kommende shows', D.kommende.length ? `<div class="grid-live">${D.kommende.slice(0, 4).map(kkort).join('')}</div>` : `<div class="boks ingen-komm">${ik('kalender')}<div><h3>Ingen shows planlagt endnu</h3><p class="mut">Planlagte shows står her med dato, tid og "Påmind mig".</p></div><a class="knap acc" href="#saelg-nyt">Planlæg det første show</a></div>`)
   ].join('');
 
   S.gennemse = fane => {

@@ -331,3 +331,14 @@ h1.titel{font-size:24px;font-weight:800;letter-spacing:-.01em}
 .grid-kat{grid-template-columns:repeat(8,1fr)}
 @media (max-width:1300px){.grid-kat{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:640px){.grid-kat{grid-template-columns:repeat(4,1fr);gap:var(--s3) var(--s2)}.katkort h3{font-size:12px}.katkort p{display:none}}
+
+/* Live på Bydr, når ingen er live */
+.ledig{display:grid;grid-template-columns:minmax(200px,320px) 1fr;align-items:center;gap:var(--s6);padding:var(--s5);border-radius:var(--r-kort);background:var(--blush);box-shadow:inset 0 0 0 1px var(--line)}
+.ledig img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r-kort)}
+.ledig h3{font-size:22px;font-weight:800;line-height:1.2;margin:var(--s2) 0}
+.ledig p{color:var(--soft);margin-bottom:var(--s4)}
+.ingen-komm{display:flex;align-items:center;gap:var(--s4)}
+.ingen-komm>svg.i{width:28px;height:28px;color:var(--pink)}
+.ingen-komm>div{flex:1}
+.ingen-komm h3{margin:0}
+@media (max-width:640px){.ledig{grid-template-columns:1fr;gap:var(--s4);padding:var(--s4)}.ledig h3{font-size:19px}.ingen-komm{flex-wrap:wrap}.ingen-komm .knap{width:100%}}
