@@ -284,7 +284,7 @@
     else if (r.startsWith('kanal-')) { side = erMig(r.slice(6)) ? 'profilside' : ''; html = S.kanal(r.slice(6), ekstra); fuld = true; }
     else if (r === 'aktivitet') { side = 'aktivitet'; html = S.paamindelser(); }
     else if (S[r]) { side = r.startsWith('saelg') ? 'saelg' : r; html = S[r](); }
-    else if (r === 'login' || r === 'snart' || r === 'ud') { side = 'hjem'; html = S.hjem(); setTimeout(aabnLogin, 0); }
+    else if (r === 'login' || r === 'snart' || r === 'ud') { location.replace('kom-ind.html'); return; }
     else { side = 'hjem'; html = S.hjem(); }
     $('#v').innerHTML = fuld ? html : `<div class="indhold">${html}</div>`;
     document.querySelectorAll('[data-side]').forEach(a => a.dataset.side === side ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -308,7 +308,7 @@
     }
     if (t.closest('#av-knap')) { const m = $('#menu'), aab = !m.classList.contains('aaben'); m.classList.toggle('aaben', aab); $('#av-knap').setAttribute('aria-expanded', String(aab)); return; }
     if (!t.closest('#menu')) { $('#menu').classList.remove('aaben'); $('#av-knap').setAttribute('aria-expanded', 'false'); }
-    if (t.closest('[data-login]')) { aabnLogin(); return; }
+    if (t.closest('[data-login]')) { e.preventDefault(); location.href = 'kom-ind.html'; return; }
     if (t.closest('#login .luk') || t.id === 'login') { lukLogin(); return; }
     if (t.closest('[data-ltab]')) { e.preventDefault(); document.querySelectorAll('[data-ltab]').forEach(a => a.removeAttribute('aria-current')); t.closest('[data-ltab]').setAttribute('aria-current', 'page'); return; }
     if (t.closest('[data-lback]')) { loginTrin = 0; login(); }
