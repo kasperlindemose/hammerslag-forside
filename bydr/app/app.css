@@ -371,3 +371,19 @@ body.uden-side main,body.uden-side.lille main{margin-left:0}
 @media (min-width:901px){.scene-top{grid-template-columns:minmax(0,480px) minmax(0,1fr)}.scene-top img{aspect-ratio:16/9}}
 .st-tekst .st-tom{margin:0;color:var(--pink);font-weight:800;font-size:15px}
 .st-tekst h2{margin-top:var(--s1)}
+
+/* Tomme pladser til streams */
+.plads{display:block;color:var(--mut)}
+.plads .billede{position:relative;aspect-ratio:16/9;border-radius:var(--r-kort);display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;background:var(--blush);border:1.5px dashed var(--line);transition:border-color var(--hurtig),background var(--hurtig)}
+.plads .billede svg.i{width:26px;height:26px;color:#e8b7a8}
+.plads .billede b{color:var(--ink);font-size:14px}
+.plads .billede span{color:var(--pink);font-weight:700;font-size:13px}
+.plads.forst .billede svg.i{color:var(--pink)}
+.plads:hover .billede{border-color:var(--pink);background:#ffe9e2}
+.plads[aria-hidden] {pointer-events:none}
+.p-av{flex:none;width:32px;height:32px;border-radius:50%;background:var(--kort)}
+.p-linje{display:block;width:70%;height:10px;margin:4px 0 8px;border-radius:5px;background:var(--kort)}
+.p-linje.kort{width:45%}
+@media (max-width:640px){.plads[aria-hidden]{display:none}}
+.plads .skort-info>div{flex:1}
+@media (min-width:1025px){.grid-live{grid-template-columns:repeat(4,minmax(0,1fr))}}

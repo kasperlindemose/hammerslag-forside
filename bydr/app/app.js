@@ -98,6 +98,10 @@
   const sceneKort = () => `<a class="skort scene-kort" href="#saelg">
     <div class="billede" style="background-image:url('img/scene.webp')"><span class="maerke off">SCENEN ER DIN</span></div>
     <div class="skort-info"><div><h3>Har du noget derhjemme? Så er scenen din.</h3><p class="link">Start et liveshow ${ik('hoejre')}</p></div></div></a>`;
+  /* Tomme pladser i Live på Bydr, så man kan se, hvor streams kommer til at stå. Ingen falske streams. */
+  const pladser = n => Array.from({length: Math.max(0, 4 - n)}, (_, i) => `<a class="plads${i ? '' : ' forst'}" href="#saelg"${i ? ' aria-hidden="true" tabindex="-1"' : ''}>
+    <div class="billede">${ik('video')}${i === 0 ? '<b>Din stream kan stå her</b><span>Gå live</span>' : ''}</div>
+    <div class="skort-info"><i class="p-av"></i><div><i class="p-linje"></i><i class="p-linje kort"></i></div></div></a>`).join('');
   const FULD = 4; /* fra så mange streams forsvinder scene-kortet og trinene */
   S.hjem = () => {
     const n = D.live.length;
@@ -105,7 +109,7 @@
     return [
       karrusel(),
       sek('<a href="#gennemse">Kategorier</a>, vi tror, du vil kunne lide', katGrid()),
-      n ? sek('<a href="#gennemse/live">Live</a> på Bydr', `<div class="grid-live">${live.slice(0, 8).map(skort).join('')}</div>${n > 8 ? '<div class="vis-flere"><a href="#gennemse/live">Vis flere</a></div>' : ''}`) : '',
+      sek('<a href="#gennemse/live">Live</a> på Bydr', `<div class="grid-live">${live.slice(0, 8).map(skort).join('')}${pladser(n)}</div>${n > 8 ? '<div class="vis-flere"><a href="#gennemse/live">Vis flere</a></div>' : ''}`),
       sek('Kommende shows', D.kommende.length ? `<div class="grid-live">${D.kommende.slice(0, 4).map(kkort).join('')}</div>` : `<div class="boks ingen-komm">${ik('kalender')}<div><h3>Ingen shows planlagt endnu</h3><p class="mut">Planlagte shows står her med dato, tid og "Påmind mig".</p></div><a class="knap" href="#saelg-nyt">Planlæg et show</a></div>`),
       n < FULD ? sek('Sådan går du live', trin()) : ''
     ].join('');
