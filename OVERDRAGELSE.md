@@ -49,3 +49,4 @@
 
 ## Bydr: billeder Kasper er glad for
 - **`bydr/img/scene.webp`** (maskotten på scenen med lyskæder, ringlys og kamera). Kasper: "husk det her billede det er rigtig godt." Brugt på forsiden og efter login (stor skærm øverst på Hjem, kanalbanner, Sælg). Behold det som hovedbillede.
+- **Fast regel fra Kasper: "Du skal slet ikke ændre på forsiden."** Rør aldrig `bydr/index.html` eller `bydr/forside/`. Alt arbejde efter login ligger i `bydr/log-ind.html` og `bydr/app/`.
