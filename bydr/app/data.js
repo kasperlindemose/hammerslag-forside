@@ -20,6 +20,16 @@ window.BYDR_APP = {
   gebyr: 6,      /* [BEKRÆFT] procent, Bydr tager af et salg (samme tal som forsiden) */
   fragt: 39,     /* [BEKRÆFT] kr. pr. sælger pr. dag, køberen betaler (samme tal som forsiden) */
   kontakt: '',   /* [UDFYLD] mail til kundeservice */
+  domaene: 'bydr.dk',        /* [BEKRÆFT] butiksadressen vises som bydr.dk/butiksnavn */
+  eksempelpris: 200,         /* regneeksemplet i Min butik: en køber byder 200 kr. */
+  betalingsgebyr: null,      /* [UDFYLD] fx '1,5 % + 1,80 kr. pr. betaling' */
+  udbetaling: '',            /* [UDFYLD] fx '2 hverdage efter, at køberen har fået varen' */
+  fragtfirmaer: [['postnord', 'PostNord'], ['gls', 'GLS'], ['dao', 'DAO']],   /* [BEKRÆFT] hvilke fragtfirmaer I tilbyder */
+  pakker: [                  /* [UDFYLD] pris i kr. som sidste tal (null = ikke udfyldt) */
+    ['lille', 'Lille', 'Op til 1 kg, fx kort og smykker', null],
+    ['mellem', 'Mellem', 'Op til 5 kg, fx sko og tøj', null],
+    ['stor', 'Stor', 'Op til 10 kg, fx elektronik', null]
+  ],
   live: [],
   kommende: [],
   foelger: [],

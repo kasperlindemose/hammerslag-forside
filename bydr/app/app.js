@@ -37,6 +37,7 @@
     nej: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
     penge: '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
     del: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/>',
+    cirkel: '<circle cx="12" cy="12" r="10"/>',
     pakke: '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/>'
   };
   const ik = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ''}</svg>`;
@@ -199,30 +200,6 @@
       <div class="kanal-ind">${ind}</div>`;
   };
 
-  /* Sælg: sælgerens oversigt (Gå live, planlæg, varer, penge) */
-  const saelgMenu = a => `<nav class="sidemenu" aria-label="Sælg">${[['saelg', 'Oversigt'], ['saelg-nyt', 'Planlæg et show'], ['saelg-varer', 'Varer'], ['saelg-penge', 'Dine penge'], ['saelg-proeve', 'Generalprøve'], ['saelg-send', 'Forsendelse']].map(([h, n]) => `<a href="#${h}"${h === a ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
-  const saelgSide = (a, titel, ind) => `<h1 class="titel">${titel}</h1><div class="side-layout">${saelgMenu(a)}<div>${ind}</div></div>`;
-  S.saelg = () => saelgSide('saelg', 'Sælg på Bydr', `<div class="dash">
-      <div class="boks"><img src="app/img/scene.webp" alt="" width="1200" height="800"><h3>Gå live nu</h3><p class="mut">Start et show med det samme, og sælg dine ting på auktion.</p><div class="knapper"><button class="knap acc" type="button">${ik('video')}Gå live</button></div></div>
-      <div class="boks"><img src="app/img/trin-live.webp" alt="" width="600" height="480"><h3>Planlæg et show</h3><p class="mut">Vælg en aften, så kan købere få en påmindelse.</p><div class="knapper"><a class="knap" href="#saelg-nyt">${ik('kalender')}Planlæg</a></div></div>
-      <div class="boks"><img src="app/img/trin-varer.webp" alt="" width="600" height="480"><h3>Læg varer klar</h3><p class="mut">Tilføj billede, startbud og en kort tekst til hver ting.</p><div class="knapper"><a class="knap" href="#saelg-varer">${ik('plus')}Tilføj en vare</a></div></div>
-      <div class="boks"><img src="app/img/saelg.webp" alt="" width="700" height="700"><h3>Prøv det først</h3><p class="mut">Kør en generalprøve, hvor kun du kan se med.</p><div class="knapper"><a class="knap" href="#saelg-proeve">Start generalprøve</a></div></div>
-      <div class="boks tal-boks"><h3>Dine penge</h3><b>${kr(0)}</b><p class="mut">Bydr tager ${D.gebyr} % af et salg. Resten udbetales til din konto.</p><div class="knapper"><a class="knap" href="#saelg-penge">${ik('penge')}Se udbetalinger</a></div></div>
-      <div class="boks"><h3>Dine shows</h3><p class="mut">${D.kommende.filter(x => erMig(x.bruger)).length ? '' : 'Du har ingen planlagte shows.'}</p><div class="knapper"><a class="knap" href="#kanal-mig/tidsplan">Se streamingplan</a></div></div></div>`);
-  S['saelg-nyt'] = () => saelgSide('saelg-nyt', 'Planlæg et show', `<form class="form" onsubmit="return false">
-      <div class="felt"><label for="pl-t">Titel</label><input id="pl-t" placeholder="Fx Sneakers fra skabet"></div>
-      <div class="to"><div class="felt"><label for="pl-d">Dag</label><input id="pl-d" type="date"></div><div class="felt"><label for="pl-k">Klokken</label><input id="pl-k" type="time" value="19:00"></div></div>
-      <div class="felt"><label for="pl-kat">Kategori</label><select id="pl-kat">${KAT.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></div>
-      <div class="felt"><label for="pl-om">Kort tekst</label><textarea id="pl-om" rows="3" placeholder="Hvad kan folk byde på?"></textarea></div>
-      <div class="felt"><span class="lbl">Forsidebillede</span><button class="knap kant stor" type="button">${ik('plus')}Vælg billede</button></div>
-      <div class="knapper"><button class="knap acc stor" type="submit">Planlæg show</button><a class="knap stor" href="#saelg">Annuller</a></div></form>`);
-  S['saelg-varer'] = () => saelgSide('saelg-varer', 'Varer', tom('<img src="app/img/trin-varer.webp" alt="" width="96" height="96" style="border-radius:10px;object-fit:cover">', 'Ingen varer endnu', 'Læg dine ting klar før showet: billede, startbud og et par ord om stand og størrelse.', `<button class="knap acc" type="button">${ik('plus')}Tilføj en vare</button>`));
-  S['saelg-penge'] = () => saelgSide('saelg-penge', 'Dine penge', `<div class="dash"><div class="boks tal-boks"><h3>Klar til udbetaling</h3><b>${kr(0)}</b></div><div class="boks tal-boks"><h3>På vej</h3><b>${kr(0)}</b></div><div class="boks"><h3>Gebyr</h3><p class="mut">Bydr tager ${D.gebyr} % af et salg.</p></div></div>
-      ${tom(ik('penge'), 'Ingen udbetalinger endnu', 'Når du har solgt noget, og køberen har fået det, kommer pengene her.', '<button class="knap" type="button">Tilføj bankkonto</button>')}`);
-  S['saelg-proeve'] = () => saelgSide('saelg-proeve', 'Generalprøve', `<div class="to-kol"><div class="spiller off" style="border-radius:10px"><div class="offline-kort"><span class="off-tag">KUN DIG</span><h1>Er alt klar?</h1><p>En generalprøve er et show, hvor kun du kan se med. Tjek lys, lyd og dine varer.</p><div class="knapper"><button class="knap acc" type="button">${ik('video')}Start generalprøve</button></div></div></div>
-      <div class="boks"><h3>Det kan hjælpe</h3><ul class="mut" style="margin:0;padding-left:18px;display:grid;gap:4px"><li>Stil telefonen fast, så den ikke ryster.</li><li>Sid med lyset foran dig, ikke bag dig.</li><li>Læg varerne klar i den rækkefølge, du vil sælge dem.</li></ul></div></div>`);
-  S['saelg-send'] = () => saelgSide('saelg-send', 'Forsendelse', `<div class="tekst"><p>Køberen betaler ${D.fragt} kr. i fragt pr. sælger pr. dag, uanset hvor mange ting de vinder hos dig.</p>${tom(ik('pakke'), 'Intet at sende endnu', 'Når du har solgt noget, står pakkerne her med adresse og label.')}</div>`);
-
   /* Konto: køb, påmindelser, beskeder, profil */
   const kontoMenu = a => `<nav class="sidemenu" aria-label="Konto">${[['koeb', 'Mine køb'], ['paamindelser', 'Påmindelser'], ['beskeder', 'Beskeder'], ['profil', 'Profil og indstillinger']].map(([h, n]) => `<a href="#${h}"${h === a ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
   const kontoSide = (a, titel, ind) => `<h1 class="titel">${titel}</h1><div class="side-layout">${kontoMenu(a)}<div>${ind}</div></div>`;
@@ -293,7 +270,7 @@
   const lukLogin = () => $('#login').classList.remove('aaben');
 
   /* ---------- Ruter ---------- */
-  function vis() {
+  function vis(behold) {
     const h = decodeURIComponent(location.hash.slice(1)) || 'live';
     const [r, ekstra] = h.split('/');
     let side = '', html, fuld = false;
@@ -304,7 +281,7 @@
     else if (r.startsWith('show-')) { html = S.show(r.slice(5)); fuld = true; }
     else if (r.startsWith('kanal-')) { side = erMig(r.slice(6)) ? 'profilside' : ''; html = S.kanal(r.slice(6), ekstra); fuld = true; }
     else if (r === 'aktivitet') { side = 'aktivitet'; html = S.paamindelser(); }
-    else if (S[r]) { side = r.startsWith('saelg') ? 'saelg' : r; html = S[r](); }
+    else if (S[r]) { side = r.startsWith('saelg') || r === 'butik' ? 'saelg' : r; html = S[r](ekstra); }
     else if (r === 'login' || r === 'snart' || r === 'ud') { location.replace('kom-ind.html'); return; }
     else { side = 'hjem'; html = S.hjem(); }
     const fod = `<footer class="fod"><nav aria-label="Hjælp og regler"><a href="#hjaelp">Hjælp</a><a href="#beskyt">Tryg handel</a><a href="#regler">Regler</a><a href="#privatliv">Privatliv</a></nav><span>© ${new Date().getFullYear()} Bydr</span></footer>`;
@@ -313,7 +290,8 @@
     const navne = {hjem: 'Hjem', gennemse: 'Gennemse', foelger: 'Følger', saelg: 'Sælg', koeb: 'Mine køb', beskeder: 'Beskeder', paamindelser: 'Påmindelser', profil: 'Indstillinger', hjaelp: 'Hjælp', beskyt: 'Tryg handel', regler: 'Regler', privatliv: 'Privatliv'};
     document.title = (navne[side] ? navne[side] + ' · ' : '') + 'Bydr';
     $('#menu').classList.remove('aaben'); $('#av-knap').setAttribute('aria-expanded', 'false');
-    window.scrollTo(0, 0);
+    if (!behold) window.scrollTo(0, 0);
+    if (SAELG) SAELG.efterVis(r);
   }
 
   /* ---------- Klik ---------- */
@@ -362,6 +340,7 @@
   $('#av-knap').innerHTML = av(mig.navn);
   const ul = D.beskeder.length; if (ul) $('#post-knap').insertAdjacentHTML('beforeend', `<span class="prik-tal">${ul}</span>`);
 
+  const SAELG = window.BYDR_SAELG ? window.BYDR_SAELG({S, D, ik, esc, kr, KAT, katImg, katNavn, tid, skift, vis}) : null;
   sidebjaelke(); menu(); saetLille(start); vis();
   addEventListener('hashchange', vis);
 })();
