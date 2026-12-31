@@ -51,3 +51,7 @@
 - **`bydr/img/scene.webp`** (maskotten på scenen med lyskæder, ringlys og kamera). Kasper: "husk det her billede det er rigtig godt." Brugt på forsiden og efter login (stor skærm øverst på Hjem, kanalbanner, Sælg). Behold det som hovedbillede.
 - **Fast regel fra Kasper: "Du skal slet ikke ændre på forsiden."** Rør aldrig `bydr/index.html` eller `bydr/forside/`. Alt arbejde efter login ligger i `bydr/log-ind.html` og `bydr/app/`.
 - **Forsiden er nu Noahs første udkast** (Claude-artifact "Bydr forside udkast"). Kasper: "den skal vi beholde". Den forrige forside ligger som `bydr/forside-gammel.html`. Eneste ændringer i udkastet: titlen, og "Log ind"/"Opret profil" peger på `log-ind.html#login`.
+
+## Oprydning 31. dec. 2026
+- Kasper bad om at slette alt andet end forsiden og den indloggede side. Tilbage er kun `bydr/` (index.html, log-ind.html, kom-ind.html, app/, forside/, img/), `404.html` og denne fil. Rod-`index.html` sender videre til `bydr/`.
+- Alt slettet (gamle Hammerslag-sider, skitser, skærmbilleder, maskot-videoer, `bydr/forside-gammel.html`) kan hentes fra git-historikken.
