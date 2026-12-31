@@ -1,4 +1,4 @@
-/* Laegger universet rundt om den indloggede side. Bruges kun med ?u=1, 2 eller 3. */
+/* Laegger landskabet rundt om den indloggede side. */
 (()=>{const u=+document.documentElement.className.slice(-1),$=s=>document.querySelector(s),K='koncepter/img/';
 const ind=(e,h,p='beforeend')=>e.insertAdjacentHTML(p,h);
 $('.slut>div').classList.add('tx');
@@ -16,5 +16,4 @@ if(u===2){$('.sid').remove();ind($('.hero'),'<img class="vaert" src="img/maskot-
  new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.classList&&(n.classList.contains('solgt')||n.querySelector&&n.querySelector('.solgt'))))){const v=$('.vaert');v.classList.remove('slaar');void v.offsetWidth;v.classList.add('slaar')}}).observe($('#stage'),{childList:true,subtree:true})}
 if(u===3)$('.slut h2').textContent='Byen sover. Næsten.';
 $('.slut>img').src=K+['','slut-vogn','slut-scene','slut-nat'][u]+'.webp';
-if(/[?&]u=[123]/.test(location.search))ind(document.body,`<nav class="vaelg" aria-label="Skift koncept">${[1,2,3].map(i=>`<a href="?u=${i}" aria-label="Koncept ${i}"${i===u?' aria-current="page"':''}>${i}</a>`).join('')}<a href="koncepter/index.html">Alle</a></nav>`,innerWidth>1000?'beforeend':'afterbegin')
 })();

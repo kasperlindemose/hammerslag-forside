@@ -180,3 +180,6 @@ h1,h2,h3{font-family:"Figtree",system-ui,sans-serif!important;font-weight:650!im
 }}
 @layer sys{#rum.aegte .bjaelke .kik{margin-left:auto!important}@media(min-width:1001px){#rum.aegte .bjaelke{display:flex!important;gap:18px!important}}}
 @media(max-width:1000px){.aegte #app .hej{display:block!important;position:static;width:auto;height:auto;clip-path:none;overflow:visible;min-height:0;margin:0;padding:22px 0 26px}.aegte #app .hej h1{font-size:28px}}
+
+/* generalproeve: ingen seertal og ingen menu ved computerne */
+@layer sys{.z-live .y-tal .y-se1:empty{display:none!important}.z-live .y-tal:has(.y-se1:empty){padding-right:4px!important}.gp .z-log .t-prik{display:none!important}}

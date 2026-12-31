@@ -1,4 +1,4 @@
-/* Kort, adresse og betaling. Kun kort. Demo: intet sendes, og kun testkort kan bruges. */
+/* Kort, adresse og betaling. Kun kort. Kortfeltet er kun til test, til en rigtig betalingsudbyder er koblet paa. */
 (()=>{const B=window.Bydr,K=document.querySelector('#kob'),$=(s,r=K)=>r.querySelector(s),{f,kr,esc}=B,b=()=>B.bruger();
 const TEST={'4242424242424242':'ok','4000000000000002':'nej'};
 const foto=(id,navn)=>{const i=f(id).lots.findIndex(l=>l[0]===navn);return `<img src="rum/img/t/${id}-${Math.max(i,0)}.webp" alt="" width="64" height="64">`};
@@ -9,7 +9,7 @@ const fragt=id=>(b().ordrer||[]).some(o=>new Date(o.dato).toDateString()===new D
 B.regn=()=>{const g={};(b().pakke||[]).forEach(x=>(g[x[0]]=g[x[0]]||[]).push(x));const dele=Object.entries(g).map(([id,v])=>({id,varer:v.map(x=>[x[1],x[2]]),fragt:fragt(id)}));
  const varer=dele.reduce((a,d)=>a+d.varer.reduce((x,v)=>x+v[1],0),0),fr=dele.reduce((a,d)=>a+d.fragt,0);return{dele,varer,fragt:fr,ialt:varer+fr,antal:dele.reduce((a,d)=>a+d.varer.length,0)}};
 /* foer man kan byde: mail, kort og adresse, i den raekkefoelge */
-B.mangler=()=>{const u=b();return[u.mailok===false&&'mail',!u.kort&&'kort',!(u.adr&&u.adr.tlf)&&'adr'].filter(Boolean)};
+B.mangler=()=>{const u=b();if(B.GP)return [];return[u.mailok===false&&'mail',!u.kort&&'kort',!(u.adr&&u.adr.tlf)&&'adr'].filter(Boolean)};
 B.klar=()=>!B.mangler().length;
 /* Et bud er bindende: naar man vinder, traekkes pengene af sig selv. u.pakke er det, der ikke er betalt endnu (kun naar kortet bliver afvist).
    Vinder man mere fra samme saelger samme dag, lægges det i samme pakke uden ny fragt */
@@ -31,10 +31,10 @@ const felt=(id,l,x='',h='')=>`<div class="fld"><label for="${id}">${l}</label><i
 /* hvad: 'begge' (alt, der mangler foer et bud), 'ny' (det hele, lige efter man har oprettet sig), 'mail', 'kort' eller 'adr' */
 B.klargoer=(hvad,cb)=>{const m=B.mangler();D.ny=hvad==='ny';kun=!['begge','ny'].includes(hvad);ko=hvad==='begge'||D.ny?m:hvad==='kort'&&m[0]==='mail'?['mail','kort']:[hvad];if(!ko.length)return;
  fra=document.activeElement;faerdig=cb;antal=ko.length;trin=ko[0];D.aend=0;if(!D.open)D.showModal();vis()};
-const demoK=(t,k)=>`<p class="kdemo"><b>Demo:</b> ${t} ${k}</p>`;
+const DB=window.BYDR_DATA,demoK=(t,k)=>!DB.test?'':`<p class="kdemo"><b>Demo:</b> ${t} ${k}</p>`;
 const TRIN={
 mail:()=>['Bekræft din mail',`Vi har sendt 6 tal til<br><b>${esc(B.mail())}</b> <button type="button" class="lnk" data-retmail>Ret</button>`,
- felt('k-kode','Din kode','inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 tal"')+demoK('Koden er 123456.','<button type="button" data-kode>Udfyld</button>'),'Bekræft'],
+ felt('k-kode','Din kode','inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 tal"')+demoK('Koden er '+DB.kode+'.','<button type="button" data-kode>Udfyld</button>'),'Bekræft'],
 retmail:()=>['Ret din mail','Så sender vi en ny kode.',felt('k-mail','Din mail','type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"'),'Send ny kode'],
 kort:()=>[kun&&b().kort?'Skift kort':'Tilføj dit kort',(b().kort?'':'<b class="kvig">Du kan ikke byde, før du har tilføjet dit kort.</b> ')+'Der trækkes først penge, når du har vundet.',
  /* ét samlet kortfelt: nummer oeverst, udloeb og kode under */
@@ -51,19 +51,19 @@ const luk=()=>D.close();
 /* bliver der lukket halvvejs, skal siden bagved stadig vise det, der er gjort */
 const opfrisk=()=>{if(!/^#show-/.test(location.hash))dispatchEvent(new HashChangeEvent('hashchange'))};
 D.addEventListener('close',()=>{D.innerHTML='';const x=faerdig;faerdig=null;if(D.ok){D.ok=0;x&&x()}else if(D.aend)opfrisk();else if(fra&&fra.isConnected)fra.focus();});
-D.addEventListener('click',e=>{if(e.target.closest('#senere')&&trin==='kort'&&ko.length>1){ko=ko.slice(1);trin=ko[0];return vis()}if(e.target===D||e.target.closest('.kluk'))return luk();if(e.target.closest('[data-retmail]')){trin='retmail';vis()}if(e.target.closest('[data-kode]')){$('#k-kode',D).value='123456';D.querySelector('form').requestSubmit()}});
+D.addEventListener('click',e=>{if(e.target.closest('#senere')&&trin==='kort'&&ko.length>1){ko=ko.slice(1);trin=ko[0];return vis()}if(e.target===D||e.target.closest('.kluk'))return luk();if(e.target.closest('[data-retmail]')){trin='retmail';vis()}if(e.target.closest('[data-kode]')){$('#k-kode',D).value=DB.kode;D.querySelector('form').requestSubmit()}});
 const bind=R=>{R.addEventListener('click',e=>{const t=e.target.closest('[data-test]');if(t){const n=t.dataset.test;$('#k-nr',R).value=n.replace(/(.{4})(?=.)/g,'$1 ');$('#k-ud',R).value='12/'+String((new Date().getFullYear()+3)%100).padStart(2,'0');$('#k-cvc',R).value='123';R.querySelectorAll('.inp').forEach(i=>fejl(i,''));$('.btn.pink',R).focus()}});
 R.addEventListener('input',e=>{const i=e.target,v=i.value.replace(/\D/g,'');
  const skriv=t=>{const slut=i.selectionStart===i.value.length,p=i.value.slice(0,i.selectionStart).replace(/\D/g,'').length;if(t===i.value)return;i.value=t;if(!slut){let k=0,n=0;while(n<p&&k<t.length)if(/\d/.test(t[k++]))n++;i.setSelectionRange(k,k)}};
  if(i.id==='k-nr')skriv(v.slice(0,16).replace(/(.{4})(?=.)/g,'$1 '));if(i.id==='k-ud')skriv(v.length>2?v.slice(0,2)+'/'+v.slice(2,4):v);if(i.id==='k-tlf')skriv(v.slice(0,8).replace(/(..)(?=.)/g,'$1 '));if(['k-cvc','k-post','k-kode'].includes(i.id))skriv(v);if(i.getAttribute('aria-invalid')==='true')fejl(i,'');if(i.id==='k-kode'&&v.length===6)D.querySelector('form').requestSubmit()});
 R.addEventListener('focusout',e=>{const i=e.target;if(i.matches('.inp')&&i.value.trim())fejl(i,TJEK[i.id](i.value.trim()))})};
-const TJEK={'k-kode':v=>v==='123456'?'':v.length<6?'Koden er på 6 tal.':'Den kode passer ikke. Prøv igen.','k-mail':v=>!/^[^\s@]+@[^\s@]+\.[a-zæøå]{2,}$/i.test(v)?'Den skal ligne navn@mail.dk.':v.toLowerCase()!==B.mail()&&B.M().konti[v.toLowerCase()]?'Den mail er allerede i brug.':'','k-navn':v=>v.length>2?'':'Skriv dit navn.','k-vej':v=>/\S+\s+\d/.test(v)?'':v?'Husk husnummeret.':'Skriv vej og nummer.','k-post':v=>/^\d{4}$/.test(v)?'':'Postnummeret er på 4 tal.','k-by':v=>v.length>1?'':'Skriv en by.','k-tlf':v=>/^\d{8}$/.test(v.replace(/\s/g,''))?'':'Mobilnummeret er på 8 tal.',
- 'k-nr':v=>{v=v.replace(/\D/g,'');return TEST[v]?'':v.length<16?'Kortnummeret er på 16 tal.':'Kun testkort virker i demoen. Tryk på "Brug testkort".'},
+const TJEK={'k-kode':v=>DB.kode&&v===DB.kode?'':v.length<6?'Koden er på 6 tal.':'Den kode passer ikke. Prøv igen.','k-mail':v=>!/^[^\s@]+@[^\s@]+\.[a-zæøå]{2,}$/i.test(v)?'Den skal ligne navn@mail.dk.':v.toLowerCase()!==B.mail()&&B.M().konti[v.toLowerCase()]?'Den mail er allerede i brug.':'','k-navn':v=>v.length>2?'':'Skriv dit navn.','k-vej':v=>/\S+\s+\d/.test(v)?'':v?'Husk husnummeret.':'Skriv vej og nummer.','k-post':v=>/^\d{4}$/.test(v)?'':'Postnummeret er på 4 tal.','k-by':v=>v.length>1?'':'Skriv en by.','k-tlf':v=>/^\d{8}$/.test(v.replace(/\s/g,''))?'':'Mobilnummeret er på 8 tal.',
+ 'k-nr':v=>{v=v.replace(/\D/g,'');return DB.test&&TEST[v]?'':v.length<16?'Kortnummeret er på 16 tal.':'Kun testkort virker i demoen. Tryk på "Brug testkort".'},
  'k-ud':v=>{const m=/^(\d\d)\/(\d\d)$/.exec(v);if(!m||+m[1]<1||+m[1]>12)return 'Skriv måned og år, fx 04/29.';return new Date(2000+ +m[2],+m[1],1)>new Date()?'':'Kortet er udløbet.'},'k-cvc':v=>/^\d{3}$/.test(v)?'':'De 3 tal på bagsiden.'};
 function fejl(i,t){$('#'+i.id+'-e',document).textContent=t;i.setAttribute('aria-invalid',!!t);return t}
 bind(D);
 /* genvej til det, der mangler, fra resten af siden */
-B.nyKonto=()=>B.klargoer('ny',()=>{B.toast(B.klar()?'Så er du klar til at byde':'Din adresse er gemt');opfrisk()});
+B.nyKonto=()=>!B.GP&&B.klargoer('ny',()=>{B.toast(B.klar()?'Så er du klar til at byde':'Din adresse er gemt');opfrisk()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-kortm]'))B.nyKonto()});
 const kortV=R=>{const n=$('#k-nr',R).value.replace(/\D/g,'');return{s:n.slice(-4),u:$('#k-ud',R).value.trim()}}; /* kun de sidste 4 tal gemmes */
 D.addEventListener('submit',e=>{e.preventDefault();const F=[...D.querySelectorAll('.inp')].filter(i=>fejl(i,TJEK[i.id](i.value.trim())));if(F.length)return F[0].focus();const v=k=>$('#k-'+k,D).value.trim();

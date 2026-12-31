@@ -15,7 +15,7 @@ const kort=x=>`<article class="n-k"><a href="#snart-${x.id}"><span class="n-b"><
 
 /* ---- alle kommende shows ---- */
 function liste(){const l=alle(),dage=[...new Set(l.map(x=>x.d.toDateString()))],navn=d=>B.naar(d).split(' kl.')[0];
- return side('Kommende shows',`${b()?B.tilb('live','Tilbage til shows'):`<a class="x-til" href="index.html">${IK.tilb}<span>Tilbage til forsiden</span></a>`}<section class="t-top"><div><h1 tabindex="-1">Snart live</h1><p>Se, hvad der kommer, og bed om besked, så du er med fra start.</p></div><img src="koncepter/img/popcorn.webp" alt=""></section>${l.length?dage.map(d=>`<h2 class="x-o">${navn(d)}</h2><div class="n-g">${l.filter(x=>x.d.toDateString()===d).map(kort).join('')}</div>`).join(''):B.tom('Programmet er åbent','Der er ikke planlagt nogen shows endnu. Det første kan blive dit.','saelg','Start et liveshow','konto/img/show.webp')}`)}
+ return side('Kommende shows',`${b()?B.tilb('live','Tilbage til shows'):`<a class="x-til" href="index.html">${IK.tilb}<span>Tilbage til forsiden</span></a>`}<section class="t-top"><div><h1 tabindex="-1">Snart live</h1><p>${B.GP?'Her kommer alle planlagte shows, når Bydr åbner.':'Se, hvad der kommer, og bed om besked, så du er med fra start.'}</p></div><img src="koncepter/img/popcorn.webp" alt=""></section>${l.length?dage.map(d=>`<h2 class="x-o">${navn(d)}</h2><div class="n-g">${l.filter(x=>x.d.toDateString()===d).map(kort).join('')}</div>`).join(''):B.tom('Ingen shows endnu','Bydr åbner snart. Det første show kan blive dit.','saelg','Start et liveshow','konto/img/show.webp')}`)}
 
 /* ---- et show, foer det starter ---- */
 function et(id){const x=hent(id);if(!x)return fejl('snart');const andre=alle().filter(y=>y.id!==id&&!y.mig).slice(0,3),s=x.s;setTimeout(()=>dato(x));
@@ -23,7 +23,7 @@ function et(id){const x=hent(id);if(!x)return fejl('snart');const andre=alle().f
 <section class="n-top"><div class="n-bi"><img src="${x.img}" alt=""${x.pos?` style="object-position:${x.pos}"`:''}><em class="num" data-om>${om(x)}</em></div>
 <div class="n-tx"><p class="n-naar">${B.naar(x.d)}</p><h1 tabindex="-1">${x.t}</h1>${x.om?`<p class="n-om">${x.om}</p>`:''}
 <div class="n-sa">${s?B.av(s):B.vaesen(B.mitV())}<div>${s&&b()?`<a href="#saelger-${s.id}"><b>${x.navn}</b></a>`:`<b>${x.navn}</b>`}<small>${s?(B.firma(s.id)?'Virksomhed':'Privat sælger')+' · '+B.snit(s.id):'Dig'}</small></div>${s&&b()?B.folgK(s.id):''}</div>
-<div class="n-kn">${mind(x,'btn pink')}<a class="btn x-lys" data-kal download="bydr-show.ics">${IK.kal}Læg i kalender</a><button type="button" class="btn x-lys" data-g="ndel" data-v="${id}">${IK.del}Del</button></div></div></section>
+<div class="n-kn">${mind(x,'btn pink')}<a class="btn x-lys" data-kal download="bydr-show.ics">${IK.kal}Læg i kalender</a>${B.GP?'':`<button type="button" class="btn x-lys" data-g="ndel" data-v="${id}">${IK.del}Del</button>`}</div></div></section>
 <h2 class="x-o">Det kan du byde på</h2>${x.ting.length?`<div class="n-ti">${x.ting.map(([n,t,p,i])=>`<div><img src="${i}" alt="" loading="lazy"><b>${n}</b><small>${t}</small><small class="num">Startbud ${kr(p)}</small></div>`).join('')}</div>`:'<div class="x-kort"><p class="x-ingen">Der er ikke lagt varer i endnu.</p></div>'}
 <a class="x-kort n-tryg" href="#beskyt">${IK.skjold}<span><b>Du er dækket, når du handler her</b><small>Sælgeren får først pengene, når din vare er god</small></span>${IK.pil}</a>
 ${andre.length&&!x.mig?`<h2 class="x-o">Andre shows, der er på vej</h2><div class="n-g">${andre.map(kort).join('')}</div>`:''}`)}
@@ -55,7 +55,7 @@ ${an.length?`<h2 class="x-o">Live lige nu</h2><div class="n-g fire">${an.map(x=>
 /* ---- siden findes ikke ---- */
 const FE={show:['Det show kan vi ikke finde','Det kan være slut, eller også er linket forkert.'],snart:['Det show kan vi ikke finde','Det kan være aflyst eller allerede holdt.']};
 function fejl(h){const[t,p]=FE[h]||['Her er ikke noget','Linket er forkert, eller også er siden flyttet.'];
- return side('Siden findes ikke',`<section class="n-fejl"><img src="snart/img/kort.webp" alt=""><h1 tabindex="-1">${t}</h1><p>${p}</p><div class="n-kn"><a class="btn pink" href="${b()?'#live':'index.html'}">${b()?(window.BydrEKS?'Se, hvem der er live':'Til shows'):'Gå til forsiden'}</a><a class="btn x-lys" href="#snart">Kommende shows</a></div></section>`)}
+ return side('Siden findes ikke',`<section class="n-fejl"><img src="snart/img/kort.webp" alt=""><h1 tabindex="-1">${t}</h1><p>${p}</p><div class="n-kn"><a class="btn pink" href="${b()?'#live':'index.html'}">${b()?(B.KOM.length?'Se, hvem der er live':'Til shows'):'Gå til forsiden'}</a><a class="btn x-lys" href="#snart">Kommende shows</a></div></section>`)}
 
 /* ---- naar nettet ryger ---- */
 const N=document.createElement('div');N.id='net';N.setAttribute('role','status');document.body.append(N);

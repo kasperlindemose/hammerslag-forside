@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Bydr</title>
 <link rel="icon" href="img/maskot.webp">
-<meta name="udgave" content="e91e4b26">
+<meta name="udgave" content="ecba9c8f">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -210,15 +210,15 @@ a{color:inherit;text-decoration:none}
 @media(max-height:760px) and (min-width:621px){.gate{padding:120px 16px 40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="kob/kob.css?v=4e1a38b1">
-<link rel="stylesheet" href="konto/konto.css?v=6f18c2a7">
-<link rel="stylesheet" href="tryg/tryg.css?v=16258114">
-<link rel="stylesheet" href="saelg/saelg.css?v=2e3ea799">
-<link rel="stylesheet" href="rum/rum.css?v=8ad53e2c">
-<script>/* bakkerne er valgt og er standard. ?u=1, 2 eller 3 viser koncepterne med skifteknap */
-(()=>{const v=new URLSearchParams(location.search).get('u'),k=/^[123]$/.test(v),u=k?v:'1';document.documentElement.className='u u'+u;
-document.write('<link rel="stylesheet" href="koncepter/live.css?v=8de6e99d"><script defer src="koncepter/live.js?v=8de6e99d"><\/script><link rel="stylesheet" href="snart/snart.css?v=aec1baf3"><link rel="stylesheet" href="snart/tydelig.css?v=aec1baf3"><link rel="stylesheet" href="snart/system.css?v=aec1baf3">');
-if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti||{};if(!M.nu||!M.konti[M.nu]){M.nu='demo@bydr.dk';M.konti[M.nu]={navn:'kasper',folg:['maya','laura'],mind:[]};localStorage.setItem('bydr',JSON.stringify(M))}}catch(e){}})()</script>
+<link rel="stylesheet" href="kob/kob.css?v=2203e563">
+<link rel="stylesheet" href="konto/konto.css?v=ca9270a7">
+<link rel="stylesheet" href="tryg/tryg.css?v=857b457e">
+<link rel="stylesheet" href="saelg/saelg.css?v=0093f7a2">
+<link rel="stylesheet" href="rum/rum.css?v=6a94f828">
+<script>/* landskabet bag siden */
+(()=>{document.documentElement.className='u u1';
+document.write('<link rel="stylesheet" href="koncepter/live.css?v=7cd080d0"><script defer src="koncepter/live.js?v=7cd080d0"><\/script><link rel="stylesheet" href="snart/snart.css?v=1a66994f"><link rel="stylesheet" href="snart/tydelig.css?v=1a66994f"><link rel="stylesheet" href="snart/system.css?v=1a66994f">');
+})()</script>
 </head>
 <body>
 <main id="login" hidden>
@@ -231,13 +231,13 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
       <p class="lead"><b id="maal"></b>Skriv din mail for at logge ind eller oprette dig.</p>
       <div class="fld"><label for="mail">Din mail</label><input class="inp" id="mail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="navn@mail.dk" aria-describedby="e1"><p class="err" id="e1" role="alert"></p></div>
       <button class="btn pink">Fortsæt</button>
-      <p class="fine">Ingen adgangskode at huske.</p>
+      <p class="fine">Bydr åbner snart. Indtil da ligger din profil kun på denne enhed.</p>
     </form>
     <form id="s2" novalidate hidden>
       <h1 tabindex="-1"><span>Velkommen tilbage.</span>Skriv koden.</h1>
       <p class="lead">Der ligger 6 tal i din indbakke hos <b id="til"></b>. <button type="button" class="lnk" id="ret">Ret mail</button></p>
       <div class="fld"><label for="kode">Din kode</label><div class="kode" id="kb"><input id="kode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="e2"><b></b><b></b><b></b><b></b><b></b><b></b></div><p class="err" id="e2" role="alert"></p></div>
-      <div class="demo"><span>Udkast: der sendes ingen mail. Koden er <b class="num">123456</b>.</span><button type="button" id="fyld">Udfyld</button></div>
+      <button type="button" id="fyld" hidden>Udfyld</button>
       <button class="btn pink">Log ind</button>
       <p class="fine"><button type="button" class="lnk num" id="igen" disabled></button></p>
     </form>
@@ -278,7 +278,7 @@ if(k)try{const M=JSON.parse(localStorage.getItem('bydr')||'{}');M.konti=M.konti|
 <div id="rum" hidden></div>
 <div id="kob" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="snart/data.js?v=aec1baf3"></script>
+<script src="snart/data.js?v=1a66994f"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -288,6 +288,8 @@ const ro=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let M={};try{M=JSON.parse(localStorage.getItem('bydr')||'{}')}catch(e){}
 const gem=()=>{try{localStorage.setItem('bydr',JSON.stringify(M))}catch(e){}};
 M.konti=M.konti||{};
+/* al data kommer fra snart/data.js */
+const DB=window.BYDR_DATA,EKS=DB.saelgere.length>0;
 
 /* ---- log ind ---- */
 const kig=$('#kig');let trin=1,mail='',nedT;
@@ -304,15 +306,15 @@ $('#mail').oninput=()=>fejl($('#mail'),'#e1','');
 $('#s1').onsubmit=e=>{e.preventDefault();const v=$('#mail').value.trim().toLowerCase();
  if(!v)return fejl($('#mail'),'#e1','Skriv din mail først.');
  if(!/^[^\s@]+@[^\s@]+\.[a-zæøå]{2,}$/i.test(v))return fejl($('#mail'),'#e1','Mailen mangler noget. Den skal ligne navn@mail.dk.');
- mail=v;$('#til').textContent=v;$('#kode').value='';tegn();$('#e2').textContent='';$('#kb').classList.remove('bad');if(!M.konti[v])return visTrin(3);visTrin(2);nedtael()};
+ mail=v;$('#til').textContent=v;$('#kode').value='';tegn();$('#e2').textContent='';$('#kb').classList.remove('bad');if(!M.konti[v])return visTrin(3);if(B.GP)return ind(M.konti[v].navn);visTrin(2);nedtael()};
 function nedtael(){clearInterval(nedT);let s=30;const b=$('#igen'),f=()=>{b.disabled=s>0;b.textContent=s>0?'Ingen kode? Send igen om '+s+' sek.':'Send koden igen';if(s--<=0)clearInterval(nedT)};f();nedT=setInterval(f,1000)}
 $('#igen').onclick=()=>{nedtael();$('#kode').focus()};
 $('#ret').onclick=()=>visTrin(1);
 function tegn(){const v=$('#kode').value;$$('#kb b').forEach((b,i)=>{b.textContent=v[i]||'';b.className=(v[i]?'f ':'')+(i===Math.min(v.length,5)?'n':'')})}
 $('#kode').oninput=()=>{const i=$('#kode');i.value=i.value.replace(/\D/g,'').slice(0,6);tegn();$('#e2').textContent='';$('#kb').classList.remove('bad');i.setAttribute('aria-invalid',false);if(i.value.length===6)tjek()};
 $('#s2').onsubmit=e=>{e.preventDefault();tjek()};
-$('#fyld').onclick=()=>{$('#kode').value='123456';tegn();seFelt($('#kode'));setTimeout(tjek,350)};
-function tjek(){const i=$('#kode');if(i.value!=='123456'){$('#kb').classList.add('bad');fejl(i,'#e2',i.value.length<6?'Koden er på 6 tal.':'Den kode passer ikke. Prøv igen.');i.select();return}
+$('#fyld').hidden=!DB.test;$('#fyld').onclick=()=>{$('#kode').value=DB.kode;tegn();seFelt($('#kode'));setTimeout(tjek,350)};
+function tjek(){const i=$('#kode');if(!DB.kode||i.value!==DB.kode){$('#kb').classList.add('bad');fejl(i,'#e2',i.value.length<6?'Koden er på 6 tal.':'Den kode passer ikke. Prøv igen.');i.select();return}
  clearInterval(nedT);M.konti[mail].mailok=true;ind(M.konti[mail].navn)}
 $('#navn').oninput=()=>fejl($('#navn'),'#e3','');
 $('#s3').onsubmit=e=>{e.preventDefault();const i=$('#navn'),v=i.value.trim();
@@ -326,28 +328,17 @@ function ind(n){$('#vn').textContent=n+'.';visTrin(4);M.nu=mail;gem();setTimeout
 const KAT=[['dame','Dametøj','kjole'],['kort','Samlerkort','kort'],['sko','Sko og sneakers','sneaker'],['skoenhed','Skønhed','skoenhed'],['herre','Herretøj','jakke'],['elektronik','Elektronik','elektronik'],['smykker','Smykker og ure','ur'],['bolig','Bolig','bolig'],['andet','Andet','andet']];
 const kn=id=>KAT.find(k=>k[0]===id);
 /* av: zoom %, x %, y % */
-const EKS=window.BydrEKS;
+
 const S=[
 /* oeverummet: maskotten holder auktion, saa man kan proeve at byde uden at det koster noget */
 {id:'bydr',proev:1,live:1,navn:'Bydr',t:'Øverummet',kat:'andet',s:0,img:'oeve',bred:1,av:'190% auto;47% 28%',lots:[['Sneakers i filt','Str. 0, meget bløde',50,225],['Jakke i filt','Passer kun en maskot',75,300],['Lampe i filt','Lyser op i mørket',50,200],['Ur i filt','Går altid lidt for sent',25,175]]},
-{id:'maya',live:1,navn:'Maya',t:'Sneakers med Maya',kat:'sko',s:1284,img:'live-sneakers',bred:1,av:'600% auto;49% 21%',lots:[['Retro løbesko, str. 39','Brugt få gange',150,475],['Høje basketsko, str. 42','Som ny',200,650],['Hvide sneakers, str. 40','Lidt slid på hælen',75,250],['Beige løbesko, str. 38','Helt nye, i æske',250,700]]},
-{id:'laura',live:1,navn:'Laura',t:'Lauras klædeskab',kat:'dame',s:948,img:'show-laura',vid:1,av:'100% auto;50% 50%',avi:'av-laura',lots:[['Rosa satinnederdel','Str. 36',75,300],['Strikket cardigan','Str. S/M',100,325],['Lyse jeans','Str. 28',75,275]]},
-{id:'nanna',live:1,navn:'Nanna',t:"Kort fra 90'erne",kat:'kort',s:862,img:'live-kort',av:'260% auto;45% 58%',lots:[['Fem holokort','Near Mint',100,375],['Uåbnet kortpakke','Uåbnet',150,525],['Mappe med 60 kort','Good',75,300]]},
-{id:'freja',live:1,navn:'Freja',t:'Skønhed med Freja',kat:'skoenhed',s:573,img:'show-freja',vid:1,pos:'50% 0',av:'100% auto;50% 50%',avi:'av-freja',lots:[['Ansigtscreme, 50 ml','Uåbnet',50,225],['Rens og serum','Uåbnet sæt',75,300],['Tre læbestifter','Nye i æske',50,200]]},
-{id:'elias',live:1,navn:'Elias',t:'Vintage jakker',kat:'herre',s:390,img:'live-jakke',av:'310% auto;38% 13%',lots:[['Vindjakke i fire farver','Str. L',100,350],['Collegejakke med striber','Str. M',150,425],['Skijakke fra 1988','Str. M, lun',125,400]]},
-{id:'karla',live:1,navn:'Karla',t:'Keramik fra værkstedet',kat:'bolig',s:312,img:'show-karla',vid:1,av:'100% auto;50% 50%',avi:'av-karla',lots:[['Kop i grøn glasur','Håndlavet',50,225],['Skålesæt, 3 stk.','Håndlavet',125,425],['Lille vase','Uden skår',50,200]]},
-{id:'sara',live:1,navn:'Sara',t:'Næsten nyt tøj',kat:'dame',s:264,img:'show-sara',av:'100% auto;50% 50%',avi:'av-sara',lots:[['Koralfarvet bluse','Str. S',50,200],['Grøn strikbluse','Str. M',50,225],['Sommertop','Aldrig brugt',25,150]]},
-{id:'jonas',live:1,navn:'Jonas',t:'Skjorter fra butikken',kat:'herre',s:233,img:'show-jonas',vid:1,av:'100% auto;50% 50%',avi:'av-jonas',lots:[['Grøn overskjorte','Str. M',50,200],['Denimvest','Str. L',50,175],['Stribet skjorte','Str. S, ny',25,150]]},
-{id:'clara',live:1,navn:'Clara',t:'Kjoler med historie',kat:'dame',s:178,img:'show-clara',av:'100% auto;50% 50%',avi:'av-clara',lots:[['Mønstret sommerkjole','Str. 38',75,275],['Hørkjole','Str. 40',50,200],['Silketørklæde','Uden pletter',25,125]]},
-{id:'oskar',live:1,navn:'Oskar',t:'Kameraer, der virker',kat:'elektronik',s:146,img:'show-kamera',av:'230% auto;50% 62%',lots:[['Spejlrefleks, 50 mm','Testet med film',200,575],['Kompaktkamera','Nyt batteri',75,300],['Objektiv, 135 mm','Klart glas',100,325]]},
-{id:'ida',live:1,navn:'Ida',t:'Guld og smykker',kat:'smykker',s:121,img:'show-ida',av:'100% auto;50% 50%',avi:'av-ida',lots:[['Halskæde med vedhæng','Forgyldt',100,375],['Bred ring','Str. 54',75,300],['Kæde og ring','Sælges samlet',150,450]]},
-{id:'alma',live:1,navn:'Alma',t:'Lommeure på kæde',kat:'smykker',s:96,img:'show-ure',av:'260% auto;50% 18%',lots:[['Lommeur med låg','Går, taber lidt tid',100,375],['Ur med mønster','Skal have ny fjeder',50,225],['Vækkeur i messing','Ringer højt',50,175]]}];
+...DB.saelgere];
 const vaek=(s,i)=>((M.kontrol||{}).vaek||[]).includes(s.id+'-'+i%s.lots.length);
 const ny=(s,i)=>{for(let n=1;n<s.lots.length&&vaek(s,i);n++)i++;const l=s.lots[i%s.lots.length];s.i=i;s.lot=l;s.pris=l[2];s.bud=[];s.fo='';s.loft=0;s.max=l[3];s.tid=20;s.pause=0};
 S.forEach((s,i)=>{ny(s,0);s.tid=8+(i*5)%12;const n=1+i%3;for(let k=0;k<n;k++){s.pris+=25;s.fo=''}});
 /* live-rummet (rum/rum.js) lytter med her */
-const B=window.Bydr={S,paa:{}},meld=(n,...a)=>B.paa[n]&&B.paa[n](...a);
-const bots=['mads92','ida_k','sofie.v','retrolars','noor_7'],bot=n=>{const a=bots.filter(b=>b!==n);return a[Math.random()*a.length|0]};
+const B=window.Bydr={S,paa:{},GP:!DB.aaben,liveT:DB.aaben?'Gå live':'Hold generalprøve',folk:DB.folk||[1,2,3,4,5].map(n=>'Computer '+n)},meld=(n,...a)=>B.paa[n]&&B.paa[n](...a);
+const bots=B.folk,bot=n=>{const a=bots.filter(b=>b!==n);return a[Math.random()*a.length|0]};
 S.forEach(s=>{s.bud=[];const n=Math.min(3,(s.pris-s.lot[2])/25+1);for(let k=n;k>0;k--){s.fo=bot(s.fo);s.bud.unshift([s.fo,s.pris-25*(k-1)])}});
 const KOM=window.BydrKOM;
 let bruger,akt='maya',kat='',sog='';
@@ -393,7 +384,7 @@ let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clea
 
 /* ---- auktionerne kører ---- */
 setInterval(()=>{if(!bruger||!$('#login').hidden||document.hidden)return;if(!navigator.onLine){meld('tik');return}
- S.forEach(s=>{if(s.pause){if(!--s.pause){ny(s,s.i+1);meld('ny',s)}return}
+ S.forEach(s=>{if(!s.proev&&!DB.test)return;/* kun oeverummet har computere, der byder */if(s.pause){if(!--s.pause){ny(s,s.i+1);meld('ny',s)}return}
   s.tid--;if(s.loft&&s.fo!==bruger.navn&&s.loft>=(s.fo?s.pris+25:s.pris)&&s.tid>0)lagBud(s,bruger.navn);else if(s.pris<s.max&&Math.random()<(s.fo===bruger.navn?.13:s.tid<6?.3:.2)&&s.tid>0)lagBud(s,bot(s.fo));
   if(s.tid<=0){s.tid=0;s.pause=4;if(s.fo===bruger.navn&&s.proev){bruger.proevet=1;gem()}else if(s.fo===bruger.navn){(bruger.pakke=bruger.pakke||[]).push([s.id,s.lot[0],s.pris,s.kat]);gem();s.tr=B.traek();meld('vandt',s,s.tr)}meld('slut',s);if(s.fo===bruger.navn&&B.aaben!==s&&!s.proev)toast(s.tr?`Du vandt ${s.lot[0]}. ${kr(s.tr.sum)} er trukket på dit kort`:`Du vandt ${s.lot[0]}, men kortet blev afvist`)}});
  if(!$('#app').hidden){panel();kort()}meld('tik');meld('kobtik')},1000);
@@ -422,7 +413,7 @@ B.skift=h=>{if(h!==location.hash)skift=1;location.replace(h)};
 const skridt=()=>{const n=history.state?.skridt;if(n==null&&!skift){if(vejen.length)her++;vejen.length=her}else if(n!=null){her=n;if(!vejen.length)try{vejen=JSON.parse(sessionStorage.getItem('bydrvej'))||[]}catch{}}
  skift=0;vejen[her]=location.hash;if(n!==her)history.replaceState({skridt:her},'');gemVej()};
 const sted=h=>{const i=(/^#(?:show|saelger|snart)-(.+)/.exec(h)||[])[1],s=S.find(x=>x.id===i);
- if(!h||/^#(live|top)/.test(h))return 'shows';if(/^#show-/.test(h))return s&&!B.skjult(i)?s.proev?'øverummet':s.navn:'';if(h==='#saelger-mig')return 'din side';if(/^#saelger-/.test(h))return s?s.navn:'';
+ if(!h||/^#(live|top)/.test(h))return B.GP?'hjem':'shows';if(/^#show-/.test(h))return s&&!B.skjult(i)?s.proev?'øverummet':s.navn:'';if(h==='#saelger-mig')return 'din side';if(/^#saelger-/.test(h))return s?s.navn:'';
  if(/^#koeb-/.test(h))return 'dit køb';if(/^#saelg-(show|slut)-/.test(h))return (bruger?.shows||[]).some(x=>h==='#saelg-'+(x.st==='slut'?'slut-':'show-')+x.id)?'dit show':'';if(/^#snart-/.test(h))return 'showet';if(/^#hjaelp/.test(h))return 'hjælp';
  return {'#koeb':'mine køb','#beskeder':'beskeder','#profil':'din profil','#folger':'dem, du følger','#saelg':bruger?.butik?'din butik':'Sælg','#beskyt':'køberbeskyttelse','#regler':'regler','#privatliv':'privatliv','#saelg-send':'dine pakker','#snart':'kommende shows','#bliv':'Sælg på Bydr'}[h]||''};
 const gruppe=h=>/^#(saelg|saelg-.*|saelger-mig)$/.test(h);
@@ -443,11 +434,13 @@ B.navnFejl=v=>!/^[\wæøå.]{3,18}$/i.test(v)?'Brug 3 til 18 tegn: bogstaver, ta
 B.omdoeb=v=>{const g=bruger.navn;S.forEach(s=>{if(s.fo===g)s.fo=v;s.bud.forEach(x=>{if(x[0]===g)x[0]=v})});bruger.navn=v;gem()};
 Object.assign(B,{M:()=>M,synlige,iLuften,vaek,nyLot:s=>ny(s,s.i+1),KOM,KAT,hvornaar,mail:()=>M.nu,FRAGT:39,f,kr,tal,esc,ro,avS,medie,kn,folger,lagBud,toast,gem,luk,bruger:()=>bruger});
 /* mail og kort popper op, naar siden aabnes, indtil begge dele er paa plads (ikke oven paa kassen eller butikken) */
-function spoerg(nyInde){setTimeout(()=>{if(bruger&&M.nu&&M.nu!=='demo@bydr.dk'&&(nyInde||B.aaben||!$('#app').hidden)&&!document.querySelector('dialog[open]'))B.nyKonto()},ro?50:600)}
+function spoerg(nyInde){setTimeout(()=>{if(bruger&&M.nu&&(nyInde||B.aaben||!$('#app').hidden)&&!document.querySelector('dialog[open]'))B.nyKonto()},ro?50:600)}
 /* konti fra foer 28. dec. har aldrig bekraeftet mail; de skal igennem begge trin en gang */
 Object.values(M.konti).forEach(u=>{if(u.mailok===undefined){u.mailok=false;delete u.kort}});
 /* koeb og beskeder fra de opdigtede saelgere laegges til side, saa siden er tom og aegte. Intet bliver slettet */
-if(!EKS)Object.values(M.konti).forEach(u=>{if(u.aegte)return;u.aegte=1;u.foer={};for(const k of['ordrer','pakke','besk','sig','pm','mind','folg','afvist','nyp'])if(u[k]){u.foer[k]=u[k];delete u[k]}u.folg=[];u.mind=[]});
+const uSolgt=x=>{x.lots.forEach(l=>delete l.solgt);if(x.st==='live')x.st='plan';delete x.seere;delete x.start};
+if(!DB.test)Object.values(M.konti).forEach(u=>{(u.shows||[]).filter(x=>x.st!=='slut').forEach(uSolgt);if(u.aegte===2)return;const f=u.foer=u.foer||{};if(u.aegte){f.slut=(u.shows||[]).filter(x=>x.st==='slut');if(u.shows)u.shows=u.shows.filter(x=>x.st!=='slut');f.kort=u.kort;delete u.kort;f.besk2=u.besk;delete u.besk;u.aegte=2;return}u.aegte=2;f.slut=(u.shows||[]).filter(x=>x.st==='slut');if(u.shows)u.shows=u.shows.filter(x=>x.st!=='slut');f.kort=u.kort;delete u.kort;for(const k of['ordrer','pakke','besk','sig','pm','mind','folg','afvist','nyp'])if(u[k]){u.foer[k]=u[k];delete u[k]}u.folg=[];u.mind=[]});if(!DB.test&&M.kontrol){M.foerKontrol=M.kontrol;delete M.kontrol}
+gem();
 addEventListener('hashchange',rute);
 /* ny udgave paa nettet: hent den selv, men aldrig midt i et show, en formular eller et vindue */
 let tjekket=0,nyere='';const udg=t=>(/name="udgave" content="(\w+)"/.exec(t)||[])[1]||'',MIN=document.querySelector('[name=udgave]').content,
@@ -457,12 +450,12 @@ let tjekket=0,nyere='';const udg=t=>(/name="udgave" content="(\w+)"/.exec(t)||[]
 ['hashchange','focus','load'].forEach(e=>addEventListener(e,()=>setTimeout(seNy)));document.addEventListener('visibilitychange',seNy);setInterval(seNy,6e4);document.addEventListener('DOMContentLoaded',()=>{rute();spoerg()});
 })();
 </script>
-<script src="konto/konto.js?v=6f18c2a7"></script>
-<script src="saelg/saelg.js?v=2e3ea799"></script>
-<script src="kob/kob.js?v=4e1a38b1"></script>
-<script src="tryg/tryg.js?v=16258114"></script>
-<script src="snart/snart.js?v=aec1baf3"></script>
-<script src="snart/hjem.js?v=aec1baf3"></script>
-<script src="rum/rum.js?v=8ad53e2c"></script>
+<script src="konto/konto.js?v=ca9270a7"></script>
+<script src="saelg/saelg.js?v=0093f7a2"></script>
+<script src="kob/kob.js?v=2203e563"></script>
+<script src="tryg/tryg.js?v=857b457e"></script>
+<script src="snart/snart.js?v=1a66994f"></script>
+<script src="snart/hjem.js?v=1a66994f"></script>
+<script src="rum/rum.js?v=6a94f828"></script>
 </body>
 </html>
