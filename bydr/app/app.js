@@ -178,15 +178,14 @@
   S.kanal = (b, fane) => {
     const egen = erMig(b), navn = egen ? migNavn : b, avN = egen ? mig.navn : navn;
     const s = D.live.find(x => x.bruger === b), plan = D.kommende.filter(x => x.bruger === b);
-    fane = ['hjem', 'om', 'tidsplan', 'butik', 'anmeldelser'].includes(fane) ? fane : 'hjem';
-    const F = [['hjem', 'Hjem'], ['om', 'Om'], ['tidsplan', 'Streamingplan'], ['butik', 'Butik'], ['anmeldelser', 'Anmeldelser']];
+    fane = ['hjem', 'om', 'tidsplan', 'anmeldelser'].includes(fane) ? fane : 'hjem';
+    const F = [['hjem', 'Hjem'], ['om', 'Om'], ['tidsplan', 'Streamingplan'], ['anmeldelser', 'Anmeldelser']];
     const om = egen ? (mig.om || 'Fortæl, hvad du sælger, og hvornår du plejer at gå live.') : '';
     const planListe = plan.length ? `<div class="grid-live">${plan.map(kkort).join('')}</div>` : tom('<img src="app/img/trin-live.webp" alt="" width="96" height="96" style="border-radius:10px;object-fit:cover">', 'Intet planlagt endnu', 'Kommende shows står her, så følgere kan få en påmindelse.', egen ? `<a class="knap acc" href="#saelg-nyt">${ik('kalender')}Planlæg et show</a>` : '');
     const ind = {
       hjem: (s ? sek('Live nu', `<div class="grid-live">${skort(s)}</div>`) : '') + sek('Streamingplan', planListe),
       om: `<div class="to-kol"><div class="boks"><h3>Om ${esc(navn)}</h3><p class="mut">${esc(om)}</p></div><div class="boks"><h3>Køb trygt</h3><p class="mut">Alle køb på Bydr er dækket af <a class="link" href="#beskyt">Tryg handel</a>.</p></div></div>`,
       tidsplan: planListe,
-      butik: tom('<img src="app/img/kat-andet.webp" alt="" width="96" height="96">', 'Ingen varer endnu', 'Varer, der skal under hammeren, kan ses her før showet.', egen ? `<a class="knap acc" href="#saelg-varer">${ik('plus')}Tilføj en vare</a>` : ''),
       anmeldelser: tom(ik('chat'), 'Ingen anmeldelser endnu', 'Når nogen har købt og fået deres vare, kan de anmelde handlen her.')
     }[fane];
     return `<section class="kanal-hero" aria-label="Kanalbanner">

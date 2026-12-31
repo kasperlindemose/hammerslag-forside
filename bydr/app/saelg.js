@@ -1,4 +1,4 @@
-/* Bydr: sælgerdelen. "Åbn din butik", Min butik, læg en vare op, planlæg et show, øvetilstand og butikssiden.
+/* Bydr: sælgerdelen. "Bliv sælger", Min profil, læg en vare op, planlæg et show, øvetilstand og sælgerprofilen.
    Kun layout og flow. Alt gemmes i browseren (localStorage), indtil der er en rigtig backend.
    Intet opdigtet indhold: alt, der vises, er det, sælgeren selv har skrevet. */
 window.BYDR_SAELG = function (U) {
@@ -21,7 +21,7 @@ window.BYDR_SAELG = function (U) {
   const RES = ['bydr', 'admin', 'hjaelp', 'support', 'butik', 'live', 'saelg', 'kundeservice'];
   const navnFejl = n => {
     n = (n || '').trim();
-    if (!n) return 'Skriv et navn til din butik.';
+    if (!n) return 'Skriv et navn til din profil.';
     if (n.length < 3) return 'Navnet skal være mindst 3 tegn.';
     if (n.length > 24) return 'Navnet må højst være 24 tegn.';
     if (!/^[\wæøåÆØÅ .\-&']+$/.test(n)) return 'Brug kun bogstaver, tal, mellemrum og bindestreg.';
@@ -53,12 +53,12 @@ window.BYDR_SAELG = function (U) {
     r.readAsDataURL(fil);
   });
 
-  /* ---------- Åbn din butik ---------- */
+  /* ---------- Bliv sælger ---------- */
   const velkomst = () => `<div class="lobby">
     <p class="kicker">Sælg på Bydr</p>
-    <h1 class="stor-h">Åbn din butik. <span>Det tager 3 minutter.</span></h1>
+    <h1 class="stor-h">Bliv sælger. <span>Det tager 3 minutter.</span></h1>
     <ul class="tjek3">
-      <li>${ik('ja')}<span><b>Gratis at oprette.</b> Ingen ansøgning og ingen ventetid.</span></li>
+      <li>${ik('ja')}<span><b>Gratis at komme i gang.</b> Ingen ansøgning og ingen ventetid.</span></li>
       <li>${ik('ja')}<span><b>Du betaler kun, når du sælger.</b> Bydr tager ${D.gebyr} % af salget.</span></li>
       <li>${ik('ja')}<span><b>Du kan øve dig først.</b> I øvetilstand kan kun du se med.</span></li>
     </ul>
@@ -71,19 +71,19 @@ window.BYDR_SAELG = function (U) {
     ${fejl('kat')}
     <div class="trin-knapper"><a class="knap stor" href="#saelg">${ik('venstre')}Tilbage</a><button class="knap acc stor" type="button" data-videre="1">Videre</button></div>`;
 
-  const butikKort = () => `<div class="bk" aria-label="Forhåndsvisning af din butik">
+  const butikKort = () => `<div class="bk" aria-label="Forhåndsvisning af din profil">
     <div class="bk-banner" ${banner()}></div>
-    <div class="bk-linje">${avatar('m')}<div><b id="bk-navn">${esc(B.navn.trim() || 'Din butik')}</b><small id="bk-adr">${DOM}/${slug(B.navn) || 'din-butik'}</small></div><span class="knap acc lille">${ik('hjerte')}Følg</span></div>
-    <p class="bk-om" id="bk-om">${esc(B.om.trim() || 'Én linje om din butik står her.')}</p>
+    <div class="bk-linje">${avatar('m')}<div><b id="bk-navn">${esc(B.navn.trim() || 'Dit navn')}</b><small id="bk-adr">${DOM}/${slug(B.navn) || 'dit-navn'}</small></div><span class="knap acc lille">${ik('hjerte')}Følg</span></div>
+    <p class="bk-om" id="bk-om">${esc(B.om.trim() || 'Én linje om dig står her.')}</p>
     <div class="bk-kat">${B.kat.map(k => `<span>${katNavn(k)}</span>`).join('')}</div></div>`;
 
-  const trin2 = () => { const f = B.navn ? navnFejl(B.navn) : ''; return `${trinBar(2)}<h1 class="trin-h">Din butik.</h1><p class="mut">Sådan ser købere dig. Du kan ændre det hele senere.</p>
+  const trin2 = () => { const f = B.navn ? navnFejl(B.navn) : ''; return `${trinBar(2)}<h1 class="trin-h">Din profil.</h1><p class="mut">Sådan ser købere dig. Du kan ændre det hele senere.</p>
     <div class="med-preview"><form class="form" data-trin="2" novalidate>
-      <div class="felt"><label for="b-navn">Butiksnavn</label><input id="b-navn" maxlength="24" autocomplete="off" value="${esc(B.navn)}" placeholder="Fx Sofies Sneakers" aria-describedby="b-navn-h b-navn-f"${f ? ' aria-invalid="true"' : ''}>
-        <small id="b-navn-h" class="adr">Din adresse: <b>${DOM}/<span id="b-slug">${slug(B.navn) || 'din-butik'}</span></b> <span id="b-ok" class="ok"${B.navn && !f ? '' : ' hidden'}>${ik('ja')}Navnet kan bruges</span></small>${fejl('b-navn', f)}</div>
+      <div class="felt"><label for="b-navn">Sælgernavn</label><input id="b-navn" maxlength="24" autocomplete="off" value="${esc(B.navn)}" placeholder="Fx Sofies Sneakers" aria-describedby="b-navn-h b-navn-f"${f ? ' aria-invalid="true"' : ''}>
+        <small id="b-navn-h" class="adr">Din adresse: <b>${DOM}/<span id="b-slug">${slug(B.navn) || 'dit-navn'}</span></b> <span id="b-ok" class="ok"${B.navn && !f ? '' : ' hidden'}>${ik('ja')}Navnet kan bruges</span></small>${fejl('b-navn', f)}</div>
       <div class="to"><div class="felt"><span class="lbl">Profilbillede</span>${upload('b-avatar', B.avatar ? 'Skift billede' : 'Vælg billede', 'Kvadratisk virker bedst')}</div>
         <div class="felt"><span class="lbl">Bannerbillede</span>${upload('b-banner', B.banner ? 'Skift banner' : 'Vælg banner', 'Bredt billede, fx 1600 × 400')}</div></div>
-      <div class="felt"><label for="b-om">Én linje om butikken</label><input id="b-om" maxlength="90" value="${esc(B.om)}" placeholder="Fx Brugte sneakers i god stand. Live hver torsdag."><small>${90 - B.om.length} tegn tilbage</small></div>
+      <div class="felt"><label for="b-om">Én linje om dig</label><input id="b-om" maxlength="90" value="${esc(B.om)}" placeholder="Fx Brugte sneakers i god stand. Live hver torsdag."><small>${90 - B.om.length} tegn tilbage</small></div>
     </form><div class="preview-kol"><p class="lbl">Forhåndsvisning</p><div id="bk">${butikKort()}</div></div></div>
     <div class="trin-knapper"><a class="knap stor" href="#saelg-start/1">${ik('venstre')}Tilbage</a><button class="knap acc stor" type="button" data-videre="2">Videre</button></div>`; };
 
@@ -99,14 +99,14 @@ window.BYDR_SAELG = function (U) {
 
   const trin4 = () => `<div class="lobby faerdig"><div class="konfetti" aria-hidden="true"></div>
     <img class="faerdig-img" src="img/maskot-hammer.webp" alt="" width="400" height="400">
-    <h1 class="stor-h">Din butik er klar. <span>Nu mangler den bare varer.</span></h1>
+    <h1 class="stor-h">Din profil er klar. <span>Nu mangler du bare et show.</span></h1>
     <p class="mut">${esc(B.navn)} ligger på ${DOM}/${slug(B.navn)}.</p>
     <div class="tre-knapper">
-      <a class="stort-valg" href="#saelg-vare">${ik('plus')}<b>Læg din første vare op</b></a>
       <a class="stort-valg" href="#saelg-show">${ik('kalender')}<b>Planlæg dit første show</b></a>
+      <a class="stort-valg" href="#saelg-vare">${ik('plus')}<b>Læg varer klar</b></a>
       <a class="stort-valg" href="#saelg-oev">${ik('video')}<b>Øv dig i øvetilstand</b></a>
     </div>
-    <a class="link-knap" href="#saelg">Gå til Min butik</a></div>`;
+    <a class="link-knap" href="#saelg">Gå til Min profil</a></div>`;
 
   const konfetti = () => {
     const k = $('.konfetti'); if (!k || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -134,11 +134,11 @@ window.BYDR_SAELG = function (U) {
   };
   const visFejl = (id, t) => { const e = $('#' + id + '-f'); if (!e) return; e.hidden = false; e.querySelector('span').textContent = t; };
 
-  /* ---------- Min butik ---------- */
+  /* ---------- Min profil ---------- */
   const punkter = () => [
-    ['Butik oprettet', true, '#saelg-start/2', 'Ret butik'],
-    ['Første vare lagt op', B.varer.length > 0, '#saelg-vare', 'Læg din første vare op'],
+    ['Profil oprettet', true, '#saelg-start/2', 'Ret profil'],
     ['Første show planlagt', B.shows.length > 0, '#saelg-show', 'Planlæg dit første show'],
+    ['Varer lagt klar', B.varer.length > 0, '#saelg-vare', 'Læg varer klar til showet'],
     ['Identitet bekræftet', B.id, '#saelg-papirer', 'Bekræft med MitID'],
     ['Bankkonto tilknyttet', B.bank, '#saelg-papirer', 'Tilknyt bankkonto']
   ];
@@ -146,7 +146,7 @@ window.BYDR_SAELG = function (U) {
     <div class="vk-info"><b>${esc(v.titel || 'Titel på varen')}</b><small>${esc(v.stand || 'Stand')} · ${esc(katNavn(v.kat) || 'Kategori')}</small>
     <span class="vk-pris">Startbud <b>${v.pris ? kr(v.pris) : '0 kr.'}</b></span>${v.auktion === 'sidste' ? `<span class="sidste">${ik('klokke')}Sidste chance</span>` : ''}</div></div>`;
   const showkort = s => `<div class="sk-kort"><div class="sk-cover" ${s.cover ? `style="background-image:url(${s.cover})"` : ''}>${s.cover ? '' : katImg(s.kat)}<span class="sk-tid">${s.tid ? U.tid(s.tid) : 'Dato og tid'}</span></div>
-    <div class="skort-info">${avatar('s')}<div><h3>${esc(s.titel || 'Titel på showet')}</h3><p>${esc(B.navn || 'Din butik')}</p><p>${esc(katNavn(s.kat) || '')}</p></div></div></div>`;
+    <div class="skort-info">${avatar('s')}<div><h3>${esc(s.titel || 'Titel på showet')}</h3><p>${esc(B.navn || 'Dit navn')}</p><p>${esc(katNavn(s.kat) || '')}</p></div></div></div>`;
   const tomt = (img, h, p, knap) => `<div class="tom pæn"><img src="${img}" alt="" width="160" height="160"><h2>${h}</h2><p>${p}</p>${knap}</div>`;
 
   S.saelg = fane => {
@@ -162,15 +162,15 @@ window.BYDR_SAELG = function (U) {
       ordrer: tomt('img/kort-fragt.webp', 'Ingen ordrer endnu.', 'Når nogen vinder noget hos dig, står pakken her med adresse.', '')
     }[fane] || '';
     return `<div class="min-butik">
-      <div class="mb-top">${avatar('l')}<div><p class="kicker">Min butik</p><h1 class="titel">${esc(B.navn)}</h1><a class="link" href="#butik">${DOM}/${slug(B.navn)}</a></div>
-        <div class="knapper"><a class="knap kant" href="#butik">Se din butik</a><a class="knap kant" href="#saelg-oev">${ik('video')}Øvetilstand</a></div></div>
+      <div class="mb-top">${avatar('l')}<div><p class="kicker">Min sælgerprofil</p><h1 class="titel">${esc(B.navn)}</h1><a class="link" href="#kanal-mig">${DOM}/${slug(B.navn)}</a></div>
+        <div class="knapper"><a class="knap kant" href="#kanal-mig">Se din profil</a><a class="knap kant" href="#saelg-oev">${ik('video')}Øvetilstand</a></div></div>
       <section class="tjekliste" aria-label="Kom i gang">
         <div class="tl-top"><h2>${naeste ? 'Næste skridt.' : 'Alt er klar.'}</h2><span class="mut">${gjort} af ${P.length}</span></div>
         <div class="trinbar"><span style="width:${gjort / P.length * 100}%"></span></div>
         <ol>${P.map(([t, ok]) => `<li class="${ok ? 'ok' : ''}">${ik(ok ? 'ja' : 'cirkel')}<span>${t}</span></li>`).join('')}</ol>
         ${naeste ? `<a class="knap acc stor" href="${naeste[2]}">${naeste[3]}</a>` : `<a class="knap acc stor" href="#saelg-oev">${ik('video')}Øv dig, før du går live</a>`}
       </section>
-      <nav class="faner" aria-label="Min butik">${F.map(([k, n]) => `<a href="#saelg/${k}"${k === fane ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
+      <nav class="faner" aria-label="Min profil">${F.map(([k, n]) => `<a href="#saelg/${k}"${k === fane ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
       <div class="mb-ind">${ind}</div>
       ${gebyr()}
     </div>`;
@@ -178,13 +178,13 @@ window.BYDR_SAELG = function (U) {
 
   /* Gebyr med regneeksempel (som "Prisen, du ser, er den, du betaler.") */
   const gebyr = () => { const eks = D.eksempelpris || 200, g = Math.round(eks * D.gebyr) / 100; return `<section class="gebyr"><p class="kicker">Gebyr</p><h2>Du ser altid, hvad du får.</h2>
-    <p class="mut">Bydr tager ${D.gebyr} % af salgsprisen. Det koster intet at oprette butik, lægge varer op eller gå live.</p>
+    <p class="mut">Bydr tager ${D.gebyr} % af salgsprisen. Det koster intet at oprette en profil, lægge varer klar eller gå live.</p>
     <div class="regne"><div><b>${kr(eks)}</b><small>en køber byder</small></div><i>−</i><div><b>${kr(g)}</b><small>gebyr til Bydr (${D.gebyr} %)</small></div><i>=</i><div class="du"><b>${kr(eks - g)}</b><small>du får udbetalt</small></div></div>
     <p class="mut lille-t">Betalingsgebyr: ${D.betalingsgebyr != null ? esc(D.betalingsgebyr) : ph('betalingsgebyr')}. Udbetaling: ${D.udbetaling ? esc(D.udbetaling) : ph('hvornår pengene udbetales')}.</p></section>`; };
 
   /* ---------- Papirer: MitID og bank ---------- */
-  S['saelg-papirer'] = () => `<div class="flow smal"><a class="link" href="#saelg">${ik('venstre')}Min butik</a>
-    <h1 class="trin-h">Papirer, før du får penge.</h1><p class="mut">Du kan bygge din butik og øve dig uden. Det her skal kun være på plads, før vi kan udbetale penge til dig.</p>
+  S['saelg-papirer'] = () => `<div class="flow smal"><a class="link" href="#saelg">${ik('venstre')}Min profil</a>
+    <h1 class="trin-h">Papirer, før du får penge.</h1><p class="mut">Du kan oprette din profil og øve dig uden. Det her skal kun være på plads, før vi kan udbetale penge til dig.</p>
     <div class="papir ${B.id ? 'ok' : ''}">${ik('skjold')}<div><b>Bekræft din identitet</b><small>Med MitID. Det tager under et minut.</small></div>${B.id ? `<span class="ok">${ik('ja')}Bekræftet</span>` : `<button class="knap acc" type="button" data-papir="id">Bekræft med MitID</button>`}</div>
     <div class="papir ${B.bank ? 'ok' : ''}">${ik('penge')}<div><b>Tilknyt bankkonto</b><small>Reg.nr. og kontonummer. Pengene kommer her.</small></div>${B.bank ? `<span class="ok">${ik('ja')}Tilknyttet</span>` : `<button class="knap" type="button" data-papir="bank">Tilknyt bankkonto</button>`}</div>
     <form class="form bankform" id="bankform" hidden novalidate><div class="to"><div class="felt"><label for="reg">Reg.nr.</label><input id="reg" inputmode="numeric" maxlength="4" placeholder="1234" aria-describedby="reg-f">${fejl('reg')}</div>
@@ -195,7 +195,7 @@ window.BYDR_SAELG = function (U) {
   /* ---------- Læg en vare op ---------- */
   let V = null;
   const nyVare = () => ({titel: '', kat: B.kat[0] || '', stand: '', type: 'auktion', pris: '', auktion: 'normal', billeder: []});
-  S['saelg-vare'] = () => { V = V || nyVare(); return `<div class="flow bred"><a class="link" href="#saelg/varer">${ik('venstre')}Min butik</a>
+  S['saelg-vare'] = () => { V = V || nyVare(); return `<div class="flow bred"><a class="link" href="#saelg/varer">${ik('venstre')}Min profil</a>
     <h1 class="trin-h">Læg en vare op.</h1><p class="mut">Læg den klar til dit næste show.</p>
     <div class="med-preview"><form class="form" id="vareform" novalidate>
       <div class="felt"><span class="lbl">Billeder <small class="mut">(op til 8)</small></span>
@@ -208,14 +208,14 @@ window.BYDR_SAELG = function (U) {
       <div class="felt"><span class="lbl">Auktionstype</span><div class="seg" role="radiogroup" aria-label="Auktionstype">
         <button type="button" role="radio" data-vauk="normal" aria-checked="${V.auktion === 'normal'}">Normal</button><button type="button" role="radio" data-vauk="sidste" aria-checked="${V.auktion === 'sidste'}">${ik('klokke')}Sidste chance</button></div>
         <small>${V.auktion === 'sidste' ? 'Uret starter forfra, hver gang nogen byder i de sidste sekunder.' : 'Hammeren falder, når uret når 0.'}</small></div>
-      <p class="mut lille-t">Varen sælges på auktion i dit show. Den kan ikke købes direkte i butikken.</p>
+      <p class="mut lille-t">Varen sælges på auktion i dit show. Den kan ikke købes uden for showet.</p>
       <div class="knapper"><button class="knap acc stor" type="submit">Læg varen op</button><a class="knap stor" href="#saelg/varer">Annuller</a></div>
     </form><div class="preview-kol"><p class="lbl">Sådan ser den ud i showet</p><div id="v-prev" class="vk-show">${varekort(V)}</div></div></div></div>`; };
 
   /* ---------- Planlæg et show ---------- */
   let SH = null;
   const nytShow = () => ({titel: '', dag: '', kl: '19:00', kat: B.kat[0] || '', cover: '', varer: []});
-  S['saelg-show'] = () => { SH = SH || nytShow(); const t = SH.dag ? SH.dag + 'T' + (SH.kl || '19:00') : ''; return `<div class="flow bred"><a class="link" href="#saelg/shows">${ik('venstre')}Min butik</a>
+  S['saelg-show'] = () => { SH = SH || nytShow(); const t = SH.dag ? SH.dag + 'T' + (SH.kl || '19:00') : ''; return `<div class="flow bred"><a class="link" href="#saelg/shows">${ik('venstre')}Min profil</a>
     <h1 class="trin-h">Planlæg et show.</h1>
     <div class="med-preview"><form class="form" id="showform" novalidate>
       <div class="felt"><label for="s-titel">Titel</label><input id="s-titel" maxlength="60" value="${esc(SH.titel)}" placeholder="Fx Sneakers fra skabet" aria-describedby="s-titel-f">${fejl('s-titel')}</div>
@@ -228,11 +228,11 @@ window.BYDR_SAELG = function (U) {
       <div class="knapper"><button class="knap acc stor" type="submit">${ik('kalender')}Planlæg show</button><a class="knap stor" href="#saelg/shows">Annuller</a></div>
     </form><div class="preview-kol"><p class="lbl">Sådan ser købere det på Hjem</p><div id="s-prev">${showkort(Object.assign({}, SH, {tid: t}))}</div></div></div></div>`; };
 
-  S['saelg-delt'] = () => { const s = B.shows[B.shows.length - 1]; if (!s) return S.saelg(); const link = `https://${DOM}/butik/${slug(B.navn)}`;
+  S['saelg-delt'] = () => { const s = B.shows[B.shows.length - 1]; if (!s) return S.saelg(); const link = `https://${DOM}/${slug(B.navn)}`;
     return `<div class="lobby faerdig"><img class="faerdig-img" src="app/img/trin-live.webp" alt="" width="300" height="240"><h1 class="stor-h">Dit show er planlagt. <span>Fortæl det til nogen.</span></h1>
     <p class="mut">${esc(s.titel)} · ${U.tid(s.tid)}</p>
     <div class="del-felt"><input id="del-link" readonly value="${link}" aria-label="Link til dit show"><button class="knap acc" type="button" data-kopier>${ik('del')}Kopiér link</button></div>
-    <div class="knapper"><a class="knap stor" href="#saelg/shows">Til Min butik</a><a class="knap kant stor" href="#saelg-oev">${ik('video')}Øv dig til showet</a></div></div>`; };
+    <div class="knapper"><a class="knap stor" href="#saelg/shows">Til Min profil</a><a class="knap kant stor" href="#saelg-oev">${ik('video')}Øv dig til showet</a></div></div>`; };
 
   /* ---------- Øvetilstand ---------- */
   S['saelg-oev'] = () => `<div class="oev"><div class="oev-bar">${ik('laas')}<b>Øvetilstand</b><span>Kun du kan se dette</span><a class="knap" href="#saelg">Afslut</a></div>
@@ -246,7 +246,7 @@ window.BYDR_SAELG = function (U) {
         <div class="oev-chat"><div class="oev-label"><span>4</span>Chat</div><p class="mut">Købernes beskeder kommer her. I øvetilstand er der ingen købere.</p><div class="chat-felt"><input aria-label="Skriv en besked" placeholder="Skriv en besked"><button class="knap" type="button">Send</button></div></div>
       </aside></div></div>`;
 
-  /* ---------- Butikssiden (offentlig) ---------- */
+  /* ---------- Sælgerprofilen (offentlig) ---------- */
   S.butik = fane => {
     if (!B.faerdig) return `<div class="flow">${velkomst()}</div>`;
     fane = fane || 'shows';
@@ -258,9 +258,12 @@ window.BYDR_SAELG = function (U) {
     }[fane];
     return `<section class="b-banner" ${banner()}></section>
       <div class="kanal-linje">${avatar('xl')}<div class="navn"><h2>${esc(B.navn)}</h2><p>${esc(B.om || DOM + '/' + slug(B.navn))}</p></div>${U.skift('Følg', 'Følger', 'hjerte', true)}</div>
-      <nav class="faner kanal-faner" aria-label="Butik">${F.map(([k, n]) => `<a href="#butik/${k}"${k === fane ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
+      <nav class="faner kanal-faner" aria-label="Profil">${F.map(([k, n]) => `<a href="#kanal-mig/${k}"${k === fane ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
       <div class="kanal-ind">${ind}</div>`;
   };
+  /* Din egen kanal er din sælgerprofil, når den er oprettet */
+  const kanal = S.kanal;
+  S.kanal = (b, fane) => (b === 'mig' && B.faerdig) ? `<div class="indhold">${S.butik(fane)}</div>` : kanal(b, fane);
   /* Gamle adresser fra før */
   ['saelg-nyt'].forEach(k => { S[k] = S['saelg-show']; });
   ['saelg-varer'].forEach(k => { S[k] = () => S.saelg('varer'); });
@@ -307,7 +310,7 @@ window.BYDR_SAELG = function (U) {
     const id = e.target.id;
     if (id === 'b-navn') {
       B.navn = e.target.value; const f = navnFejl(B.navn), fe = $('#b-navn-f');
-      $('#b-slug').textContent = slug(B.navn) || 'din-butik'; $('#b-ok').hidden = !!f;
+      $('#b-slug').textContent = slug(B.navn) || 'dit-navn'; $('#b-ok').hidden = !!f;
       e.target.toggleAttribute('aria-invalid', !!f && B.navn.length > 2); if (fe) { fe.hidden = !(f && B.navn.length > 2); fe.querySelector('span').textContent = f; }
       opdaterPreview(); gemSnart();
     } else if (id === 'b-om') { B.om = e.target.value; e.target.nextElementSibling.textContent = (90 - B.om.length) + ' tegn tilbage'; opdaterPreview(); gemSnart(); }
