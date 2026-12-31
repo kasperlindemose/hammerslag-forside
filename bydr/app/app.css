@@ -391,3 +391,9 @@ a.skelet.med-kig{display:block;color:inherit;text-decoration:none;border-radius:
 a.med-kig:hover .scene-cta{background:var(--blush);box-shadow:inset 0 0 0 1.5px var(--pink)}
 a.med-kig:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .med-kig .scene-cta{animation:none!important}
+/* Scenen er ledig: større og pænere */
+.med-kig .scene-cta{background:var(--blush)!important;box-shadow:inset 0 0 0 1px var(--line);gap:var(--s3)}
+.scene-cta b{font-size:clamp(22px,2.2vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.scene-cta b em{font-style:normal;color:var(--pink)}
+.scene-cta .knap{margin-top:0}
+.med-kig .sk-info{opacity:.6}
