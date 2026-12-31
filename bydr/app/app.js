@@ -92,10 +92,10 @@
       <div class="knapper"><a class="knap acc stor" href="#saelg">${ik('video')}Gå live</a><a class="knap stor" href="#saelg-proeve">Prøv en generalprøve</a></div></div></div>`;
   S.hjem = () => [
     karrusel(),
-    D.live.length ? '' : sek('Sådan går du live', trin()),
     sek('<a href="#gennemse">Kategorier</a>, vi tror, du vil kunne lide', katGrid()),
     sek('<a href="#gennemse/live">Live</a> på Bydr', D.live.length ? `<div class="grid-live">${D.live.slice(0, 8).map(skort).join('')}</div>${D.live.length > 8 ? '<div class="vis-flere"><a href="#gennemse/live">Vis flere</a></div>' : ''}` : ledig()),
-    sek('Kommende shows', D.kommende.length ? `<div class="grid-live">${D.kommende.slice(0, 4).map(kkort).join('')}</div>` : `<div class="boks ingen-komm">${ik('kalender')}<div><h3>Ingen shows planlagt endnu</h3><p class="mut">Planlagte shows står her med dato, tid og "Påmind mig".</p></div><a class="knap acc" href="#saelg-nyt">Planlæg det første show</a></div>`)
+    sek('Kommende shows', D.kommende.length ? `<div class="grid-live">${D.kommende.slice(0, 4).map(kkort).join('')}</div>` : `<div class="boks ingen-komm">${ik('kalender')}<div><h3>Ingen shows planlagt endnu</h3><p class="mut">Planlagte shows står her med dato, tid og "Påmind mig".</p></div><a class="knap acc" href="#saelg-nyt">Planlæg det første show</a></div>`),
+    D.live.length ? '' : sek('Sådan går du live', trin())
   ].join('');
 
   S.gennemse = fane => {
