@@ -708,3 +708,25 @@ img.av{object-fit:cover;padding:0}
   .rp-fod{flex-wrap:wrap;padding:var(--s4)}.rp-fod-t{flex:1 1 100%}.rp-fod .knap{flex:1;justify-content:center}
   .rp-slet-f{flex-direction:column;align-items:stretch}.rp-slet-f .knap{justify-content:center}
 }
+/* Din kanal: ret billeder direkte */
+.dk-banner{position:relative;display:flex;align-items:flex-end;justify-content:flex-end;padding:var(--s3)}
+.dk-bknapper{display:flex;gap:8px}
+.dk-bknap{border-radius:99px;gap:8px;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(20,23,26,.12);font-weight:700;cursor:pointer}
+.dk-bknap:hover{background:#fff}
+.dk-bknap:focus-within,.dk-kam:focus-within{outline:3px solid var(--fokus);outline-offset:2px}
+.dk-avwrap{position:relative;flex:none}
+.dk-kam{position:absolute;right:4px;bottom:4px;z-index:2;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pink);color:#fff;box-shadow:0 0 0 4px #fff;cursor:pointer;transition:transform var(--hurtig),background var(--hurtig)}
+.dk-kam:hover{background:var(--pink-h);transform:scale(1.08)}
+.dk-kam svg.i{width:18px;height:18px}
+/* Navnet står frit under banneret */
+.dk-hoved{align-items:flex-start}
+.dk-navn{padding:68px 0 0}
+.dk-knapper{padding:72px 0 0}
+@media (max-width:760px){
+  .dk-banner{padding:var(--s2)}
+  .dk-bknap{height:36px;padding:0 12px;font-size:13px}
+  .dk-kam{width:32px;height:32px;right:0;bottom:0;box-shadow:0 0 0 3px #fff}
+  .dk-navn{padding-top:46px}
+  .dk-knapper{padding-top:0}
+}
+.dk-navn{padding-top:78px}.dk-knapper{padding-top:80px}@media (max-width:760px){.dk-navn{padding-top:54px}.dk-knapper{padding-top:0}}

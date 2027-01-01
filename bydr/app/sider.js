@@ -108,9 +108,12 @@ window.BYDR_SIDER = function (U) {
           ${B.kat && B.kat.length ? `<section class="dk-om-kort"><h2>Sælger</h2><div class="dk-chips">${B.kat.map(k => `<span>${esc(katNavn(k))}</span>`).join('')}</div></section>` : ''}
           <section class="dk-om-kort"><h2>Køb trygt</h2><p class="mut">Alle køb på Bydr er dækket af <a class="link" href="#beskyt">Tryg handel</a>.</p></section></div>`;
     return `<div class="dk">
-      <div class="dk-banner${banner ? '' : ' rp-kb'}"${bannerStil(banner)}></div>
+      <div class="dk-banner${banner ? '' : ' rp-kb'}"${bannerStil(banner)}>
+        <div class="dk-bknapper"><label class="knap dk-bknap">${ik('billede')}<span>${banner ? 'Skift banner' : 'Tilføj banner'}</span><input class="sr" type="file" accept="image/jpeg,image/png,image/webp" data-dk="banner"></label>
+          ${banner ? `<button class="rp-x" type="button" data-dk-fjern="banner" aria-label="Fjern banner">${ik('luk')}</button>` : ''}</div>
+      </div>
       <header class="dk-hoved">
-        ${avatarH(billede, mig.navn, 'dk-av')}
+        <div class="dk-avwrap">${avatarH(billede, mig.navn, 'dk-av')}<label class="dk-kam" title="Skift profilbillede">${ik('kamera')}<span class="sr">Skift profilbillede</span><input class="sr" type="file" accept="image/jpeg,image/png,image/webp" data-dk="avatar"></label></div>
         <div class="dk-navn"><h1>${esc(mig.navn || 'Din kanal')}</h1><p>@${esc(bruger)} <span aria-hidden="true">·</span> ${DOMAENE}/@${esc(bruger)}</p></div>
         <div class="dk-knapper"><a class="knap acc" href="#saelg">${ik('kalender')}Planlæg show</a><a class="knap kant" href="#profil">${ik('bruger')}Rediger profil</a>
           <button class="knap kant dk-del" type="button" data-dk-del aria-label="Kopiér link til din kanal">${ik('del')}</button></div>
@@ -120,7 +123,18 @@ window.BYDR_SIDER = function (U) {
       <div class="dk-ind">${ind}</div>
     </div>`;
   };
+  const gemKanalBillede = (hvad, url) => {
+    mig[hvad] = url; gem('bydr-mig', Object.assign(hent('bydr-mig'), {[hvad]: url}));
+    const B = hent('bydr-butik'); if (B.faerdig || B.navn) { B[hvad] = url; gem('bydr-butik', B); }
+    U.opdaterMig(); U.vis(true);
+  };
+  document.addEventListener('change', async e => {
+    const hvad = e.target.dataset && e.target.dataset.dk; if (!hvad || !e.target.files[0]) return;
+    try { gemKanalBillede(hvad, await laesBillede(e.target.files[0], hvad === 'banner' ? 1600 : 400)); toast(hvad === 'banner' ? '✓ Banner gemt' : '✓ Profilbillede gemt'); }
+    catch (err) { toast(err === 'stor' ? 'Billedet er for stort. Højst 5 MB.' : 'Det er ikke et billede. Brug JPG, PNG eller WebP.'); }
+  });
   document.addEventListener('click', e => {
+    const f = e.target.closest('[data-dk-fjern]'); if (f) { gemKanalBillede(f.dataset.dkFjern, ''); toast('✓ Banner fjernet'); return; }
     if (!e.target.closest('[data-dk-del]')) return;
     const link = `https://${DOMAENE}/@${mig.bruger || ''}`;
     (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(() => toast('✓ Link kopieret'), () => toast(link));
