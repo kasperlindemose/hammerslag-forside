@@ -822,3 +822,14 @@ img.av{object-fit:cover;padding:0}
   .vs-pris{grid-column:1 / -1}
   .vs-tilf{grid-column:1 / -1;justify-self:stretch;justify-content:center}
 }
+/* Start show og varer på showkort */
+.dk-show-ind{flex-wrap:wrap}
+.dk-show-knap{flex-wrap:wrap}
+.dk-start{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:10px;background:var(--pink);color:#fff;font-weight:800;font-size:14px;text-decoration:none;transition:background var(--hurtig)}
+.dk-start svg.i{width:17px;height:17px}
+.dk-start:hover{background:var(--pink-h)}
+.dk-start:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+.dk-vthumbs{display:flex;gap:6px;margin-top:8px}
+.dk-vthumbs a,.dk-vthumbs span{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:var(--blush) center/cover;color:var(--pink);font-size:13px;font-weight:800;text-decoration:none}
+.dk-vthumbs a svg.i{width:16px;height:16px}
+.dk-vthumbs a:hover{outline:2px solid var(--pink)}
