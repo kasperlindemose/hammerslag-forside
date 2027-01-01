@@ -730,3 +730,57 @@ img.av{object-fit:cover;padding:0}
   .dk-knapper{padding-top:0}
 }
 .dk-navn{padding-top:78px}.dk-knapper{padding-top:80px}@media (max-width:760px){.dk-navn{padding-top:54px}.dk-knapper{padding-top:0}}
+/* ===== Knapper på kanalen: ens og ordentlige ===== */
+.dk-k{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:99px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--streg);font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;transition:background var(--hurtig),box-shadow var(--hurtig),transform var(--hurtig)}
+.dk-k svg.i{width:18px;height:18px;flex:none}
+.dk-k:hover{box-shadow:inset 0 0 0 1.5px var(--pink);color:var(--pink)}
+.dk-k:active{transform:scale(.97)}
+.dk-k:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+.dk-k.acc{background:var(--pink);color:#fff;box-shadow:0 6px 16px rgba(214,47,90,.28)}
+.dk-k.acc:hover{background:var(--pink-h);color:#fff}
+.dk-kdel{width:44px;padding:0}
+
+/* ===== Layout A: centreret ===== */
+.dk-midt .dk-hoved{flex-direction:column;align-items:center;text-align:center;gap:var(--s3);margin-top:-72px;padding:0}
+.dk-midt .dk-navn,.dk-midt .dk-knapper{padding:0}
+.dk-midt .dk-navn h1{font-size:clamp(28px,3.4vw,38px)}
+.dk-midt .dk-knapper{justify-content:center;margin-top:var(--s2)}
+.dk-midt .dk-bio{margin:var(--s4) auto 0;text-align:center;max-width:560px}
+.dk-midt .dk-faner{justify-content:center;display:flex;margin-top:var(--s6)}
+.dk-midt .rp-av.dk-av{width:144px;height:144px}
+.dk-midt .dk-ind{max-width:960px;margin:0 auto}
+
+/* ===== Layout B: profilkort til venstre ===== */
+.dk-side{display:grid;grid-template-columns:320px minmax(0,1fr);column-gap:var(--s6);grid-template-areas:"banner banner" "kort faner" "kort ind" "kort ind"}
+.dk-side .dk-banner{grid-area:banner}
+.dk-side .dk-hoved{grid-area:kort;align-self:start;position:sticky;top:calc(var(--top) + var(--s4));flex-direction:column;align-items:flex-start;gap:var(--s3);margin-top:-72px;padding:var(--s5);border-radius:20px;background:#fff;box-shadow:0 12px 32px rgba(138,29,64,.10),inset 0 0 0 1px var(--streg)}
+.dk-side .dk-navn,.dk-side .dk-knapper{padding:0}
+.dk-side .rp-av.dk-av{margin-top:-64px}
+.dk-side .dk-knapper{flex-wrap:wrap;width:100%}
+.dk-side .dk-knapper .dk-k:not(.dk-kdel){flex:1}
+.dk-side .dk-bio{display:none}
+.dk-side .dk-sidebio{margin:0;color:var(--soft);line-height:1.55;white-space:pre-line}
+.dk-side .dk-faner{grid-area:faner;margin-top:var(--s5);padding:0}
+.dk-side .dk-ind{grid-area:ind;padding:var(--s5) 0 0}
+.dk-side .dk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+@media (max-width:860px){
+  .dk-side{display:block}
+  .dk-side .dk-hoved{position:static;margin:-48px var(--s2) 0}
+  .dk-side .dk-faner{padding:0 var(--s2)}.dk-side .dk-ind{padding:var(--s5) var(--s2) 0}
+}
+@media (max-width:760px){
+  .dk-midt .dk-hoved{margin-top:-52px}.dk-midt .rp-av.dk-av{width:104px;height:104px}
+  .dk-midt .dk-knapper{width:100%}.dk-midt .dk-knapper .dk-k:not(.dk-kdel){flex:1}
+  .dk-side .dk-grid{grid-template-columns:1fr}
+}
+.dk-k{height:52px;padding:0 26px;font-size:16px}.dk-k svg.i{width:20px;height:20px}.dk-kdel{width:52px;padding:0}
+.dk-k{white-space:nowrap}
+.dk-side .dk-knapper{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:var(--s2)}
+.dk-side .dk-knapper .dk-k.acc{grid-column:1 / -1}
+@media (max-width:760px){
+  .dk-k{height:48px;padding:0 18px;font-size:15px}.dk-kdel{width:48px}
+  .dk-knapper{display:grid!important;grid-template-columns:minmax(0,1fr) 48px;gap:var(--s2);width:100%}
+  .dk-knapper .dk-k.acc{grid-column:1 / -1}
+  .dk-midt .dk-banner{align-items:flex-start}
+}

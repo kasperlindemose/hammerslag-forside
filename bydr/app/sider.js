@@ -107,7 +107,8 @@ window.BYDR_SIDER = function (U) {
       : `<div class="dk-om"><section class="dk-om-kort"><h2>Om ${esc(mig.navn || 'dig')}</h2>${mig.om ? `<p>${esc(mig.om)}</p>` : `<p class="mut">Du har ikke skrevet noget om dig endnu. <a class="link" href="#profil">Skriv din bio</a></p>`}</section>
           ${B.kat && B.kat.length ? `<section class="dk-om-kort"><h2>Sælger</h2><div class="dk-chips">${B.kat.map(k => `<span>${esc(katNavn(k))}</span>`).join('')}</div></section>` : ''}
           <section class="dk-om-kort"><h2>Køb trygt</h2><p class="mut">Alle køb på Bydr er dækket af <a class="link" href="#beskyt">Tryg handel</a>.</p></section></div>`;
-    return `<div class="dk">
+    const lay = localStorage.getItem('dk-layout') || 'midt';
+    return `<div class="dk dk-${lay}">
       <div class="dk-banner${banner ? '' : ' rp-kb'}"${bannerStil(banner)}>
         <div class="dk-bknapper"><label class="knap dk-bknap">${ik('billede')}<span>${banner ? 'Skift banner' : 'Tilføj banner'}</span><input class="sr" type="file" accept="image/jpeg,image/png,image/webp" data-dk="banner"></label>
           ${banner ? `<button class="rp-x" type="button" data-dk-fjern="banner" aria-label="Fjern banner">${ik('luk')}</button>` : ''}</div>
@@ -115,8 +116,7 @@ window.BYDR_SIDER = function (U) {
       <header class="dk-hoved">
         <div class="dk-avwrap">${avatarH(billede, mig.navn, 'dk-av')}<label class="dk-kam" title="Skift profilbillede">${ik('kamera')}<span class="sr">Skift profilbillede</span><input class="sr" type="file" accept="image/jpeg,image/png,image/webp" data-dk="avatar"></label></div>
         <div class="dk-navn"><h1>${esc(mig.navn || 'Din kanal')}</h1><p>@${esc(bruger)} <span aria-hidden="true">·</span> ${DOMAENE}/@${esc(bruger)}</p></div>
-        <div class="dk-knapper"><a class="knap acc" href="#saelg">${ik('kalender')}Planlæg show</a><a class="knap kant" href="#profil">${ik('bruger')}Rediger profil</a>
-          <button class="knap kant dk-del" type="button" data-dk-del aria-label="Kopiér link til din kanal">${ik('del')}</button></div>
+        <div class="dk-knapper"><a class="dk-k acc" href="#saelg">${ik('kalender')}<span>Planlæg show</span></a><a class="dk-k" href="#profil">${ik('bruger')}<span>Rediger profil</span></a><button class="dk-k dk-kdel" type="button" data-dk-del aria-label="Kopiér link til din kanal">${ik('del')}</button></div>${lay === 'side' && mig.om ? `<p class="dk-sidebio">${esc(mig.om)}</p>` : ''}
       </header>
       ${mig.om ? `<p class="dk-bio">${esc(mig.om)}</p>` : ''}
       <nav class="faner dk-faner" aria-label="Din kanal"><a href="#kanal-mig/shows"${fane === 'shows' ? ' aria-current="page"' : ''}>Shows${shows.length ? ` <span class="dk-tal">${shows.length}</span>` : ''}</a><a href="#kanal-mig/om"${fane === 'om' ? ' aria-current="page"' : ''}>Om</a></nav>
