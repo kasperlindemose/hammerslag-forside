@@ -2,7 +2,7 @@
    Kun layout. Intet falsk indhold: lister er tomme, indtil data.js (eller en rigtig backend) fylder dem.
 */
 window.BYDR_SIDER = function (U) {
-  const {S, ik, esc, mig} = U;
+  const {S, ik, esc, mig, tid, katNavn} = U;
   const $ = s => document.querySelector(s);
   const hent = k => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; } };
   const gem = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -106,6 +106,44 @@ window.BYDR_SIDER = function (U) {
       <div class="rp-gem" id="rp-gem" role="region" aria-label="Ændringer, der ikke er gemt"><span>Du har ændringer, der ikke er gemt.</span><div class="knapper"><button class="knap" type="button" data-rp-fortryd>Fortryd</button><button class="knap acc" type="button" data-rp-gem>${ik('ja')}Gem</button></div></div>
     </div>`;
   };
+
+
+  /* ---------- Din kanal (din egen) ---------- */
+  const mineShows = () => (butik().shows || []).filter(x => x.tid && new Date(x.tid) > new Date(Date.now() - 3 * 36e5)).sort((a, b) => a.tid.localeCompare(b.tid));
+  const showKort = x => `<article class="dk-show">
+      <div class="dk-cover${x.cover ? '' : ' rp-kb'}"${x.cover ? ` style="background-image:url('${x.cover}')"` : ''}>${x.cover ? '' : ik('kalender')}<span class="dk-dato">${esc(tid(x.tid))}</span></div>
+      <div class="dk-show-ind"><h3>${esc(x.titel)}</h3><p>${esc(katNavn(x.kat))}</p></div></article>`;
+  const kanalOrig = S.kanal;
+  S.kanal = (b, fane) => {
+    if (b !== 'mig' && !(mig.bruger && b === mig.bruger)) return kanalOrig(b, fane);
+    const B = butik(), shows = mineShows(), billede = mig.avatar || B.avatar, banner = mig.banner || B.banner;
+    const bruger = mig.bruger || 'brugernavn';
+    fane = fane === 'om' ? 'om' : 'shows';
+    const ind = fane === 'shows'
+      ? (shows.length
+        ? `<div class="dk-sek-top"><h2>Kommende shows</h2><a class="knap kant" href="#saelg">${ik('plus')}Nyt show</a></div><div class="dk-grid">${shows.map(showKort).join('')}</div>`
+        : `<div class="dk-tom"><span class="dk-tom-ik">${ik('kalender')}</span><h2>Intet show planlagt endnu.</h2><p>Planlæg dit første show, så kan dine følgere få en påmindelse.</p><a class="knap acc stor" href="#saelg">${ik('kalender')}Planlæg show</a></div>`)
+      : `<div class="dk-om"><section class="dk-om-kort"><h2>Om ${esc(mig.navn || 'dig')}</h2>${mig.om ? `<p>${esc(mig.om)}</p>` : `<p class="mut">Du har ikke skrevet noget om dig endnu. <a class="link" href="#profil">Skriv din bio</a></p>`}</section>
+          ${B.kat && B.kat.length ? `<section class="dk-om-kort"><h2>Sælger</h2><div class="dk-chips">${B.kat.map(k => `<span>${esc(katNavn(k))}</span>`).join('')}</div></section>` : ''}
+          <section class="dk-om-kort"><h2>Køb trygt</h2><p class="mut">Alle køb på Bydr er dækket af <a class="link" href="#beskyt">Tryg handel</a>.</p></section></div>`;
+    return `<div class="dk">
+      <div class="dk-banner${banner ? '' : ' rp-kb'}"${bannerStil(banner)}></div>
+      <header class="dk-hoved">
+        ${avatarH(billede, mig.navn, 'dk-av')}
+        <div class="dk-navn"><h1>${esc(mig.navn || 'Din kanal')}</h1><p>@${esc(bruger)} <span aria-hidden="true">·</span> ${DOMAENE}/@${esc(bruger)}</p></div>
+        <div class="dk-knapper"><a class="knap acc" href="#saelg">${ik('kalender')}Planlæg show</a><a class="knap kant" href="#profil">${ik('bruger')}Rediger profil</a>
+          <button class="knap kant dk-del" type="button" data-dk-del aria-label="Kopiér link til din kanal">${ik('del')}</button></div>
+      </header>
+      ${mig.om ? `<p class="dk-bio">${esc(mig.om)}</p>` : ''}
+      <nav class="faner dk-faner" aria-label="Din kanal"><a href="#kanal-mig/shows"${fane === 'shows' ? ' aria-current="page"' : ''}>Shows${shows.length ? ` <span class="dk-tal">${shows.length}</span>` : ''}</a><a href="#kanal-mig/om"${fane === 'om' ? ' aria-current="page"' : ''}>Om</a></nav>
+      <div class="dk-ind">${ind}</div>
+    </div>`;
+  };
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-dk-del]')) return;
+    const link = `https://${DOMAENE}/@${mig.bruger || ''}`;
+    (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(() => toast('✓ Link kopieret'), () => toast(link));
+  });
 
   /* ---------- Hændelser ---------- */
   const visGem = () => { const g = $('#rp-gem'); if (g) g.classList.toggle('vis', aendret()); };

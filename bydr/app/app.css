@@ -664,3 +664,55 @@ img.av{object-fit:cover;padding:0}
 .mh-rediger svg.i{width:14px;height:14px;transition:transform var(--hurtig)}
 .menu a.menu-hoved:hover .mh-rediger svg.i{transform:translateX(3px)}
 .egen-show .es-cover{aspect-ratio:16/9;margin:calc(-1 * var(--s4)) calc(-1 * var(--s4)) var(--s3);border-radius:var(--r-kort) var(--r-kort) 0 0;background:var(--kort) center/cover}
+
+/* ================= Din kanal ================= */
+.dk{max-width:1120px;margin:0 auto;padding:var(--s5) 0 var(--s7)}
+.dk-banner{aspect-ratio:5/1;min-height:140px;border-radius:20px;background-size:cover;background-position:center}
+.dk-hoved{display:flex;align-items:flex-end;gap:var(--s5);padding:0 var(--s5);margin-top:-56px}
+.rp-av.dk-av{width:128px;height:128px;box-shadow:0 0 0 6px #fff,0 8px 24px rgba(20,23,26,.12);position:relative;z-index:1}
+.rp-av.dk-av.rp-ini{font-size:46px}
+.dk-navn{flex:1;min-width:0;padding-bottom:6px}
+.dk-navn h1{margin:0;font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere}
+.dk-navn p{margin:4px 0 0;color:var(--mut);font-size:15px;overflow-wrap:anywhere}
+.dk-knapper{display:flex;gap:var(--s2);padding-bottom:10px;flex:none}
+.dk-del{width:40px;padding:0;justify-content:center}
+.dk-bio{max-width:640px;margin:var(--s4) var(--s5) 0;font-size:16px;line-height:1.55;white-space:pre-line}
+.dk-faner{margin:var(--s6) 0 0;padding:0 var(--s5)}
+.dk-tal{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:4px;padding:0 6px;border-radius:99px;background:var(--blush);color:var(--pink);font-size:12px;font-weight:800}
+.dk-ind{padding:var(--s6) var(--s5) 0}
+.dk-sek-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s4)}
+.dk-sek-top h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.dk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
+.dk-show{border-radius:16px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--streg);transition:transform var(--blid),box-shadow var(--blid)}
+.dk-show:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--line),0 14px 30px rgba(138,29,64,.12)}
+.dk-cover{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background-size:cover;background-position:center;color:var(--pink)}
+.dk-cover>svg.i{width:40px;height:40px;opacity:.8}
+.dk-dato{position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:99px;background:rgba(20,23,26,.78);color:#fff;font-size:12px;font-weight:700}
+.dk-show-ind{padding:var(--s3) var(--s4) var(--s4)}
+.dk-show-ind h3{margin:0;font-size:16px;font-weight:800;overflow-wrap:anywhere}
+.dk-show-ind p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.dk-tom{display:grid;justify-items:center;gap:var(--s2);max-width:560px;margin:0 auto;padding:var(--s7) var(--s5);text-align:center;border-radius:20px;background:var(--side);box-shadow:inset 0 0 0 1px var(--streg)}
+.dk-tom-ik{display:grid;place-items:center;width:64px;height:64px;margin-bottom:var(--s2);border-radius:50%;background:#fff;color:var(--pink);box-shadow:0 0 0 8px var(--blush)}
+.dk-tom-ik svg.i{width:28px;height:28px}
+.dk-tom h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.dk-tom p{margin:0 0 var(--s3);color:var(--mut);max-width:380px}
+.dk-om{display:grid;gap:var(--s4);max-width:720px}
+.dk-om-kort{padding:var(--s5);border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--streg)}
+.dk-om-kort h2{margin:0 0 var(--s2);font-size:17px;font-weight:800}
+.dk-om-kort p{margin:0;line-height:1.55;white-space:pre-line}
+.dk-chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.dk-chips span{padding:6px 12px;border-radius:99px;background:var(--blush);color:var(--berry);font-weight:700;font-size:14px}
+@media (max-width:1024px){.dk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .dk{padding-top:var(--s2)}
+  .dk-banner{aspect-ratio:3/1;min-height:0;border-radius:16px}
+  .dk-hoved{flex-wrap:wrap;gap:var(--s3);padding:0 var(--s2);margin-top:-40px}
+  .rp-av.dk-av{width:88px;height:88px;box-shadow:0 0 0 4px #fff,0 6px 18px rgba(20,23,26,.12)}.rp-av.dk-av.rp-ini{font-size:32px}
+  .dk-navn{flex:1 1 calc(100% - 120px);padding-bottom:2px}
+  .dk-knapper{flex:1 1 100%;padding-bottom:0}.dk-knapper .knap:not(.dk-del){flex:1;justify-content:center}
+  .dk-bio{margin:var(--s3) var(--s2) 0}
+  .dk-faner{margin-top:var(--s5);padding:0 var(--s2)}
+  .dk-ind{padding:var(--s5) var(--s2) 0}
+  .dk-grid{grid-template-columns:1fr;gap:var(--s4)}
+  .dk-tom{padding:var(--s6) var(--s4)}
+}
