@@ -7,6 +7,7 @@
    kommende:    [{bruger:'navn', navn:'Visningsnavn', titel:'...', kategori:'sneakers', tid:'2027-01-05T19:00:00'}]
    foelger:     [{bruger:'navn', navn:'Visningsnavn', kategori:'toej', live:false}]   (dem, du følger)
    foelgere:    [{bruger:'navn', navn:'Visningsnavn'}]   (dem, der følger dig)
+   saelgere:    [{bruger:'navn', navn:'Visningsnavn', avatar:'sti.webp', banner:'sti.webp', om:'...', kat:['sneakers'], foelgere:120}]   (vises på deres kanal)
    koeb:        [{vare:'...', saelger:'navn', pris:250, dato:'2027-01-05', status:'På vej'}]
    beskeder:    [{fra:'navn', tekst:'...', tid:'2027-01-05T19:00:00'}]
    paamindelser:[{bruger:'navn', navn:'Visningsnavn', titel:'...', tid:'2027-01-05T19:00:00'}]
@@ -35,6 +36,7 @@ window.BYDR_APP = {
   kommende: [],
   foelger: [],
   foelgere: [],
+  saelgere: [],
   koeb: [],
   beskeder: [],
   paamindelser: []

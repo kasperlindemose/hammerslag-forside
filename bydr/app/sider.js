@@ -114,9 +114,47 @@ window.BYDR_SIDER = function (U) {
     if (!d.open) d.showModal();
   };
   document.addEventListener('click', e => { const b = e.target.closest('[data-dk-fl]'); if (b) visFl(b.dataset.dkFl); });
+  /* En anden sælgers kanal, set som køber */
+  const saelger = b => {
+    const fra = [...(D.saelgere || []), ...D.live, ...D.kommende, ...D.foelger].filter(x => x.bruger === b);
+    const p = Object.assign({bruger: b, navn: b}, ...fra.slice().reverse());
+    if (!p.kat) p.kat = [...new Set(fra.map(x => x.kategori || x.kat).filter(Boolean))];
+    return p;
+  };
+  const koeberShow = x => `<article class="dk-show">
+      <div class="dk-cover${x.cover ? '' : ' rp-kb'}"${x.cover ? ` style="background-image:url('${esc(x.cover)}')"` : ''}>${x.cover ? '' : ik('kalender')}<span class="dk-dato">${esc(tid(x.tid))}</span></div>
+      <div class="dk-show-ind"><div><h3>${esc(x.titel)}</h3><p>${esc(katNavn(x.kategori || x.kat))}</p></div>
+        <div class="dk-show-knap">${U.skift('Påmind mig', 'Påmindet', 'klokke')}</div></div></article>`;
+  const kanalKoeber = (b, fane) => {
+    const p = saelger(b), live = D.live.find(x => x.bruger === b);
+    const shows = D.kommende.filter(x => x.bruger === b && x.tid).sort((x, y) => x.tid.localeCompare(y.tid));
+    const foelges = D.foelger.some(f => f.bruger === b);
+    fane = fane === 'om' ? 'om' : 'shows';
+    const liveKort = live ? `<a class="dk-live" href="#show-${esc(b)}"><span class="dk-live-tag"><i></i>LIVE NU</span><b>${esc(live.titel || 'Live nu')}</b><span class="dk-live-se">Se med ${ik('hoejre')}</span></a>` : '';
+    const ind = fane === 'shows'
+      ? liveKort + (shows.length
+        ? `<div class="dk-sek-top"><h2>Kommende shows</h2></div><div class="dk-grid">${shows.map(koeberShow).join('')}</div>`
+        : (live ? '' : `<div class="dk-tom"><span class="dk-tom-ik">${ik('kalender')}</span><h2>Intet show planlagt lige nu.</h2><p>Følg ${esc(p.navn)}, så får du besked, når der kommer et show.</p></div>`))
+      : `<div class="dk-om"><section class="dk-om-kort"><h2>Om ${esc(p.navn)}</h2><p class="${p.om ? '' : 'mut'}">${p.om ? esc(p.om) : `${esc(p.navn)} har ikke skrevet noget endnu.`}</p></section>
+          ${p.kat.length ? `<section class="dk-om-kort"><h2>Sælger</h2><div class="dk-chips">${p.kat.map(k => `<span>${esc(katNavn(k))}</span>`).join('')}</div></section>` : ''}
+          <section class="dk-om-kort"><h2>Køb trygt</h2><p class="mut">Alle køb på Bydr er dækket af <a class="link" href="#beskyt">Tryg handel</a>.</p></section></div>`;
+    const folg = `<button class="knap${foelges ? '' : ' acc'}" type="button" aria-pressed="${foelges}" data-skift="${foelges ? 'Følg' : 'Følger'}"${foelges ? '' : ' data-acc="1"'}>${ik('hjerte')}<span>${foelges ? 'Følger' : 'Følg'}</span></button>`;
+    return `<div class="dk dk-koeber">
+      <div class="dk-banner${p.banner ? '' : ' rp-kb'}"${bannerStil(p.banner)}></div>
+      <header class="dk-hoved">
+        <div class="dk-avwrap${live ? ' er-live' : ''}">${avatarH(p.avatar || p.billedeAv, p.navn, 'dk-av')}${live ? '<span class="dk-av-live">LIVE</span>' : ''}</div>
+        <div class="dk-navn"><h1>${esc(p.navn)}</h1><p>@${esc(b)} <span aria-hidden="true">·</span> ${DOMAENE}/@${esc(b)}</p>
+          ${typeof p.foelgere === 'number' ? `<div class="dk-fl"><span><b>${tal(p.foelgere)}</b> ${p.foelgere === 1 ? 'følger' : 'følgere'}</span></div>` : ''}</div>
+        <div class="dk-knapper">${folg}<button class="knap kant dk-del" type="button" data-dk-del="${esc(b)}" aria-label="Kopiér link til kanalen">${ik('del')}</button></div>
+      </header>
+      ${p.om ? `<p class="dk-bio">${esc(p.om)}</p>` : ''}
+      <nav class="faner dk-faner" aria-label="Kanal"><a href="#kanal-${esc(b)}/shows"${fane === 'shows' ? ' aria-current="page"' : ''}>Shows${shows.length ? ` <span class="dk-tal">${shows.length}</span>` : ''}</a><a href="#kanal-${esc(b)}/om"${fane === 'om' ? ' aria-current="page"' : ''}>Om</a></nav>
+      <div class="dk-ind">${ind}</div>
+    </div>`;
+  };
   const kanalOrig = S.kanal;
   S.kanal = (b, fane) => {
-    if (b !== 'mig' && !(mig.bruger && b === mig.bruger)) return kanalOrig(b, fane);
+    if (b !== 'mig' && !(mig.bruger && b === mig.bruger)) return kanalKoeber(b, fane);
     const B = butik(), shows = mineShows(), billede = mig.avatar || B.avatar, banner = mig.banner || B.banner;
     const bruger = mig.bruger || 'brugernavn';
     fane = fane === 'om' ? 'om' : 'shows';
@@ -164,8 +202,8 @@ window.BYDR_SIDER = function (U) {
       U.vis(true); toast('✓ Showet er slettet'); return;
     }
     const f = e.target.closest('[data-dk-fjern]'); if (f) { gemKanalBillede(f.dataset.dkFjern, ''); toast('✓ Banner fjernet'); return; }
-    if (!e.target.closest('[data-dk-del]')) return;
-    const link = `https://${DOMAENE}/@${mig.bruger || ''}`;
+    const dl = e.target.closest('[data-dk-del]'); if (!dl) return;
+    const link = `https://${DOMAENE}/@${dl.dataset.dkDel || mig.bruger || ''}`;
     (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(() => toast('✓ Link kopieret'), () => toast(link));
   });
 
