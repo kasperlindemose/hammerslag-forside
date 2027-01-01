@@ -494,79 +494,18 @@ img.av{object-fit:cover;padding:0}
 .profil-side .form{max-width:none}
 
 /* ================= Siderne bag profilmenuen ================= */
-.ms{display:grid;grid-template-columns:210px minmax(0,840px);gap:var(--s6);align-items:start;max-width:1400px;margin:0 auto;padding-bottom:var(--s7)}
-.ms.med-kort{grid-template-columns:210px minmax(0,840px) 260px}
-.ms.bred{grid-template-columns:210px minmax(0,1100px)}
-.betalkort:focus-visible,.ik-upload:focus-within{outline:3px solid var(--fokus);outline-offset:2px}
-.ms-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s5)}
-.ms-top h1{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
-.ms-top p{color:var(--mut);margin-top:4px}
-.ms-kort{position:sticky;top:calc(var(--top) + var(--s5));padding-top:72px}
-.hj-kort{display:grid;gap:var(--s2);padding:var(--s5);border-radius:16px;background:var(--blush);box-shadow:inset 0 0 0 1px var(--line)}
-.hj-kort img{width:64px;height:64px;object-fit:contain}
-.hj-kort h3{font-size:17px;font-weight:800}.hj-kort p{color:var(--mut);font-size:14px}
-.ik-rund{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--pink);box-shadow:inset 0 0 0 1px var(--line);flex:none}
-.ik-rund svg.i{width:22px;height:22px}
-.ms-sek{margin-bottom:var(--s6)}
-.ms-kortsek{margin-top:var(--s6)}
-.ms-h2{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:var(--s3)}
-.ms-h2.stor{font-size:clamp(24px,3vw,30px)}
 /* Tom tilstand med maskot */
 @keyframes tm-ind{from{opacity:0;transform:translateY(12px) scale(.96)}}
 /* Kanal */
 /* Sælg i rammen */
 /* Mine køb */
 /* Påmindelser */
-.indst-kort{display:grid;gap:var(--s4);padding:var(--s5);border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--streg)}
-.vip{display:flex;align-items:center;gap:var(--s3);cursor:pointer}
-.vip>span{flex:1;display:grid}.vip small{color:var(--mut)}
-.vip input{position:absolute;opacity:0;width:1px;height:1px}
-.vip i{position:relative;flex:none;width:46px;height:28px;border-radius:99px;background:var(--kort2);transition:background var(--hurtig)}
-.vip i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(20,23,26,.25);transition:transform var(--hurtig)}
-.vip input:checked+i{background:var(--pink)}.vip input:checked+i::after{transform:translateX(18px)}
-.vip input:focus-visible+i{outline:3px solid var(--fokus);outline-offset:2px}
 /* Beskeder */
 /* Indstillinger */
-.indst{display:grid;gap:var(--s6)}
-.ik-to{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:var(--s4);align-items:start}
-.ik-prev{display:grid;gap:var(--s2)}.ik-prev .lbl{font-size:13px;font-weight:700;color:var(--mut)}
-.mini-kanal{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(20,23,26,.08),inset 0 0 0 1px var(--streg)}
-.mk-banner{height:70px;background:var(--blush) center/cover}
-.mk-linje{display:flex;gap:var(--s2);align-items:center;padding:0 var(--s3) var(--s3);margin-top:-18px}
-.mk-linje>div{display:grid;padding-top:20px;min-width:0}.mk-linje small{color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mk-linje .av{box-shadow:0 0 0 3px #fff;object-fit:cover}
-.ik-billeder{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
-.ik-upload{display:flex;align-items:center;gap:var(--s3);padding:var(--s3);border-radius:12px;background:var(--side);box-shadow:inset 0 0 0 1px var(--streg);cursor:pointer;transition:box-shadow var(--hurtig)}
-.ik-upload:hover{box-shadow:inset 0 0 0 2px var(--pink)}
-.ik-upload span{display:grid}.ik-upload small{color:var(--pink);font-weight:700;font-size:13px}
-.ik-upload img.av{object-fit:cover}
-.ik-pn{display:grid;grid-template-columns:140px 1fr;gap:var(--s3);align-items:end}
-.betalkort{position:relative;display:grid;justify-items:start;gap:4px;width:min(100%,360px);aspect-ratio:1.7;padding:var(--s5);border:0;border-radius:18px;background:linear-gradient(135deg,#fff1ec,#f6c3c8);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 10px 30px rgba(214,47,90,.15);transition:transform var(--hurtig),box-shadow var(--hurtig)}
-.betalkort:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(214,47,90,.22)}
-.betalkort .bk-chip{width:38px;height:28px;border-radius:6px;background:linear-gradient(135deg,#f4d38c,#d9a94e);margin-bottom:auto}
-.betalkort svg.i{position:absolute;right:var(--s5);top:var(--s5);width:28px;height:28px;color:var(--pink)}
-.betalkort b{font-size:18px}.betalkort small{color:var(--soft)}
-.ik-raekke{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);padding-bottom:var(--s4);border-bottom:1px solid var(--streg)}
-.ik-raekke span{flex:1;min-width:200px;display:grid}.ik-raekke small{color:var(--mut)}
-.slet-bekraeft{padding:var(--s4);border-radius:12px;background:#fff0f0;box-shadow:inset 0 0 0 1px #f3c1c1}
-.slet-bekraeft[hidden]{display:none}
-.slet-knap{background:#b3123a;color:#fff}.slet-knap:hover{background:#930d2f}
-.gem-bjaelke{position:sticky;bottom:var(--s4);z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) var(--s4);border-radius:14px;background:var(--ink);color:#fff;box-shadow:0 10px 30px rgba(20,23,26,.25)}
-.gem-bjaelke[hidden]{display:none}
-.gem-bjaelke .knap:not(.acc){background:#2b3036;color:#fff}
-@media (max-width:900px){.gem-bjaelke{bottom:calc(var(--bund) + var(--s3) + env(safe-area-inset-bottom))}.ik-to{grid-template-columns:1fr}}
-@media (max-width:640px){.ik-billeder{grid-template-columns:1fr}.ik-pn{grid-template-columns:1fr}}
 /* Tryg handel */
 /* Hjælp */
 /* Rammen på mindre skærme */
-@media (max-width:1279px){.ms.med-kort{grid-template-columns:200px minmax(0,1fr)}.ms-kort{grid-column:2;position:static;padding-top:0}.ms{grid-template-columns:200px minmax(0,1fr)}}
-@media (max-width:900px){
-  .ms,.ms.med-kort,.ms.bred{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
-  .ms-kort{grid-column:1}
-}
-.ms.uden-menu{grid-template-columns:minmax(0,840px);justify-content:center}
-.ms.uden-menu.med-kort{grid-template-columns:minmax(0,840px) 260px}
-@media (max-width:1279px){.ms.uden-menu,.ms.uden-menu.med-kort{grid-template-columns:minmax(0,1fr)}.ms.uden-menu .ms-kort{grid-column:1;padding-top:0}}
+
 .tre-knapper.en{grid-template-columns:minmax(0,320px);justify-content:center}
 
 /* ================= Rediger profil ================= */
@@ -627,10 +566,6 @@ img.av{object-fit:cover;padding:0}
 .rp-adr{display:flex;align-items:center;gap:8px;margin:0;padding:var(--s2) var(--s3);border-radius:10px;background:var(--side);font-size:14px;color:var(--mut);overflow-wrap:anywhere}
 .rp-adr b{color:var(--ink)}.rp-adr svg.i{width:16px;height:16px;flex:none}
 /* Konto */
-.rp-konto{margin-top:var(--s8);padding-top:var(--s6);border-top:1px solid var(--streg);max-width:720px;display:grid;gap:var(--s5)}
-.rp-h-konto{margin:0;font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.02em}
-.rp-konto-linje{margin:-16px 0 0;color:var(--mut)}
-.rp-konto .ms-h2{font-size:17px}
 /* Gem-bjælke */
 .rp-gem{position:fixed;left:50%;bottom:var(--s5);z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4);padding:var(--s3) var(--s3) var(--s3) var(--s5);border-radius:16px;background:var(--ink);color:#fff;font-weight:700;box-shadow:0 18px 40px rgba(20,23,26,.25);transform:translate(-50%,160%);opacity:0;visibility:hidden;transition:transform var(--blid) cubic-bezier(.2,.8,.2,1),opacity var(--blid),visibility 0s var(--blid)}
 .rp-gem.vis{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform var(--blid) cubic-bezier(.2,.8,.2,1),opacity var(--blid)}

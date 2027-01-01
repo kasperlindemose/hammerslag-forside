@@ -1,4 +1,4 @@
-/* Bydr: Rediger profil (profilside med visningsnavn, brugernavn, bio og billeder) og kontoindstillinger.
+/* Bydr: Rediger profil (profilside med visningsnavn, brugernavn, bio og billeder) 
    Kun layout. Intet falsk indhold: lister er tomme, indtil data.js (eller en rigtig backend) fylder dem.
 */
 window.BYDR_SIDER = function (U) {
@@ -32,9 +32,8 @@ window.BYDR_SIDER = function (U) {
   let K = null; /* kladde af profilen, til den er gemt */
   const nyKladde = () => { const B = butik(); return {navn: mig.navn || '', bruger: mig.bruger || '', om: mig.om || '', avatar: mig.avatar || B.avatar || '', banner: mig.banner || B.banner || ''}; };
   const kladdeStr = () => JSON.stringify(K);
-  let start = '', kontoStart = '';
-  const kontoStr = () => { const f = $('#rp-konto'); return f ? JSON.stringify([...new FormData(f).entries()]) : ''; };
-  const aendret = () => !!K && (kladdeStr() !== start || kontoStr() !== kontoStart);
+  let start = '';
+  const aendret = () => !!K && kladdeStr() !== start;
 
   const preview = () => `<div class="rp-kanal">
       <div class="rp-kb"${bannerStil(K.banner)}></div>
@@ -45,12 +44,9 @@ window.BYDR_SIDER = function (U) {
       <div class="rp-kf"><span aria-current="page">Shows</span><span>Om</span></div>
     </div>`;
 
-  const vip = (navn, h, p, til) => `<label class="vip"><span><b>${h}</b><small>${p}</small></span><input type="checkbox" role="switch" name="${navn}"${til ? ' checked' : ''}><i></i></label>`;
 
   S.profil = () => {
     K = nyKladde();
-    const I = Object.assign({live: true, overbudt: true, sendt: true, nyt: false}, hent('bydr-notif'));
-    const A = hent('bydr-adresse');
     return `<div class="rp">
       <a class="tilbage-knap" href="#kanal-mig">${ik('venstre')}Din kanal</a>
       <header class="rp-top"><div><h1>Rediger profil.</h1><p>Sådan ser andre dig på Bydr.</p></div><a class="knap kant" href="#kanal-mig">${ik('bruger')}Se din kanal</a></header>
@@ -84,25 +80,6 @@ window.BYDR_SIDER = function (U) {
           </section>
         </form>
       </div>
-
-      <form id="rp-konto" class="rp-konto" novalidate>
-        <h2 class="rp-h-konto">Konto</h2><p class="rp-konto-linje">Det her kan kun du se.</p>
-        <section class="ik-sek" id="i-konto"><h3 class="ms-h2">Mail.</h3><div class="indst-kort">
-          <div class="felt"><label for="i-mail">Mail</label><input id="i-mail" name="mail" type="email" value="${esc(mig.mail)}" placeholder="dig@eksempel.dk" autocomplete="email"><p class="fejl" id="i-mail-f" hidden></p><small>Du logger ind med en kode, vi sender hertil. Ingen kodeord at huske.</small></div></div></section>
-        <section class="ik-sek" id="i-levering"><h3 class="ms-h2">Levering.</h3><div class="indst-kort">
-          <div class="felt"><label for="i-adr">Vej og nummer</label><input id="i-adr" name="adr" value="${esc(A.adr || '')}" autocomplete="street-address"></div>
-          <div class="ik-pn"><div class="felt"><label for="i-post">Postnr.</label><input id="i-post" name="post" inputmode="numeric" maxlength="4" value="${esc(A.post || '')}" autocomplete="postal-code"><p class="fejl" id="i-post-f" hidden></p></div><div class="felt"><label for="i-by">By</label><input id="i-by" name="by" value="${esc(A.by || '')}" autocomplete="address-level2"></div></div>
-          <small class="mut">Bruges kun til at sende det, du vinder.</small></div></section>
-        <section class="ik-sek" id="i-betaling"><h3 class="ms-h2">Betaling.</h3>
-          <button class="betalkort" type="button" data-kort><span class="bk-chip"></span>${ik('penge')}<b>Tilføj betalingskort</b><small>Så går det stærkt, når du vinder.</small></button></section>
-        <section class="ik-sek" id="i-notif"><h3 class="ms-h2">Notifikationer.</h3><div class="indst-kort">
-          ${vip('live', 'Når nogen, du følger, går live', 'Så du ikke går glip af showet.', I.live)}${vip('overbudt', 'Når du bliver overbudt', 'Så kan du nå at byde igen.', I.overbudt)}${vip('sendt', 'Når din pakke er sendt', 'Med link til at følge pakken.', I.sendt)}${vip('nyt', 'Nyt fra Bydr', 'Højst én mail om måneden.', I.nyt)}</div></section>
-        <section class="ik-sek" id="i-sikker"><h3 class="ms-h2">Privatliv og sikkerhed.</h3><div class="indst-kort">
-          <div class="ik-raekke"><span><b>Log ud på alle enheder</b><small>Hvis du har logget ind på en computer, der ikke er din.</small></span><button class="knap kant" type="button" data-alle-ud>Log ud overalt</button></div>
-          <div class="ik-raekke"><span><b>Slet din konto</b><small>Dine køb og shows forsvinder. Det kan ikke fortrydes.</small></span><button class="knap kant" type="button" data-slet>Slet konto</button></div>
-          <div class="slet-bekraeft" hidden><p><b>Er du sikker?</b> Skriv SLET for at bekræfte.</p><div class="ik-pn"><div class="felt"><label for="i-slet" class="sr">Skriv SLET</label><input id="i-slet" autocomplete="off"></div><button class="knap slet-knap" type="button" data-slet-ja>Slet min konto</button></div></div>
-          <a class="link" href="#privatliv">Læs, hvordan vi passer på dine oplysninger</a></div></section>
-      </form>
 
       <div class="rp-gem" id="rp-gem" role="region" aria-label="Ændringer, der ikke er gemt"><span>Du har ændringer, der ikke er gemt.</span><div class="knapper"><button class="knap" type="button" data-rp-fortryd>Fortryd</button><button class="knap acc" type="button" data-rp-gem>${ik('ja')}Gem</button></div></div>
     </div>`;
@@ -163,8 +140,7 @@ window.BYDR_SIDER = function (U) {
     fr.onload = () => { const im = new Image(); im.onerror = () => nej('type'); im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', .85)); }; im.src = fr.result; };
     fr.readAsDataURL(fil);
   });
-  const tegnBilleder = () => { /* tegn siden igen, men behold kladden */ const k = K, st = start, ks = kontoStart, konto = kontoStr(); U.vis(true); K = k; start = st; kontoStart = ks; tegnPrev();
-    const kf = $('#rp-konto'); if (kf) { const d = new Map(JSON.parse(konto || '[]')); kf.querySelectorAll('input').forEach(i => { if (i.type === 'checkbox') i.checked = d.has(i.name); else if (d.has(i.name)) i.value = d.get(i.name); }); }
+  const tegnBilleder = () => { /* tegn siden igen, men behold kladden */ const k = K, st = start; U.vis(true); K = k; start = st; tegnPrev();
     opdaterFelter(); visGem(); };
   const opdaterFelter = () => { /* sæt felter og billeder fra kladden efter en gentegning */
     const n = $('#rp-navn'), b = $('#rp-bruger'), o = $('#rp-om'); if (!n) return;
@@ -196,7 +172,7 @@ window.BYDR_SIDER = function (U) {
       try { K[hvad] = await laesBillede(e.target.files[0], hvad === 'banner' ? 1600 : 400); tegnBilleder(); }
       catch (err) { toast(err === 'stor' ? 'Billedet er for stort. Højst 5 MB.' : 'Det er ikke et billede. Brug JPG, PNG eller WebP.'); }
       e.target.value = '';
-    } else if (e.target.closest && e.target.closest('#rp-konto')) visGem();
+    }
   });
   function t0(e) { return !!e.target.closest('#rp-form'); }
 
@@ -206,16 +182,10 @@ window.BYDR_SIDER = function (U) {
     const nf = $('#rp-navn-f');
     if (navn.length < 2) { nf.hidden = false; nf.innerHTML = `${ik('nej')}<span>Skriv et visningsnavn på mindst 2 tegn.</span>`; $('#rp-navn').setAttribute('aria-invalid', 'true'); $('#rp-navn').focus(); ok = false; }
     if (!(await visBn())) { if (ok) $('#rp-bruger').focus(); ok = false; }
-    const kf = new FormData($('#rp-konto')), fejl = (id, t) => { const p = $('#' + id + '-f'), i = $('#' + id); p.hidden = !t; p.textContent = t || ''; i.setAttribute('aria-invalid', t ? 'true' : 'false'); return !!t; };
-    const mail = (kf.get('mail') || '').trim(), post = (kf.get('post') || '').trim();
-    if (fejl('i-mail', mail && !/^\S+@\S+\.\S+$/.test(mail) ? 'Mailen ser ikke rigtig ud. Tjek den igen.' : '')) { if (ok) $('#i-mail').focus(); ok = false; }
-    if (fejl('i-post', post && !/^\d{4}$/.test(post) ? 'Et postnummer er 4 tal.' : '')) { if (ok) $('#i-post').focus(); ok = false; }
     if (!ok) return;
-    Object.assign(mig, {navn, bruger: K.bruger, om: K.om.trim(), avatar: K.avatar, banner: K.banner, mail});
-    gem('bydr-mig', Object.assign(hent('bydr-mig'), {navn: mig.navn, bruger: mig.bruger, om: mig.om, avatar: mig.avatar, banner: mig.banner, mail: mig.mail}));
+    Object.assign(mig, {navn, bruger: K.bruger, om: K.om.trim(), avatar: K.avatar, banner: K.banner});
+    gem('bydr-mig', Object.assign(hent('bydr-mig'), {navn: mig.navn, bruger: mig.bruger, om: mig.om, avatar: mig.avatar, banner: mig.banner}));
     const B = hent('bydr-butik'); if (B.faerdig || B.navn) { B.avatar = K.avatar; B.banner = K.banner; gem('bydr-butik', B); }
-    gem('bydr-adresse', {adr: kf.get('adr'), post, by: kf.get('by')});
-    gem('bydr-notif', {live: kf.has('live'), overbudt: kf.has('overbudt'), sendt: kf.has('sendt'), nyt: kf.has('nyt')});
     U.opdaterMig(); U.vis(true); toast('✓ Profil gemt.');
   };
 
@@ -224,10 +194,6 @@ window.BYDR_SIDER = function (U) {
     const fj = t.closest('[data-rp-fjern]'); if (fj && K) { K[fj.dataset.rpFjern] = ''; tegnBilleder(); return; }
     if (t.closest('[data-rp-gem]')) { gemProfil(); return; }
     if (t.closest('[data-rp-fortryd]')) { K = null; U.vis(true); return; }
-    if (t.closest('[data-kort]')) { toast('Kort kan først tilføjes, når betaling er koblet på.'); return; }
-    if (t.closest('[data-alle-ud]')) { toast('Det kræver en rigtig konto at logge ud overalt.'); return; }
-    if (t.closest('[data-slet]')) { const b = $('.slet-bekraeft'); b.hidden = !b.hidden; if (!b.hidden) $('#i-slet').focus(); return; }
-    if (t.closest('[data-slet-ja]')) { if ($('#i-slet').value.trim().toUpperCase() !== 'SLET') { $('#i-slet').setAttribute('aria-invalid', 'true'); $('#i-slet').focus(); return; } toast('Kontoen kan først slettes, når der er en rigtig konto.'); return; }
   });
   /* Advarsel, hvis man forlader siden med ændringer, der ikke er gemt */
   document.addEventListener('click', e => {
@@ -236,7 +202,7 @@ window.BYDR_SIDER = function (U) {
     if (!confirm('Du har ændringer, der ikke er gemt. Vil du forlade siden uden at gemme?')) { e.preventDefault(); e.stopImmediatePropagation(); }
   }, true);
   addEventListener('beforeunload', e => { if ($('#rp-form') && aendret()) { e.preventDefault(); e.returnValue = ''; } });
-  document.addEventListener('submit', e => { if (e.target.id === 'rp-form' || e.target.id === 'rp-konto') { e.preventDefault(); gemProfil(); } });
+  document.addEventListener('submit', e => { if (e.target.id === 'rp-form') { e.preventDefault(); gemProfil(); } });
 
-  return {efterVis: r => { if (r === 'profil' && $('#rp-form')) { start = kladdeStr(); kontoStart = kontoStr(); } else if (r !== 'profil') K = null; }};
+  return {efterVis: r => { if (r === 'profil' && $('#rp-form')) { start = kladdeStr(); } else if (r !== 'profil') K = null; }};
 };
