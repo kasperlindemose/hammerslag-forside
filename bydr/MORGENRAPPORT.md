@@ -1,0 +1,82 @@
+# Morgenrapport: 2. januar 2027
+
+## 1. Kort oversigt
+- Alle sider efter login er bygget færdig i samme design, undtagen selve livestreamen.
+- **Nyt i nat:** Mine køb, Påmindelser, Beskeder, Indstillinger, Tryg handel, Hjælp, Regler, Handelsbetingelser, Privatliv, Cookies, Søg/Gennemse, Kategori, Vare, 404, "Ingen forbindelse" og **Start liveshow (studiet)**.
+- **Studiet:** tænd dit rigtige kamera, se din varekø, tilføj varer undervejs, vælg tid pr. vare, start nedtællingen og gå til næste vare.
+- Din kanal har fået "Start show" og små billeder af varerne på hvert show.
+- Alt, du skriver (adresse, mail, valg, varer, fulgte kategorier), bliver gemt og er der stadig efter genindlæsning.
+- Ingen falske brugere, køb, bud, seere eller anmeldelser. Tomme lister viser pæne tomme tilstande.
+- De låste sider er pixel-identiske før og efter (se punkt 5).
+- Testet på 375, 768, 1024 og 1440 px: ingen fejl i konsollen, ingen vandret scroll, ingen døde links.
+
+## 2. Alle sider
+Adresserne virker, når branchen er lagt over på `main` (se punkt 8). Skærmbilleder ligger i `screenshots/sider/`.
+
+| Side | Adresse | Status |
+|---|---|---|
+| Forside | `index.html` | Låst, uændret |
+| Log ind | `kom-ind.html` | Låst, uændret |
+| Hjem | `log-ind.html#live` | Låst, uændret |
+| Bliv sælger / Planlæg show | `#saelg` | Låst, uændret |
+| Ret show (med varer) | `#saelg-ret/0` | Færdig |
+| Din kanal | `#kanal-mig` | Færdig (+ Start show, varebilleder) |
+| Andres kanal | `#kanal-<bruger>` | Færdig |
+| **Start liveshow (studie)** | `#studie` og `#studie/0` | **Ny** |
+| Vare | `#vare/0-0` | **Ny** |
+| Rediger profil | `#profil` | Færdig (fra i går) |
+| Indstillinger | `#indstillinger` | **Ny** |
+| Mine køb | `#koeb` | **Ny design** |
+| Påmindelser | `#paamindelser` | **Ny design** |
+| Beskeder | `#beskeder` | **Ny design** |
+| Følger | `#foelger` | Som før |
+| Søg / Gennemse | `#soeg` | **Ny** |
+| Kategori | `#kategori-sneakers` | **Ny design** |
+| Tryg handel | `#beskyt` | **Ny design** |
+| Hjælp | `#hjaelp` | **Ny design** |
+| Regler, Handelsbetingelser, Privatliv, Cookies | `#regler` `#handel` `#privatliv` `#cookies` | **Ny design** |
+| 404 | fx `#findesikke` | **Ny** |
+| Ingen forbindelse | vises af sig selv, når man er offline | **Ny** |
+
+## 3. Vigtigste beslutninger
+1. **Én fælles ramme** for alle kontosider: venstremenu i tre grupper (Dig, Konto, Hjælp) som profilmenuen. På mobil bliver den til vandrette knapper.
+2. **Sider med lidt indhold får et hjælpekort** i højre side ("Sådan virker et køb", "Du er dækket" …), så de aldrig ser tomme ud.
+3. **Ingen butik og ingen "Køb nu".** Du har besluttet, at man kun køber på auktion i shows. Varesiden viser derfor startbud og showet.
+4. **Ingen separat Sælg-oversigt.** Din kanal er stedet, man sælger fra, som du besluttede.
+5. **"Indstillinger" i profilmenuen peger nu på den nye side `#indstillinger`** (samme tekst, ikon og plads). Rediger profil er uændret og kan nås derfra.
+6. **Studiet er mørkt** (scene), resten er lyst. Kameraet er ægte (browserens kamera). Stream, bud og chat kræver en server og giver en ærlig besked.
+7. **Alle gem går gennem `app/lager.js`**, så I senere kan skifte localStorage ud med en rigtig database uden at røre siderne.
+
+## 4. Skærmbilleder
+`screenshots/sider/` har computer og mobil af: Mine køb, Påmindelser, Beskeder, Indstillinger, Levering, Tryg handel, Hjælp, Regler, Søg, Søg uden resultater, Kategori, Vare, Vælg show, Studie, Din kanal og 404.
+
+## 5. Bevis: låste sider er uændrede
+`screenshots/foer/` og `screenshots/efter/`: forside, log ind, Hjem, Bliv sælger og Planlæg show på computer og mobil. **Alle 10 er pixel-identiske.**
+
+## 6. Det, der mangler en server
+- **Livestream** (video ud til købere), **bud i realtid** og **chat**. Studiet viser "Livestream er ikke slået til endnu."
+- **Betaling** og betalingskort ("Betaling er ikke slået til endnu.")
+- **Login med rigtig konto**, log ud overalt og slet konto
+- **Beskeder** mellem brugere
+- **Upload af billeder** til en server (i dag gemmes de i browseren)
+- **Kontaktformularen** i Hjælp
+- **Følg, Påmind mig og notifikationer** sendt rigtigt ud (i dag gemmes valgene kun i browseren)
+- **Søgning** i rigtige data (i dag søges i det, der ligger i `data.js`)
+
+## 7. Pladsholdere, du skal udfylde
+I `app/data.js`: `kontakt` (kundeservice-mail), `betalingsgebyr`, `udbetaling`, fragtpriser pr. pakke, og bekræft `gebyr` (6 %), `fragt` (39 kr.) og `domaene`.
+I teksterne (markeret `[UDFYLD]` eller `[SKAL GENNEMGÅS AF JURIST]`):
+- Virksomhedsnavn, CVR og adresse (Handelsbetingelser og Privatliv)
+- Frist for at klage i Tryg handel (antal dage)
+- Fortrydelsesret og reklamation
+- Listen over ting, der ikke må sælges
+- Om I bruger statistik-cookies
+- Regler for brugernavn og hvor tit man må skifte (`app/sider.js`)
+
+## 8. Sådan ser du det og lægger det på `main`
+Branchen kan ikke ses på dit link, før den er lagt over på `main`, fordi siden kun vises fra `main`.
+1. Åbn https://github.com/kasperlindemose/hammerslag-forside/compare/main...nat-bygning
+2. Tryk **Create pull request** og derefter **Merge pull request**.
+3. Vent et par minutter, og åbn https://kasperlindemose.github.io/hammerslag-forside/bydr/log-ind.html#live (tryk Cmd + Shift + R).
+
+Du kan også bare skrive "læg nat-bygning på main" til mig, så gør jeg det og tjekker det live.

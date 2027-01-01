@@ -286,7 +286,7 @@
     else if (S[r]) { side = r.startsWith('saelg') || r === 'butik' ? 'saelg' : r; html = S[r](ekstra); }
     else if (r === 'login' || r === 'snart' || r === 'ud') { location.replace('kom-ind.html'); return; }
     else { side = ''; html = S.ikkefundet ? S.ikkefundet() : S.hjem(); }
-    const fod = `<footer class="fod"><nav aria-label="Hjælp og regler"><a href="#hjaelp">Hjælp</a><a href="#beskyt">Tryg handel</a><a href="#regler">Regler</a><a href="#privatliv">Privatliv</a><a href="#handel">Handelsbetingelser</a><a href="#cookies">Cookies</a></nav><span>© ${new Date().getFullYear()} Bydr</span></footer>`;
+    const fod = `<footer class="fod"><nav aria-label="Hjælp og regler"><a href="#hjaelp">Hjælp</a><a href="#beskyt">Tryg handel</a><a href="#regler">Regler</a><a href="#privatliv">Privatliv</a></nav><span>© ${new Date().getFullYear()} Bydr</span></footer>`;
     $('#v').innerHTML = (fuld ? html : `<div class="indhold">${html}</div>`) + fod;
     document.querySelectorAll('[data-side]').forEach(a => a.dataset.side === side ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     const navne = {hjem: 'Hjem', foelger: 'Følger', saelg: 'Sælg', koeb: 'Mine køb', beskeder: 'Beskeder', paamindelser: 'Påmindelser', profil: 'Indstillinger', hjaelp: 'Hjælp', beskyt: 'Tryg handel', regler: 'Regler', privatliv: 'Privatliv'};

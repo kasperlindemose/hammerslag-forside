@@ -1,0 +1,26 @@
+# Natlog: 1.–2. januar 2027 (branch `nat-bygning`)
+
+| Tid (UTC) | Hvad | Beslutning og hvorfor |
+|---|---|---|
+| 22:50 | Branch `nat-bygning` oprettet fra `main` | Alt arbejde foregår her. `main` er ikke rørt. |
+| 22:55 | Før-billeder af de låste sider (forside, log ind, Hjem, Bliv sælger, Planlæg show) på computer og mobil | Så det kan bevises, at de er uændrede. Ligger i `screenshots/foer`. |
+| 23:00 | Datalag `app/lager.js` | Alt, brugeren selv skriver, går gennem `BYDR_LAGER` (`getProfile`, `saveProfile`, `getSettings`, `saveSettings`, `getShop`, `saveShop`, `getFollowedCategories` …). Når der kommer en server, skiftes kun denne fil. |
+| 23:05 | Fælles sideramme i `app/konto.js` + `app/konto.css` | Venstremenu i tre grupper (Dig, Konto, Hjælp), samme som profilmenuen. Hjælpekort i højre side på sider med lidt indhold. På mobil bliver menuen til vandrette knapper. |
+| 23:10 | Mine køb, Påmindelser, Beskeder | Faneblade, kort med statuspille og tidslinje, tomme tilstande med ikon i pink cirkel. Ingen maskot. |
+| 23:15 | Indstillinger (ny side `#indstillinger`) | Konto, Levering, Betaling, Notifikationer, Privatliv og sikkerhed som chips og kort med hver sin Gem-knap. Menupunktet "Indstillinger" peger nu hertil (samme tekst, ikon og plads). Rediger profil er uændret. |
+| 23:15 | Tryg handel, Hjælp, Regler, Handelsbetingelser, Privatliv, Cookies | Homehold-tone: korte overskrifter med punktum, trin, punkter. Juridisk tekst markeret `[SKAL GENNEMGÅS AF JURIST]`. |
+| 23:20 | Søg/Gennemse, Kategori, Vare | Søgefeltet i topbjælken fører til `#soeg/…` (markup er ikke ændret, kun en lytter). Filtre og sortering virker. |
+| 23:20 | **Start liveshow (studiet)** `#studie/<show>` | Kasper bad om det i nat. Mørkt scenetema, rigtigt kamera via browseren, varekø, tilføj vare undervejs, tid pr. vare (15/30/60 s), nedtælling, næste vare. "Gå live" giver en ærlig besked, fordi selve streamen kræver en server. Ingen falske bud eller seere. |
+| 23:25 | "Start show" og varebilleder på showkortene på Din kanal | Så man kan komme ind i studiet og til varesiden. |
+| 23:25 | 404 og "Ingen forbindelse" | Ukendte adresser viser en pæn 404 i stedet for Hjem. Offline viser en skærm med "Prøv igen". |
+| 23:30 | Test på 375/768/1024/1440 | Ingen fejl i konsollen, ingen vandret scroll. Funktionstest af gem, validering, søgning, kategorifølg, studie. |
+| 23:35 | Rettelser | Profilbilledet blev strakt til en oval på vare-siden og i beskedlisten (rettet). Studiet på mobil fik stående kamera (3:4). |
+| 23:40 | Efter-billeder | Sidefoden var ændret (to nye links), så Bliv sælger-billedet var ikke identisk. Linkene er fjernet igen. Nu er alle 10 billeder pixel-identiske. |
+| 23:45 | Link-tjek | Alle 76 sider/adresser, man kan klikke sig til, er besøgt. Ingen døde links. |
+
+## Bevidste fravalg (og hvorfor)
+- **Ingen "Butik" og ingen "Køb nu".** Kasper har tidligere besluttet, at man kun køber på auktion i et live show. Derfor har kanalen faneblade Shows og Om, og varesiden viser startbud og showet, varen sælges i.
+- **Ingen separat "Sælg-oversigt".** Kasper besluttede, at "Din kanal" er stedet, man sælger fra ("du kommer jo bare ind på din kanal alligevel"). Din kanal har Planlæg show, Start show, Ret og Slet.
+- **Ingen anmeldelser-fane.** Der er ingen rigtige anmeldelser endnu, og vi viser intet falsk indhold.
+- **Ingen maskot i nat**, som bedt om. (Maskotten på de låste sider er ikke rørt.)
+- **Mørkt tema kun i studiet.** Resten af siden efter login er lyst, som Kasper har besluttet.

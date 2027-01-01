@@ -375,3 +375,7 @@
   .st-live{margin-left:auto}
 }
 @media (prefers-reduced-motion:reduce){.kt *,.st *{transition:none!important}}
+@media (max-width:640px){
+  .st-scene{aspect-ratio:3/4;max-height:70vh}
+  .kt-gal-stor{aspect-ratio:4/3}
+}
