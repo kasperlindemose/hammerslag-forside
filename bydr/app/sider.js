@@ -52,6 +52,7 @@ window.BYDR_SIDER = function (U) {
     const I = Object.assign({live: true, overbudt: true, sendt: true, nyt: false}, hent('bydr-notif'));
     const A = hent('bydr-adresse');
     return `<div class="rp">
+      <a class="tilbage-knap" href="#kanal-mig">${ik('venstre')}Din kanal</a>
       <header class="rp-top"><div><h1>Rediger profil.</h1><p>Sådan ser andre dig på Bydr.</p></div><a class="knap kant" href="#kanal-mig">${ik('bruger')}Se din kanal</a></header>
       <div class="rp-grid">
         <aside class="rp-prev" aria-label="Forhåndsvisning af din kanal"><p class="rp-lbl"><span class="rp-prik"></span>Forhåndsvisning</p><div id="rp-prev">${preview()}</div>

@@ -716,3 +716,11 @@ img.av{object-fit:cover;padding:0}
   .dk-grid{grid-template-columns:1fr;gap:var(--s4)}
   .dk-tom{padding:var(--s6) var(--s4)}
 }
+/* Tydelig tilbageknap */
+.tilbage-knap{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px 0 10px;margin-bottom:var(--s4);border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--streg);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;transition:box-shadow var(--hurtig),background var(--hurtig)}
+.tilbage-knap:hover{background:var(--side);box-shadow:inset 0 0 0 1px var(--line)}
+.tilbage-knap:active{transform:scale(.98)}
+.tilbage-knap:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+.tilbage-knap svg.i{width:20px;height:20px;transition:transform var(--hurtig)}
+.tilbage-knap:hover svg.i{transform:translateX(-3px)}
+.flow>.tilbage-knap,.rp>.tilbage-knap{align-self:flex-start;justify-self:start}

@@ -54,7 +54,8 @@ window.BYDR_SAELG = function (U) {
   });
 
   /* ---------- Bliv sælger ---------- */
-  const velkomst = () => `<div class="lobby">
+  const tilbage = (href, tekst) => `<a class="tilbage-knap" href="${href}">${ik('venstre')}${tekst}</a>`;
+  const velkomst = () => `${tilbage('#kanal-mig', 'Din kanal')}<div class="lobby">
     <p class="kicker">Sælg på Bydr</p>
     <h1 class="stor-h">Bliv sælger. <span>Det tager 3 minutter.</span></h1>
     <ul class="tjek3">
@@ -118,7 +119,7 @@ window.BYDR_SAELG = function (U) {
     if (n === 3 && navnFejl(B.navn)) n = B.kat.length ? 2 : 1;
     if (n === 4 && (!B.firma || !B.pakker.length)) n = 3;
     if (n < 4) { B.trin = n; gem(true); }
-    return `<div class="flow">${[trin1, trin2, trin3, trin4][n - 1]()}</div>`;
+    return `<div class="flow">${n < 4 ? tilbage(n === 1 ? '#saelg' : '#saelg-start/' + (n - 1), 'Tilbage') : ''}${[trin1, trin2, trin3, trin4][n - 1]()}</div>`;
   };
   const videre = n => {
     if (n === 1) { if (!B.kat.length) return visFejl('kat', 'Vælg mindst én kategori.'); }
@@ -140,7 +141,7 @@ window.BYDR_SAELG = function (U) {
   /* ---------- Planlæg et show ---------- */
   let SH = null;
   const nytShow = () => ({titel: '', dag: '', kl: '19:00', kat: B.kat[0] || '', cover: '', varer: []});
-  S['saelg-show'] = () => { SH = SH || nytShow(); const t = SH.dag ? SH.dag + 'T' + (SH.kl || '19:00') : ''; return `<div class="flow bred"><a class="link" href="#live">${ik('venstre')}Hjem</a>
+  S['saelg-show'] = () => { SH = SH || nytShow(); const t = SH.dag ? SH.dag + 'T' + (SH.kl || '19:00') : ''; return `<div class="flow bred">${tilbage('#kanal-mig', 'Din kanal')}
     <h1 class="trin-h">Planlæg et show.</h1>
     <div class="med-preview"><form class="form" id="showform" novalidate>
       <div class="felt"><label for="s-titel">Titel</label><input id="s-titel" maxlength="60" value="${esc(SH.titel)}" placeholder="Fx Sneakers fra skabet" aria-describedby="s-titel-f">${fejl('s-titel')}</div>
@@ -152,7 +153,7 @@ window.BYDR_SAELG = function (U) {
     </form><div class="preview-kol"><p class="lbl">Sådan ser købere det på Hjem</p><div id="s-prev">${showkort(Object.assign({}, SH, {tid: t}))}</div></div></div></div>`; };
 
   S['saelg-delt'] = () => { const s = B.shows[B.shows.length - 1]; if (!s) return S['saelg-show'](); const link = `https://${DOM}/${slug(B.navn)}`;
-    return `<div class="lobby faerdig"><img class="faerdig-img" src="app/img/trin-live.webp" alt="" width="300" height="240"><h1 class="stor-h">Dit show er planlagt. <span>Fortæl det til nogen.</span></h1>
+    return `${tilbage('#kanal-mig', 'Din kanal')}<div class="lobby faerdig"><img class="faerdig-img" src="app/img/trin-live.webp" alt="" width="300" height="240"><h1 class="stor-h">Dit show er planlagt. <span>Fortæl det til nogen.</span></h1>
     <p class="mut">${esc(s.titel)} · ${U.tid(s.tid)}</p>
     <div class="del-felt"><input id="del-link" readonly value="${link}" aria-label="Link til dit show"><button class="knap acc" type="button" data-kopier>${ik('del')}Kopiér link</button></div>
     <div class="knapper"><a class="knap stor" href="#kanal-mig">${ik('bruger')}Se din kanal</a><a class="knap kant stor" href="#saelg-show">${ik('kalender')}Planlæg et show mere</a></div></div>`; };
