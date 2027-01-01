@@ -3,7 +3,11 @@
 (function () {
   const D = window.BYDR_APP || {};
   ['live', 'kommende', 'foelger', 'koeb', 'beskeder', 'paamindelser'].forEach(k => { D[k] = D[k] || []; });
-  const mig = D.mig || {};
+  const MIG = 'bydr-mig';
+  let gemtMig = {}; try { gemtMig = JSON.parse(localStorage.getItem(MIG) || '{}'); } catch (e) {}
+  const mig = Object.assign({}, D.mig || {}, gemtMig);
+  D.mig = mig;
+  let butikBillede = ''; try { butikBillede = (JSON.parse(localStorage.getItem('bydr-butik') || '{}').avatar) || ''; } catch (e) {}
   const $ = s => document.querySelector(s);
   const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const kr = n => Number(n || 0).toLocaleString('da-DK') + ' kr.';
@@ -46,7 +50,7 @@
   const kat = k => KAT.find(x => x[0] === k);
   const katNavn = k => (kat(k) || [k, k])[1];
   const katImg = (k, cls) => kat(k) ? `<img${cls ? ` class="${cls}"` : ''} src="app/img/kat-${kat(k)[2]}.webp" alt="" width="240" height="240" loading="lazy">` : '';
-  const av = (navn, cls) => `<span class="av${cls ? ' ' + cls : ''}">${(navn || '').trim() ? esc(navn.trim()[0].toUpperCase()) : ik('bruger')}</span>`;
+  const av = (navn, cls) => (butikBillede && navn && navn === mig.navn) ? `<img class="av${cls ? ' ' + cls : ''}" src="${butikBillede}" alt="">` : `<span class="av${cls ? ' ' + cls : ''}">${(navn || '').trim() ? esc(navn.trim()[0].toUpperCase()) : ik('bruger')}</span>`;
   const migNavn = mig.navn || 'Din kanal';
   const erMig = b => b === 'mig' || (mig.bruger && b === mig.bruger);
   const tid = s => { const d = new Date(s); if (isNaN(d)) return ''; return d.toLocaleDateString('da-DK', {weekday: 'short', day: 'numeric', month: 'short'}) + ' kl. ' + d.toLocaleTimeString('da-DK', {hour: '2-digit', minute: '2-digit'}); };
@@ -180,7 +184,7 @@
       anmeldelser: tom(ik('chat'), 'Ingen anmeldelser endnu', 'Når nogen har købt og fået deres vare, kan de anmelde handlen her.')
     }[fane];
     return `<section class="kanal-hero" aria-label="Kanalbanner">
-        <div class="offline-kort"><span class="off-tag">${s ? 'LIVE' : 'OFFLINE'}</span><h1>${s ? esc(s.titel) : egen && !mig.navn ? 'Det her er din kanal' : 'Hils på ' + esc(navn) + '!'}</h1><p>${esc(om) || 'Følg kanalen, så får du besked, når der er show.'}</p>
+        <div class="offline-kort"><span class="off-tag">${s ? 'LIVE' : 'OFFLINE'}</span><h1>${s ? esc(s.titel) : egen ? 'Det her er din kanal' : 'Hils på ' + esc(navn) + '!'}</h1><p>${esc(om) || 'Følg kanalen, så får du besked, når der er show.'}</p>
           ${egen ? `<a class="knap acc" href="#saelg">${ik('video')}Gå live</a>` : skift('Slå notifikationer til', 'Notifikationer er slået til', 'klokke')}</div>
         <div class="off-scene"><img src="app/img/scene.webp" alt="" width="1200" height="800"><div class="ny"><b>${plan.length ? esc(plan[0].titel) : 'Intet show planlagt'}</b>${plan.length ? tid(plan[0].tid) : 'Næste show står her, når det er planlagt.'}</div></div>
       </section>
@@ -191,7 +195,7 @@
   };
 
   /* Konto: køb, påmindelser, beskeder, profil */
-  const kontoMenu = a => `<nav class="sidemenu" aria-label="Konto">${[['koeb', 'Mine køb'], ['paamindelser', 'Påmindelser'], ['beskeder', 'Beskeder'], ['profil', 'Profil og indstillinger']].map(([h, n]) => `<a href="#${h}"${h === a ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
+  const kontoMenu = a => `<nav class="sidemenu" aria-label="Konto">${[['koeb', 'Mine køb'], ['paamindelser', 'Påmindelser'], ['beskeder', 'Beskeder']].map(([h, n]) => `<a href="#${h}"${h === a ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
   const kontoSide = (a, titel, ind) => `<h1 class="titel">${titel}</h1><div class="side-layout">${kontoMenu(a)}<div>${ind}</div></div>`;
   S.koeb = () => kontoSide('koeb', 'Mine køb', D.koeb.length
     ? `<div class="grid-live" style="grid-template-columns:1fr">${D.koeb.map(k => `<div class="boks" style="display:flex;justify-content:space-between;gap:12px"><div><h3>${esc(k.vare)}</h3><p class="mut">Fra ${esc(k.saelger)} · ${esc(k.dato)}</p></div><div style="text-align:right"><b>${kr(k.pris)}</b><p class="chip">${esc(k.status)}</p></div></div>`).join('')}</div>`
@@ -202,14 +206,14 @@
   S.beskeder = () => kontoSide('beskeder', 'Beskeder', D.beskeder.length
     ? D.beskeder.map(m => `<div class="boks" style="display:flex;gap:12px">${av(m.fra, 'm')}<div><h3>${esc(m.fra)}</h3><p class="mut">${esc(m.tekst)}</p></div></div>`).join('')
     : tom(ik('post'), 'Ingen beskeder', 'Beskeder mellem dig og sælgere, du har købt af, lander her.'));
-  S.profil = () => kontoSide('profil', 'Profil og indstillinger', `<form class="form" onsubmit="return false">
+  S.profil = () => (x => `<div class="profil-side"><div class="profil-top">${av(mig.navn, 'l')}<div><p class="kicker">Din profil</p><h1 class="titel">${esc(mig.navn || 'Profil og indstillinger')}</h1><a class="link" href="#kanal-mig">Se din kanal</a></div></div><h2 class="lille-h">Profil og indstillinger</h2>${x}</div>`)(`<form class="form" id="profilform" onsubmit="return false">
       <div class="boks" style="display:flex;align-items:center;gap:16px">${av(mig.navn, 'l')}<div><h3>Profilbillede</h3><p class="mut">Vises ved dine bud og på din kanal.</p></div><button class="knap" type="button" style="margin-left:auto">Skift</button></div>
       <div class="felt"><label for="p-navn">Navn</label><input id="p-navn" value="${esc(mig.navn)}" placeholder="Dit navn"></div>
       <div class="felt"><label for="p-bio">Om din kanal</label><textarea id="p-bio" rows="3" placeholder="Hvad sælger du, og hvornår går du live?">${esc(mig.om)}</textarea></div>
       <div class="felt"><label for="p-mail">Mail</label><input id="p-mail" type="email" value="${esc(mig.mail)}" placeholder="dig@eksempel.dk"><small>Vi sender en kode hertil, når du logger ind.</small></div>
       <div class="felt"><label for="p-adr">Adresse</label><input id="p-adr" placeholder="Vej, nummer, postnummer og by"><small>Bruges kun til at sende det, du vinder.</small></div>
       <div class="felt"><span class="lbl">Betalingskort</span><button class="knap kant stor" type="button">${ik('penge')}Tilføj kort</button></div>
-      <div class="knapper"><button class="knap acc stor" type="submit">Gem</button><a class="knap stor" href="index.html">${ik('ud')}Log ud</a></div></form>`);
+      <div class="knapper"><button class="knap acc stor" type="submit">Gem</button><a class="knap stor" href="index.html" data-logud>${ik('ud')}Log ud</a></div></form>`);
 
   /* Hjælp, tryg handel, regler og privatliv (tekster fra den gamle side) */
   const infoMenu = a => `<nav class="sidemenu" aria-label="Hjælp">${[['hjaelp', 'Hjælp'], ['beskyt', 'Tryg handel'], ['regler', 'Regler på Bydr'], ['privatliv', 'Dit privatliv']].map(([h, n]) => `<a href="#${h}"${h === a ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
@@ -245,7 +249,7 @@
     $('#menu').innerHTML = `<div class="menu-hoved">${av(mig.navn, 'm')}<div><b>${esc(mig.navn || 'Din profil')}</b><small>${esc(mig.mail || '')}</small></div></div><hr>
       <a href="#kanal-mig">${ik('bruger')}Kanal</a><a href="#saelg">${ik('video')}Sælg</a><a href="#koeb">${ik('pose')}Mine køb</a><a href="#paamindelser">${ik('klokke')}Påmindelser</a><a href="#beskeder">${ik('post')}Beskeder</a><hr>
       <a href="#profil">${ik('tandhjul')}Indstillinger</a><a href="#beskyt">${ik('skjold')}Tryg handel</a><a href="#hjaelp">${ik('hjaelp')}Hjælp</a><hr>
-      <a href="index.html">${ik('ud')}Log ud</a>`;
+      <a href="index.html" data-logud>${ik('ud')}Log ud</a>`;
   }
   let loginTrin = 0;
   function login() {
@@ -311,10 +315,21 @@
     if (t.closest('[data-lback]')) { loginTrin = 0; login(); }
   });
   document.addEventListener('submit', e => {
+    if (e.target.id === 'profilform') {
+      const n = $('#p-navn').value.trim();
+      if (!n) { $('#p-navn').setAttribute('aria-invalid', 'true'); $('#p-navn').focus(); return; }
+      Object.assign(mig, {navn: n, om: $('#p-bio').value.trim(), mail: $('#p-mail').value.trim()});
+      try { localStorage.setItem(MIG, JSON.stringify({navn: mig.navn, bruger: mig.bruger, om: mig.om, mail: mig.mail})); } catch (x) {}
+      $('#av-knap').innerHTML = av(mig.navn); vis(true);
+      const t = document.getElementById('toast') || document.body.appendChild(Object.assign(document.createElement('div'), {id: 'toast', className: 'toast', role: 'status'}));
+      t.textContent = 'Gemt'; t.classList.add('vis'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('vis'), 1600);
+      return;
+    }
     if (!e.target.matches('[data-lnext]')) return;
     e.preventDefault();
     if (loginTrin < 2) { loginTrin++; login(); const i = $('#login input'); if (i) i.focus(); } else lukLogin();
   });
+  document.addEventListener('click', e => { if (e.target.closest('[data-logud]')) { try { localStorage.removeItem(MIG); } catch (x) {} } });
   document.addEventListener('input', e => { if (e.target.closest('.kode') && e.target.value && e.target.nextElementSibling) e.target.nextElementSibling.focus(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { lukLogin(); $('#menu').classList.remove('aaben'); } });
 

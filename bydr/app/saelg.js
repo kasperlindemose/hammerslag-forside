@@ -5,7 +5,7 @@ window.BYDR_SAELG = function (U) {
   const {S, D, ik, esc, kr, KAT, katImg, katNavn} = U;
   const $ = s => document.querySelector(s);
   const LS = 'bydr-butik';
-  const ny = () => ({trin: 0, kat: [], navn: '', om: '', avatar: '', banner: '', firma: '', pakker: [], faerdig: false, varer: [], shows: [], id: false, bank: false});
+  const ny = () => ({trin: 0, kat: [], navn: (D.mig && D.mig.navn) || '', om: '', avatar: '', banner: '', firma: '', pakker: [], faerdig: false, varer: [], shows: [], id: false, bank: false});
   let B; try { B = Object.assign(ny(), JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) { B = ny(); }
   let toastT;
   const gem = (stille) => {

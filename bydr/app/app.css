@@ -569,3 +569,8 @@ a.med-kig:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
   .kanal-linje .navn p{white-space:normal}
 }
 .valgkort img{height:auto}
+img.av{object-fit:cover;padding:0}
+.profil-side{max-width:720px;margin:0 auto;padding-bottom:var(--s7)}
+.profil-top{display:flex;align-items:center;gap:var(--s4);padding-bottom:var(--s5);border-bottom:1px solid var(--streg)}
+.profil-top .titel{margin:0}.profil-top .kicker{margin:0}
+.profil-side .form{max-width:none}

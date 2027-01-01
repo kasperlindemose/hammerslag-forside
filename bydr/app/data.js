@@ -12,8 +12,8 @@
 */
 window.BYDR_APP = {
   mig: {
-    navn: '',    /* [UDFYLD] brugerens navn efter login */
-    bruger: '',  /* [UDFYLD] brugernavn, fx "sofie" */
+    navn: 'Kasper',   /* vises, som om Kasper er logget ind. Log ind-siden og Indstillinger skriver navnet over */
+    bruger: 'kasper',
     mail: '',    /* [UDFYLD] brugerens mail */
     om: ''       /* [UDFYLD] brugerens egen tekst om sin kanal */
   },

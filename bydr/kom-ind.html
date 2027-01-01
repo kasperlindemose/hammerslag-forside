@@ -134,6 +134,7 @@ $('#s3').onsubmit=e=>{e.preventDefault();const i=$('#navn'),v=i.value.trim();
  if(v.length<3)return fejl(i,'#e3','Brugernavnet skal være mindst 3 tegn.');
  if(!/^[a-zæøå0-9_.]+$/i.test(v))return fejl(i,'#e3','Brug kun bogstaver, tal, _ og punktum.');
  if(!$('#atten').checked){$('#e3').textContent='Du skal være fyldt 18 år for at byde.';nej();$('#atten').focus();return}
+ try{localStorage.setItem('bydr-mig',JSON.stringify({navn:v,bruger:v.toLowerCase(),mail:mail}))}catch(x){}
  $('#vn').textContent=v+'.';visTrin(4);setTimeout(()=>{location.href='log-ind.html#live'},ro?900:1700)};
 visTrin(1);
 })();
