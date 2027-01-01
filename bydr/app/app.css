@@ -175,17 +175,6 @@ h1.titel{font-size:24px;font-weight:800;letter-spacing:-.01em}
 .katkort h3{padding-top:var(--s2);font-size:14px;font-weight:700}
 .katkort p{font-size:13px;color:var(--mut)}
 
-/* Gennemse: store kategoribånd */
-.baand{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s3)}
-.baand a{position:relative;display:flex;align-items:center;height:52px;padding:0 var(--s4);border-radius:var(--r-knap);background:var(--pink);color:#fff;font-size:20px;font-weight:800;transition:background var(--hurtig)}
-.baand a:hover{background:var(--berry)}
-.baand img{position:absolute;right:6px;bottom:4px;width:62px;height:62px;object-fit:contain;transition:transform var(--hurtig)}
-.baand a:hover img{transform:rotate(-6deg) scale(1.06)}
-.filter{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
-.filter input{height:32px;width:260px;max-width:100%;padding:0 var(--s3);border:0;border-radius:var(--r-knap);background:var(--kort);box-shadow:inset 0 0 0 1px var(--streg)}
-.filter label{display:flex;align-items:center;gap:var(--s2);font-weight:700}
-.filter select{height:32px;padding:0 var(--s3);border:0;border-radius:var(--r-knap);background:var(--kort);box-shadow:inset 0 0 0 1px var(--streg);font-weight:600}
-
 /* ---------- Kanal ---------- */
 .kanal-hero{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,560px);justify-content:center;gap:var(--s5);align-items:center;padding:var(--s6);min-height:340px;background:var(--peach) url(img/kanal.webp) center/cover}
 .offline-kort{padding:var(--s5);border-radius:var(--r-kort);background:rgba(255,255,255,.96);box-shadow:0 8px 32px rgba(20,23,26,.12)}
@@ -285,7 +274,7 @@ h1.titel{font-size:24px;font-weight:800;letter-spacing:-.01em}
   #klap{display:none}
   .rum,.to-kol{grid-template-columns:1fr}
   .panel{box-shadow:0 -1px 0 var(--streg)}
-  .baand{grid-template-columns:repeat(3,1fr)}
+
   .dash{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
@@ -305,8 +294,8 @@ h1.titel{font-size:24px;font-weight:800;letter-spacing:-.01em}
   .indhold>*+*{margin-top:var(--s5)}
   .grid-live{grid-template-columns:1fr}
   .grid-kat{grid-template-columns:repeat(3,1fr);gap:var(--s3) var(--s2)}
-  .baand{grid-template-columns:1fr 1fr}
-  .baand a{font-size:16px}
+
+
   .dash,.daekket,.to{grid-template-columns:1fr}
   .kanal-linje,.kanal-faner,.kanal-ind{padding-left:var(--s4);padding-right:var(--s4)}
   .kanal-linje{flex-wrap:wrap}

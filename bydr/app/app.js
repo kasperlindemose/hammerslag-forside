@@ -89,7 +89,7 @@
   let filt = ''; /* valgt kategorichip på Hjem */
   const liveGrid = () => {
     const live = [...D.live].filter(s => !filt || s.kategori === filt).sort((a, b) => (b.seere || 0) - (a.seere || 0));
-    return live.length ? `<div class="grid-live">${live.slice(0, 12).map(skort).join('')}</div>${live.length > 12 ? '<div class="vis-flere"><a href="#gennemse/live">Vis flere</a></div>' : ''}`
+    return live.length ? `<div class="grid-live">${live.map(skort).join('')}</div>`
       : `<p class="mut">Ingen er live i ${esc(katNavn(filt))} lige nu. <button class="link-knap" type="button" data-chip="">Vis alle</button></p>`;
   };
   const chips = () => {
@@ -107,31 +107,22 @@
   S.hjem = () => {
     const n = D.live.length;
     const live = [...D.live].sort((a, b) => (b.seere || 0) - (a.seere || 0));
-    if (!n) return [karrusel(), sek('<a href="#gennemse">Kategorier</a>, vi tror, du vil kunne lide', katGrid()), faa([])].join('');
+    if (!n) return [karrusel(), sek('Kategorier, vi tror, du vil kunne lide', katGrid()), faa([])].join('');
     const fulgt = D.live.filter(s => D.foelger.some(f => f.bruger === s.bruger));
     return [
       karrusel(),
-      n < 3 ? faa(live) : sek('<a href="#gennemse/live">Live</a> nu', `${chips()}<div id="live-grid">${liveGrid()}</div>`),
+      n < 3 ? faa(live) : sek('Live nu', `${chips()}<div id="live-grid">${liveGrid()}</div>`),
       fulgt.length ? sek('Fra sælgere, du følger', `<div class="grid-live">${fulgt.slice(0, 4).map(skort).join('')}</div>`) : '',
       D.kommende.length ? sek('Kommende shows', `<div class="grid-live">${D.kommende.slice(0, 4).map(kkort).join('')}</div>`) : '',
-      `<div class="kat-lille">${sek('<a href="#gennemse">Kategorier</a>', katGrid())}</div>`
+      `<div class="kat-lille">${sek('Kategorier', katGrid())}</div>`
     ].join('');
-  };
-
-  S.gennemse = fane => {
-    fane = fane === 'live' ? 'live' : 'kat';
-    return `<h1 class="stor-titel">Gennemse</h1>
-      <div class="baand">${KAT.slice(0, 5).map(([k, n]) => `<a href="#kategori-${k}">${n}${katImg(k)}</a>`).join('')}</div>
-      <nav class="faner" aria-label="Gennemse"><a href="#gennemse"${fane === 'kat' ? ' aria-current="page"' : ''}>Kategorier</a><a href="#gennemse/live"${fane === 'live' ? ' aria-current="page"' : ''}>Livekanaler</a></nav>
-      <div class="filter"><input type="search" placeholder="Søg i kategorier" aria-label="Søg i kategorier"><label>Sortér efter <select><option>Anbefalet til dig</option><option>Flest seere</option><option>Nyeste</option></select></label></div>
-      ${fane === 'kat' ? katGrid() : D.live.length ? `<div class="grid-live">${D.live.map(skort).join('')}</div>` : tom('<img src="app/img/trin-live.webp" alt="" width="96" height="96" style="border-radius:10px;object-fit:cover">', 'Ingen er live lige nu', 'Når nogen går live, står de her. Det kunne være dig.', `<a class="knap acc" href="#saelg">${ik('video')}Gå live</a>`)}`;
   };
 
   S.kategori = k => {
     const n = katNavn(k), live = D.live.filter(s => s.kategori === k), komm = D.kommende.filter(s => s.kategori === k);
     return `<div style="display:flex;gap:24px;align-items:center">${kat(k) ? `<div class="kat-flade" style="width:120px;flex:none">${katImg(k)}</div>` : ''}<div><h1 class="titel" style="font-size:32px">${esc(n)}</h1><p class="mut">${live.length ? live.length + ' live nu' : 'Ingen live lige nu'}</p><div class="knapper" style="margin-top:12px">${skift('Følg', 'Følger', 'hjerte', true)}</div></div></div>
       <nav class="faner"><a href="#kategori-${k}" aria-current="page">Livekanaler</a></nav>
-      ${live.length ? `<div class="grid-live">${live.map(skort).join('')}</div>` : tom(katImg(k), `Ingen er live i ${esc(n)} lige nu`, 'Vær den første, eller kig forbi en anden kategori.', `<a class="knap acc" href="#saelg">${ik('video')}Gå live</a><a class="knap" href="#gennemse">Alle kategorier</a>`)}
+      ${live.length ? `<div class="grid-live">${live.map(skort).join('')}</div>` : tom(katImg(k), `Ingen er live i ${esc(n)} lige nu`, 'Vær den første, eller kig forbi en anden kategori.', `<a class="knap acc" href="#saelg">${ik('video')}Gå live</a><a class="knap" href="#live">Alle kategorier</a>`)}
       ${komm.length ? sek('Kommende shows', `<div class="grid-live">${komm.map(kkort).join('')}</div>`) : ''}`;
   };
 
@@ -139,7 +130,7 @@
     fane = ['oversigt', 'live', 'kanaler', 'kategorier'].includes(fane) ? fane : 'oversigt';
     const F = [['oversigt', 'Oversigt'], ['live', 'Live'], ['kanaler', 'Kanaler'], ['kategorier', 'Kategorier']];
     const liveF = D.live.filter(s => D.foelger.some(f => f.bruger === s.bruger));
-    const ingen = tom('<img src="app/img/kat-andet.webp" alt="" width="96" height="96">', 'Du følger ingen endnu', 'Følg sælgere, så kan du se her, når de går live, og hvornår de er på næste gang.', '<a class="knap acc" href="#gennemse">Find nogen at følge</a>');
+    const ingen = tom('<img src="app/img/kat-andet.webp" alt="" width="96" height="96">', 'Du følger ingen endnu', 'Følg sælgere, så kan du se her, når de går live, og hvornår de er på næste gang.', '<a class="knap acc" href="#live">Find nogen at følge</a>');
     let ind;
     if (fane === 'kategorier') ind = katGrid();
     else if (!D.foelger.length) ind = ingen;
@@ -274,9 +265,8 @@
     const [r, ekstra] = h.split('/');
     let side = '', html, fuld = false;
     if (r === 'live' || r === 'hjem' || r === '') { side = 'hjem'; html = S.hjem(); }
-    else if (r === 'gennemse') { side = 'gennemse'; html = S.gennemse(ekstra); }
     else if (r === 'foelger') { side = 'foelger'; html = S.foelger(ekstra); }
-    else if (r.startsWith('kategori-')) { side = 'gennemse'; html = S.kategori(r.slice(9)); }
+    else if (r.startsWith('kategori-')) { side = 'hjem'; html = S.kategori(r.slice(9)); }
     else if (r.startsWith('show-')) { html = S.show(r.slice(5)); fuld = true; }
     else if (r.startsWith('kanal-')) { side = erMig(r.slice(6)) ? 'profilside' : ''; html = S.kanal(r.slice(6), ekstra); fuld = true; }
     else if (r === 'aktivitet') { side = 'aktivitet'; html = S.paamindelser(); }
@@ -286,7 +276,7 @@
     const fod = `<footer class="fod"><nav aria-label="Hjælp og regler"><a href="#hjaelp">Hjælp</a><a href="#beskyt">Tryg handel</a><a href="#regler">Regler</a><a href="#privatliv">Privatliv</a></nav><span>© ${new Date().getFullYear()} Bydr</span></footer>`;
     $('#v').innerHTML = (fuld ? html : `<div class="indhold">${html}</div>`) + fod;
     document.querySelectorAll('[data-side]').forEach(a => a.dataset.side === side ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    const navne = {hjem: 'Hjem', gennemse: 'Gennemse', foelger: 'Følger', saelg: 'Sælg', koeb: 'Mine køb', beskeder: 'Beskeder', paamindelser: 'Påmindelser', profil: 'Indstillinger', hjaelp: 'Hjælp', beskyt: 'Tryg handel', regler: 'Regler', privatliv: 'Privatliv'};
+    const navne = {hjem: 'Hjem', foelger: 'Følger', saelg: 'Sælg', koeb: 'Mine køb', beskeder: 'Beskeder', paamindelser: 'Påmindelser', profil: 'Indstillinger', hjaelp: 'Hjælp', beskyt: 'Tryg handel', regler: 'Regler', privatliv: 'Privatliv'};
     document.title = (navne[side] ? navne[side] + ' · ' : '') + 'Bydr';
     $('#menu').classList.remove('aaben'); $('#av-knap').setAttribute('aria-expanded', 'false');
     if (!behold) window.scrollTo(0, 0);
