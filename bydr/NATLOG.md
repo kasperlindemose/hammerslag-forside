@@ -25,3 +25,4 @@
 - **Ingen maskot i nat**, som bedt om. (Maskotten på de låste sider er ikke rørt.)
 - **Mørkt tema kun i studiet.** Resten af siden efter login er lyst, som Kasper har besluttet.
 | 23:55 | Finpudsning på tablet | Varebilledet var for stort på 768 px (nu 4:3 og højst 420 px højt). Resten så pænt ud på 768 og 1024. |
+| 00:05 | Kontrol af låste sider igen | Én kørsel viste en forskel på log ind (mobil). Filen er ikke ændret, og næste kørsel var pixel-identisk, så det var maskottens øjne, der bevægede sig under billedet. |
