@@ -246,7 +246,7 @@
       <h3>Kategorier</h3>${KAT.map(([k, n]) => `<a class="kat-link" href="#kategori-${k}" title="${n}">${katImg(k)}<span>${n}</span></a>`).join('')}`;
   }
   function menu() {
-    $('#menu').innerHTML = `<div class="menu-hoved">${av(mig.navn, 'm')}<div><b>${esc(mig.navn || 'Din profil')}</b><small>${esc(mig.mail || '')}</small></div></div><hr>
+    $('#menu').innerHTML = `<a class="menu-hoved" href="#profil" aria-label="Rediger profil">${av(mig.navn, 'm')}<div><b>${esc(mig.navn || 'Din profil')}</b>${mig.mail ? `<small>${esc(mig.mail)}</small>` : ''}<span class="mh-rediger">Rediger profil ${ik('hoejre')}</span></div></a><hr>
       <a href="#kanal-mig">${ik('bruger')}Kanal</a><a href="#saelg">${ik('video')}Sælg</a><a href="#koeb">${ik('pose')}Mine køb</a><a href="#paamindelser">${ik('klokke')}Påmindelser</a><a href="#beskeder">${ik('post')}Beskeder</a><hr>
       <a href="#profil">${ik('tandhjul')}Indstillinger</a><a href="#beskyt">${ik('skjold')}Tryg handel</a><a href="#hjaelp">${ik('hjaelp')}Hjælp</a><hr>
       <a href="index.html" data-logud>${ik('ud')}Log ud</a>`;

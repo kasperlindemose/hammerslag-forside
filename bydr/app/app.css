@@ -657,3 +657,9 @@ img.av{object-fit:cover;padding:0}
 }
 
 @media (max-width:640px){.rp-banner{aspect-ratio:5/2}.rp-kb{aspect-ratio:3/1}}
+.menu a.menu-hoved{align-items:center;padding:var(--s2) var(--s2) var(--s3);font-weight:400}
+.menu-hoved>div{display:grid;min-width:0}
+.menu-hoved small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh-rediger{display:inline-flex;align-items:center;gap:2px;margin-top:2px;color:var(--pink);font-size:13px;font-weight:700}
+.mh-rediger svg.i{width:14px;height:14px;transition:transform var(--hurtig)}
+.menu a.menu-hoved:hover .mh-rediger svg.i{transform:translateX(3px)}
