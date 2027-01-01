@@ -2,7 +2,7 @@
    Kun layout. Intet falsk indhold: lister er tomme, indtil data.js (eller en rigtig backend) fylder dem.
 */
 window.BYDR_SIDER = function (U) {
-  const {S, ik, esc, mig, tid, katNavn} = U;
+  const {S, D, ik, esc, av, mig, tid, katNavn} = U;
   const $ = s => document.querySelector(s);
   const hent = k => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; } };
   const gem = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -95,6 +95,24 @@ window.BYDR_SIDER = function (U) {
       <div class="dk-cover${x.cover ? '' : ' rp-kb'}"${x.cover ? ` style="background-image:url('${x.cover}')"` : ''}>${x.cover ? '' : ik('kalender')}<span class="dk-dato">${esc(tid(x.tid))}</span></div>
       <div class="dk-show-ind"><div><h3>${esc(x.titel)}</h3><p>${esc(katNavn(x.kat))}</p></div>
         <button class="dk-slet" type="button" data-dk-slet="${esc(x.tid)}|${esc(x.titel)}" aria-label="Slet showet ${esc(x.titel)}">${ik('skrald')}<span>Slet</span></button></div></article>`;
+  const tal = n => Number(n).toLocaleString('da-DK');
+  const flRad = f => `<li><a href="#kanal-${esc(f.bruger)}">${av(f.navn)}<span class="navn">${esc(f.navn)}<small>@${esc(f.bruger)}</small></span></a></li>`;
+  const flIndhold = fane => {
+    const liste = D[fane];
+    if (liste.length) return `<ul class="kliste dk-fl-liste">${liste.map(flRad).join('')}</ul>`;
+    return fane === 'foelgere'
+      ? `<div class="dk-fl-tom">${ik('bruger')}<h3>Ingen følgere endnu.</h3><p>Del din kanal, så folk kan følge dig og få besked, når du går live.</p><button class="knap acc" type="button" data-dk-del>${ik('del')}Del din kanal</button></div>`
+      : `<div class="dk-fl-tom">${ik('hjerte')}<h3>Du følger ingen endnu.</h3><p>Følg sælgere, du kan lide, så står de her.</p><a class="knap acc" href="#live">Find sælgere</a></div>`;
+  };
+  const visFl = fane => {
+    let d = document.getElementById('dk-fl-dialog');
+    if (!d) { d = document.body.appendChild(Object.assign(document.createElement('dialog'), {id: 'dk-fl-dialog', className: 'dk-fl-dialog'})); d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-dk-fl-luk]') || e.target.closest('a')) d.close(); }); }
+    d.innerHTML = `<div class="dk-fl-boks"><header><h2>${esc(mig.navn || 'Din kanal')}</h2><button class="dk-fl-x" type="button" data-dk-fl-luk aria-label="Luk">${ik('luk')}</button></header>
+      <nav class="faner dk-fl-faner" aria-label="Følgere"><button type="button" data-dk-fl="foelgere"${fane === 'foelgere' ? ' aria-current="page"' : ''}>Følgere <span class="dk-tal">${tal(D.foelgere.length)}</span></button><button type="button" data-dk-fl="foelger"${fane === 'foelger' ? ' aria-current="page"' : ''}>Følger <span class="dk-tal">${tal(D.foelger.length)}</span></button></nav>
+      <div class="dk-fl-ind">${flIndhold(fane)}</div></div>`;
+    if (!d.open) d.showModal();
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-dk-fl]'); if (b) visFl(b.dataset.dkFl); });
   const kanalOrig = S.kanal;
   S.kanal = (b, fane) => {
     if (b !== 'mig' && !(mig.bruger && b === mig.bruger)) return kanalOrig(b, fane);
@@ -115,7 +133,8 @@ window.BYDR_SIDER = function (U) {
       </div>
       <header class="dk-hoved">
         <div class="dk-avwrap">${avatarH(billede, mig.navn, 'dk-av')}<label class="dk-kam" title="Skift profilbillede">${ik('kamera')}<span class="sr">Skift profilbillede</span><input class="sr" type="file" accept="image/jpeg,image/png,image/webp" data-dk="avatar"></label></div>
-        <div class="dk-navn"><h1>${esc(mig.navn || 'Din kanal')}</h1><p>@${esc(bruger)} <span aria-hidden="true">·</span> ${DOMAENE}/@${esc(bruger)}</p></div>
+        <div class="dk-navn"><h1>${esc(mig.navn || 'Din kanal')}</h1><p>@${esc(bruger)} <span aria-hidden="true">·</span> ${DOMAENE}/@${esc(bruger)}</p>
+          <div class="dk-fl"><button type="button" data-dk-fl="foelgere"><b>${tal(D.foelgere.length)}</b> ${D.foelgere.length === 1 ? 'følger' : 'følgere'}</button><button type="button" data-dk-fl="foelger"><b>${tal(D.foelger.length)}</b> følger</button></div></div>
         <div class="dk-knapper"><a class="knap acc" href="#saelg">${ik('kalender')}Planlæg show</a><a class="knap kant" href="#profil">${ik('bruger')}Rediger profil</a>
           <button class="knap kant dk-del" type="button" data-dk-del aria-label="Kopiér link til din kanal">${ik('del')}</button></div>
       </header>

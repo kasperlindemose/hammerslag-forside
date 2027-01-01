@@ -2,7 +2,7 @@
    Kun layout: ingen video, rigtige bud, login, betaling eller backend. */
 (function () {
   const D = window.BYDR_APP || {};
-  ['live', 'kommende', 'foelger', 'koeb', 'beskeder', 'paamindelser'].forEach(k => { D[k] = D[k] || []; });
+  ['live', 'kommende', 'foelger', 'foelgere', 'koeb', 'beskeder', 'paamindelser'].forEach(k => { D[k] = D[k] || []; });
   const MIG = 'bydr-mig';
   let gemtMig = {}; try { gemtMig = JSON.parse(localStorage.getItem(MIG) || '{}'); } catch (e) {}
   const mig = Object.assign({}, D.mig || {}, gemtMig);

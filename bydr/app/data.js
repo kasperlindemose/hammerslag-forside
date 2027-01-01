@@ -5,7 +5,8 @@
    Format, når data findes:
    live:        [{bruger:'navn', navn:'Visningsnavn', titel:'...', kategori:'samlerkort', seere:123, billede:'sti.webp', bud:250}]
    kommende:    [{bruger:'navn', navn:'Visningsnavn', titel:'...', kategori:'sneakers', tid:'2027-01-05T19:00:00'}]
-   foelger:     [{bruger:'navn', navn:'Visningsnavn', kategori:'toej', live:false}]
+   foelger:     [{bruger:'navn', navn:'Visningsnavn', kategori:'toej', live:false}]   (dem, du følger)
+   foelgere:    [{bruger:'navn', navn:'Visningsnavn'}]   (dem, der følger dig)
    koeb:        [{vare:'...', saelger:'navn', pris:250, dato:'2027-01-05', status:'På vej'}]
    beskeder:    [{fra:'navn', tekst:'...', tid:'2027-01-05T19:00:00'}]
    paamindelser:[{bruger:'navn', navn:'Visningsnavn', titel:'...', tid:'2027-01-05T19:00:00'}]
@@ -33,6 +34,7 @@ window.BYDR_APP = {
   live: [],
   kommende: [],
   foelger: [],
+  foelgere: [],
   koeb: [],
   beskeder: [],
   paamindelser: []
