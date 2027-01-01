@@ -23,7 +23,7 @@ window.BYDR_SIDER = function (U) {
     ${kort ? `<aside class="ms-kort" aria-label="Godt at vide">${kort}</aside>` : ''}</div>`;
   const faner = (base, F, aktiv, label) => `<nav class="faner ms-faner" aria-label="${label}">${F.map(([k, n, tal]) => `<a href="#${base}/${k}"${k === aktiv ? ' aria-current="page"' : ''}>${n}${tal ? ` <span class="tal-pille">${tal}</span>` : ''}</a>`).join('')}</nav>`;
   /* Tom tilstand: én maskot, én kæk overskrift, én sætning, én knap */
-  const tm = (img, alt, h, p, knap) => `<div class="tm"><img src="${img}" alt="${alt}" width="220" height="220" loading="lazy"><h2>${h}</h2><p>${p}</p>${knap ? `<div class="knapper">${knap}</div>` : ''}</div>`;
+  const tm = (img, alt, h, p, knap, lille) => `<div class="tm${lille ? ' lille' : ''}"><img src="${img}" alt="${alt}" width="220" height="220" loading="lazy"><h2>${h}</h2><p>${p}</p>${knap ? `<div class="knapper">${knap}</div>` : ''}</div>`;
   const hjKort = (ikon, h, p, link) => `<div class="hj-kort">${ikon}<h3>${h}</h3><p>${p}</p>${link || ''}</div>`;
   const ikonRund = n => `<span class="ik-rund">${ik(n)}</span>`;
 
@@ -45,8 +45,8 @@ window.BYDR_SIDER = function (U) {
       shows: (s ? `<section class="ms-sek"><h2 class="ms-h2">Live nu</h2><div class="grid-live">${skort(s)}</div></section>` : '')
         + (alle ? `<section class="ms-sek"><h2 class="ms-h2">Kommende shows</h2><div class="grid-live">${plan.map(kkort).join('')}${mine.map(showKort).join('')}</div></section>`
           : egen ? tm('app/img/saelg.webp', 'Maskotten sidder klar foran kameraet med en sko', 'Din kanal er klar. <span>Nu mangler den et show.</span>', 'Planlæg en aften, så kan dine følgere få en påmindelse.', `<a class="knap acc stor" href="${B.faerdig ? '#saelg-show' : '#saelg'}">${ik('kalender')}Planlæg show</a>`)
-          : tm('img/bund.webp', 'Maskotten ligger og venter på bakkerne', 'Intet show lige nu.', `Følg ${esc(navn)}, så får du besked, når der er show.`, skift('Følg', 'Følger', 'hjerte', true))),
-      anmeldelser: tm('img/maskot-kig.webp', 'Maskotten kigger nysgerrigt op over kanten', 'Ingen anmeldelser endnu.', egen ? 'Når en køber har fået sin vare, kan de anmelde handlen her.' : 'Anmeldelser kommer fra købere, der har fået deres vare.'),
+          : tm('img/trin/live.webp', '', 'Intet show lige nu.', `Følg ${esc(navn)}, så får du besked, når der er show.`, skift('Følg', 'Følger', 'hjerte', true), true)),
+      anmeldelser: tm('img/trin/se.webp', '', 'Ingen anmeldelser endnu.', egen ? 'Når en køber har fået sin vare, kan de anmelde handlen her.' : 'Anmeldelser kommer fra købere, der har fået deres vare.', '', true),
       om: `<div class="ms-kortgrid"><div class="boks"><h3>Om ${esc(navn)}</h3><p class="mut">${esc(om) || (egen ? 'Fortæl, hvad du sælger, og hvornår du plejer at gå live.' : 'Sælgeren har ikke skrevet noget endnu.')}</p>${egen ? `<a class="link" href="#profil">Skriv om din kanal</a>` : ''}</div>
         <div class="boks"><h3>${ik('skjold')} Køb trygt</h3><p class="mut">Alt, du vinder her, er dækket af <a class="link" href="#beskyt">Tryg handel</a>.</p></div>
         ${egen && B.kat && B.kat.length ? `<div class="boks"><h3>Sælger</h3><div class="bk-kat">${B.kat.map(k => `<span>${esc(katNavn(k))}</span>`).join('')}</div></div>` : ''}</div>`
@@ -67,7 +67,7 @@ window.BYDR_SIDER = function (U) {
     const html = saelgOrig(fane);
     if (!butik().faerdig) return side({a: 'saelg', titel: 'Sælg', linje: 'Gå live, og sælg det, du har derhjemme.', ind: html});
     return side({a: 'saelg', titel: 'Sælg', linje: 'Dine shows, varer, ordrer og penge samlet ét sted.', handling: `<a class="knap acc" href="#saelg-show">${ik('kalender')}Planlæg show</a>`, ind: html,
-      kort: hjKort(`<img src="app/img/maskot-logo.webp" alt="Maskotten smiler" width="64" height="64">`, 'Øv dig først.', 'Prøv knapperne i øvetilstand. Kun du kan se det.', `<a class="link" href="#saelg-oev">Åbn øvetilstand</a>`)});
+      kort: hjKort(ikonRund('video'), 'Øv dig først.', 'Prøv knapperne i øvetilstand. Kun du kan se det.', `<a class="link" href="#saelg-oev">Åbn øvetilstand</a>`)});
   };
 
   /* ---------- 3. Mine køb ---------- */
@@ -88,7 +88,7 @@ window.BYDR_SIDER = function (U) {
     const tekst = {aktive: 'Du byder ikke på noget lige nu.', vundet: 'Det, du vinder, lander her med det samme.', afsendt: 'Her følger du pakken, når sælgeren har sendt den.', modtaget: 'Her står alt det, du har fået hjem.'}[fane];
     return side({a: 'koeb', titel: 'Mine køb', linje: 'Dine bud, det du har vundet, og hvor pakken er.', ind: faner('koeb', F, fane, 'Mine køb')
       + (liste.length ? `<div class="kk-liste">${liste.map(koebKort).join('')}</div>`
-        : tm('img/trin/find.webp', 'Maskotten går med en lygte og leder efter fund', 'Ingen køb endnu. <span>Der er noget, der venter på dit bud.</span>', tekst, `<a class="knap acc stor" href="#live">${ik('soeg')}Find shows</a>`)),
+        : tm('img/kort-byd.webp', '', 'Ingen køb endnu. <span>Der er noget, der venter på dit bud.</span>', tekst, `<a class="knap acc stor" href="#live">${ik('soeg')}Find shows</a>`, true)),
       kort: hjKort(ikonRund('skjold'), 'Alle køb er dækket.', 'Kommer varen ikke, eller ligner den ikke det, du så, hjælper vi.', `<a class="link" href="#beskyt">Læs om Tryg handel</a>`)});
   };
 
@@ -103,7 +103,7 @@ window.BYDR_SIDER = function (U) {
       <div class="felt"><label for="pm-foer">Hvor lang tid før</label><select id="pm-foer" name="foer">${[['5', '5 minutter'], ['15', '15 minutter'], ['30', '30 minutter'], ['60', '1 time']].map(([v, n]) => `<option value="${v}"${v === I.foer ? ' selected' : ''}>${n}</option>`).join('')}</select></div></form></section>`;
     return side({a: 'paamindelser', titel: 'Påmindelser', linje: 'Shows, du har bedt os minde dig om.', ind: (P.length
       ? `<section class="ms-sek"><h2 class="ms-h2">Kommende.</h2><div class="pm-liste">${P.map(p => `<a class="pm" href="#kanal-${esc(p.bruger)}"><span class="pm-tid"><b>${nedtael(p.tid)}</b><small>${tid(p.tid)}</small></span>${av(p.navn, 'm')}<span class="pm-info"><b>${esc(p.titel)}</b><small>${esc(p.navn)}</small></span>${ik('hoejre')}</a>`).join('')}</div></section>`
-      : tm('img/bund.webp', 'Maskotten ligger på bakkerne og venter', 'Du får aldrig et hammerslag galt i halsen.', 'Tryk <b>Påmind mig</b> på et show, så giver vi besked, lige før det starter.', `<a class="knap acc stor" href="#live">${ik('soeg')}Find shows</a>`)) + valg,
+      : tm('img/trin/live.webp', '', 'Du får aldrig et hammerslag galt i halsen.', 'Tryk <b>Påmind mig</b> på et show, så giver vi besked, lige før det starter.', `<a class="knap acc stor" href="#live">${ik('soeg')}Find shows</a>`, true)) + valg,
       kort: hjKort(ikonRund('klokke'), 'Følg dine sælgere.', 'Så får du besked, hver gang de går live, også uden en påmindelse.', `<a class="link" href="#foelger">Se, hvem du følger</a>`)});
   };
 
@@ -111,7 +111,7 @@ window.BYDR_SIDER = function (U) {
   S.beskeder = valgt => {
     const M = D.beskeder || [];
     const traade = [...new Set(M.map(m => m.fra))];
-    if (!traade.length) return side({a: 'beskeder', titel: 'Beskeder', linje: 'Samtaler med sælgere og købere.', ind: tm('img/maskot-kig.webp', 'Maskotten kigger op over kanten', 'Stille her.', 'Skriv til en sælger fra deres kanal, eller fra et køb under Mine køb.', `<a class="knap acc stor" href="#koeb">${ik('pose')}Gå til Mine køb</a>`),
+    if (!traade.length) return side({a: 'beskeder', titel: 'Beskeder', linje: 'Samtaler med sælgere og købere.', ind: tm('img/trin/se.webp', '', 'Stille her.', 'Skriv til en sælger fra deres kanal, eller fra et køb under Mine køb.', `<a class="knap acc stor" href="#koeb">${ik('pose')}Gå til Mine køb</a>`, true),
       kort: hjKort(ikonRund('laas'), 'Betal altid på Bydr.', 'Beder nogen dig betale uden om Bydr, så skriv til os. Så er du ikke dækket.', `<a class="link" href="#beskyt">Læs om Tryg handel</a>`)});
     valgt = valgt && traade.includes(valgt) ? valgt : '';
     const aktiv = valgt || traade[0];
@@ -155,12 +155,12 @@ window.BYDR_SIDER = function (U) {
       <div class="gem-bjaelke" hidden><span>Du har ændringer, der ikke er gemt.</span><div class="knapper"><button class="knap" type="button" data-fortryd>Fortryd</button><button class="knap acc" type="submit">Gem</button></div></div>
     </form>`;
     return side({a: 'profil', titel: 'Indstillinger', linje: 'Din profil, din konto og hvordan vi kontakter dig.', handling: `<a class="knap kant" href="#kanal-mig">Se din kanal</a>`, ind,
-      kort: hjKort(`<img src="app/img/maskot-logo.webp" alt="Maskotten smiler" width="64" height="64">`, 'Din kanal er dit visitkort.', 'Et rigtigt billede og én linje om dig får flere til at følge dig.', `<a class="link" href="#i-profil">Ret din profil</a>`)});
+      kort: hjKort(ikonRund('bruger'), 'Din kanal er dit visitkort.', 'Et rigtigt billede og én linje om dig får flere til at følge dig.', `<a class="link" href="#i-profil">Ret din profil</a>`)});
   };
 
   /* ---------- 7. Tryg handel ---------- */
   S.beskyt = () => side({a: 'beskyt', titel: 'Tryg handel', linje: 'Sådan passer vi på dig, når du køber.', ind: `
-    <section class="th-hero"><div class="th-mask"><img src="img/maskot.webp" alt="Maskotten står klar til at hjælpe" width="400" height="400"><span class="th-skjold">${ik('skjold')}</span></div>
+    <section class="th-hero"><div class="th-ikon">${ik('skjold')}</div>
       <div><p class="kicker">Køberbeskyttelse</p><h2 class="th-h">Du er beskyttet. <span>Hver gang.</span></h2><p class="mut">Når du betaler gennem Bydr, holder vi på pengene, indtil du har fået din vare. Går noget galt, hjælper vi dig.</p>
       <div class="knapper"><a class="knap acc stor" href="#koeb">Få hjælp med et køb</a></div></div></section>
     <section class="ms-sek"><h2 class="ms-h2 stor">Hvis noget går galt.</h2><ol class="th-trin">

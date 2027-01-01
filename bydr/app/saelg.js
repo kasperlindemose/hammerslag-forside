@@ -147,7 +147,7 @@ window.BYDR_SAELG = function (U) {
     <span class="vk-pris">Startbud <b>${v.pris ? kr(v.pris) : '0 kr.'}</b></span>${v.auktion === 'sidste' ? `<span class="sidste">${ik('klokke')}Sidste chance</span>` : ''}</div></div>`;
   const showkort = s => `<div class="sk-kort"><div class="sk-cover" ${s.cover ? `style="background-image:url(${s.cover})"` : ''}>${s.cover ? '' : katImg(s.kat)}<span class="sk-tid">${s.tid ? U.tid(s.tid) : 'Dato og tid'}</span></div>
     <div class="skort-info">${avatar('s')}<div><h3>${esc(s.titel || 'Titel på showet')}</h3><p>${esc(B.navn || 'Dit navn')}</p><p>${esc(katNavn(s.kat) || '')}</p></div></div></div>`;
-  const tomt = (img, h, p, knap, alt) => `<div class="tm"><img src="${img}" alt="${alt || ''}" width="200" height="200"><h2>${h}</h2><p>${p}</p>${knap ? `<div class="knapper">${knap}</div>` : ''}</div>`;
+  const tomt = (img, h, p, knap, alt) => `<div class="tm lille"><img src="${img}" alt="${alt || ''}" width="200" height="200"><h2>${h}</h2><p>${p}</p>${knap ? `<div class="knapper">${knap}</div>` : ''}</div>`;
 
   S.saelg = fane => {
     if (!B.faerdig) return `<div class="flow">${velkomst()}</div>`;
@@ -156,10 +156,10 @@ window.BYDR_SAELG = function (U) {
     const F = [['shows', 'Shows'], ['varer', 'Varer til shows'], ['ordrer', 'Ordrer'], ['udbetalinger', 'Udbetalinger']];
     const ind = {
       shows: B.shows.length ? `<div class="grid-live">${B.shows.map(showkort).join('')}</div><div class="knapper"><a class="knap" href="#saelg-show">${ik('plus')}Planlæg et show</a></div>`
-        : tomt('img/scene.webp', 'Scenen venter.', 'Vælg en aften, så kan købere få en påmindelse.', `<a class="knap acc stor" href="#saelg-show">${ik('kalender')}Planlæg et show</a>`, 'Maskotten står klar på en scene'),
+        : tomt('img/trin/live.webp', 'Scenen venter.', 'Vælg en aften, så kan købere få en påmindelse.', `<a class="knap acc stor" href="#saelg-show">${ik('kalender')}Planlæg et show</a>`, ''),
       varer: B.varer.length ? `<div class="vare-grid">${B.varer.map(varekort).join('')}</div><div class="knapper"><a class="knap" href="#saelg-vare">${ik('plus')}Læg en vare op</a></div>`
         : tomt('img/trin/varer.webp', 'Ingen varer endnu.', 'Læg dine ting klar før showet, så går det hurtigt.', `<a class="knap acc stor" href="#saelg-vare">${ik('plus')}Læg din første vare op</a>`),
-      ordrer: tomt('img/trin/send.webp', 'Ingen pakker at sende endnu.', 'Når nogen vinder noget i dit show, står ordren her med adresse og fragtlabel.', '', 'Maskotten trækker en vogn med pakker'),
+      ordrer: tomt('img/kort-fragt.webp', 'Ingen pakker at sende endnu.', 'Når nogen vinder noget i dit show, står ordren her med adresse og fragtlabel.', '', ''),
       udbetalinger: (B.id && B.bank ? tomt('img/kort-saelg.webp', 'Ingen udbetalinger endnu.', 'Når du har solgt noget, kan du se her, hvornår pengene lander på din konto.', '')
         : `<div class="boks papir-kort">${ik('penge')}<div><h3>Sæt udbetaling op.</h3><p class="mut">MitID og bankkonto skal være på plads, før vi kan sende dig penge. Du kan planlægge shows uden.</p></div><a class="knap acc" href="#saelg-papirer">Sæt op</a></div>`) + gebyr()
     }[fane] || '';
