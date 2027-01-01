@@ -663,3 +663,4 @@ img.av{object-fit:cover;padding:0}
 .mh-rediger{display:inline-flex;align-items:center;gap:2px;margin-top:2px;color:var(--pink);font-size:13px;font-weight:700}
 .mh-rediger svg.i{width:14px;height:14px;transition:transform var(--hurtig)}
 .menu a.menu-hoved:hover .mh-rediger svg.i{transform:translateX(3px)}
+.egen-show .es-cover{aspect-ratio:16/9;margin:calc(-1 * var(--s4)) calc(-1 * var(--s4)) var(--s3);border-radius:var(--r-kort) var(--r-kort) 0 0;background:var(--kort) center/cover}

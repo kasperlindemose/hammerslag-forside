@@ -155,7 +155,7 @@ window.BYDR_SAELG = function (U) {
     return `<div class="lobby faerdig"><img class="faerdig-img" src="app/img/trin-live.webp" alt="" width="300" height="240"><h1 class="stor-h">Dit show er planlagt. <span>Fortæl det til nogen.</span></h1>
     <p class="mut">${esc(s.titel)} · ${U.tid(s.tid)}</p>
     <div class="del-felt"><input id="del-link" readonly value="${link}" aria-label="Link til dit show"><button class="knap acc" type="button" data-kopier>${ik('del')}Kopiér link</button></div>
-    <div class="knapper"><a class="knap stor" href="#live">Til Hjem</a><a class="knap kant stor" href="#saelg-show">${ik('kalender')}Planlæg et show mere</a></div></div>`; };
+    <div class="knapper"><a class="knap stor" href="#kanal-mig">${ik('bruger')}Se din kanal</a><a class="knap kant stor" href="#saelg-show">${ik('kalender')}Planlæg et show mere</a></div></div>`; };
 
   S['saelg-nyt'] = S['saelg-show'];
 

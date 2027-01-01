@@ -172,11 +172,13 @@
   /* Kanal (sælgerprofil), som en Twitch-kanal */
   S.kanal = (b, fane) => {
     const egen = erMig(b), navn = egen ? migNavn : b, avN = egen ? mig.navn : navn;
-    const s = D.live.find(x => x.bruger === b), plan = D.kommende.filter(x => x.bruger === b);
+    const mine = () => { try { const B = JSON.parse(localStorage.getItem('bydr-butik') || '{}'); return (B.shows || []).filter(x => x.tid && new Date(x.tid) > new Date(Date.now() - 3 * 36e5)).sort((x, y) => x.tid.localeCompare(y.tid)).map(x => Object.assign({}, x, {bruger: 'mig', navn: mig.navn})); } catch (e) { return []; } };
+    const s = D.live.find(x => x.bruger === b), plan = egen ? mine() : D.kommende.filter(x => x.bruger === b);
+    const egetKort = x => `<div class="boks egen-show">${x.cover ? `<div class="es-cover" style="background-image:url('${x.cover}')"></div>` : ''}<p class="link" style="font-size:13px;margin-bottom:4px">${tid(x.tid)}</p><h3>${esc(x.titel)}</h3><p class="mut">${esc(katNavn(x.kat))}</p></div>`;
     fane = ['hjem', 'om', 'tidsplan', 'anmeldelser'].includes(fane) ? fane : 'hjem';
     const F = [['hjem', 'Hjem'], ['om', 'Om'], ['tidsplan', 'Streamingplan'], ['anmeldelser', 'Anmeldelser']];
     const om = egen ? (mig.om || 'Fortæl, hvad du sælger, og hvornår du plejer at gå live.') : '';
-    const planListe = plan.length ? `<div class="grid-live">${plan.map(kkort).join('')}</div>` : tom('<img src="app/img/trin-live.webp" alt="" width="96" height="96" style="border-radius:10px;object-fit:cover">', 'Intet planlagt endnu', 'Kommende shows står her, så følgere kan få en påmindelse.', egen ? `<a class="knap acc" href="#saelg-nyt">${ik('kalender')}Planlæg et show</a>` : '');
+    const planListe = plan.length ? `<div class="grid-live">${plan.map(egen ? egetKort : kkort).join('')}</div>` : tom('<img src="app/img/trin-live.webp" alt="" width="96" height="96" style="border-radius:10px;object-fit:cover">', 'Intet planlagt endnu', 'Kommende shows står her, så følgere kan få en påmindelse.', egen ? `<a class="knap acc" href="#saelg">${ik('kalender')}Planlæg show</a>` : '');
     const ind = {
       hjem: (s ? sek('Live nu', `<div class="grid-live">${skort(s)}</div>`) : '') + sek('Streamingplan', planListe),
       om: `<div class="to-kol"><div class="boks"><h3>Om ${esc(navn)}</h3><p class="mut">${esc(om)}</p></div><div class="boks"><h3>Køb trygt</h3><p class="mut">Alle køb på Bydr er dækket af <a class="link" href="#beskyt">Tryg handel</a>.</p></div></div>`,
@@ -184,12 +186,12 @@
       anmeldelser: tom(ik('chat'), 'Ingen anmeldelser endnu', 'Når nogen har købt og fået deres vare, kan de anmelde handlen her.')
     }[fane];
     return `<section class="kanal-hero" aria-label="Kanalbanner">
-        <div class="offline-kort"><span class="off-tag">${s ? 'LIVE' : 'OFFLINE'}</span><h1>${s ? esc(s.titel) : egen ? 'Det her er din kanal' : 'Hils på ' + esc(navn) + '!'}</h1><p>${esc(om) || 'Følg kanalen, så får du besked, når der er show.'}</p>
-          ${egen ? `<a class="knap acc" href="#saelg">${ik('video')}Gå live</a>` : skift('Slå notifikationer til', 'Notifikationer er slået til', 'klokke')}</div>
+        <div class="offline-kort"><span class="off-tag">${s ? 'LIVE' : 'OFFLINE'}</span><h1>${s ? esc(s.titel) : egen ? 'Din kanal' : 'Hils på ' + esc(navn) + '!'}</h1><p>${esc(om) || 'Følg kanalen, så får du besked, når der er show.'}</p>
+          ${egen ? `<a class="knap acc" href="#saelg">${ik('kalender')}Planlæg show</a>` : skift('Slå notifikationer til', 'Notifikationer er slået til', 'klokke')}</div>
         <div class="off-scene"><img src="app/img/scene.webp" alt="" width="1200" height="800"><div class="ny"><b>${plan.length ? esc(plan[0].titel) : 'Intet show planlagt'}</b>${plan.length ? tid(plan[0].tid) : 'Næste show står her, når det er planlagt.'}</div></div>
       </section>
       <div class="kanal-linje">${av(avN, 'l' + (s ? ' live' : ''))}<div class="navn"><h2>${esc(navn)}</h2><p>${s ? 'Live nu' : 'Offline'}</p></div>
-        ${egen ? `<a class="knap kant" href="#profil">${ik('tandhjul')}Rediger kanal</a>` : skift('Følg', 'Følger', 'hjerte', true)}</div>
+        ${egen ? `<a class="knap kant" href="#profil">${ik('bruger')}Rediger profil</a>` : skift('Følg', 'Følger', 'hjerte', true)}</div>
       <nav class="faner kanal-faner" aria-label="Kanal">${F.map(([k, n]) => `<a href="#kanal-${esc(b)}/${k}"${k === fane ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
       <div class="kanal-ind">${ind}</div>`;
   };
@@ -247,7 +249,7 @@
   }
   function menu() {
     $('#menu').innerHTML = `<a class="menu-hoved" href="#profil" aria-label="Rediger profil">${av(mig.navn, 'm')}<div><b>${esc(mig.navn || 'Din profil')}</b>${mig.mail ? `<small>${esc(mig.mail)}</small>` : ''}<span class="mh-rediger">Rediger profil ${ik('hoejre')}</span></div></a><hr>
-      <a href="#kanal-mig">${ik('bruger')}Kanal</a><a href="#saelg">${ik('video')}Sælg</a><a href="#koeb">${ik('pose')}Mine køb</a><a href="#paamindelser">${ik('klokke')}Påmindelser</a><a href="#beskeder">${ik('post')}Beskeder</a><hr>
+      <a href="#kanal-mig">${ik('bruger')}Din kanal</a><a href="#koeb">${ik('pose')}Mine køb</a><a href="#paamindelser">${ik('klokke')}Påmindelser</a><a href="#beskeder">${ik('post')}Beskeder</a><hr>
       <a href="#profil">${ik('tandhjul')}Indstillinger</a><a href="#beskyt">${ik('skjold')}Tryg handel</a><a href="#hjaelp">${ik('hjaelp')}Hjælp</a><hr>
       <a href="index.html" data-logud>${ik('ud')}Log ud</a>`;
   }
