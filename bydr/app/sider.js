@@ -56,11 +56,11 @@ window.BYDR_SIDER = function (U) {
         <form id="rp-form" class="rp-form" novalidate>
           <section class="rp-kort" aria-labelledby="rp-h-bil"><h2 id="rp-h-bil">Billeder</h2>
             <div class="rp-banner" id="rp-banner"${bannerStil(K.banner)}>
-              <label class="knap rp-bknap">${ik('plus')}<span>${K.banner ? 'Skift banner' : 'Tilføj banner'}</span><input class="sr" type="file" accept="image/jpeg,image/png,image/webp" data-rp="banner"></label>
+              <label class="knap rp-bknap">${ik('billede')}<span>${K.banner ? 'Skift banner' : 'Tilføj banner'}</span><input class="sr" type="file" accept="image/jpeg,image/png,image/webp" data-rp="banner"></label>
               ${K.banner ? `<button class="rp-x" type="button" data-rp-fjern="banner" aria-label="Fjern banner">${ik('luk')}</button>` : ''}
             </div>
             <div class="rp-avrad">${avatarH(K.avatar, K.navn, 'l')}
-              <div class="rp-avknap"><label class="knap kant">${ik('plus')}<span>Skift</span><input class="sr" type="file" accept="image/jpeg,image/png,image/webp" data-rp="avatar"></label>
+              <div class="rp-avknap"><label class="knap rp-skift">${ik('billede')}<span>Skift profilbillede</span><input class="sr" type="file" accept="image/jpeg,image/png,image/webp" data-rp="avatar"></label>
                 ${K.avatar ? `<button class="knap rp-fjern" type="button" data-rp-fjern="avatar">Fjern</button>` : ''}</div></div>
             <p class="rp-hint">Profilbillede: kvadratisk, mindst 400 × 400 px. Banner: 1600 × 400 px. JPG, PNG eller WebP, højst 5 MB.</p>
           </section>
