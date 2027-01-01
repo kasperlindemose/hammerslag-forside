@@ -78,7 +78,7 @@
       ? `<a class="k-scene" href="#show-${esc(s.bruger)}"${s.billede ? ` style="background:url('${esc(s.billede)}') center/cover"` : ''}><span class="maerke live">LIVE</span><span class="seere">${seere(s.seere)}</span></a>
          <div class="k-info"><div class="skort-info" style="padding:0">${av(s.navn, 'm live')}<div><h3>${esc(s.navn)}</h3><p>${esc(katNavn(s.kategori))}</p></div></div><h2>${esc(s.titel)}</h2><div class="knapper"><a class="knap acc stor" href="#show-${esc(s.bruger)}">Se med</a></div></div>`
       : `<div class="k-scene"><img src="app/img/scene.webp" alt="Bydr-maskotten står klar på en scene med kamera og lys" width="1200" height="800"><span class="maerke off">SCENEN ER LEDIG</span></div>
-         <div class="k-info"><h2>Har du noget derhjemme? <span>Så er scenen din.</span></h2><p>Gå live fra sofaen, vis dine ting frem, og lad buddene komme.</p><div class="knapper"><a class="knap acc stor" href="#saelg">${ik('video')}Gå live</a><a class="knap stor" href="#saelg-nyt">Planlæg et show</a></div></div>`;
+         <div class="k-info"><h2>Har du noget derhjemme? <span>Så er scenen din.</span></h2><p>Gå live fra sofaen, vis dine ting frem, og lad buddene komme.</p><div class="knapper"><a class="knap acc stor" href="#kanal-mig">${ik('video')}Gå live</a><a class="knap stor" href="#saelg-nyt">Planlæg et show</a></div></div>`;
     return `<section class="karrusel" aria-label="Fremhævet">
       <button class="ikon-knap k-pil" type="button" aria-label="Forrige">${ik('venstre')}</button>
       <div class="k-side" style="background-image:url(app/img/trin-varer.webp)" aria-hidden="true"></div>
@@ -106,9 +106,9 @@
   /* Få streams: de fylder firkanterne én efter én, og maskotten kigger op over den næste ledige plads */
   const faa = live => {
     const n = live.length, tomme = 3 - n, kigPaa = n ? 0 : 1; /* ingen live: maskotten i midten */
-    const status = n ? `${n} er live lige nu. <a href="#saelg">Der er plads til flere</a>` : 'Ingen er live lige nu.';
+    const status = n ? `${n} er live lige nu. <a href="#kanal-mig">Der er plads til flere</a>` : 'Ingen er live lige nu.';
     return `<section><div class="sek-top"><h2>Live nu <span class="status">· ${status}</span></h2></div>
-      <div class="grid-live faa">${live.map(skort).join('')}${Array.from({length: tomme}, (_, i) => (i === kigPaa ? `<a class="skelet med-kig" href="#saelg">${KIG}<span class="sk-bil scene-cta"><b>Scenen er <em>ledig</em></b><span class="knap acc stor">${ik('video')}Gå live</span></span>` : `<div class="skelet" aria-hidden="true"><i class="sk-bil"></i>`)+`<div class="sk-info" aria-hidden="true"><i class="sk-av"></i><div><i class="sk-l"></i><i class="sk-l k"></i></div></div>${i === kigPaa ? '</a>' : '</div>'}`).join('')}</div></section>`;
+      <div class="grid-live faa">${live.map(skort).join('')}${Array.from({length: tomme}, (_, i) => (i === kigPaa ? `<a class="skelet med-kig" href="#kanal-mig">${KIG}<span class="sk-bil scene-cta"><b>Scenen er <em>ledig</em></b><span class="knap acc stor">${ik('video')}Gå live</span></span>` : `<div class="skelet" aria-hidden="true"><i class="sk-bil"></i>`)+`<div class="sk-info" aria-hidden="true"><i class="sk-av"></i><div><i class="sk-l"></i><i class="sk-l k"></i></div></div>${i === kigPaa ? '</a>' : '</div>'}`).join('')}</div></section>`;
   };
   S.hjem = () => {
     const n = D.live.length;
@@ -128,7 +128,7 @@
     const n = katNavn(k), live = D.live.filter(s => s.kategori === k), komm = D.kommende.filter(s => s.kategori === k);
     return `<div style="display:flex;gap:24px;align-items:center">${kat(k) ? `<div class="kat-flade" style="width:120px;flex:none">${katImg(k)}</div>` : ''}<div><h1 class="titel" style="font-size:32px">${esc(n)}</h1><p class="mut">${live.length ? live.length + ' live nu' : 'Ingen live lige nu'}</p><div class="knapper" style="margin-top:12px">${skift('Følg', 'Følger', 'hjerte', true)}</div></div></div>
       <nav class="faner"><a href="#kategori-${k}" aria-current="page">Livekanaler</a></nav>
-      ${live.length ? `<div class="grid-live">${live.map(skort).join('')}</div>` : tom(katImg(k), `Ingen er live i ${esc(n)} lige nu`, 'Vær den første, eller kig forbi en anden kategori.', `<a class="knap acc" href="#saelg">${ik('video')}Gå live</a><a class="knap" href="#live">Alle kategorier</a>`)}
+      ${live.length ? `<div class="grid-live">${live.map(skort).join('')}</div>` : tom(katImg(k), `Ingen er live i ${esc(n)} lige nu`, 'Vær den første, eller kig forbi en anden kategori.', `<a class="knap acc" href="#kanal-mig">${ik('video')}Gå live</a><a class="knap" href="#live">Alle kategorier</a>`)}
       ${komm.length ? sek('Kommende shows', `<div class="grid-live">${komm.map(kkort).join('')}</div>`) : ''}`;
   };
 
@@ -156,7 +156,7 @@
     const video = s
       ? `<div class="spiller"${s.billede ? ` style="background-image:url('${esc(s.billede)}')"` : ''}><span class="maerke live">LIVE</span></div>`
       : `<div class="spiller off"><div class="offline-kort"><span class="off-tag">OFFLINE</span><h1>${esc(navn)} er ikke live lige nu</h1><p>${naeste ? 'Næste show: ' + tid(naeste.tid) : egen ? 'Dine følgere får besked, når du går live.' : 'Følg med, så får du besked, når der er show.'}</p>
-         <div class="knapper">${egen ? `<a class="knap acc" href="#saelg">${ik('video')}Gå live</a><a class="knap" href="#saelg-nyt">${ik('kalender')}Planlæg et show</a>` : skift('Følg', 'Følger', 'hjerte', true) + skift('Påmind mig', 'Påmindet', 'klokke')}</div></div></div>`;
+         <div class="knapper">${egen ? `<a class="knap acc" href="#kanal-mig">${ik('video')}Gå live</a><a class="knap" href="#saelg-nyt">${ik('kalender')}Planlæg et show</a>` : skift('Følg', 'Følger', 'hjerte', true) + skift('Påmind mig', 'Påmindet', 'klokke')}</div></div></div>`;
     return `<div class="rum"><div>
         ${video}
         <div class="rum-info">${av(avN, 'l' + (s ? ' live' : ''))}<div class="navn"><h2>${esc(navn)}</h2><h3>${s ? esc(s.titel) : 'Offline'}</h3><p>${s ? esc(katNavn(s.kategori)) : ''}</p></div>
