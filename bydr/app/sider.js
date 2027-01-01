@@ -13,7 +13,7 @@ window.BYDR_SIDER = function (U) {
   const DOMAENE = (U.D && U.D.domaene) || 'bydr.dk';
   const BN_MIN = 3, BN_MAX = 20;           /* [UDFYLD] regler for brugernavn: bekræft 3-20 tegn, a-z, 0-9, . og _ */
   const BN_DAGE = null;                    /* [UDFYLD] hvor mange dage der skal gå mellem to skift af brugernavn */
-  const BIO_MAX = 200;
+  const BIO_MAX = 300;
   const initialer = n => (n || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(o => o[0].toUpperCase()).join('') || '?';
   const avatarH = (src, navn, cls) => src ? `<img class="rp-av ${cls}" src="${src}" alt="Dit profilbillede">` : `<span class="rp-av rp-ini ${cls}" aria-hidden="true">${esc(initialer(navn))}</span>`;
   const bannerStil = src => src ? ` style="background-image:url('${src}')"` : '';
@@ -54,34 +54,37 @@ window.BYDR_SIDER = function (U) {
         <aside class="rp-prev" aria-label="Forhåndsvisning af din kanal"><p class="rp-lbl"><span class="rp-prik"></span>Forhåndsvisning</p><div id="rp-prev">${preview()}</div>
           <p class="rp-adr">${ik('del')}<span>${DOMAENE}/@<b id="rp-adr">${esc(K.bruger || 'brugernavn')}</b></span></p></aside>
         <form id="rp-form" class="rp-form" novalidate>
-          <section class="rp-kort" aria-labelledby="rp-h-bil"><h2 id="rp-h-bil">Billeder</h2>
-            <div class="rp-banner" id="rp-banner"${bannerStil(K.banner)}>
-              <label class="knap rp-bknap">${ik('billede')}<span>${K.banner ? 'Skift banner' : 'Tilføj banner'}</span><input class="sr" type="file" accept="image/jpeg,image/png,image/webp" data-rp="banner"></label>
-              ${K.banner ? `<button class="rp-x" type="button" data-rp-fjern="banner" aria-label="Fjern banner">${ik('luk')}</button>` : ''}
-            </div>
-            <div class="rp-avrad">${avatarH(K.avatar, K.navn, 'l')}
-              <div class="rp-avknap"><label class="knap rp-skift">${ik('billede')}<span>Skift profilbillede</span><input class="sr" type="file" accept="image/jpeg,image/png,image/webp" data-rp="avatar"></label>
-                ${K.avatar ? `<button class="knap rp-fjern" type="button" data-rp-fjern="avatar">Fjern</button>` : ''}</div></div>
-            <p class="rp-hint">Profilbillede: kvadratisk, mindst 400 × 400 px. Banner: 1600 × 400 px. JPG, PNG eller WebP, højst 5 MB.</p>
-          </section>
-
-          <section class="rp-kort" aria-labelledby="rp-h-navn"><h2 id="rp-h-navn">Navn</h2>
-            <div class="felt"><label for="rp-navn">Visningsnavn</label><input id="rp-navn" name="navn" value="${esc(K.navn)}" maxlength="30" autocomplete="nickname" aria-describedby="rp-navn-h rp-navn-f"><small id="rp-navn-h">Det står stort på din kanal.</small><p class="fejl" id="rp-navn-f" hidden></p></div>
-            <div class="felt"><label for="rp-bruger">Brugernavn</label>
+          <section class="rp-kort rp-tw" aria-labelledby="rp-h-prof"><h2 id="rp-h-prof" class="sr">Profil</h2>
+            <div class="rp-rad"><div class="rp-rl">Profilbillede</div><div class="rp-rf">
+              <div class="rp-avrad">${avatarH(K.avatar, K.navn, 'l')}
+                <div class="rp-avknap"><label class="knap rp-skift">${ik('billede')}<span>Skift profilbillede</span><input class="sr" type="file" accept="image/jpeg,image/png,image/webp" data-rp="avatar"></label>
+                  ${K.avatar ? `<button class="knap rp-fjern" type="button" data-rp-fjern="avatar">Fjern</button>` : ''}</div></div>
+              <small>Kvadratisk, mindst 400 × 400 px. JPG, PNG eller WebP, højst 5 MB.</small></div></div>
+            <div class="rp-rad"><div class="rp-rl">Profilbanner</div><div class="rp-rf">
+              <div class="rp-banner" id="rp-banner"${bannerStil(K.banner)}>
+                <label class="knap rp-bknap">${ik('billede')}<span>${K.banner ? 'Skift banner' : 'Tilføj banner'}</span><input class="sr" type="file" accept="image/jpeg,image/png,image/webp" data-rp="banner"></label>
+                ${K.banner ? `<button class="rp-x" type="button" data-rp-fjern="banner" aria-label="Fjern banner">${ik('luk')}</button>` : ''}
+              </div>
+              <small>1600 × 400 px. JPG, PNG eller WebP, højst 5 MB.</small></div></div>
+            <div class="rp-rad"><label class="rp-rl" for="rp-bruger">Brugernavn</label><div class="rp-rf">
               <div class="rp-at"><span aria-hidden="true">@</span><input id="rp-bruger" name="bruger" value="${esc(K.bruger)}" maxlength="${BN_MAX + 5}" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="rp-bn-status rp-bn-regler"></div>
               <p class="rp-status" id="rp-bn-status" aria-live="polite"></p>
-              <small id="rp-bn-regler">${BN_MIN}–${BN_MAX} tegn. Kun små bogstaver, tal, punktum og understreg. Din kanal ligger på ${DOMAENE}/@<b id="rp-adr2">${esc(K.bruger || 'brugernavn')}</b>.
-                ${BN_DAGE ? `Du kan skifte brugernavn hver ${BN_DAGE}. dag.` : `Du kan skifte brugernavn hver <span class="ph">[UDFYLD] antal</span> dag.`}</small></div>
+              <small id="rp-bn-regler">${BN_MIN}–${BN_MAX} tegn: små bogstaver, tal, punktum og understreg. Din kanal: ${DOMAENE}/@<b id="rp-adr2">${esc(K.bruger || 'brugernavn')}</b>.
+                ${BN_DAGE ? `Du kan skifte brugernavn hver ${BN_DAGE}. dag.` : `Du kan skifte brugernavn hver <span class="ph">[UDFYLD] antal</span> dag.`}</small></div></div>
+            <div class="rp-rad"><label class="rp-rl" for="rp-navn">Vist navn</label><div class="rp-rf">
+              <input id="rp-navn" class="rp-in" name="navn" value="${esc(K.navn)}" maxlength="30" autocomplete="nickname" aria-describedby="rp-navn-h rp-navn-f">
+              <p class="fejl" id="rp-navn-f" hidden></p><small id="rp-navn-h">Det står stort på din kanal.</small></div></div>
+            <div class="rp-rad"><label class="rp-rl" for="rp-om">Profiltekst</label><div class="rp-rf">
+              <textarea id="rp-om" class="rp-in" name="om" rows="3" maxlength="${BIO_MAX}" placeholder="Hvad sælger du, og hvornår går du live?" aria-describedby="rp-om-h">${esc(K.om)}</textarea>
+              <div class="rp-lblrad"><small id="rp-om-h">Står under Om på din kanal.</small><span class="rp-tael" id="rp-tael">${K.om.length}/${BIO_MAX}</span></div></div></div>
+            <div class="rp-fod"><span class="rp-fod-t" id="rp-fod-t"></span><button class="knap" type="button" data-rp-fortryd disabled>Fortryd</button><button class="knap acc" type="button" data-rp-gem disabled>${ik('ja')}Gem ændringer</button></div>
           </section>
-
-          <section class="rp-kort" aria-labelledby="rp-h-om"><h2 id="rp-h-om">Om dig</h2>
-            <div class="felt"><div class="rp-lblrad"><label for="rp-om">Bio</label><span class="rp-tael" id="rp-tael">${K.om.length}/${BIO_MAX}</span></div>
-              <textarea id="rp-om" name="om" rows="4" maxlength="${BIO_MAX}" placeholder="Hvad sælger du, og hvornår går du live?">${esc(K.om)}</textarea></div>
+          <section class="rp-kort rp-tw" aria-labelledby="rp-h-slet"><h2 id="rp-h-slet" class="rp-h2">Slet din konto</h2>
+            <div class="rp-rad rp-slet"><div class="rp-rl">Slet din Bydr-konto</div><div class="rp-rf rp-slet-f"><p>Din kanal og dine shows forsvinder. Det kan ikke fortrydes.</p><button class="knap kant" type="button" data-rp-slet>Slet konto</button></div></div>
           </section>
         </form>
       </div>
 
-      <div class="rp-gem" id="rp-gem" role="region" aria-label="Ændringer, der ikke er gemt"><span>Du har ændringer, der ikke er gemt.</span><div class="knapper"><button class="knap" type="button" data-rp-fortryd>Fortryd</button><button class="knap acc" type="button" data-rp-gem>${ik('ja')}Gem</button></div></div>
     </div>`;
   };
 
@@ -124,7 +127,7 @@ window.BYDR_SIDER = function (U) {
   });
 
   /* ---------- Hændelser ---------- */
-  const visGem = () => { const g = $('#rp-gem'); if (g) g.classList.toggle('vis', aendret()); };
+  const visGem = () => { const a = aendret(); document.querySelectorAll('[data-rp-gem],[data-rp-fortryd]').forEach(k => { k.disabled = !a; }); const t = $('#rp-fod-t'); if (t) t.textContent = a ? 'Du har ændringer, der ikke er gemt.' : ''; };
   const tegnPrev = () => { const p = $('#rp-prev'); if (p) p.innerHTML = preview(); ['#rp-adr', '#rp-adr2'].forEach(s => { const e = $(s); if (e) e.textContent = K.bruger || 'brugernavn'; }); };
   let bnT = 0;
   const visBn = async () => {
@@ -193,6 +196,7 @@ window.BYDR_SIDER = function (U) {
     const t = e.target;
     const fj = t.closest('[data-rp-fjern]'); if (fj && K) { K[fj.dataset.rpFjern] = ''; tegnBilleder(); return; }
     if (t.closest('[data-rp-gem]')) { gemProfil(); return; }
+    if (t.closest('[data-rp-slet]')) { toast('Kontoen kan først slettes, når der er en rigtig konto.'); return; }
     if (t.closest('[data-rp-fortryd]')) { K = null; U.vis(true); return; }
   });
   /* Advarsel, hvis man forlader siden med ændringer, der ikke er gemt */
