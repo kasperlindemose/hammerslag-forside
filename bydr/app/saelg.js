@@ -7,6 +7,7 @@ window.BYDR_SAELG = function (U) {
   const LS = 'bydr-butik';
   const ny = () => ({trin: 0, kat: [], navn: (D.mig && D.mig.navn) || '', om: '', avatar: '', banner: '', firma: '', pakker: [], faerdig: false, varer: [], shows: [], id: false, bank: false});
   let B; try { B = Object.assign(ny(), JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) { B = ny(); }
+  const frisk = () => { try { Object.assign(B, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) {} };
   let toastT;
   const gem = (stille) => {
     try { localStorage.setItem(LS, JSON.stringify(B)); } catch (e) { toast('Kunne ikke gemme. Billedet er måske for stort.'); return; }
@@ -141,18 +142,23 @@ window.BYDR_SAELG = function (U) {
   /* ---------- Planlæg et show ---------- */
   let SH = null;
   const nytShow = () => ({titel: '', dag: '', kl: '19:00', kat: B.kat[0] || '', cover: '', varer: []});
-  S['saelg-show'] = () => { SH = SH || nytShow(); const t = SH.dag ? SH.dag + 'T' + (SH.kl || '19:00') : ''; return `<div class="flow bred">${tilbage('#kanal-mig', 'Din kanal')}
-    <h1 class="trin-h">Planlæg et show.</h1>
+  const showForm = ret => { const t = SH.dag ? SH.dag + 'T' + (SH.kl || '19:00') : ''; return `<div class="flow bred">${tilbage('#kanal-mig', 'Din kanal')}
+    <h1 class="trin-h">${ret ? 'Ret dit show.' : 'Planlæg et show.'}</h1>
     <div class="med-preview"><form class="form" id="showform" novalidate>
       <div class="felt"><label for="s-titel">Titel</label><input id="s-titel" maxlength="60" value="${esc(SH.titel)}" placeholder="Fx Sneakers fra skabet" aria-describedby="s-titel-f">${fejl('s-titel')}</div>
       <div class="to"><div class="felt"><label for="s-dag">Dato</label><input id="s-dag" type="date" value="${esc(SH.dag)}" min="${new Date().toISOString().slice(0, 10)}" aria-describedby="s-dag-f">${fejl('s-dag')}</div>
         <div class="felt"><label for="s-kl">Klokken</label><input id="s-kl" type="time" value="${esc(SH.kl)}"></div></div>
       <div class="felt"><label for="s-kat">Kategori</label><select id="s-kat">${KAT.map(([k, n]) => `<option value="${k}"${k === SH.kat ? ' selected' : ''}>${n}</option>`).join('')}</select></div>
       <div class="felt"><span class="lbl">Coverbillede</span>${upload('s-cover', SH.cover ? 'Skift cover' : 'Vælg cover', 'Bredt billede, 16:9')}</div>
-      <div class="knapper"><button class="knap acc stor" type="submit">${ik('kalender')}Planlæg show</button><a class="knap stor" href="#live">Annuller</a></div>
+      <div class="knapper">${ret ? `<button class="knap acc stor" type="submit">${ik('tjek')}Gem ændringer</button><a class="knap stor" href="#kanal-mig" data-annuller-ret>Annuller</a>` : `<button class="knap acc stor" type="submit">${ik('kalender')}Planlæg show</button><a class="knap stor" href="#live">Annuller</a>`}</div>
     </form><div class="preview-kol"><p class="lbl">Sådan ser købere det på Hjem</p><div id="s-prev">${showkort(Object.assign({}, SH, {tid: t}))}</div></div></div></div>`; };
+  S['saelg-show'] = () => { frisk(); if (!SH || SH.ret != null) SH = nytShow(); return showForm(false); };
+  S['saelg-ret'] = i => { frisk(); const n = Number(i), s = B.shows[n];
+    if (!s) return `<div class="flow">${tilbage('#kanal-mig', 'Din kanal')}<h1 class="trin-h">Showet findes ikke længere.</h1><p class="mut">Det er måske blevet slettet.</p></div>`;
+    if (!SH || SH.ret !== n) { const [dag, kl] = (s.tid || '').split('T'); SH = {titel: s.titel || '', dag: dag || '', kl: (kl || '19:00').slice(0, 5), kat: s.kat || '', cover: s.cover || '', varer: s.varer || [], ret: n}; }
+    return showForm(true); };
 
-  S['saelg-delt'] = () => { const s = B.shows[B.shows.length - 1]; if (!s) return S['saelg-show'](); const link = `https://${DOM}/${slug(B.navn)}`;
+  S['saelg-delt'] = () => { frisk(); const s = B.shows[B.shows.length - 1]; if (!s) return S['saelg-show'](); const link = `https://${DOM}/${slug(B.navn)}`;
     return `${tilbage('#kanal-mig', 'Din kanal')}<div class="lobby faerdig"><img class="faerdig-img" src="app/img/trin-live.webp" alt="" width="300" height="240"><h1 class="stor-h">Dit show er planlagt. <span>Fortæl det til nogen.</span></h1>
     <p class="mut">${esc(s.titel)} · ${U.tid(s.tid)}</p>
     <div class="del-felt"><input id="del-link" readonly value="${link}" aria-label="Link til dit show"><button class="knap acc" type="button" data-kopier>${ik('del')}Kopiér link</button></div>
@@ -219,6 +225,8 @@ window.BYDR_SAELG = function (U) {
       if (SH.titel.trim().length < 3) { visFejl('s-titel', 'Skriv en titel på mindst 3 tegn.'); $('#s-titel').setAttribute('aria-invalid', 'true'); $('#s-titel').focus(); ok = false; }
       if (!SH.dag) { visFejl('s-dag', 'Vælg en dato.'); $('#s-dag').setAttribute('aria-invalid', 'true'); if (ok) $('#s-dag').focus(); ok = false; }
       if (!ok) return;
+      frisk(); B.shows = B.shows || [];
+      if (SH.ret != null && B.shows[SH.ret]) { B.shows[SH.ret] = Object.assign({}, B.shows[SH.ret], {titel: SH.titel, tid: SH.dag + 'T' + SH.kl, kat: SH.kat, cover: SH.cover}); SH = null; gem(true); toast('✓ Showet er gemt'); location.hash = 'kanal-mig'; return; }
       B.shows.push({titel: SH.titel, tid: SH.dag + 'T' + SH.kl, kat: SH.kat, cover: SH.cover, varer: []}); SH = null; gem(true); location.hash = 'saelg-delt';
     }
   });

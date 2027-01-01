@@ -90,11 +90,12 @@ window.BYDR_SIDER = function (U) {
 
 
   /* ---------- Din kanal (din egen) ---------- */
-  const mineShows = () => (butik().shows || []).filter(x => x.tid && new Date(x.tid) > new Date(Date.now() - 3 * 36e5)).sort((a, b) => a.tid.localeCompare(b.tid));
+  const mineShows = () => (butik().shows || []).map((x, i) => Object.assign({}, x, {i})).filter(x => x.tid && new Date(x.tid) > new Date(Date.now() - 3 * 36e5)).sort((a, b) => a.tid.localeCompare(b.tid));
   const showKort = x => `<article class="dk-show">
       <div class="dk-cover${x.cover ? '' : ' rp-kb'}"${x.cover ? ` style="background-image:url('${x.cover}')"` : ''}>${x.cover ? '' : ik('kalender')}<span class="dk-dato">${esc(tid(x.tid))}</span></div>
       <div class="dk-show-ind"><div><h3>${esc(x.titel)}</h3><p>${esc(katNavn(x.kat))}</p></div>
-        <button class="dk-slet" type="button" data-dk-slet="${esc(x.tid)}|${esc(x.titel)}" aria-label="Slet showet ${esc(x.titel)}">${ik('skrald')}<span>Slet</span></button></div></article>`;
+        <div class="dk-show-knap"><a class="dk-ret" href="#saelg-ret/${x.i}" aria-label="Ret showet ${esc(x.titel)}">${ik('blyant')}<span>Ret</span></a>
+        <button class="dk-slet" type="button" data-dk-slet="${esc(x.tid)}|${esc(x.titel)}" aria-label="Slet showet ${esc(x.titel)}">${ik('skrald')}<span>Slet</span></button></div></div></article>`;
   const tal = n => Number(n).toLocaleString('da-DK');
   const flRad = f => `<li><a href="#kanal-${esc(f.bruger)}">${av(f.navn)}<span class="navn">${esc(f.navn)}<small>@${esc(f.bruger)}</small></span></a></li>`;
   const flIndhold = fane => {
