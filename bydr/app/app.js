@@ -50,7 +50,7 @@
   const kat = k => KAT.find(x => x[0] === k);
   const katNavn = k => (kat(k) || [k, k])[1];
   const katImg = (k, cls) => kat(k) ? `<img${cls ? ` class="${cls}"` : ''} src="app/img/kat-${kat(k)[2]}.webp" alt="" width="240" height="240" loading="lazy">` : '';
-  const av = (navn, cls) => (butikBillede && navn && navn === mig.navn) ? `<img class="av${cls ? ' ' + cls : ''}" src="${butikBillede}" alt="">` : `<span class="av${cls ? ' ' + cls : ''}">${(navn || '').trim() ? esc(navn.trim()[0].toUpperCase()) : ik('bruger')}</span>`;
+  const av = (navn, cls) => ((mig.avatar || butikBillede) && navn && navn === mig.navn) ? `<img class="av${cls ? ' ' + cls : ''}" src="${mig.avatar || butikBillede}" alt="">` : `<span class="av${cls ? ' ' + cls : ''}">${(navn || '').trim() ? esc(navn.trim()[0].toUpperCase()) : ik('bruger')}</span>`;
   const migNavn = mig.navn || 'Din kanal';
   const erMig = b => b === 'mig' || (mig.bruger && b === mig.bruger);
   const tid = s => { const d = new Date(s); if (isNaN(d)) return ''; return d.toLocaleDateString('da-DK', {weekday: 'short', day: 'numeric', month: 'short'}) + ' kl. ' + d.toLocaleTimeString('da-DK', {hour: '2-digit', minute: '2-digit'}); };
@@ -284,7 +284,7 @@
     document.title = (navne[side] ? navne[side] + ' · ' : '') + 'Bydr';
     $('#menu').classList.remove('aaben'); $('#av-knap').setAttribute('aria-expanded', 'false');
     if (!behold) window.scrollTo(0, 0);
-    if (SAELG) SAELG.efterVis(r);
+    if (SAELG) SAELG.efterVis(r); if (SIDER) SIDER.efterVis(r);
   }
 
   /* ---------- Klik ---------- */
@@ -345,6 +345,8 @@
   const ul = D.beskeder.length; if (ul) $('#post-knap').insertAdjacentHTML('beforeend', `<span class="prik-tal">${ul}</span>`);
 
   const SAELG = window.BYDR_SAELG ? window.BYDR_SAELG({S, D, ik, esc, kr, KAT, katImg, katNavn, tid, skift, vis}) : null;
+  const opdaterMig = () => { $('#av-knap').innerHTML = av(mig.navn); menu(); };
+  const SIDER = window.BYDR_SIDER ? window.BYDR_SIDER({S, D, ik, esc, kr, av, tid, skift, kkort, skort, katNavn, katImg, mig, vis, opdaterMig}) : null;
   sidebjaelke(); menu(); saetLille(start); vis();
   addEventListener('hashchange', vis);
 })();
