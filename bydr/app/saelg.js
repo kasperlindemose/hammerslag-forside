@@ -1,4 +1,4 @@
-/* Bydr: sælgerdelen. "Bliv sælger", Min profil, læg en vare op, planlæg et show, øvetilstand og sælgerprofilen.
+/* Bydr: sælgerdelen. "Bliv sælger" (opret profil) og planlæg et show.
    Kun layout og flow. Alt gemmes i browseren (localStorage), indtil der er en rigtig backend.
    Intet opdigtet indhold: alt, der vises, er det, sælgeren selv har skrevet. */
 window.BYDR_SAELG = function (U) {
@@ -101,12 +101,10 @@ window.BYDR_SAELG = function (U) {
     <img class="faerdig-img" src="img/maskot-hammer.webp" alt="" width="400" height="400">
     <h1 class="stor-h">Din profil er klar. <span>Nu mangler du bare et show.</span></h1>
     <p class="mut">${esc(B.navn)} ligger på ${DOM}/${slug(B.navn)}.</p>
-    <div class="tre-knapper">
+    <div class="tre-knapper en">
       <a class="stort-valg" href="#saelg-show">${ik('kalender')}<b>Planlæg dit første show</b></a>
-      <a class="stort-valg" href="#saelg-vare">${ik('plus')}<b>Læg varer klar</b></a>
-      <a class="stort-valg" href="#saelg-oev">${ik('video')}<b>Øv dig i øvetilstand</b></a>
     </div>
-    <a class="link-knap" href="#saelg">Gå til Min profil</a></div>`;
+    <a class="link-knap" href="#profil">Ret din profil</a></div>`;
 
   const konfetti = () => {
     const k = $('.konfetti'); if (!k || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -134,89 +132,15 @@ window.BYDR_SAELG = function (U) {
   };
   const visFejl = (id, t) => { const e = $('#' + id + '-f'); if (!e) return; e.hidden = false; e.querySelector('span').textContent = t; };
 
-  /* ---------- Min profil ---------- */
-  const punkter = () => [
-    ['Profil oprettet', true, '#saelg-start/2', 'Ret profil'],
-    ['Første show planlagt', B.shows.length > 0, '#saelg-show', 'Planlæg dit første show'],
-    ['Varer lagt klar', B.varer.length > 0, '#saelg-vare', 'Læg varer klar til showet'],
-    ['Identitet bekræftet', B.id, '#saelg-papirer', 'Bekræft med MitID'],
-    ['Bankkonto tilknyttet', B.bank, '#saelg-papirer', 'Tilknyt bankkonto']
-  ];
-  const varekort = v => `<div class="vk">${v.billeder && v.billeder[0] ? `<img src="${v.billeder[0]}" alt="">` : `<span class="vk-tom">${ik('pose')}</span>`}
-    <div class="vk-info"><b>${esc(v.titel || 'Titel på varen')}</b><small>${esc(v.stand || 'Stand')} · ${esc(katNavn(v.kat) || 'Kategori')}</small>
-    <span class="vk-pris">Startbud <b>${v.pris ? kr(v.pris) : '0 kr.'}</b></span>${v.auktion === 'sidste' ? `<span class="sidste">${ik('klokke')}Sidste chance</span>` : ''}</div></div>`;
+  /* ---------- Sælg: opret profil første gang, derefter planlæg et show ---------- */
   const showkort = s => `<div class="sk-kort"><div class="sk-cover" ${s.cover ? `style="background-image:url(${s.cover})"` : ''}>${s.cover ? '' : katImg(s.kat)}<span class="sk-tid">${s.tid ? U.tid(s.tid) : 'Dato og tid'}</span></div>
     <div class="skort-info">${avatar('s')}<div><h3>${esc(s.titel || 'Titel på showet')}</h3><p>${esc(B.navn || 'Dit navn')}</p><p>${esc(katNavn(s.kat) || '')}</p></div></div></div>`;
-  const tomt = (img, h, p, knap, alt) => `<div class="tm lille"><img src="${img}" alt="${alt || ''}" width="200" height="200"><h2>${h}</h2><p>${p}</p>${knap ? `<div class="knapper">${knap}</div>` : ''}</div>`;
-
-  S.saelg = fane => {
-    if (!B.faerdig) return `<div class="flow">${velkomst()}</div>`;
-    fane = ['shows', 'varer', 'ordrer', 'udbetalinger'].includes(fane) ? fane : 'shows';
-    const P = punkter(), gjort = P.filter(p => p[1]).length, naeste = P.find(p => !p[1]);
-    const F = [['shows', 'Shows'], ['varer', 'Varer til shows'], ['ordrer', 'Ordrer'], ['udbetalinger', 'Udbetalinger']];
-    const ind = {
-      shows: B.shows.length ? `<div class="grid-live">${B.shows.map(showkort).join('')}</div><div class="knapper"><a class="knap" href="#saelg-show">${ik('plus')}Planlæg et show</a></div>`
-        : tomt('img/trin/live.webp', 'Scenen venter.', 'Vælg en aften, så kan købere få en påmindelse.', `<a class="knap acc stor" href="#saelg-show">${ik('kalender')}Planlæg et show</a>`, ''),
-      varer: B.varer.length ? `<div class="vare-grid">${B.varer.map(varekort).join('')}</div><div class="knapper"><a class="knap" href="#saelg-vare">${ik('plus')}Læg en vare op</a></div>`
-        : tomt('img/trin/varer.webp', 'Ingen varer endnu.', 'Læg dine ting klar før showet, så går det hurtigt.', `<a class="knap acc stor" href="#saelg-vare">${ik('plus')}Læg din første vare op</a>`),
-      ordrer: tomt('img/kort-fragt.webp', 'Ingen pakker at sende endnu.', 'Når nogen vinder noget i dit show, står ordren her med adresse og fragtlabel.', '', ''),
-      udbetalinger: (B.id && B.bank ? tomt('img/kort-saelg.webp', 'Ingen udbetalinger endnu.', 'Når du har solgt noget, kan du se her, hvornår pengene lander på din konto.', '')
-        : `<div class="boks papir-kort">${ik('penge')}<div><h3>Sæt udbetaling op.</h3><p class="mut">MitID og bankkonto skal være på plads, før vi kan sende dig penge. Du kan planlægge shows uden.</p></div><a class="knap acc" href="#saelg-papirer">Sæt op</a></div>`) + gebyr()
-    }[fane] || '';
-    return `<div class="min-butik">
-      <div class="mb-top">${avatar('l')}<div><p class="kicker">Min sælgerprofil</p><h1 class="titel">${esc(B.navn)}</h1><a class="link" href="#kanal-mig">${DOM}/${slug(B.navn)}</a></div>
-        <div class="knapper"><a class="knap kant" href="#kanal-mig">Se din profil</a><a class="knap kant" href="#saelg-oev">${ik('video')}Øvetilstand</a></div></div>
-      <section class="tjekliste" aria-label="Kom i gang">
-        <div class="tl-top"><h2>${naeste ? 'Næste skridt.' : 'Alt er klar.'}</h2><span class="mut">${gjort} af ${P.length}</span></div>
-        <div class="trinbar"><span style="width:${gjort / P.length * 100}%"></span></div>
-        <ol>${P.map(([t, ok]) => `<li class="${ok ? 'ok' : ''}">${ik(ok ? 'ja' : 'cirkel')}<span>${t}</span></li>`).join('')}</ol>
-        ${naeste ? `<a class="knap acc stor" href="${naeste[2]}">${naeste[3]}</a>` : `<a class="knap acc stor" href="#saelg-oev">${ik('video')}Øv dig, før du går live</a>`}
-      </section>
-      <nav class="faner" aria-label="Min profil">${F.map(([k, n]) => `<a href="#saelg/${k}"${k === fane ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
-      <div class="mb-ind">${ind}</div>
-    </div>`;
-  };
-
-  /* Gebyr med regneeksempel (som "Prisen, du ser, er den, du betaler.") */
-  const gebyr = () => { const eks = D.eksempelpris || 200, g = Math.round(eks * D.gebyr) / 100; return `<section class="gebyr"><p class="kicker">Gebyr</p><h2>Du ser altid, hvad du får.</h2>
-    <p class="mut">Bydr tager ${D.gebyr} % af salgsprisen. Det koster intet at oprette en profil, lægge varer klar eller gå live.</p>
-    <div class="regne"><div><b>${kr(eks)}</b><small>en køber byder</small></div><i>−</i><div><b>${kr(g)}</b><small>gebyr til Bydr (${D.gebyr} %)</small></div><i>=</i><div class="du"><b>${kr(eks - g)}</b><small>du får udbetalt</small></div></div>
-    <p class="mut lille-t">Betalingsgebyr: ${D.betalingsgebyr != null ? esc(D.betalingsgebyr) : ph('betalingsgebyr')}. Udbetaling: ${D.udbetaling ? esc(D.udbetaling) : ph('hvornår pengene udbetales')}.</p></section>`; };
-
-  /* ---------- Papirer: MitID og bank ---------- */
-  S['saelg-papirer'] = () => `<div class="flow smal"><a class="link" href="#saelg">${ik('venstre')}Min profil</a>
-    <h1 class="trin-h">Papirer, før du får penge.</h1><p class="mut">Du kan oprette din profil og øve dig uden. Det her skal kun være på plads, før vi kan udbetale penge til dig.</p>
-    <div class="papir ${B.id ? 'ok' : ''}">${ik('skjold')}<div><b>Bekræft din identitet</b><small>Med MitID. Det tager under et minut.</small></div>${B.id ? `<span class="ok">${ik('ja')}Bekræftet</span>` : `<button class="knap acc" type="button" data-papir="id">Bekræft med MitID</button>`}</div>
-    <div class="papir ${B.bank ? 'ok' : ''}">${ik('penge')}<div><b>Tilknyt bankkonto</b><small>Reg.nr. og kontonummer. Pengene kommer her.</small></div>${B.bank ? `<span class="ok">${ik('ja')}Tilknyttet</span>` : `<button class="knap" type="button" data-papir="bank">Tilknyt bankkonto</button>`}</div>
-    <form class="form bankform" id="bankform" hidden novalidate><div class="to"><div class="felt"><label for="reg">Reg.nr.</label><input id="reg" inputmode="numeric" maxlength="4" placeholder="1234" aria-describedby="reg-f">${fejl('reg')}</div>
-      <div class="felt"><label for="konto">Kontonummer</label><input id="konto" inputmode="numeric" maxlength="10" placeholder="0012345678" aria-describedby="konto-f">${fejl('konto')}</div></div>
-      <button class="knap acc stor" type="submit">Gem bankkonto</button></form>
-    <p class="mut lille-t">MitID-tjek og bankoplysninger kræver en rigtig forbindelse. Indtil da gemmes intet ud over din browser.</p></div>`;
-
-  /* ---------- Læg en vare op ---------- */
-  let V = null;
-  const nyVare = () => ({titel: '', kat: B.kat[0] || '', stand: '', type: 'auktion', pris: '', auktion: 'normal', billeder: []});
-  S['saelg-vare'] = () => { V = V || nyVare(); return `<div class="flow bred"><a class="link" href="#saelg/varer">${ik('venstre')}Min profil</a>
-    <h1 class="trin-h">Læg en vare op.</h1><p class="mut">Læg den klar til dit næste show.</p>
-    <div class="med-preview"><form class="form" id="vareform" novalidate>
-      <div class="felt"><span class="lbl">Billeder <small class="mut">(op til 8)</small></span>
-        <div class="billed-raekke" id="v-bil">${V.billeder.map((b, i) => `<span class="bil"><img src="${b}" alt="Billede ${i + 1}"><button type="button" class="fjern" data-fjern="${i}" aria-label="Fjern billede ${i + 1}">${ik('luk')}</button></span>`).join('')}
-        ${V.billeder.length < 8 ? upload('v-fil', 'Træk billeder hertil', 'eller klik for at vælge', true) : ''}</div>${fejl('v-fil')}</div>
-      <div class="felt"><label for="v-titel">Titel</label><input id="v-titel" maxlength="60" value="${esc(V.titel)}" placeholder="Fx Nike Air Max 90, str. 42" aria-describedby="v-titel-f">${fejl('v-titel')}</div>
-      <div class="to"><div class="felt"><label for="v-kat">Kategori</label><select id="v-kat">${KAT.map(([k, n]) => `<option value="${k}"${k === V.kat ? ' selected' : ''}>${n}</option>`).join('')}</select></div>
-        <div class="felt"><label for="v-stand">Stand</label><select id="v-stand" aria-describedby="v-stand-f"><option value="">Vælg stand</option>${['Ny', 'Som ny', 'God', 'Brugt', 'Til reparation'].map(s => `<option${s === V.stand ? ' selected' : ''}>${s}</option>`).join('')}</select>${fejl('v-stand')}</div></div>
-      <div class="felt"><label for="v-pris">Startbud i kr.</label><input id="v-pris" inputmode="numeric" value="${esc(V.pris)}" placeholder="Fx 1" aria-describedby="v-pris-f">${fejl('v-pris')}</div>
-      <div class="felt"><span class="lbl">Auktionstype</span><div class="seg" role="radiogroup" aria-label="Auktionstype">
-        <button type="button" role="radio" data-vauk="normal" aria-checked="${V.auktion === 'normal'}">Normal</button><button type="button" role="radio" data-vauk="sidste" aria-checked="${V.auktion === 'sidste'}">${ik('klokke')}Sidste chance</button></div>
-        <small>${V.auktion === 'sidste' ? 'Uret starter forfra, hver gang nogen byder i de sidste sekunder.' : 'Hammeren falder, når uret når 0.'}</small></div>
-      <p class="mut lille-t">Varen sælges på auktion i dit show. Den kan ikke købes uden for showet.</p>
-      <div class="knapper"><button class="knap acc stor" type="submit">Læg varen op</button><a class="knap stor" href="#saelg/varer">Annuller</a></div>
-    </form><div class="preview-kol"><p class="lbl">Sådan ser den ud i showet</p><div id="v-prev" class="vk-show">${varekort(V)}</div></div></div></div>`; };
+  S.saelg = () => B.faerdig ? S['saelg-show']() : `<div class="flow">${velkomst()}</div>`;
 
   /* ---------- Planlæg et show ---------- */
   let SH = null;
   const nytShow = () => ({titel: '', dag: '', kl: '19:00', kat: B.kat[0] || '', cover: '', varer: []});
-  S['saelg-show'] = () => { SH = SH || nytShow(); const t = SH.dag ? SH.dag + 'T' + (SH.kl || '19:00') : ''; return `<div class="flow bred"><a class="link" href="#saelg/shows">${ik('venstre')}Min profil</a>
+  S['saelg-show'] = () => { SH = SH || nytShow(); const t = SH.dag ? SH.dag + 'T' + (SH.kl || '19:00') : ''; return `<div class="flow bred"><a class="link" href="#live">${ik('venstre')}Hjem</a>
     <h1 class="trin-h">Planlæg et show.</h1>
     <div class="med-preview"><form class="form" id="showform" novalidate>
       <div class="felt"><label for="s-titel">Titel</label><input id="s-titel" maxlength="60" value="${esc(SH.titel)}" placeholder="Fx Sneakers fra skabet" aria-describedby="s-titel-f">${fejl('s-titel')}</div>
@@ -224,52 +148,16 @@ window.BYDR_SAELG = function (U) {
         <div class="felt"><label for="s-kl">Klokken</label><input id="s-kl" type="time" value="${esc(SH.kl)}"></div></div>
       <div class="felt"><label for="s-kat">Kategori</label><select id="s-kat">${KAT.map(([k, n]) => `<option value="${k}"${k === SH.kat ? ' selected' : ''}>${n}</option>`).join('')}</select></div>
       <div class="felt"><span class="lbl">Coverbillede</span>${upload('s-cover', SH.cover ? 'Skift cover' : 'Vælg cover', 'Bredt billede, 16:9')}</div>
-      <div class="felt"><span class="lbl">Varer i showet</span>${B.varer.length ? `<div class="vare-valg">${B.varer.map((v, i) => `<label class="vv"><input type="checkbox" data-svare="${i}"${SH.varer.includes(i) ? ' checked' : ''}><span>${esc(v.titel)}</span></label>`).join('')}</div>`
-        : `<p class="mut">Du har ingen varer endnu. <a class="link" href="#saelg-vare">Læg en vare op</a>, eller vis dem frem i showet.</p>`}</div>
-      <div class="knapper"><button class="knap acc stor" type="submit">${ik('kalender')}Planlæg show</button><a class="knap stor" href="#saelg/shows">Annuller</a></div>
+      <div class="knapper"><button class="knap acc stor" type="submit">${ik('kalender')}Planlæg show</button><a class="knap stor" href="#live">Annuller</a></div>
     </form><div class="preview-kol"><p class="lbl">Sådan ser købere det på Hjem</p><div id="s-prev">${showkort(Object.assign({}, SH, {tid: t}))}</div></div></div></div>`; };
 
-  S['saelg-delt'] = () => { const s = B.shows[B.shows.length - 1]; if (!s) return S.saelg(); const link = `https://${DOM}/${slug(B.navn)}`;
+  S['saelg-delt'] = () => { const s = B.shows[B.shows.length - 1]; if (!s) return S['saelg-show'](); const link = `https://${DOM}/${slug(B.navn)}`;
     return `<div class="lobby faerdig"><img class="faerdig-img" src="app/img/trin-live.webp" alt="" width="300" height="240"><h1 class="stor-h">Dit show er planlagt. <span>Fortæl det til nogen.</span></h1>
     <p class="mut">${esc(s.titel)} · ${U.tid(s.tid)}</p>
     <div class="del-felt"><input id="del-link" readonly value="${link}" aria-label="Link til dit show"><button class="knap acc" type="button" data-kopier>${ik('del')}Kopiér link</button></div>
-    <div class="knapper"><a class="knap stor" href="#saelg/shows">Til Min profil</a><a class="knap kant stor" href="#saelg-oev">${ik('video')}Øv dig til showet</a></div></div>`; };
+    <div class="knapper"><a class="knap stor" href="#live">Til Hjem</a><a class="knap kant stor" href="#saelg-show">${ik('kalender')}Planlæg et show mere</a></div></div>`; };
 
-  /* ---------- Øvetilstand ---------- */
-  S['saelg-oev'] = () => `<div class="oev"><div class="oev-bar">${ik('laas')}<b>Øvetilstand</b><span>Kun du kan se dette</span><a class="knap" href="#saelg">Afslut</a></div>
-    <div class="oev-grid">
-      <div class="oev-video"><div class="oev-tom">${ik('video')}<b>Her vises dit kamera</b><small>Når du går live, ser købere dig her.</small></div>
-        <div class="oev-label l1"><span>1</span>Dit kamera</div></div>
-      <aside class="oev-side">
-        <div class="oev-bud"><div class="oev-label"><span>2</span>Budpanel</div><p class="mut">Nuværende bud</p><b class="oev-stor">0 kr.</b><div class="oev-ur">${ik('klokke')}<span>0:20</span></div>
-          <div class="knapper"><button class="knap acc stor" type="button" data-oev="start">Start auktion</button><button class="knap stor" type="button" data-oev="sidste">Sidste chance</button></div><p class="mut lille-t" id="oev-hint">Tryk på en knap for at se, hvad den gør.</p></div>
-        <div class="oev-koe"><div class="oev-label"><span>3</span>Varekø</div>${B.varer.length ? `<ol>${B.varer.map(v => `<li>${esc(v.titel)}</li>`).join('')}</ol>` : `<p class="mut">Dine varer står her i den rækkefølge, du sælger dem. <a class="link" href="#saelg-vare">Læg en vare op</a></p>`}</div>
-        <div class="oev-chat"><div class="oev-label"><span>4</span>Chat</div><p class="mut">Købernes beskeder kommer her. I øvetilstand er der ingen købere.</p><div class="chat-felt"><input aria-label="Skriv en besked" placeholder="Skriv en besked"><button class="knap" type="button">Send</button></div></div>
-      </aside></div></div>`;
-
-  /* ---------- Sælgerprofilen (offentlig) ---------- */
-  S.butik = fane => {
-    if (!B.faerdig) return `<div class="flow">${velkomst()}</div>`;
-    fane = fane || 'shows';
-    const F = [['shows', 'Shows'], ['om', 'Om']];
-    if (fane === 'butik') fane = 'shows';
-    const ind = {
-      shows: B.shows.length ? `<div class="grid-live">${B.shows.map(showkort).join('')}</div>` : tomt('app/img/trin-live.webp', 'Ingen shows planlagt.', `Følg ${esc(B.navn)}, så får du besked, når der er et show.`, ''),
-      om: `<div class="tekst"><p>${esc(B.om || '')}</p><h3>Sælger</h3><div class="bk-kat">${B.kat.map(k => `<span>${katNavn(k)}</span>`).join('')}</div><h3>Sender med</h3><p>${esc((FIRMA.find(f => f[0] === B.firma) || [0, ''])[1])}</p></div>`
-    }[fane];
-    return `<section class="b-banner" ${banner()}></section>
-      <div class="kanal-linje">${avatar('xl')}<div class="navn"><h2>${esc(B.navn)}</h2><p>${esc(B.om || DOM + '/' + slug(B.navn))}</p></div>${U.skift('Følg', 'Følger', 'hjerte', true)}</div>
-      <nav class="faner kanal-faner" aria-label="Profil">${F.map(([k, n]) => `<a href="#kanal-mig/${k}"${k === fane ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
-      <div class="kanal-ind">${ind}</div>`;
-  };
-  /* Din egen kanal er din sælgerprofil, når den er oprettet */
-  const kanal = S.kanal;
-  S.kanal = (b, fane) => (b === 'mig' && B.faerdig) ? `<div class="indhold">${S.butik(fane)}</div>` : kanal(b, fane);
-  /* Gamle adresser fra før */
-  ['saelg-nyt'].forEach(k => { S[k] = S['saelg-show']; });
-  ['saelg-varer'].forEach(k => { S[k] = () => S.saelg('varer'); });
-  ['saelg-proeve'].forEach(k => { S[k] = S['saelg-oev']; });
-  ['saelg-penge', 'saelg-send'].forEach(k => { S[k] = () => S.saelg(); });
+  S['saelg-nyt'] = S['saelg-show'];
 
   /* ---------- Hændelser ---------- */
   const rerender = () => U.vis(true);
@@ -291,21 +179,10 @@ window.BYDR_SAELG = function (U) {
     if (fi) { B.firma = fi.dataset.firma; document.querySelectorAll('[data-firma]').forEach(b => b.setAttribute('aria-checked', String(b === fi))); $('#firma-f').hidden = true; gem(); return; }
     const pa = t.closest('[data-pakke]');
     if (pa) { const id = pa.dataset.pakke, i = B.pakker.indexOf(id); if (i > -1) B.pakker.splice(i, 1); else B.pakker.push(id); pa.setAttribute('aria-pressed', String(i < 0)); $('#pakke-f').hidden = true; gem(); return; }
-        const va = t.closest('[data-vauk]'); if (va) { lesVare(); V.auktion = va.dataset.vauk; rerender(); return; }
-    const fj = t.closest('[data-fjern]'); if (fj) { lesVare(); V.billeder.splice(+fj.dataset.fjern, 1); rerender(); return; }
-    const pp = t.closest('[data-papir]');
-    if (pp) {
-      if (pp.dataset.papir === 'bank') { $('#bankform').hidden = false; $('#reg').focus(); }
-      else toast('MitID-tjek er ikke koblet på denne side.');
-      return;
-    }
     if (t.closest('[data-kopier]')) { const i = $('#del-link'); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).then(() => toast('Link kopieret'), () => { document.execCommand && document.execCommand('copy'); toast('Link kopieret'); }); return; }
-    const oe = t.closest('[data-oev]');
-    if (oe) { $('#oev-hint').textContent = oe.dataset.oev === 'start' ? 'Start auktion: uret går i gang, og købere kan byde. Når uret når 0, falder hammeren.' : 'Sidste chance: uret starter forfra, hver gang nogen byder i de sidste sekunder.'; return; }
   });
 
-  const lesVare = () => { if (!V || !$('#vareform')) return; V.titel = felt('v-titel', V.titel); V.kat = felt('v-kat', V.kat); V.stand = felt('v-stand', V.stand); V.pris = felt('v-pris', V.pris).replace(/\D/g, ''); };
-  const lesShow = () => { if (!SH || !$('#showform')) return; SH.titel = felt('s-titel', SH.titel); SH.dag = felt('s-dag', SH.dag); SH.kl = felt('s-kl', SH.kl); SH.kat = felt('s-kat', SH.kat); SH.varer = [...document.querySelectorAll('[data-svare]:checked')].map(c => +c.dataset.svare); };
+  const lesShow = () => { if (!SH || !$('#showform')) return; SH.titel = felt('s-titel', SH.titel); SH.dag = felt('s-dag', SH.dag); SH.kl = felt('s-kl', SH.kl); SH.kat = felt('s-kat', SH.kat); };
 
   document.addEventListener('input', e => {
     const id = e.target.id;
@@ -315,7 +192,6 @@ window.BYDR_SAELG = function (U) {
       e.target.toggleAttribute('aria-invalid', !!f && B.navn.length > 2); if (fe) { fe.hidden = !(f && B.navn.length > 2); fe.querySelector('span').textContent = f; }
       opdaterPreview(); gemSnart();
     } else if (id === 'b-om') { B.om = e.target.value; e.target.nextElementSibling.textContent = (90 - B.om.length) + ' tegn tilbage'; opdaterPreview(); gemSnart(); }
-    else if (e.target.closest('#vareform')) { lesVare(); const p = $('#v-prev'); if (p) p.innerHTML = varekort(V); const f = $('#' + id + '-f'); if (f) f.hidden = true; e.target.removeAttribute('aria-invalid'); }
     else if (e.target.closest('#showform')) { lesShow(); const p = $('#s-prev'); if (p) p.innerHTML = showkort(Object.assign({}, SH, {tid: SH.dag ? SH.dag + 'T' + SH.kl : ''})); const f = $('#' + id + '-f'); if (f) f.hidden = true; e.target.removeAttribute('aria-invalid'); }
   });
   document.addEventListener('change', async e => {
@@ -327,7 +203,6 @@ window.BYDR_SAELG = function (U) {
       if (id === 'b-avatar') { B.avatar = await lilleBillede(filer[0], 320); gem(); rerender(); }
       else if (id === 'b-banner') { B.banner = await lilleBillede(filer[0], 1400); gem(); rerender(); }
       else if (id === 's-cover') { lesShow(); SH.cover = await lilleBillede(filer[0], 1000); rerender(); }
-      else if (id === 'v-fil') { lesVare(); for (const f of filer.slice(0, 8 - V.billeder.length)) V.billeder.push(await lilleBillede(f, 900)); rerender(); }
     } catch (err) { toast('Det er ikke et billede. Prøv en JPG eller PNG.'); }
   };
   ['dragover', 'dragleave', 'drop'].forEach(ev => document.addEventListener(ev, e => {
@@ -338,27 +213,12 @@ window.BYDR_SAELG = function (U) {
 
   document.addEventListener('submit', e => {
     const f = e.target;
-    if (f.id === 'vareform') {
-      e.preventDefault(); lesVare(); let ok = true;
-      const krav = (id, betingelse, t) => { if (betingelse) return; ok && $('#' + id).focus(); ok = false; visFejl(id, t); $('#' + id).setAttribute('aria-invalid', 'true'); };
-      if (!V.billeder.length) { visFejl('v-fil', 'Tilføj mindst ét billede.'); ok = false; }
-      krav('v-titel', V.titel.trim().length >= 3, 'Skriv en titel på mindst 3 tegn.');
-      krav('v-stand', V.stand, 'Vælg varens stand.');
-      krav('v-pris', +V.pris >= 1, 'Skriv et startbud på mindst 1 kr.');
-      if (!ok) return;
-      B.varer.push(V); V = null; gem(true); toast('Varen er lagt op'); location.hash = 'saelg/varer';
-    } else if (f.id === 'showform') {
+    if (f.id === 'showform') {
       e.preventDefault(); lesShow(); let ok = true;
       if (SH.titel.trim().length < 3) { visFejl('s-titel', 'Skriv en titel på mindst 3 tegn.'); $('#s-titel').setAttribute('aria-invalid', 'true'); $('#s-titel').focus(); ok = false; }
       if (!SH.dag) { visFejl('s-dag', 'Vælg en dato.'); $('#s-dag').setAttribute('aria-invalid', 'true'); if (ok) $('#s-dag').focus(); ok = false; }
       if (!ok) return;
-      B.shows.push({titel: SH.titel, tid: SH.dag + 'T' + SH.kl, kat: SH.kat, cover: SH.cover, varer: SH.varer}); SH = null; gem(true); location.hash = 'saelg-delt';
-    } else if (f.id === 'bankform') {
-      e.preventDefault(); const r = $('#reg').value.replace(/\D/g, ''), k = $('#konto').value.replace(/\D/g, ''); let ok = true;
-      if (r.length !== 4) { visFejl('reg', 'Reg.nr. er 4 tal.'); ok = false; }
-      if (k.length < 6 || k.length > 10) { visFejl('konto', 'Kontonummeret er 6 til 10 tal.'); ok = false; }
-      if (!ok) return;
-      toast('Bankkontoen kan ikke gemmes på denne side. Den skal kobles til betaling.');
+      B.shows.push({titel: SH.titel, tid: SH.dag + 'T' + SH.kl, kat: SH.kat, cover: SH.cover, varer: []}); SH = null; gem(true); location.hash = 'saelg-delt';
     }
   });
 
