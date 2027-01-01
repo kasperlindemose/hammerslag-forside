@@ -142,6 +142,25 @@ window.BYDR_SAELG = function (U) {
   /* ---------- Planlæg et show ---------- */
   let SH = null;
   const nytShow = () => ({titel: '', dag: '', kl: '19:00', kat: B.kat[0] || '', cover: '', varer: []});
+  const vareSek = () => { const V = SH.varer || [];
+    return `<section class="vs" aria-labelledby="vs-h"><div class="vs-top"><h2 id="vs-h">Varer i showet</h2><span class="vs-tal">${V.length} ${V.length === 1 ? 'vare' : 'varer'}</span></div>
+      <p class="vs-hj">Læg de ting ind, du vil sælge. De kommer på auktion i den rækkefølge, du lægger dem ind.</p>
+      ${V.length ? `<ol class="vs-liste">${V.map((v, i) => `<li><span class="vs-nr">${i + 1}</span><span class="vs-bil"${v.billede ? ` style="background-image:url('${v.billede}')"` : ''}>${v.billede ? '' : ik('billede')}</span><span class="vs-navn">${esc(v.navn)}<small>Start ${kr(v.pris)}</small></span><button class="vs-x" type="button" data-vare-fjern="${i}" aria-label="Fjern ${esc(v.navn)}">${ik('skrald')}</button></li>`).join('')}</ol>` : ''}
+      <div class="vs-ny">
+        <label class="vs-nbil" for="v-billede"${SH._vb ? ` style="background-image:url('${SH._vb}')"` : ''}>${SH._vb ? '' : ik('kamera')}<span class="sr">Billede af varen</span><input id="v-billede" type="file" accept="image/*" class="sr"></label>
+        <div class="felt"><label for="v-navn">Varens navn</label><input id="v-navn" maxlength="60" value="${esc(SH._vn || '')}" placeholder="Fx Nike Air Max 90, str. 42" aria-describedby="v-navn-f">${fejl('v-navn')}</div>
+        <div class="felt vs-pris"><label for="v-pris">Startpris</label><div class="vs-kr"><input id="v-pris" inputmode="numeric" value="${esc(SH._vp || '')}" placeholder="50" aria-describedby="v-pris-f"><span>kr.</span></div>${fejl('v-pris')}</div>
+        <button class="knap acc vs-tilf" type="button" data-vare-tilfoej>${ik('plus')}Tilføj vare</button>
+      </div></section>`; };
+  const tilfoejVare = () => {
+    lesShow(); const navn = (SH._vn || '').trim(), pris = Number(String(SH._vp || '').replace(/\D/g, ''));
+    let ok = true;
+    if (navn.length < 2) { visFejl('v-navn', 'Skriv hvad varen er.'); ok = false; }
+    if (!pris) { visFejl('v-pris', 'Skriv en startpris i hele kroner.'); ok = false; }
+    if (!ok) return;
+    SH.varer = SH.varer || []; SH.varer.push({navn, pris, billede: SH._vb || ''}); SH._vn = ''; SH._vp = ''; SH._vb = '';
+    rerender(); setTimeout(() => { const f = $('#v-navn'); if (f) f.focus(); }, 0);
+  };
   const showForm = ret => { const t = SH.dag ? SH.dag + 'T' + (SH.kl || '19:00') : ''; return `<div class="flow bred">${tilbage('#kanal-mig', 'Din kanal')}
     <h1 class="trin-h">${ret ? 'Ret dit show.' : 'Planlæg et show.'}</h1>
     <div class="med-preview"><form class="form" id="showform" novalidate>
@@ -150,6 +169,7 @@ window.BYDR_SAELG = function (U) {
         <div class="felt"><label for="s-kl">Klokken</label><input id="s-kl" type="time" value="${esc(SH.kl)}"></div></div>
       <div class="felt"><label for="s-kat">Kategori</label><select id="s-kat">${KAT.map(([k, n]) => `<option value="${k}"${k === SH.kat ? ' selected' : ''}>${n}</option>`).join('')}</select></div>
       <div class="felt"><span class="lbl">Coverbillede</span>${upload('s-cover', SH.cover ? 'Skift cover' : 'Vælg cover', 'Bredt billede, 16:9')}</div>
+      ${vareSek()}
       <div class="knapper">${ret ? `<button class="knap acc stor" type="submit">${ik('tjek')}Gem ændringer</button><a class="knap stor" href="#kanal-mig" data-annuller-ret>Annuller</a>` : `<button class="knap acc stor" type="submit">${ik('kalender')}Planlæg show</button><a class="knap stor" href="#live">Annuller</a>`}</div>
     </form><div class="preview-kol"><p class="lbl">Sådan ser købere det på Hjem</p><div id="s-prev">${showkort(Object.assign({}, SH, {tid: t}))}</div></div></div></div>`; };
   S['saelg-show'] = () => { frisk(); if (!SH || SH.ret != null) SH = nytShow(); return showForm(false); };
@@ -181,6 +201,8 @@ window.BYDR_SAELG = function (U) {
       if (i > -1) B.kat.splice(i, 1); else if (B.kat.length < 3) B.kat.push(id); else { visFejl('kat', 'Du kan højst vælge 3. Fjern én først.'); return; }
       k.setAttribute('aria-pressed', String(B.kat.includes(id))); const f = $('#kat-f'); if (f) f.hidden = true; gem(); return;
     }
+    if (t.closest('[data-vare-tilfoej]')) { tilfoejVare(); return; }
+    const vf = t.closest('[data-vare-fjern]'); if (vf) { lesShow(); SH.varer.splice(+vf.dataset.vareFjern, 1); rerender(); return; }
     const v = t.closest('[data-videre]'); if (v) { videre(+v.dataset.videre); return; }
     const fi = t.closest('[data-firma]');
     if (fi) { B.firma = fi.dataset.firma; document.querySelectorAll('[data-firma]').forEach(b => b.setAttribute('aria-checked', String(b === fi))); $('#firma-f').hidden = true; gem(); return; }
@@ -189,7 +211,7 @@ window.BYDR_SAELG = function (U) {
     if (t.closest('[data-kopier]')) { const i = $('#del-link'); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).then(() => toast('Link kopieret'), () => { document.execCommand && document.execCommand('copy'); toast('Link kopieret'); }); return; }
   });
 
-  const lesShow = () => { if (!SH || !$('#showform')) return; SH.titel = felt('s-titel', SH.titel); SH.dag = felt('s-dag', SH.dag); SH.kl = felt('s-kl', SH.kl); SH.kat = felt('s-kat', SH.kat); };
+  const lesShow = () => { if (!SH || !$('#showform')) return; SH.titel = felt('s-titel', SH.titel); SH.dag = felt('s-dag', SH.dag); SH.kl = felt('s-kl', SH.kl); SH.kat = felt('s-kat', SH.kat); SH._vn = felt('v-navn', SH._vn); SH._vp = felt('v-pris', SH._vp); };
 
   document.addEventListener('input', e => {
     const id = e.target.id;
@@ -210,6 +232,7 @@ window.BYDR_SAELG = function (U) {
       if (id === 'b-avatar') { B.avatar = await lilleBillede(filer[0], 320); gem(); rerender(); }
       else if (id === 'b-banner') { B.banner = await lilleBillede(filer[0], 1400); gem(); rerender(); }
       else if (id === 's-cover') { lesShow(); SH.cover = await lilleBillede(filer[0], 1000); rerender(); }
+      else if (id === 'v-billede') { lesShow(); SH._vb = await lilleBillede(filer[0], 600); rerender(); }
     } catch (err) { toast('Det er ikke et billede. Prøv en JPG eller PNG.'); }
   };
   ['dragover', 'dragleave', 'drop'].forEach(ev => document.addEventListener(ev, e => {
@@ -218,6 +241,7 @@ window.BYDR_SAELG = function (U) {
     if (ev === 'drop' && e.dataTransfer.files.length) brugFiler(z.dataset.drop, [...e.dataTransfer.files]);
   }));
 
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest && e.target.closest('.vs-ny input')) { e.preventDefault(); tilfoejVare(); } });
   document.addEventListener('submit', e => {
     const f = e.target;
     if (f.id === 'showform') {
@@ -226,8 +250,8 @@ window.BYDR_SAELG = function (U) {
       if (!SH.dag) { visFejl('s-dag', 'Vælg en dato.'); $('#s-dag').setAttribute('aria-invalid', 'true'); if (ok) $('#s-dag').focus(); ok = false; }
       if (!ok) return;
       frisk(); B.shows = B.shows || [];
-      if (SH.ret != null && B.shows[SH.ret]) { B.shows[SH.ret] = Object.assign({}, B.shows[SH.ret], {titel: SH.titel, tid: SH.dag + 'T' + SH.kl, kat: SH.kat, cover: SH.cover}); SH = null; gem(true); toast('✓ Showet er gemt'); location.hash = 'kanal-mig'; return; }
-      B.shows.push({titel: SH.titel, tid: SH.dag + 'T' + SH.kl, kat: SH.kat, cover: SH.cover, varer: []}); SH = null; gem(true); location.hash = 'saelg-delt';
+      if (SH.ret != null && B.shows[SH.ret]) { B.shows[SH.ret] = Object.assign({}, B.shows[SH.ret], {titel: SH.titel, tid: SH.dag + 'T' + SH.kl, kat: SH.kat, cover: SH.cover, varer: SH.varer || []}); SH = null; gem(true); toast('✓ Showet er gemt'); location.hash = 'kanal-mig'; return; }
+      B.shows.push({titel: SH.titel, tid: SH.dag + 'T' + SH.kl, kat: SH.kat, cover: SH.cover, varer: SH.varer || []}); SH = null; gem(true); location.hash = 'saelg-delt';
     }
   });
 
