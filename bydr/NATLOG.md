@@ -40,12 +40,14 @@
 | 6 | Din kanal | Varetallet på et show ("2 varer") linker til varerne. Små varebilleder vises kun, når der er billeder (tomme billedbokse lignede fejl). |
 | 7 | Søg | Kategorierne står 8 på række (før stod "Legetøj" alene på en ny linje). |
 | 8 | Kun én menu på kontosiderne | Når man følger nogen, kom den store sidebjælke frem ved siden af kontomenuen: to menuer. Nu skjules sidebjælken på kontosider, i studiet og på Rediger profil. |
-| 9 | **Fejl rettet: live show-kort manglede billedfelt** | Et live show så ud som en lille tekstlinje ved siden af de store tomme pladser. Nu har det et 16:9-felt med LIVE og seertal, samme størrelse som pladserne. Ændrer intet på Hjem, når ingen er live. |
+| 9 | **Fejl rettet: live show-kort manglede billedfelt** | Et live show så ud som en lille tekstlinje ved siden af de store tomme pladser. Nu har det et 16:9-felt med LIVE og seertal, samme størrelse som pladserne. Kasper skrev "den indloggede side skal være som den er", så ændringen er taget ud igen. Står som forslag i morgenrapporten. |
 | 10 | Test | Alle sider på 375/768/1024/1440: ingen fejl, ingen vandret scroll. Låste sider: 8 af 10 pixel-identiske; de 2 andre er log ind, hvor kun maskottens animation er forskellig (filen er uændret, se billedsammenligning). |
 | 11 | Show-siden for købere | Research (Whatnot hjælpecenter): uret vises altid, der er en Byd-knap med beløb og "Eget bud", og fragt står før man byder. Budpanelet viser nu varen på auktion, startbud eller højeste bud, ur, "Sidste chance", "Byd X kr." og "Eget bud", og fragtprisen. Knapper uden server giver en ærlig besked. "Om"-boksen viser sælgerens bio og "Se kanal". Din egen offline show-side har "Åbn studiet" i stedet for grå knapper. Del-knappen kopierer linket. |
 
+| 12 | Andres kanal, Om-fanen | "Sælger" hedder nu "Sælger i", og kategorierne er links til kategorisiden (Twitch: vigtigste info først i About). |
+
 ## Næste runder (en pr. time; streg ud, når den er lavet)
-1. Andres kanal (køber): research Twitch "About"-paneler og Whatnot-profiler; gør Om-fanen og showkort fyldige uden falsk indhold.
+1. ~~Andres kanal (køber)~~ (lavet): research Twitch "About"-paneler og Whatnot-profiler; gør Om-fanen og showkort fyldige uden falsk indhold.
 2. Følger-siden: tom tilstand og fyldt tilstand, knapper der giver mening.
 3. Vare-siden: flere varer i showet, pil til næste/forrige vare, tydelig handling for ejer og køber.
 4. Mobil-gennemgang af alle sider på 375 px: afstande, knapstørrelser (min. 44 px), lange ord.

@@ -137,7 +137,7 @@ window.BYDR_SIDER = function (U) {
         ? `<div class="dk-sek-top"><h2>Kommende shows</h2></div><div class="dk-grid">${shows.map(koeberShow).join('')}</div>`
         : (live ? '' : `<div class="dk-tom"><span class="dk-tom-ik">${ik('kalender')}</span><h2>Intet show planlagt lige nu.</h2><p>Følg ${esc(p.navn)}, så får du besked, når der kommer et show.</p></div>`))
       : `<div class="dk-om"><section class="dk-om-kort"><h2>Om ${esc(p.navn)}</h2><p class="${p.om ? '' : 'mut'}">${p.om ? esc(p.om) : `${esc(p.navn)} har ikke skrevet noget endnu.`}</p></section>
-          ${p.kat.length ? `<section class="dk-om-kort"><h2>Sælger</h2><div class="dk-chips">${p.kat.map(k => `<span>${esc(katNavn(k))}</span>`).join('')}</div></section>` : ''}
+          ${p.kat.length ? `<section class="dk-om-kort"><h2>Sælger i</h2><div class="dk-chips">${p.kat.map(k => `<a href="#kategori-${esc(k)}">${esc(katNavn(k))}</a>`).join('')}</div></section>` : ''}
           <section class="dk-om-kort"><h2>Køb trygt</h2><p class="mut">Alle køb på Bydr er dækket af <a class="link" href="#beskyt">Tryg handel</a>.</p></section></div>`;
     const folg = `<button class="knap${foelges ? '' : ' acc'}" type="button" aria-pressed="${foelges}" data-skift="${foelges ? 'Følg' : 'Følger'}"${foelges ? '' : ' data-acc="1"'}>${ik('hjerte')}<span>${foelges ? 'Følger' : 'Følg'}</span></button>`;
     return `<div class="dk dk-koeber">
@@ -164,7 +164,7 @@ window.BYDR_SIDER = function (U) {
         ? `<div class="dk-sek-top"><h2>Kommende shows</h2></div><div class="dk-grid">${shows.map(showKort).join('')}</div>`
         : `<div class="dk-tom"><span class="dk-tom-ik">${ik('kalender')}</span><h2>Intet show planlagt endnu.</h2><p>Planlæg dit første show, så kan dine følgere få en påmindelse.</p><a class="knap acc stor" href="#saelg">${ik('kalender')}Planlæg show</a></div>`)
       : `<div class="dk-om"><section class="dk-om-kort"><h2>Om ${esc(mig.navn || 'dig')}</h2>${mig.om ? `<p>${esc(mig.om)}</p>` : `<p class="mut">Du har ikke skrevet noget om dig endnu. <a class="link" href="#profil">Skriv din bio</a></p>`}</section>
-          ${B.kat && B.kat.length ? `<section class="dk-om-kort"><h2>Sælger</h2><div class="dk-chips">${B.kat.map(k => `<span>${esc(katNavn(k))}</span>`).join('')}</div></section>` : ''}
+          ${B.kat && B.kat.length ? `<section class="dk-om-kort"><h2>Du sælger i</h2><div class="dk-chips">${B.kat.map(k => `<a href="#kategori-${esc(k)}">${esc(katNavn(k))}</a>`).join('')}</div></section>` : ''}
           <section class="dk-om-kort"><h2>Køb trygt</h2><p class="mut">Alle køb på Bydr er dækket af <a class="link" href="#beskyt">Tryg handel</a>.</p></section></div>`;
     return `<div class="dk">
       <div class="dk-banner${banner ? '' : ' rp-kb'}"${bannerStil(banner)}>

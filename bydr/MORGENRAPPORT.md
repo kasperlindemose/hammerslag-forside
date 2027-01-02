@@ -73,6 +73,9 @@ I teksterne (markeret `[UDFYLD]` eller `[SKAL GENNEMGÅS AF JURIST]`):
 - Om I bruger statistik-cookies
 - Regler for brugernavn og hvor tit man må skifte (`app/sider.js`)
 
+## Forslag, du selv skal tage stilling til
+- **Live show-kort på Hjem:** Når nogen er live, vises showet i dag som en lille tekstlinje uden billedfelt, mens de tomme pladser ved siden af er store 16:9-felter. Jeg rettede det i nat, men tog det ud igen, fordi du skrev, at den indloggede side skal være som den er. Sig til, hvis det skal rettes.
+
 ## 8. Sådan ser du det og lægger det på `main`
 Branchen kan ikke ses på dit link, før den er lagt over på `main`, fordi siden kun vises fra `main`.
 1. Åbn https://github.com/kasperlindemose/hammerslag-forside/compare/main...nat-bygning

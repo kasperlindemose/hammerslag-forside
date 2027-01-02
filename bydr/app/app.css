@@ -834,12 +834,6 @@ img.av{object-fit:cover;padding:0}
 .dk-vthumbs a svg.i{width:16px;height:16px}
 .dk-vthumbs a:hover{outline:2px solid var(--pink)}
 .dk-vlink{color:var(--pink);font-weight:700;text-decoration:none}.dk-vlink:hover{text-decoration:underline}
-/* Live show-kort: billedfelt i 16:9 som de tomme pladser */
-.skort .billede{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r-kort);background:var(--blush) center/cover;overflow:hidden;transition:transform var(--hurtig),box-shadow var(--hurtig)}
-.skort .billede:empty,.skort .billede:not([style]){background-color:#fbd9df}
-.skort:hover .billede{transform:translateY(-3px);box-shadow:0 10px 24px rgba(138,29,64,.16)}
-.skort:focus-visible{outline:3px solid var(--fokus);outline-offset:3px;border-radius:var(--r-kort)}
-.skort{color:inherit;text-decoration:none}
 /* Show-rum: budpanel der giver mening for en køber */
 .spiller:not([style]){background:#fbd9df}
 .bud-vare{display:flex;align-items:center;gap:12px;margin-bottom:var(--s3)}
@@ -861,3 +855,4 @@ img.av{object-fit:cover;padding:0}
 .rum-om{display:flex;align-items:center;justify-content:space-between;gap:var(--s4)}
 .rum-om .knap{flex:none}
 .bud-egen .knap{width:100%;min-height:48px;font-weight:800;border-radius:12px;gap:6px}
+.dk-chips a{padding:6px 12px;border-radius:99px;background:var(--blush);color:var(--berry);font-weight:700;font-size:14px;text-decoration:none;transition:background var(--hurtig)}.dk-chips a:hover{background:#ffe1d8}.dk-chips a:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
