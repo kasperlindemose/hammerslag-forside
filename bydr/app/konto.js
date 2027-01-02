@@ -44,10 +44,10 @@ window.BYDR_KONTO = function (U) {
     const del = k => (KOEB_F.find(f => f[2].some(s => String(k.status || '').toLowerCase().includes(s))) || KOEB_F[1])[0];
     const liste = D.koeb.filter(k => del(k) === fane);
     const TOM = {
-      aktive: ['klokke', 'Ingen aktive bud.', 'Når du byder i et show, kan du følge dine bud her.'],
+      aktive: ['hammer', 'Ingen aktive bud.', 'Når du byder i et show, kan du følge dine bud her.'],
       vundet: ['pose', 'Ingen vundne varer endnu.', 'Det, du vinder, lander her, så du kan betale og følge det.'],
       afsendt: ['pakke', 'Intet på vej lige nu.', 'Når sælgeren har sendt din vare, kan du følge den her.'],
-      modtaget: ['ja', 'Intet modtaget endnu.', 'Når en vare er fremme, står den her. Så kan du også anmelde handlen.']
+      modtaget: ['ja', 'Intet modtaget endnu.', 'Når en vare er fremme, står den her.']
     }[fane];
     return side('koeb', hoved('Mine køb.', 'Alt, du byder på og vinder, samlet ét sted.'),
       faner('koeb', fane, KOEB_F.map(([k, n]) => [k, n, D.koeb.filter(x => del(x) === k).length || ''])) +
