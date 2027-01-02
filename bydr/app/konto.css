@@ -456,3 +456,18 @@ body.kt-uden-side main,body.kt-uden-side.lille main{margin-left:0}
 .skort-stor .skort .maerke{position:absolute;top:10px;left:10px}
 .skort-stor .skort .seere{position:absolute;bottom:10px;left:10px;padding:3px 8px;border-radius:6px;background:rgba(20,23,26,.72);color:#fff;font-size:12px;font-weight:700}
 .skort-stor .skort-info h3{font-size:15px}
+.kt-koeb-knap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:var(--s4)}
+.kt-koeb-knap .knap{min-height:42px}
+.kt-koeb-knap .link{margin-left:4px;font-weight:700}
+/* Show-siden på mobil: Byd-knappen er altid synlig i bunden (som Whatnot) */
+.rum-mbyd{display:none}
+@media (max-width:760px){
+  .rum-mbyd{position:fixed;left:0;right:0;bottom:calc(var(--bund) + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;gap:var(--s3);padding:10px var(--s4);background:var(--bg);box-shadow:0 -1px 0 var(--streg)}
+  .rum-mbyd span{display:grid;flex:1;min-width:0;line-height:1.2}
+  .rum-mbyd small{overflow:hidden;color:var(--mut);font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+  .rum-mbyd b{font-size:18px}
+  .rum-mbyd em{color:var(--berry);font-style:normal;font-size:12px;font-weight:800}
+  .rum-mbyd .knap{flex:none}
+  body:has(.rum-mbyd) main{padding-bottom:90px}
+}
+.rum-mbyd{transition:transform var(--hurtig)}.rum-mbyd.skjult{transform:translateY(120%)}

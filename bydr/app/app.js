@@ -177,6 +177,7 @@
           <div class="bud-linje"><div><small>${s ? (s.bud ? 'Højeste bud' : 'Startbud') : 'Ingen vare under hammeren'}</small><b>${s ? (s.bud ? kr(s.bud) : s.vare ? kr(s.vare.pris || 0) : '–') : '–'}</b></div><span class="bud-ur">${s && s.vare ? (s.sek ? s.sek + ' sek.' : '') : ''}${s && s.sidste ? `<em>${ik('hammer')}Sidste chance</em>` : ''}</span></div>
           <div class="bud-knapper"><button class="knap acc stor" type="button" data-byd${s && s.vare ? '' : ' disabled'}>${ik('hammer')}${s && s.vare ? 'Byd ' + kr((s.bud || s.vare.pris || 0) + (s.bud ? 10 : 0)) : 'Byd'}</button><button class="knap kant stor" type="button" data-byd-eget${s && s.vare ? '' : ' disabled'}>Eget bud</button></div>
           <p class="bud-fragt">${ik('pakke')}Fragt ${kr(D.fragt || 39)} pr. sælger pr. dag · Tryg handel</p></div>`}
+        ${s && s.vare && !egen ? `<div class="rum-mbyd"><span><small>${esc(s.vare.navn)}</small><b>${kr(s.bud || s.vare.pris || 0)}</b>${s.sek != null ? `<em>${s.sek} sek.</em>` : ''}</span><button class="knap acc stor" type="button" data-byd>${ik('hammer')}Byd ${kr((s.bud || s.vare.pris || 0) + (s.bud ? 10 : 0))}</button></div>` : ''}
         <div class="chat">${s ? 'Chatten er stille. Sig hej.' : 'Chatten åbner, når showet starter.'}</div>
         <form class="chat-felt" data-chat><input placeholder="Send en besked" aria-label="Send en besked"${s ? '' : ' disabled'}><button class="knap acc" type="submit"${s ? '' : ' disabled'}>Chat</button></form>
       </aside></div>`;

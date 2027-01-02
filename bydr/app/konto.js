@@ -37,7 +37,8 @@ window.BYDR_KONTO = function (U) {
       <div class="kt-koeb-bil"${k.billede ? ` style="background-image:url('${esc(k.billede)}')"` : ''}>${k.billede ? '' : ik('pakke')}</div>
       <div class="kt-koeb-ind"><div class="kt-koeb-top"><h3>${esc(k.vare || k.titel || 'Vare')}</h3><span class="kt-pille s${n}">${esc(k.status || TRIN_K[n])}</span></div>
         <p>Fra <a class="link" href="#kanal-${esc(k.saelger)}">${esc(k.saelger)}</a> ${k.dato || k.tid ? ` · ${esc(new Date(k.dato || k.tid).toLocaleDateString('da-DK', {day: 'numeric', month: 'short', year: 'numeric'}))}` : ''}</p>
-        <ol class="kt-tl">${TRIN_K.map((t, i) => `<li class="${i <= n ? 'ok' : ''}"><i></i><span>${t}</span></li>`).join('')}</ol></div>
+        <ol class="kt-tl">${TRIN_K.map((t, i) => `<li class="${i <= n ? 'ok' : ''}"><i></i><span>${t}</span></li>`).join('')}</ol>
+        <div class="kt-koeb-knap">${n === 0 ? `<button class="knap acc" type="button" data-kt-betal>${ik('penge')}Betal ${kr(k.pris)}</button>` : ''}${n === 2 ? `<button class="knap acc" type="button" data-kt-modtaget>${ik('tjek')}Jeg har fået varen</button>` : ''}<a class="knap kant" href="#beskeder/${esc(k.saelger)}">${ik('post')}Skriv til sælger</a>${n >= 1 && n < 3 ? `<a class="link" href="#beskyt">Noget galt?</a>` : ''}</div></div>
       <b class="kt-koeb-pris">${kr(k.pris)}</b></article>`; };
   S.koeb = fane => {
     fane = KOEB_F.some(f => f[0] === fane) ? fane : 'aktive';
@@ -379,6 +380,8 @@ window.BYDR_KONTO = function (U) {
     if (e.target.closest('[data-byd],[data-byd-eget]')) return toast('Bud er ikke slået til endnu.');
     const t = e.target;
     if (t.closest('[data-kt-kort]')) return toast('Betaling er ikke slået til endnu.');
+    if (t.closest('[data-kt-betal]')) return toast('Betaling er ikke slået til endnu.');
+    if (t.closest('[data-kt-modtaget]')) return toast('Bekræftelse af levering er ikke slået til endnu.');
     if (t.closest('[data-kt-bank]')) return toast('Udbetaling til bankkonto er ikke slået til endnu.');
     if (t.closest('[data-kt-alle-ud]')) return toast('Log ud overalt kræver en rigtig konto. Det er ikke slået til endnu.');
     if (t.closest('[data-kt-slet-konto]')) { if (confirm('Vil du slette din konto? Det kan ikke fortrydes.')) toast('Sletning af konti er ikke slået til endnu. Skriv til os, så hjælper vi.'); return; }
@@ -407,6 +410,6 @@ window.BYDR_KONTO = function (U) {
   const TITLER = {koeb: 'Mine køb', paamindelser: 'Påmindelser', beskeder: 'Beskeder', indstillinger: 'Indstillinger', beskyt: 'Tryg handel', hjaelp: 'Hjælp', regler: 'Regler', handel: 'Handelsbetingelser', privatliv: 'Privatliv', cookies: 'Cookies', soeg: 'Søg', studie: 'Studie', vare: 'Vare', profil: 'Rediger profil'};
   return {
     titel: r => TITLER[r] || (r.startsWith('kategori-') ? (KAT.find(k => k[0] === r.slice(9)) || [, 'Kategori'])[1] : r.startsWith('kanal-') ? (r === 'kanal-mig' ? 'Din kanal' : 'Kanal') : ''),
-    efterVis: r => { document.body.classList.toggle('kt-uden-side', ['koeb', 'paamindelser', 'aktivitet', 'beskeder', 'indstillinger', 'profil', 'beskyt', 'hjaelp', 'regler', 'handel', 'privatliv', 'cookies', 'studie'].includes(r)); if (r !== 'studie') { stopKamera(); stopUr(); studie.show = null; } else { tegnUr(); const ol = $('.st-koe ol'), nu = ol && ol.querySelector('li.nu'); if (nu) ol.scrollTop = Math.max(0, nu.offsetTop - ol.offsetTop - 60); if (studie.strøm) { const vd = $('#st-video'); if (vd) { vd.srcObject = studie.strøm; vd.classList.add('paa'); } const k = $('#st-kam'); if (k) k.hidden = true; } } offline(); }
+    efterVis: r => { document.body.classList.toggle('kt-uden-side', ['koeb', 'paamindelser', 'aktivitet', 'beskeder', 'indstillinger', 'profil', 'beskyt', 'hjaelp', 'regler', 'handel', 'privatliv', 'cookies', 'studie'].includes(r)); if (r !== 'studie') { stopKamera(); stopUr(); studie.show = null; } else { tegnUr(); const ol = $('.st-koe ol'), nu = ol && ol.querySelector('li.nu'); if (nu) ol.scrollTop = Math.max(0, nu.offsetTop - ol.offsetTop - 60); if (studie.strøm) { const vd = $('#st-video'); if (vd) { vd.srcObject = studie.strøm; vd.classList.add('paa'); } const k = $('#st-kam'); if (k) k.hidden = true; } } const mb = $('.rum-mbyd'), bk = $('.bud-knapper'); if (mb && bk && 'IntersectionObserver' in window) { const io = new IntersectionObserver(e => mb.classList.toggle('skjult', e[0].isIntersecting)); io.observe(bk); } offline(); }
   };
 };

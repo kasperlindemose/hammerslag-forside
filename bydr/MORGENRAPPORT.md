@@ -24,6 +24,9 @@
 - **Tilgængelighed:** 0 fejl i det automatiske tjek (axe) og kontrast på mindst 4,5:1.
 - **Udbetaling:** Indstillinger → Betaling har nu "Tilføj bankkonto" til sælgere.
 - **Studiet** viser tydeligt "Øvetilstand".
+- **Mine køb:** knapperne "Betal", "Jeg har fået varen" og "Skriv til sælger" på hvert køb.
+- **Show-siden på mobil:** Byd-knappen står altid i bunden.
+- **Søg og kategori:** dine egne planlagte shows og din kanal kan findes.
 - **Hjem er uændret**, som du bad om.
 
 ## 2. Alle sider
