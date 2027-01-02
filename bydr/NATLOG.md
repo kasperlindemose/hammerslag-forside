@@ -48,13 +48,14 @@
 | 13 | Følger | Fanen Kategorier viste alle kategorier, også dem man ikke følger. Nu står "Kategorier, du følger" øverst (fra knappen Følg kategori) og "Flere kategorier" under. Uden fulgte kategorier står en kort forklaring. "Find nogen at følge" fører til Søg i stedet for Hjem. |
 | 14 | Vare-siden | Pile til forrige og næste vare og en liste over alle varer i showet med nummer, navn og startbud (før: små billedbokse uden navn). På mobil står listen under varen. |
 | 15 | Mobil: trykflader | Målt alle knapper på 375 px. Tidsknapperne i studiet, følgerknapperne på kanalen og knapperne på Rediger profil er nu mindst 42–44 px høje på mobil. Sidefodens links deles med Hjem og er ikke rørt. |
+| 16 | Tilgængelighed | Automatisk tjek med axe (WCAG 2 A og AA) på alle 16 nye sider: 0 fejl. Rosa tekst på lys rosa baggrund er skiftet til den mørkere rosa, så kontrasten er mindst 4,5:1. |
 
 ## Næste runder (en pr. time; streg ud, når den er lavet)
 1. ~~Andres kanal (køber)~~ (lavet): research Twitch "About"-paneler og Whatnot-profiler; gør Om-fanen og showkort fyldige uden falsk indhold.
 2. ~~Følger-siden~~ (lavet): tom tilstand og fyldt tilstand, knapper der giver mening.
 3. ~~Vare-siden~~ (lavet): flere varer i showet, pil til næste/forrige vare, tydelig handling for ejer og køber.
 4. ~~Mobil-gennemgang~~ (lavet) af alle sider på 375 px: afstande, knapstørrelser (min. 44 px), lange ord.
-5. Tilgængelighed: kontrast 4,5:1 på grå tekst, fokusringe, labels, tastatur i studiet.
+5. ~~Tilgængelighed~~ (lavet): kontrast 4,5:1 på grå tekst, fokusringe, labels, tastatur i studiet.
 6. Tekster: kortere, danske og kække på alle nye sider.
 7. Sidefod og tomme flader (Noah: "footer helt død", "tom plads"): tjek alle sider efter login.
 8. Slutrunde: nye skærmbilleder, låste sider, MORGENRAPPORT.

@@ -423,3 +423,7 @@ body.kt-uden-side main,body.kt-uden-side.lille main{margin-left:0}
   .dk-fl button{min-height:44px}
   .rp-fod .knap,.rp-slet .knap{min-height:44px}
 }
+/* Kontrast: mørkere rosa tekst på lys rosa baggrund (min. 4,5:1) */
+.kt-menu a[aria-current],.kt-emner a[aria-current],.kt-tal,.st-ud,.kt-hjk .link,.fo-hint b{color:var(--berry)!important}
+@media (max-width:860px){.kt-menu a[aria-current]{background:var(--blush)}}
+.kt-hero .kt-kicker,.kt-kathero .kt-kicker,.kt-vare .tilbage-knap,.kt-vaelgshow .tilbage-knap{color:var(--berry)}
