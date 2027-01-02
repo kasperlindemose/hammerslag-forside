@@ -276,6 +276,7 @@ window.BYDR_KONTO = function (U) {
     return `<div class="st">
       <header class="st-top"><a class="st-ud" href="#kanal-mig">${ik('venstre')}<span>Forlad studiet</span></a><div class="st-titel"><b>${esc(s.titel)}</b><small>${esc(tid(s.tid))}</small></div>
         <span class="st-status" id="st-status">${ik('cirkel')}Ikke live</span><button class="knap acc stor st-live" type="button" data-st-live>${ik('video')}Gå live</button></header>
+      <p class="st-oeve">${ik('laas')}<span><b>Øvetilstand.</b> Kun du kan se det her. Prøv kamera, ur og varekø i ro og mag, før du går live.</span></p>
       <div class="st-grid">
         <section class="st-scene" aria-label="Kamera"><video id="st-video" playsinline muted autoplay></video>
           <div class="st-kam" id="st-kam"><span class="st-kam-ik">${ik('kamera')}</span><h2>Tjek dit kamera.</h2><p>Se, hvordan du og dine varer ser ud, før du går live.</p><button class="knap kant stor" type="button" data-st-kamera>${ik('kamera')}Tænd kamera</button></div>

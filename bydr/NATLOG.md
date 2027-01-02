@@ -51,6 +51,7 @@
 | 16 | Tilgængelighed | Automatisk tjek med axe (WCAG 2 A og AA) på alle 16 nye sider: 0 fejl. Rosa tekst på lys rosa baggrund er skiftet til den mørkere rosa, så kontrasten er mindst 4,5:1. |
 | 17 | Tekster | Ledt efter "kommer snart", "på vej", "venteliste", "prototype": ingen forbudte vendinger på de nye sider. Fjernet "Så kan du også anmelde handlen" (anmeldelser findes ikke endnu, og vi lover ikke noget, der ikke virker). |
 | 18 | Mobil: kompakte lister | Tryg handels 6 punkter har ikon til venstre og tekst til højre, og Hjælps 6 emner står 2 på række. Siden er kortere at scrolle. |
+| 19 | Runde kl. 01:15: tablet og studiet | Gennemgået 8 sider på 768 px: ingen fejl. Studiet har fået linjen "Øvetilstand. Kun du kan se det her.", så det er tydeligt, at man øver sig, før man går live (Whatnot har samme idé: Rehearsal Mode). Test: 4 bredder, ingen fejl, axe 0 fejl. |
 
 ## Næste runder (en pr. time; streg ud, når den er lavet)
 1. ~~Andres kanal (køber)~~ (lavet): research Twitch "About"-paneler og Whatnot-profiler; gør Om-fanen og showkort fyldige uden falsk indhold.
