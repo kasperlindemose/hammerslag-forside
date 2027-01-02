@@ -54,6 +54,7 @@
 | 19 | Runde kl. 01:15: tablet og studiet | Gennemgået 8 sider på 768 px: ingen fejl. Studiet har fået linjen "Øvetilstand. Kun du kan se det her.", så det er tydeligt, at man øver sig, før man går live (Whatnot har samme idé: Rehearsal Mode). Test: 4 bredder, ingen fejl, axe 0 fejl. |
 | 20 | Runde kl. 02:15: udbetaling | Indstillinger → Betaling manglede sælgerens side: hvor pengene skal hen. Nyt kort "Udbetaling" med "Tilføj bankkonto" (ærlig besked ved tryk) og pladsholder for udbetalingstid. Whatnot og Vinted beder om bankkonto først, når man skal have penge ud, så den står her og ikke i oprettelsen. Test: 4 bredder 0 fejl, axe 0, funktionstest 0. |
 | 21 | Runde kl. 03:15: dine egne shows kan findes | Dit planlagte show kom ikke frem i Søg eller under Kategori → Kommende, og din kanal stod ikke under Kategori → Sælgere. Nu gør de (det er rigtige data, ikke opdigtet), markeret "Dit show · Åbn studiet" og "Dig". Tallet "1 kommende" tæller med. Mere luft mellem afsnit i søgeresultater. |
+| 22 | Runde kl. 04:15: studiet med mange varer | Testet med 9 varer, lange varenavne og lang showtitel: intet bryder layoutet. Varekøen viste kun de første 4 uden tegn på, at der var flere. Nu er den højere, viser "8 af 9", hopper automatisk til den aktuelle vare og skriver "Scroll for at se hele køen". |
 
 ## Næste runder (en pr. time; streg ud, når den er lavet)
 1. ~~Andres kanal (køber)~~ (lavet): research Twitch "About"-paneler og Whatnot-profiler; gør Om-fanen og showkort fyldige uden falsk indhold.

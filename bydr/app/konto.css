@@ -446,3 +446,5 @@ body.kt-uden-side main,body.kt-uden-side.lille main{margin-left:0}
 .kt-egen-tag svg.i{width:15px;height:15px}
 .kt-dig{margin-left:6px;padding:2px 8px;border-radius:99px;background:var(--blush);color:var(--berry);font-style:normal;font-size:12px;font-weight:800}
 #s-res .kt-sek+.kt-sek{margin-top:var(--s6)}
+.st-koe ol{max-height:340px}
+.st-koe-mere{margin:-6px 0 var(--s3);color:var(--mut);font-size:13px;text-align:center}
