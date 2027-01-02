@@ -10,6 +10,20 @@
 - De låste sider er pixel-identiske før og efter (se punkt 5).
 - Testet på 375, 768, 1024 og 1440 px: ingen fejl i konsollen, ingen vandret scroll, ingen døde links.
 
+
+## Rettet i anden del af natten (efter din besked)
+- **Studiet er lyst** som resten af Bydr. Intet mørkt tema.
+- **"Sidste chance"** i studiet: auktionen slutter præcis ved 0 (som Whatnots "Sudden Death").
+- **Ingen farveovergange** på de nye sider, kanalbanner og showkort (Noah).
+- **Færre røde knapper:** kun den vigtigste handling er rød på hver skærm.
+- **Show-siden for købere:** budpanel med varen, ur, "Byd X kr.", "Eget bud" og fragtpris. På din egen side står "Åbn studiet".
+- **Kun én menu** på kontosiderne, også når du følger nogen.
+- **Vare-siden:** pile mellem varer og en liste over alle varer i showet.
+- **Følger → Kategorier** viser de kategorier, du følger, øverst.
+- **Mobil:** større knapper og kortere lister.
+- **Tilgængelighed:** 0 fejl i det automatiske tjek (axe) og kontrast på mindst 4,5:1.
+- **Hjem er uændret**, som du bad om.
+
 ## 2. Alle sider
 Adresserne virker, når branchen er lagt over på `main` (se punkt 8). Skærmbilleder ligger i `screenshots/sider/`.
 

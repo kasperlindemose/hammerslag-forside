@@ -427,3 +427,10 @@ body.kt-uden-side main,body.kt-uden-side.lille main{margin-left:0}
 .kt-menu a[aria-current],.kt-emner a[aria-current],.kt-tal,.st-ud,.kt-hjk .link,.fo-hint b{color:var(--berry)!important}
 @media (max-width:860px){.kt-menu a[aria-current]{background:var(--blush)}}
 .kt-hero .kt-kicker,.kt-kathero .kt-kicker,.kt-vare .tilbage-knap,.kt-vaelgshow .tilbage-knap{color:var(--berry)}
+/* Mobil: kompakte punkter og emner */
+@media (max-width:640px){
+  .kt-punkt{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s4)}
+  .kt-punkt>span{flex:none;margin:0}
+  .kt-emner{grid-template-columns:1fr 1fr;gap:8px}
+  .kt-emner a{flex-direction:column;align-items:flex-start;gap:8px;padding:var(--s3);font-size:15px}
+}
