@@ -448,3 +448,11 @@ body.kt-uden-side main,body.kt-uden-side.lille main{margin-left:0}
 #s-res .kt-sek+.kt-sek{margin-top:var(--s6)}
 .st-koe ol{max-height:340px}
 .st-koe-mere{margin:-6px 0 var(--s3);color:var(--mut);font-size:13px;text-align:center}
+/* Live-kort i fuld størrelse på Følger, Søg og Kategori (ikke Hjem) */
+.skort-stor{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--s5)}
+.skort-stor .skort{color:inherit;text-decoration:none}
+.skort-stor .skort .billede{position:relative;aspect-ratio:16/9;border-radius:var(--r-kort);background:#fbd9df center/cover;transition:transform var(--hurtig),box-shadow var(--hurtig)}
+.skort-stor .skort:hover .billede{transform:translateY(-2px);box-shadow:0 0 0 2px var(--pink)}
+.skort-stor .skort .maerke{position:absolute;top:10px;left:10px}
+.skort-stor .skort .seere{position:absolute;bottom:10px;left:10px;padding:3px 8px;border-radius:6px;background:rgba(20,23,26,.72);color:#fff;font-size:12px;font-weight:700}
+.skort-stor .skort-info h3{font-size:15px}

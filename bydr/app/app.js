@@ -149,9 +149,9 @@
       ? sek('Kategorier, du følger', kg(KAT.filter(([k]) => fk.includes(k)))) + (KAT.some(([k]) => !fk.includes(k)) ? sek('Flere kategorier', kg(KAT.filter(([k]) => !fk.includes(k)))) : '')
       : `<p class="fo-hint">${ik('plus')}Tryk <b>Følg kategori</b> på en kategori, så står den øverst her.</p>` + katGrid();
     else if (!D.foelger.length) ind = ingen;
-    else if (fane === 'live') ind = liveF.length ? `<div class="grid-live">${liveF.map(skort).join('')}</div>` : tom(ik('video'), 'Ingen du følger er live', 'Vi giver besked, når de går live.');
+    else if (fane === 'live') ind = liveF.length ? `<div class="grid-live skort-stor">${liveF.map(skort).join('')}</div>` : tom(ik('video'), 'Ingen du følger er live', 'Vi giver besked, når de går live.');
     else if (fane === 'kanaler') ind = `<ul class="kliste" style="max-width:520px">${D.foelger.map(fRad).join('')}</ul>`;
-    else ind = (liveF.length ? sek('Live', `<div class="grid-live">${liveF.map(skort).join('')}</div>`) : '') + sek('Kanaler', `<ul class="kliste" style="max-width:520px">${D.foelger.map(fRad).join('')}</ul>`);
+    else ind = (liveF.length ? sek('Live', `<div class="grid-live skort-stor">${liveF.map(skort).join('')}</div>`) : '') + sek('Kanaler', `<ul class="kliste" style="max-width:520px">${D.foelger.map(fRad).join('')}</ul>`);
     return `<h1 class="stor-titel">Følger</h1><nav class="faner" aria-label="Følger">${F.map(([k, n]) => `<a href="#foelger/${k}"${k === fane ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>${ind}`;
   };
 

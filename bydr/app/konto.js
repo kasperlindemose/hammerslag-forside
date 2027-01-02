@@ -75,7 +75,7 @@ window.BYDR_KONTO = function (U) {
   S.beskeder = valgt => {
     const tråde = [];
     D.beskeder.forEach(m => { let t = tråde.find(x => x.fra === m.fra); if (!t) tråde.push(t = {fra: m.fra, navn: m.navn || m.fra, beskeder: [], vare: null}); t.beskeder.push(m); if (m.vare) t.vare = m.vare; });
-    const t = tråde.find(x => x.fra === valgt);
+    const t = tråde.find(x => x.fra === valgt) || (!valgt && matchMedia('(min-width: 861px)').matches ? tråde[0] : null);
     const liste = tråde.length ? `<ul class="kt-tr-liste">${tråde.map(x => { const sidste = x.beskeder[x.beskeder.length - 1]; return `<li><a href="#beskeder/${esc(x.fra)}"${x === t ? ' aria-current="page"' : ''}>${av(x.navn, 'm')}<span><b>${esc(x.navn)}</b><small>${esc(sidste.tekst)}</small></span><time>${esc(sidste.tid ? tid(sidste.tid).split(' kl.')[0] : '')}</time></a></li>`; }).join('')}</ul>` : '';
     const samtale = t ? `<div class="kt-samtale"><header><a class="kt-tilbage" href="#beskeder" aria-label="Tilbage til beskeder">${ik('venstre')}</a>${av(t.navn, 'm')}<b>${esc(t.navn)}</b></header>
         ${t.vare ? `<div class="kt-tr-vare">${ik('pose')}<span><b>${esc(t.vare.titel || t.vare)}</b>${t.vare.pris ? `<small>${kr(t.vare.pris)}</small>` : ''}</span></div>` : ''}
@@ -219,7 +219,7 @@ window.BYDR_KONTO = function (U) {
     const r = soegRes(q), vis2 = f => sFilter === 'alle' || sFilter === f;
     const dele = [];
     if (r.kat.length && sFilter === 'alle') dele.push(`<section class="kt-sek"><h2>Kategorier</h2><div class="kt-katgrid">${r.kat.map(([k, n]) => `<a href="#kategori-${k}">${katImg(k)}<span>${n}</span></a>`).join('')}</div></section>`);
-    if (vis2('live') && r.live.length) dele.push(`<section class="kt-sek"><h2>Live nu</h2><div class="grid-live">${r.live.map(skort).join('')}</div></section>`);
+    if (vis2('live') && r.live.length) dele.push(`<section class="kt-sek"><h2>Live nu</h2><div class="grid-live skort-stor">${r.live.map(skort).join('')}</div></section>`);
     if (vis2('kommende') && (r.kom.length || r.eg.length)) dele.push(`<section class="kt-sek"><h2>Kommende shows</h2><div class="grid-live">${r.eg.map(egenKort).join('')}${r.kom.map(kkort).join('')}</div></section>`);
     if (vis2('saelgere') && r.sl.length) dele.push(`<section class="kt-sek"><h2>Sælgere</h2><ul class="kt-sl">${r.sl.map(s => `<li><a href="#kanal-${s.mig ? 'mig' : esc(s.bruger)}">${av(s.navn, 'm')}<span><b>${esc(s.navn)}${s.mig ? ' <em class="kt-dig">Dig</em>' : ''}</b><small>@${esc(s.bruger)}</small></span></a></li>`).join('')}</ul></section>`);
     if (dele.length) return dele.join('');
@@ -247,7 +247,7 @@ window.BYDR_KONTO = function (U) {
       ? (kom.length || eg.length ? `<div class="grid-live">${eg.map(egenKort).join('')}${kom.map(kkort).join('')}</div>` : tom('kalender', `Ingen kommende shows i ${esc(navn)}.`, 'Følg kategorien, så får du besked, når nogen planlægger et show.'))
       : fane === 'saelgere'
         ? (sl.length ? `<ul class="kt-sl">${sl.map(s => `<li><a href="#kanal-${s.mig ? 'mig' : esc(s.bruger)}">${av(s.navn, 'm')}<span><b>${esc(s.navn)}${s.mig ? ' <em class="kt-dig">Dig</em>' : ''}</b><small>@${esc(s.bruger)}</small></span></a></li>`).join('')}</ul>` : tom('bruger', `Ingen sælgere i ${esc(navn)} endnu.`, 'Sælger du selv den slags? Så er pladsen din.', '<a class="knap acc stor" href="#kanal-mig">Gå live</a>'))
-        : (live.length ? `<div class="grid-live">${live.map(skort).join('')}</div>` : tom('video', `Ingen er live i ${esc(navn)} lige nu.`, 'Vær den første, eller kig forbi en anden kategori.', '<div class="knapper"><a class="knap acc stor" href="#kanal-mig">Gå live</a><a class="knap kant stor" href="#soeg">Alle kategorier</a></div>'));
+        : (live.length ? `<div class="grid-live skort-stor">${live.map(skort).join('')}</div>` : tom('video', `Ingen er live i ${esc(navn)} lige nu.`, 'Vær den første, eller kig forbi en anden kategori.', '<div class="knapper"><a class="knap acc stor" href="#kanal-mig">Gå live</a><a class="knap kant stor" href="#soeg">Alle kategorier</a></div>'));
     return `<section class="kt-kathero"><div class="kt-kathero-bil">${katImg(k)}</div><div><p class="kt-kicker">Kategori</p><h1>${esc(navn)}</h1><p>${tal(live.length)} live · ${tal(kom.length + eg.length)} kommende</p>
       <div class="knapper"><button class="knap stor${f ? '' : ' acc'}" type="button" data-kt-kat-foelg="${k}" aria-pressed="${f}">${ik(f ? 'tjek' : 'plus')}<span>${f ? 'Følger kategori' : 'Følg kategori'}</span></button></div></div></section>
       ${faner('kategori-' + k, fane, [['live', 'Live', live.length || ''], ['kommende', 'Kommende', kom.length || ''], ['saelgere', 'Sælgere', sl.length || '']])}<div class="kt-katind">${ind}</div>`;
