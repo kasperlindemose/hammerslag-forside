@@ -57,6 +57,7 @@
 | 22 | Runde kl. 04:15: studiet med mange varer | Testet med 9 varer, lange varenavne og lang showtitel: intet bryder layoutet. Varekøen viste kun de første 4 uden tegn på, at der var flere. Nu er den højere, viser "8 af 9", hopper automatisk til den aktuelle vare og skriver "Scroll for at se hele køen". |
 | 23 | Runde kl. 05:15: tastatur og sider med indhold | Tastatur: alt på studiet, indstillinger, hjælp og vare kan nås med Tab og har synlig fokusring. Med testdata (kun i testen): live-shows på Følger, Søg og Kategori var en lille tekstlinje uden billedfelt. Nu er de rigtige kort (16:9 med LIVE og seertal), kun på de sider, Hjem er uændret. Beskeder åbner den nyeste samtale med det samme på computer. Låste sider: 10 af 10 ens. |
 | 24 | Runde kl. 06:15: knapper der giver mening | Mine køb: et vundet køb har nu "Betal X kr." og "Skriv til sælger", et afsendt køb har "Jeg har fået varen" og "Noget galt?" (ærlige beskeder ved tryk). Show-siden på mobil: Byd-knappen står fast i bunden med vare, pris og ur (som Whatnot) og gemmer sig, når budpanelet selv er synligt, så der aldrig er to. Låste sider: 9 af 10 ens, forskellen er kun maskottens animation på log ind (filen er uændret). |
+| 25 | Runde kl. 07:15: slutrunde | Nye skærmbilleder af alle 16 sider på computer og mobil i `screenshots/sider/`. Morgenrapporten er gennemgået og rettet (den sagde stadig, at studiet var mørkt). |
 
 ## Næste runder (en pr. time; streg ud, når den er lavet)
 1. ~~Andres kanal (køber)~~ (lavet): research Twitch "About"-paneler og Whatnot-profiler; gør Om-fanen og showkort fyldige uden falsk indhold.
@@ -65,5 +66,5 @@
 4. ~~Mobil-gennemgang~~ (lavet) af alle sider på 375 px: afstande, knapstørrelser (min. 44 px), lange ord.
 5. ~~Tilgængelighed~~ (lavet): kontrast 4,5:1 på grå tekst, fokusringe, labels, tastatur i studiet.
 6. ~~Tekster~~ (lavet): kortere, danske og kække på alle nye sider.
-7. Sidefod og tomme flader (Noah: "footer helt død", "tom plads"): tjek alle sider efter login.
-8. Slutrunde: nye skærmbilleder, låste sider, MORGENRAPPORT.
+7. Sidefod og tomme flader (Noah: "footer helt død"): **tomme flader er rettet** (hjælpekort, store live-kort, ingen tomme højresider). **Sidefoden er ikke ændret**, fordi den er den samme som på Hjem, og Hjem er låst. Står som forslag i morgenrapporten.
+8. ~~Slutrunde~~ (lavet): nye skærmbilleder, låste sider, MORGENRAPPORT.

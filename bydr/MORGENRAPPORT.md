@@ -3,7 +3,7 @@
 ## 1. Kort oversigt
 - Alle sider efter login er bygget færdig i samme design, undtagen selve livestreamen.
 - **Nyt i nat:** Mine køb, Påmindelser, Beskeder, Indstillinger, Tryg handel, Hjælp, Regler, Handelsbetingelser, Privatliv, Cookies, Søg/Gennemse, Kategori, Vare, 404, "Ingen forbindelse" og **Start liveshow (studiet)**.
-- **Studiet:** tænd dit rigtige kamera, se din varekø, tilføj varer undervejs, vælg tid pr. vare, start nedtællingen og gå til næste vare.
+- **Studiet:** tænd dit rigtige kamera, se hele din varekø, tilføj varer undervejs, vælg tid pr. vare og "Sidste chance", start nedtællingen og gå til næste vare.
 - Din kanal har fået "Start show" og små billeder af varerne på hvert show.
 - Alt, du skriver (adresse, mail, valg, varer, fulgte kategorier), bliver gemt og er der stadig efter genindlæsning.
 - Ingen falske brugere, køb, bud, seere eller anmeldelser. Tomme lister viser pæne tomme tilstande.
@@ -44,11 +44,11 @@ Adresserne virker, når branchen er lagt over på `main` (se punkt 8). Skærmbil
 | **Start liveshow (studie)** | `#studie` og `#studie/0` | **Ny** |
 | Vare | `#vare/0-0` | **Ny** |
 | Rediger profil | `#profil` | Færdig (fra i går) |
-| Indstillinger | `#indstillinger` | **Ny** |
-| Mine køb | `#koeb` | **Ny design** |
+| Indstillinger | `#indstillinger` | **Ny** (+ Udbetaling) |
+| Mine køb | `#koeb` | **Ny design** (+ Betal, Skriv til sælger) |
 | Påmindelser | `#paamindelser` | **Ny design** |
 | Beskeder | `#beskeder` | **Ny design** |
-| Følger | `#foelger` | Som før |
+| Følger | `#foelger` | Forbedret (fulgte kategorier øverst, store live-kort) |
 | Søg / Gennemse | `#soeg` | **Ny** |
 | Kategori | `#kategori-sneakers` | **Ny design** |
 | Tryg handel | `#beskyt` | **Ny design** |
@@ -63,18 +63,21 @@ Adresserne virker, når branchen er lagt over på `main` (se punkt 8). Skærmbil
 3. **Ingen butik og ingen "Køb nu".** Du har besluttet, at man kun køber på auktion i shows. Varesiden viser derfor startbud og showet.
 4. **Ingen separat Sælg-oversigt.** Din kanal er stedet, man sælger fra, som du besluttede.
 5. **"Indstillinger" i profilmenuen peger nu på den nye side `#indstillinger`** (samme tekst, ikon og plads). Rediger profil er uændret og kan nås derfra.
-6. **Studiet er mørkt** (scene), resten er lyst. Kameraet er ægte (browserens kamera). Stream, bud og chat kræver en server og giver en ærlig besked.
-7. **Alle gem går gennem `app/lager.js`**, så I senere kan skifte localStorage ud med en rigtig database uden at røre siderne.
+6. **Studiet er lyst** som resten af Bydr (du skrev: ikke mørkt tema). Det er markeret "Øvetilstand", så man kan øve sig, før man går live. Kameraet er ægte (browserens kamera). Stream, bud og chat kræver en server og giver en ærlig besked.
+7. **Knapper skal give mening:** hver skærm har én rød hovedhandling. Alt, der kræver en server, siger det ærligt ved tryk i stedet for at lade som om.
+8. **Alle gem går gennem `app/lager.js`**, så I senere kan skifte localStorage ud med en rigtig database uden at røre siderne.
 
 ## 4. Skærmbilleder
-`screenshots/sider/` har computer og mobil af: Mine køb, Påmindelser, Beskeder, Indstillinger, Levering, Tryg handel, Hjælp, Regler, Søg, Søg uden resultater, Kategori, Vare, Vælg show, Studie, Din kanal og 404.
+`screenshots/sider/` har computer og mobil af (taget kl. 07:20, efter alle rettelser): Mine køb, Påmindelser, Beskeder, Indstillinger, Levering, Tryg handel, Hjælp, Regler, Søg, Søg uden resultater, Kategori, Vare, Vælg show, Studie, Din kanal og 404.
 
 ## 5. Bevis: låste sider er uændrede
-`screenshots/foer/` og `screenshots/efter/`: forside, log ind, Hjem, Bliv sælger og Planlæg show på computer og mobil. **Alle 10 er pixel-identiske.**
+`screenshots/foer/` og `screenshots/efter/`: forside, log ind, Hjem, Bliv sælger og Planlæg show på computer og mobil. **Alle 10 er ens.** (Ved enkelte kørsler står maskotten på log ind et andet sted i sin animation. Selve filen `kom-ind.html` er ikke ændret.)
 
 ## 6. Det, der mangler en server
 - **Livestream** (video ud til købere), **bud i realtid** og **chat**. Studiet viser "Livestream er ikke slået til endnu."
-- **Betaling** og betalingskort ("Betaling er ikke slået til endnu.")
+- **Betaling**, betalingskort og "Betal" på Mine køb ("Betaling er ikke slået til endnu.")
+- **Udbetaling** til bankkonto og MitID-tjek af sælgere
+- **"Jeg har fået varen"** (bekræftelse af levering)
 - **Login med rigtig konto**, log ud overalt og slet konto
 - **Beskeder** mellem brugere
 - **Upload af billeder** til en server (i dag gemmes de i browseren)
@@ -83,7 +86,7 @@ Adresserne virker, når branchen er lagt over på `main` (se punkt 8). Skærmbil
 - **Søgning** i rigtige data (i dag søges i det, der ligger i `data.js`)
 
 ## 7. Pladsholdere, du skal udfylde
-I `app/data.js`: `kontakt` (kundeservice-mail), `betalingsgebyr`, `udbetaling`, fragtpriser pr. pakke, og bekræft `gebyr` (6 %), `fragt` (39 kr.) og `domaene`.
+I `app/data.js`: `kontakt` (kundeservice-mail), `betalingsgebyr`, `udbetaling` (hvornår sælgeren får pengene), fragtpriser pr. pakke, og bekræft `gebyr` (6 %), `fragt` (39 kr.) og `domaene`.
 I teksterne (markeret `[UDFYLD]` eller `[SKAL GENNEMGÅS AF JURIST]`):
 - Virksomhedsnavn, CVR og adresse (Handelsbetingelser og Privatliv)
 - Frist for at klage i Tryg handel (antal dage)
@@ -93,7 +96,9 @@ I teksterne (markeret `[UDFYLD]` eller `[SKAL GENNEMGÅS AF JURIST]`):
 - Regler for brugernavn og hvor tit man må skifte (`app/sider.js`)
 
 ## Forslag, du selv skal tage stilling til
-- **Live show-kort på Hjem:** Når nogen er live, vises showet i dag som en lille tekstlinje uden billedfelt, mens de tomme pladser ved siden af er store 16:9-felter. Jeg rettede det i nat, men tog det ud igen, fordi du skrev, at den indloggede side skal være som den er. Sig til, hvis det skal rettes.
+- **Live show-kort på Hjem:** Når nogen er live, vises showet i dag som en lille tekstlinje uden billedfelt, mens de tomme pladser ved siden af er store 16:9-felter. Jeg rettede det i nat, men tog det ud igen, fordi du skrev, at den indloggede side skal være som den er. Sig til, hvis det skal rettes. (På Følger, Søg og kategorisiderne er live-kortene allerede store.)
+
+- **Sidefoden (Noah: "din footer er helt død"):** Sidefoden efter login er den samme som på Hjem, så jeg har ikke rørt den. Mit forslag: to-tre kolonner (Bydr, Hjælp, Juridisk) med links til Tryg handel, Hjælp, Regler, Handelsbetingelser, Privatliv og Cookies, og en kort linje om Bydr. Sig til, så laver jeg det.
 
 ## 8. Sådan ser du det og lægger det på `main`
 Branchen kan ikke ses på dit link, før den er lagt over på `main`, fordi siden kun vises fra `main`.
