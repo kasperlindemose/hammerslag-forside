@@ -262,7 +262,7 @@ window.BYDR_KONTO = function (U) {
   };
 
   /* ---------- Start liveshow: studiet ---------- */
-  let studie = {show: null, aktiv: 0, tilbage: 0, t: null, strøm: null, sek: 30, slut: false};
+  let studie = {show: null, aktiv: 0, tilbage: 0, t: null, strøm: null, sek: 30, slut: false, sidste: false};
   const stopKamera = () => { if (studie.strøm) { studie.strøm.getTracks().forEach(t => t.stop()); studie.strøm = null; } };
   const stopUr = () => { clearInterval(studie.t); studie.t = null; studie.tilbage = 0; };
   S.studie = id => {
@@ -278,14 +278,15 @@ window.BYDR_KONTO = function (U) {
         <span class="st-status" id="st-status">${ik('cirkel')}Ikke live</span><button class="knap acc stor st-live" type="button" data-st-live>${ik('video')}Gå live</button></header>
       <div class="st-grid">
         <section class="st-scene" aria-label="Kamera"><video id="st-video" playsinline muted autoplay></video>
-          <div class="st-kam" id="st-kam"><span class="st-kam-ik">${ik('kamera')}</span><h2>Tjek dit kamera.</h2><p>Se, hvordan du og dine varer ser ud, før du går live.</p><button class="knap acc stor" type="button" data-st-kamera>${ik('kamera')}Tænd kamera</button></div>
+          <div class="st-kam" id="st-kam"><span class="st-kam-ik">${ik('kamera')}</span><h2>Tjek dit kamera.</h2><p>Se, hvordan du og dine varer ser ud, før du går live.</p><button class="knap kant stor" type="button" data-st-kamera>${ik('kamera')}Tænd kamera</button></div>
           ${nu ? `<div class="st-overlay"><span class="st-nu">På auktion</span><b>${esc(nu.navn)}</b><span id="st-ur-lille">Start ${kr(nu.pris)}</span></div>` : ''}</section>
         <aside class="st-panel">
           <section class="st-auk"><p class="st-lbl">Nu på auktion</p>${nu ? `<div class="st-vare"><span class="st-vbil"${nu.billede ? ` style="background-image:url('${nu.billede}')"` : ''}>${nu.billede ? '' : ik('billede')}</span><div><b>${esc(nu.navn)}</b><small>Vare ${a + 1} af ${V.length} · start ${kr(nu.pris)}</small></div></div>
             <div class="st-ur" id="st-ur" aria-live="polite"><b>${studie.tilbage || studie.sek}</b><span>sek.</span></div>
             <div class="st-sek" role="group" aria-label="Tid pr. vare">${[15, 30, 60].map(x => `<button type="button" data-st-sek="${x}" aria-pressed="${x === studie.sek}">${x} sek.</button>`).join('')}</div>
+            <label class="st-sidste"><input type="checkbox" data-st-sidste${studie.sidste ? ' checked' : ''}><i aria-hidden="true"></i><span><b>${ik('hammer')}Sidste chance</b><small>Slutter præcis ved 0. Sene bud giver ikke ekstra tid.</small></span></label>
             <p class="st-bud" id="st-bud">Ingen bud endnu.</p>
-            <div class="st-knapper"><button class="knap acc stor" type="button" data-st-start>${ik('klokke')}<span>Start auktion</span></button><button class="knap kant stor" type="button" data-st-naeste${a >= V.length - 1 ? ' disabled' : ''}>Næste vare${ik('hoejre')}</button></div>`
+            <div class="st-knapper"><button class="knap acc stor" type="button" data-st-start>${ik('hammer')}<span>Start auktion</span></button><button class="knap kant stor" type="button" data-st-naeste${a >= V.length - 1 ? ' disabled' : ''}>Næste vare${ik('hoejre')}</button></div>`
             : `<p class="st-tomt">Ingen varer i køen endnu. Læg den første ind herunder.</p>`}</section>
           <section class="st-koe"><div class="st-koe-top"><p class="st-lbl">Varekø</p><span>${V.length} ${V.length === 1 ? 'vare' : 'varer'}</span></div>
             ${V.length ? `<ol>${V.map((v, i) => `<li class="${i === a ? 'nu' : i < a ? 'solgt' : ''}"><button type="button" data-st-vaelg="${i}"><span class="st-nr">${i + 1}</span><span class="st-kbil"${v.billede ? ` style="background-image:url('${v.billede}')"` : ''}>${v.billede ? '' : ik('billede')}</span><span class="st-knavn">${esc(v.navn)}<small>${kr(v.pris)}</small></span></button></li>`).join('')}</ol>` : ''}
@@ -293,7 +294,7 @@ window.BYDR_KONTO = function (U) {
               <label class="st-nbil" for="st-bil" id="st-nbil">${ik('kamera')}<span class="sr">Billede af varen</span><input id="st-bil" type="file" accept="image/*" class="sr"></label>
               <div class="st-nfelt"><label class="sr" for="st-navn">Varens navn</label><input id="st-navn" maxlength="60" placeholder="Varens navn" autocomplete="off"><label class="sr" for="st-pris">Startpris i kr.</label><input id="st-pris" inputmode="numeric" placeholder="Startpris, kr." autocomplete="off"></div>
               <p class="st-fejl" id="st-fejl" hidden></p>
-              <button class="knap acc stor st-tilf" type="submit">${ik('plus')}Tilføj til køen</button></form></section>
+              <button class="knap kant stor st-tilf" type="submit">${ik('plus')}Tilføj til køen</button></form></section>
           <section class="st-chat"><p class="st-lbl">Chat</p><p class="st-tomt">${ik('chat')}Chatten åbner, når du går live.</p></section>
         </aside></div></div>`;
   };
@@ -383,6 +384,7 @@ window.BYDR_KONTO = function (U) {
       return;
     }
     const sk = t.closest('[data-st-sek]'); if (sk) { if (studie.t) return toast('Vent, til auktionen er slut.'); studie.sek = +sk.dataset.stSek; document.querySelectorAll('[data-st-sek]').forEach(b => b.setAttribute('aria-pressed', String(b === sk))); const u = $('#st-ur b'); if (u) u.textContent = studie.sek; return; }
+    const sc = t.closest('[data-st-sidste]'); if (sc) { studie.sidste = sc.checked; vis(true); return; }
     if (t.closest('[data-st-start]')) return startUr();
     if (t.closest('[data-st-naeste]')) { if (studie.t) return toast('Vent, til auktionen er slut.'); studie.aktiv++; studie.slut = false; vis(true); return; }
     const vg = t.closest('[data-st-vaelg]'); if (vg) { if (studie.t) return toast('Vent, til auktionen er slut.'); studie.aktiv = +vg.dataset.stVaelg; studie.slut = false; vis(true); return; }
