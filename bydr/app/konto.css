@@ -397,3 +397,6 @@
 .st-sc svg.i{width:15px;height:15px}
 .st-kam .knap.kant{background:#fff}
 .st-scene video:not(.paa)~.st-overlay{display:none}
+/* Kontosider har deres egen menu, så den store sidebjælke skjules her */
+body.kt-uden-side .side{display:none}
+body.kt-uden-side main,body.kt-uden-side.lille main{margin-left:0}

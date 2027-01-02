@@ -834,3 +834,9 @@ img.av{object-fit:cover;padding:0}
 .dk-vthumbs a svg.i{width:16px;height:16px}
 .dk-vthumbs a:hover{outline:2px solid var(--pink)}
 .dk-vlink{color:var(--pink);font-weight:700;text-decoration:none}.dk-vlink:hover{text-decoration:underline}
+/* Live show-kort: billedfelt i 16:9 som de tomme pladser */
+.skort .billede{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r-kort);background:var(--blush) center/cover;overflow:hidden;transition:transform var(--hurtig),box-shadow var(--hurtig)}
+.skort .billede:empty,.skort .billede:not([style]){background-color:#fbd9df}
+.skort:hover .billede{transform:translateY(-3px);box-shadow:0 10px 24px rgba(138,29,64,.16)}
+.skort:focus-visible{outline:3px solid var(--fokus);outline-offset:3px;border-radius:var(--r-kort)}
+.skort{color:inherit;text-decoration:none}

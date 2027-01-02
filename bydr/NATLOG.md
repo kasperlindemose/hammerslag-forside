@@ -26,3 +26,17 @@
 - **Mørkt tema kun i studiet.** Resten af siden efter login er lyst, som Kasper har besluttet.
 | 23:55 | Finpudsning på tablet | Varebilledet var for stort på 768 px (nu 4:3 og højst 420 px højt). Resten så pænt ud på 768 og 1024. |
 | 00:05 | Kontrol af låste sider igen | Én kørsel viste en forskel på log ind (mobil). Filen er ikke ændret, og næste kørsel var pixel-identisk, så det var maskottens øjne, der bevægede sig under billedet. |
+
+## Anden del af natten (efter Kaspers besked: "ikke noget natte tema", "det skal give mening med layout og design og knapper")
+| Tid (UTC) | Hvad | Beslutning og hvorfor |
+|---|---|---|
+| 00:20 | Læst hele chatten igennem igen | Faste ønsker: hvid side (ikke mørk), Noah: "fjern gradients", "ingen tom plads", "footer ikke død", ikke AI-look. Ingen butik. Din kanal er stedet, man sælger fra. |
+| 00:35 | **Studiet er nu lyst** som resten af Bydr | Kasper har sagt "ikke mørkt tema". Alle mørke farver er skiftet til hvid, lyserød og grå. |
+| 00:40 | "Sidste chance" i studiet | Research: Whatnot har "Sudden Death", hvor auktionen slutter præcis ved 0 (help.whatnot.com). "Sidste chance" er allerede Bydrs ord for det, så det er et valg ved uret. |
+| 00:45 | Færre røde knapper i studiet | Kun "Gå live" og "Start auktion" er røde. "Tænd kamera" og "Tilføj til køen" er hvide med kant, så det er tydeligt, hvad der er vigtigst. Nyt hammer-ikon på "Start auktion" og "Aktive bud" (klokken betyder påmindelser). |
+| 00:50 | Alle farveovergange fjernet | Tryg handel, Hjælp, kategori, tomme tilstande, kanalbanner og showkort bruger nu flade farver (Noah). |
+| 01:00 | Din kanal | Varetallet på et show ("2 varer") linker til varerne. Små varebilleder vises kun, når der er billeder (tomme billedbokse lignede fejl). |
+| 01:05 | Søg | Kategorierne står 8 på række (før stod "Legetøj" alene på en ny linje). |
+| 01:15 | Kun én menu på kontosiderne | Når man følger nogen, kom den store sidebjælke frem ved siden af kontomenuen: to menuer. Nu skjules sidebjælken på kontosider, i studiet og på Rediger profil. |
+| 01:25 | **Fejl rettet: live show-kort manglede billedfelt** | Et live show så ud som en lille tekstlinje ved siden af de store tomme pladser. Nu har det et 16:9-felt med LIVE og seertal, samme størrelse som pladserne. Ændrer intet på Hjem, når ingen er live. |
+| 01:30 | Test | Alle sider på 375/768/1024/1440: ingen fejl, ingen vandret scroll. Låste sider: 8 af 10 pixel-identiske; de 2 andre er log ind, hvor kun maskottens animation er forskellig (filen er uændret, se billedsammenligning). |

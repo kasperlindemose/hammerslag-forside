@@ -35,8 +35,8 @@ window.BYDR_KONTO = function (U) {
   const koebTrin = st => { const s = String(st || '').toLowerCase(); return s.includes('lever') || s.includes('modtag') ? 3 : s.includes('afsend') || s.includes('vej') ? 2 : s.includes('betal') ? 1 : 0; };
   const koebKort = k => { const n = koebTrin(k.status); return `<article class="kt-koeb">
       <div class="kt-koeb-bil"${k.billede ? ` style="background-image:url('${esc(k.billede)}')"` : ''}>${k.billede ? '' : ik('pakke')}</div>
-      <div class="kt-koeb-ind"><div class="kt-koeb-top"><h3>${esc(k.vare)}</h3><span class="kt-pille s${n}">${esc(k.status || TRIN_K[n])}</span></div>
-        <p>Fra <a class="link" href="#kanal-${esc(k.saelger)}">${esc(k.saelger)}</a> · ${esc(k.dato || '')}</p>
+      <div class="kt-koeb-ind"><div class="kt-koeb-top"><h3>${esc(k.vare || k.titel || 'Vare')}</h3><span class="kt-pille s${n}">${esc(k.status || TRIN_K[n])}</span></div>
+        <p>Fra <a class="link" href="#kanal-${esc(k.saelger)}">${esc(k.saelger)}</a> ${k.dato || k.tid ? ` · ${esc(new Date(k.dato || k.tid).toLocaleDateString('da-DK', {day: 'numeric', month: 'short', year: 'numeric'}))}` : ''}</p>
         <ol class="kt-tl">${TRIN_K.map((t, i) => `<li class="${i <= n ? 'ok' : ''}"><i></i><span>${t}</span></li>`).join('')}</ol></div>
       <b class="kt-koeb-pris">${kr(k.pris)}</b></article>`; };
   S.koeb = fane => {
@@ -395,6 +395,6 @@ window.BYDR_KONTO = function (U) {
   const TITLER = {koeb: 'Mine køb', paamindelser: 'Påmindelser', beskeder: 'Beskeder', indstillinger: 'Indstillinger', beskyt: 'Tryg handel', hjaelp: 'Hjælp', regler: 'Regler', handel: 'Handelsbetingelser', privatliv: 'Privatliv', cookies: 'Cookies', soeg: 'Søg', studie: 'Studie', vare: 'Vare', profil: 'Rediger profil'};
   return {
     titel: r => TITLER[r] || (r.startsWith('kategori-') ? (KAT.find(k => k[0] === r.slice(9)) || [, 'Kategori'])[1] : r.startsWith('kanal-') ? (r === 'kanal-mig' ? 'Din kanal' : 'Kanal') : ''),
-    efterVis: r => { if (r !== 'studie') { stopKamera(); stopUr(); studie.show = null; } else { tegnUr(); if (studie.strøm) { const vd = $('#st-video'); if (vd) { vd.srcObject = studie.strøm; vd.classList.add('paa'); } const k = $('#st-kam'); if (k) k.hidden = true; } } offline(); }
+    efterVis: r => { document.body.classList.toggle('kt-uden-side', ['koeb', 'paamindelser', 'aktivitet', 'beskeder', 'indstillinger', 'profil', 'beskyt', 'hjaelp', 'regler', 'handel', 'privatliv', 'cookies', 'studie'].includes(r)); if (r !== 'studie') { stopKamera(); stopUr(); studie.show = null; } else { tegnUr(); if (studie.strøm) { const vd = $('#st-video'); if (vd) { vd.srcObject = studie.strøm; vd.classList.add('paa'); } const k = $('#st-kam'); if (k) k.hidden = true; } } offline(); }
   };
 };
