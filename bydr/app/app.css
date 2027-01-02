@@ -856,3 +856,4 @@ img.av{object-fit:cover;padding:0}
 .rum-om .knap{flex:none}
 .bud-egen .knap{width:100%;min-height:48px;font-weight:800;border-radius:12px;gap:6px}
 .dk-chips a{padding:6px 12px;border-radius:99px;background:var(--blush);color:var(--berry);font-weight:700;font-size:14px;text-decoration:none;transition:background var(--hurtig)}.dk-chips a:hover{background:#ffe1d8}.dk-chips a:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+.fo-hint{display:flex;align-items:center;gap:8px;margin:0 0 var(--s4);padding:var(--s3) var(--s4);border-radius:12px;background:var(--side);color:var(--soft)}.fo-hint svg.i{width:18px;height:18px;color:var(--pink)}

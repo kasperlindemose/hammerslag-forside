@@ -141,9 +141,13 @@
     fane = ['oversigt', 'live', 'kanaler', 'kategorier'].includes(fane) ? fane : 'oversigt';
     const F = [['oversigt', 'Oversigt'], ['live', 'Live'], ['kanaler', 'Kanaler'], ['kategorier', 'Kategorier']];
     const liveF = D.live.filter(s => D.foelger.some(f => f.bruger === s.bruger));
-    const ingen = tom('<img src="app/img/kat-andet.webp" alt="" width="96" height="96">', 'Du følger ingen endnu', 'Følg sælgere, så kan du se her, når de går live, og hvornår de er på næste gang.', '<a class="knap acc" href="#live">Find nogen at følge</a>');
+    const ingen = tom('<img src="app/img/kat-andet.webp" alt="" width="96" height="96">', 'Du følger ingen endnu', 'Følg sælgere, så kan du se her, når de går live, og hvornår de er på næste gang.', '<a class="knap acc" href="#soeg">Find nogen at følge</a>');
     let ind;
-    if (fane === 'kategorier') ind = katGrid();
+    const fk = window.BYDR_LAGER ? window.BYDR_LAGER.getFollowedCategories() : [];
+    const kg = L => `<div class="grid-kat">${L.map(([k, n]) => `<a class="katkort" href="#kategori-${k}"><div class="kat-flade">${katImg(k)}</div><h3>${n}</h3><p>${(D.live.filter(s => s.kategori === k).length || 'Ingen')} live</p></a>`).join('')}</div>`;
+    if (fane === 'kategorier') ind = fk.length
+      ? sek('Kategorier, du følger', kg(KAT.filter(([k]) => fk.includes(k)))) + (KAT.some(([k]) => !fk.includes(k)) ? sek('Flere kategorier', kg(KAT.filter(([k]) => !fk.includes(k)))) : '')
+      : `<p class="fo-hint">${ik('plus')}Tryk <b>Følg kategori</b> på en kategori, så står den øverst her.</p>` + katGrid();
     else if (!D.foelger.length) ind = ingen;
     else if (fane === 'live') ind = liveF.length ? `<div class="grid-live">${liveF.map(skort).join('')}</div>` : tom(ik('video'), 'Ingen du følger er live', 'Vi giver besked, når de går live.');
     else if (fane === 'kanaler') ind = `<ul class="kliste" style="max-width:520px">${D.foelger.map(fRad).join('')}</ul>`;

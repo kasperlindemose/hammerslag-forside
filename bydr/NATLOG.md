@@ -45,10 +45,11 @@
 | 11 | Show-siden for købere | Research (Whatnot hjælpecenter): uret vises altid, der er en Byd-knap med beløb og "Eget bud", og fragt står før man byder. Budpanelet viser nu varen på auktion, startbud eller højeste bud, ur, "Sidste chance", "Byd X kr." og "Eget bud", og fragtprisen. Knapper uden server giver en ærlig besked. "Om"-boksen viser sælgerens bio og "Se kanal". Din egen offline show-side har "Åbn studiet" i stedet for grå knapper. Del-knappen kopierer linket. |
 
 | 12 | Andres kanal, Om-fanen | "Sælger" hedder nu "Sælger i", og kategorierne er links til kategorisiden (Twitch: vigtigste info først i About). |
+| 13 | Følger | Fanen Kategorier viste alle kategorier, også dem man ikke følger. Nu står "Kategorier, du følger" øverst (fra knappen Følg kategori) og "Flere kategorier" under. Uden fulgte kategorier står en kort forklaring. "Find nogen at følge" fører til Søg i stedet for Hjem. |
 
 ## Næste runder (en pr. time; streg ud, når den er lavet)
 1. ~~Andres kanal (køber)~~ (lavet): research Twitch "About"-paneler og Whatnot-profiler; gør Om-fanen og showkort fyldige uden falsk indhold.
-2. Følger-siden: tom tilstand og fyldt tilstand, knapper der giver mening.
+2. ~~Følger-siden~~ (lavet): tom tilstand og fyldt tilstand, knapper der giver mening.
 3. Vare-siden: flere varer i showet, pil til næste/forrige vare, tydelig handling for ejer og køber.
 4. Mobil-gennemgang af alle sider på 375 px: afstande, knapstørrelser (min. 44 px), lange ord.
 5. Tilgængelighed: kontrast 4,5:1 på grå tekst, fokusringe, labels, tastatur i studiet.
