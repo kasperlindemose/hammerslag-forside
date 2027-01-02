@@ -43,3 +43,13 @@
 | 9 | **Fejl rettet: live show-kort manglede billedfelt** | Et live show så ud som en lille tekstlinje ved siden af de store tomme pladser. Nu har det et 16:9-felt med LIVE og seertal, samme størrelse som pladserne. Ændrer intet på Hjem, når ingen er live. |
 | 10 | Test | Alle sider på 375/768/1024/1440: ingen fejl, ingen vandret scroll. Låste sider: 8 af 10 pixel-identiske; de 2 andre er log ind, hvor kun maskottens animation er forskellig (filen er uændret, se billedsammenligning). |
 | 11 | Show-siden for købere | Research (Whatnot hjælpecenter): uret vises altid, der er en Byd-knap med beløb og "Eget bud", og fragt står før man byder. Budpanelet viser nu varen på auktion, startbud eller højeste bud, ur, "Sidste chance", "Byd X kr." og "Eget bud", og fragtprisen. Knapper uden server giver en ærlig besked. "Om"-boksen viser sælgerens bio og "Se kanal". Din egen offline show-side har "Åbn studiet" i stedet for grå knapper. Del-knappen kopierer linket. |
+
+## Næste runder (en pr. time; streg ud, når den er lavet)
+1. Andres kanal (køber): research Twitch "About"-paneler og Whatnot-profiler; gør Om-fanen og showkort fyldige uden falsk indhold.
+2. Følger-siden: tom tilstand og fyldt tilstand, knapper der giver mening.
+3. Vare-siden: flere varer i showet, pil til næste/forrige vare, tydelig handling for ejer og køber.
+4. Mobil-gennemgang af alle sider på 375 px: afstande, knapstørrelser (min. 44 px), lange ord.
+5. Tilgængelighed: kontrast 4,5:1 på grå tekst, fokusringe, labels, tastatur i studiet.
+6. Tekster: kortere, danske og kække på alle nye sider.
+7. Sidefod og tomme flader (Noah: "footer helt død", "tom plads"): tjek alle sider efter login.
+8. Slutrunde: nye skærmbilleder, låste sider, MORGENRAPPORT.
