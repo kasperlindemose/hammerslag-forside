@@ -199,24 +199,29 @@ window.BYDR_KONTO = function (U) {
 
   /* ---------- Søg og gennemse ---------- */
   let sFilter = 'alle', sSort = 'relevant';
-  const saelgere = () => { const m = new Map(); [...(D.saelgere || []), ...D.live, ...D.kommende].forEach(x => { if (!m.has(x.bruger)) m.set(x.bruger, {bruger: x.bruger, navn: x.navn || x.bruger, kat: x.kat || (x.kategori ? [x.kategori] : [])}); }); return [...m.values()]; };
+  /* Dine egne planlagte shows tæller med i søgning og kategorier (det er rigtige data) */
+  const egne = () => { const B = L.getShop(); if (!B.faerdig) return []; return (B.shows || []).map((x, i) => ({i, titel: x.titel, tid: x.tid, kategori: x.kat, navn: B.navn || mig.navn, bruger: mig.bruger, n: (x.varer || []).length})).filter(x => x.tid && new Date(x.tid) > new Date(Date.now() - 6 * 36e5)).sort((a, b) => a.tid.localeCompare(b.tid)); };
+  const egenKort = x => `<a class="boks kt-egen" href="#studie/${x.i}"><p class="link" style="font-size:13px;margin-bottom:4px">${tid(x.tid)}</p><h3>${esc(x.titel)}</h3><p class="kt-egen-m">${esc(katNavn(x.kategori))} · ${x.n} ${x.n === 1 ? 'vare' : 'varer'}</p><span class="kt-egen-tag">${ik('video')}Dit show · Åbn studiet</span></a>`;
+  const egenSl = () => { const B = L.getShop(); return B.faerdig ? [{bruger: mig.bruger, navn: B.navn || mig.navn, kat: B.kat || [], mig: true}] : []; };
+  const saelgere = () => { const m = new Map(); [...(D.saelgere || []), ...D.live, ...D.kommende].forEach(x => { if (!m.has(x.bruger)) m.set(x.bruger, {bruger: x.bruger, navn: x.navn || x.bruger, kat: x.kat || (x.kategori ? [x.kategori] : [])}); }); egenSl().forEach(x => { if (!m.has(x.bruger)) m.set(x.bruger, x); }); return [...m.values()]; };
   const soegRes = q => {
     const n = q.trim().toLowerCase(), pas = (...f) => !n || f.some(x => String(x || '').toLowerCase().includes(n));
     const kat = KAT.filter(([k, nv]) => n && nv.toLowerCase().includes(n));
     let live = D.live.filter(s => pas(s.titel, s.navn, s.bruger, katNavn(s.kategori)));
     let kom = D.kommende.filter(s => pas(s.titel, s.navn, s.bruger, katNavn(s.kategori)));
     const sl = saelgere().filter(s => pas(s.navn, s.bruger));
+    const eg = egne().filter(s => pas(s.titel, s.navn, s.bruger, katNavn(s.kategori)));
     if (sSort === 'tid') kom = kom.slice().sort((a, b) => a.tid.localeCompare(b.tid));
     if (sSort === 'seere') live = live.slice().sort((a, b) => (b.seere || 0) - (a.seere || 0));
-    return {kat, live, kom, sl};
+    return {kat, live, kom, sl, eg};
   };
   const soegInd = q => {
     const r = soegRes(q), vis2 = f => sFilter === 'alle' || sFilter === f;
     const dele = [];
     if (r.kat.length && sFilter === 'alle') dele.push(`<section class="kt-sek"><h2>Kategorier</h2><div class="kt-katgrid">${r.kat.map(([k, n]) => `<a href="#kategori-${k}">${katImg(k)}<span>${n}</span></a>`).join('')}</div></section>`);
     if (vis2('live') && r.live.length) dele.push(`<section class="kt-sek"><h2>Live nu</h2><div class="grid-live">${r.live.map(skort).join('')}</div></section>`);
-    if (vis2('kommende') && r.kom.length) dele.push(`<section class="kt-sek"><h2>Kommende shows</h2><div class="grid-live">${r.kom.map(kkort).join('')}</div></section>`);
-    if (vis2('saelgere') && r.sl.length) dele.push(`<section class="kt-sek"><h2>Sælgere</h2><ul class="kt-sl">${r.sl.map(s => `<li><a href="#kanal-${esc(s.bruger)}">${av(s.navn, 'm')}<span><b>${esc(s.navn)}</b><small>@${esc(s.bruger)}</small></span></a></li>`).join('')}</ul></section>`);
+    if (vis2('kommende') && (r.kom.length || r.eg.length)) dele.push(`<section class="kt-sek"><h2>Kommende shows</h2><div class="grid-live">${r.eg.map(egenKort).join('')}${r.kom.map(kkort).join('')}</div></section>`);
+    if (vis2('saelgere') && r.sl.length) dele.push(`<section class="kt-sek"><h2>Sælgere</h2><ul class="kt-sl">${r.sl.map(s => `<li><a href="#kanal-${s.mig ? 'mig' : esc(s.bruger)}">${av(s.navn, 'm')}<span><b>${esc(s.navn)}${s.mig ? ' <em class="kt-dig">Dig</em>' : ''}</b><small>@${esc(s.bruger)}</small></span></a></li>`).join('')}</ul></section>`);
     if (dele.length) return dele.join('');
     return q.trim()
       ? `${tom('soeg', `Ingen resultater for "${esc(q.trim())}".`, 'Prøv et kortere ord, tjek stavningen, eller kig i en kategori herunder.')}<section class="kt-sek"><h2>Kig i en kategori</h2><div class="kt-katgrid">${KAT.map(([k, n]) => `<a href="#kategori-${k}">${katImg(k)}<span>${n}</span></a>`).join('')}</div></section>`
@@ -236,14 +241,14 @@ window.BYDR_KONTO = function (U) {
   S.kategori = k => {
     const kat = KAT.find(x => x[0] === k); if (!kat) return S.ikkefundet();
     const [, navn] = kat, fane = (location.hash.split('/')[1] || 'live');
-    const live = D.live.filter(s => s.kategori === k), kom = D.kommende.filter(s => s.kategori === k), sl = saelgere().filter(s => (s.kat || []).includes(k));
+    const live = D.live.filter(s => s.kategori === k), kom = D.kommende.filter(s => s.kategori === k), eg = egne().filter(s => s.kategori === k), sl = saelgere().filter(s => (s.kat || []).includes(k));
     const f = L.getFollowedCategories().includes(k);
     const ind = fane === 'kommende'
-      ? (kom.length ? `<div class="grid-live">${kom.map(kkort).join('')}</div>` : tom('kalender', `Ingen kommende shows i ${esc(navn)}.`, 'Følg kategorien, så får du besked, når nogen planlægger et show.'))
+      ? (kom.length || eg.length ? `<div class="grid-live">${eg.map(egenKort).join('')}${kom.map(kkort).join('')}</div>` : tom('kalender', `Ingen kommende shows i ${esc(navn)}.`, 'Følg kategorien, så får du besked, når nogen planlægger et show.'))
       : fane === 'saelgere'
-        ? (sl.length ? `<ul class="kt-sl">${sl.map(s => `<li><a href="#kanal-${esc(s.bruger)}">${av(s.navn, 'm')}<span><b>${esc(s.navn)}</b><small>@${esc(s.bruger)}</small></span></a></li>`).join('')}</ul>` : tom('bruger', `Ingen sælgere i ${esc(navn)} endnu.`, 'Sælger du selv den slags? Så er pladsen din.', '<a class="knap acc stor" href="#kanal-mig">Gå live</a>'))
+        ? (sl.length ? `<ul class="kt-sl">${sl.map(s => `<li><a href="#kanal-${s.mig ? 'mig' : esc(s.bruger)}">${av(s.navn, 'm')}<span><b>${esc(s.navn)}${s.mig ? ' <em class="kt-dig">Dig</em>' : ''}</b><small>@${esc(s.bruger)}</small></span></a></li>`).join('')}</ul>` : tom('bruger', `Ingen sælgere i ${esc(navn)} endnu.`, 'Sælger du selv den slags? Så er pladsen din.', '<a class="knap acc stor" href="#kanal-mig">Gå live</a>'))
         : (live.length ? `<div class="grid-live">${live.map(skort).join('')}</div>` : tom('video', `Ingen er live i ${esc(navn)} lige nu.`, 'Vær den første, eller kig forbi en anden kategori.', '<div class="knapper"><a class="knap acc stor" href="#kanal-mig">Gå live</a><a class="knap kant stor" href="#soeg">Alle kategorier</a></div>'));
-    return `<section class="kt-kathero"><div class="kt-kathero-bil">${katImg(k)}</div><div><p class="kt-kicker">Kategori</p><h1>${esc(navn)}</h1><p>${tal(live.length)} live · ${tal(kom.length)} kommende</p>
+    return `<section class="kt-kathero"><div class="kt-kathero-bil">${katImg(k)}</div><div><p class="kt-kicker">Kategori</p><h1>${esc(navn)}</h1><p>${tal(live.length)} live · ${tal(kom.length + eg.length)} kommende</p>
       <div class="knapper"><button class="knap stor${f ? '' : ' acc'}" type="button" data-kt-kat-foelg="${k}" aria-pressed="${f}">${ik(f ? 'tjek' : 'plus')}<span>${f ? 'Følger kategori' : 'Følg kategori'}</span></button></div></div></section>
       ${faner('kategori-' + k, fane, [['live', 'Live', live.length || ''], ['kommende', 'Kommende', kom.length || ''], ['saelgere', 'Sælgere', sl.length || '']])}<div class="kt-katind">${ind}</div>`;
   };
