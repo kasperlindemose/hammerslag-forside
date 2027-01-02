@@ -107,7 +107,10 @@ window.BYDR_KONTO = function (U) {
           <div class="kt-fod"><button class="knap acc stor" type="submit">${ik('tjek')}Gem adresse</button></div></form></section>`,
       betaling: `<section class="kt-kort"><h2>Betaling</h2><p class="kt-kort-p">Når du vinder en vare, betaler du med dit kort. Sælgeren får først pengene, når du har fået varen.</p>
         <button class="kt-tilfkort" type="button" data-kt-kort><span class="kt-kortik">${ik('penge')}</span><span><b>Tilføj betalingskort</b><small>Visa, Mastercard og Dankort</small></span>${ik('plus')}</button>
-        <p class="kt-lille">${ik('laas')}Kortoplysninger gemmes hos vores betalingsudbyder, aldrig hos Bydr.</p></section>`,
+        <p class="kt-lille">${ik('laas')}Kortoplysninger gemmes hos vores betalingsudbyder, aldrig hos Bydr.</p></section>
+        <section class="kt-kort"><h2>Udbetaling</h2><p class="kt-kort-p">Når du sælger, sender vi pengene til din bankkonto${D.udbetaling ? ', ' + esc(D.udbetaling) : ''}. Vi tjekker, at det er dig, med MitID, første gang.</p>
+        <button class="kt-tilfkort" type="button" data-kt-bank><span class="kt-kortik">${ik('skjold')}</span><span><b>Tilføj bankkonto</b><small>Reg.nr. og kontonummer</small></span>${ik('plus')}</button>
+        ${D.udbetaling ? '' : `<p class="kt-lille">${ik('kalender')}Hvornår pengene kommer: <span class="ph">[UDFYLD udbetalingstid]</span></p>`}</section>`,
       notifikationer: `<section class="kt-kort"><h2>Notifikationer</h2><p class="kt-kort-p">Vælg, hvad vi må give dig besked om.</p>
         <form class="kt-form" data-kt-form="notif">
           ${vippe('n-live', st.notif.live, 'Når en sælger, du følger, går live')}
@@ -119,7 +122,7 @@ window.BYDR_KONTO = function (U) {
         <section class="kt-kort kt-rad"><div><h2>Dine data</h2><p class="kt-kort-p">Læs, hvad vi gemmer, og hvorfor.</p></div><a class="knap kant stor" href="#privatliv">${ik('laas')}Privatlivspolitik</a></section>
         <section class="kt-kort kt-fare"><h2>Slet din konto</h2><p class="kt-kort-p">Din kanal, dine shows og dine oplysninger bliver slettet. Det kan ikke fortrydes.</p><button class="knap kant stor kt-slet-konto" type="button" data-kt-slet-konto>${ik('skrald')}Slet konto</button></section>`
     }[sek];
-    return side('indstillinger', hoved('Indstillinger.', 'Din konto, levering, betaling og beskeder.'),
+    return side('indstillinger', hoved('Indstillinger.', 'Din konto, levering, betaling, udbetaling og beskeder.'),
       `<nav class="kt-chips" aria-label="Indstillinger">${IND_F.map(([k, n]) => `<a href="#indstillinger/${k}"${k === sek ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>${kort}`);
   };
 
@@ -371,6 +374,7 @@ window.BYDR_KONTO = function (U) {
     if (e.target.closest('[data-byd],[data-byd-eget]')) return toast('Bud er ikke slået til endnu.');
     const t = e.target;
     if (t.closest('[data-kt-kort]')) return toast('Betaling er ikke slået til endnu.');
+    if (t.closest('[data-kt-bank]')) return toast('Udbetaling til bankkonto er ikke slået til endnu.');
     if (t.closest('[data-kt-alle-ud]')) return toast('Log ud overalt kræver en rigtig konto. Det er ikke slået til endnu.');
     if (t.closest('[data-kt-slet-konto]')) { if (confirm('Vil du slette din konto? Det kan ikke fortrydes.')) toast('Sletning af konti er ikke slået til endnu. Skriv til os, så hjælper vi.'); return; }
     if (t.closest('[data-kt-igen]')) return offline();

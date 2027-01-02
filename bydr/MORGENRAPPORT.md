@@ -22,6 +22,8 @@
 - **Følger → Kategorier** viser de kategorier, du følger, øverst.
 - **Mobil:** større knapper og kortere lister.
 - **Tilgængelighed:** 0 fejl i det automatiske tjek (axe) og kontrast på mindst 4,5:1.
+- **Udbetaling:** Indstillinger → Betaling har nu "Tilføj bankkonto" til sælgere.
+- **Studiet** viser tydeligt "Øvetilstand".
 - **Hjem er uændret**, som du bad om.
 
 ## 2. Alle sider
