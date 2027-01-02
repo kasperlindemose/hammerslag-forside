@@ -1,5 +1,7 @@
 # Morgenrapport: 2. januar 2027
 
+Natarbejdet sluttede kl. 08:20 UTC. Alt ligger på branchen `nat-bygning` (se punkt 8). `main` er ikke rørt.
+
 ## 1. Kort oversigt
 - Alle sider efter login er bygget færdig i samme design, undtagen selve livestreamen.
 - **Nyt i nat:** Mine køb, Påmindelser, Beskeder, Indstillinger, Tryg handel, Hjælp, Regler, Handelsbetingelser, Privatliv, Cookies, Søg/Gennemse, Kategori, Vare, 404, "Ingen forbindelse" og **Start liveshow (studiet)**.
@@ -27,6 +29,7 @@
 - **Mine køb:** knapperne "Betal", "Jeg har fået varen" og "Skriv til sælger" på hvert køb.
 - **Show-siden på mobil:** Byd-knappen står altid i bunden.
 - **Søg og kategori:** dine egne planlagte shows og din kanal kan findes.
+- **"Gå til indhold"** (tastatur) virker igen og sender ikke længere til fejlsiden.
 - **Hjem er uændret**, som du bad om.
 
 ## 2. Alle sider

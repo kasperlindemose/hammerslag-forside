@@ -29,6 +29,9 @@ window.BYDR_KONTO = function (U) {
   const kontakt2 = () => KONTAKT || '[UDFYLD kontaktmail]';
   const vippe = (id, paa, label, hint) => `<label class="kt-vip"><span><b>${label}</b>${hint ? `<small>${hint}</small>` : ''}</span><input type="checkbox" role="switch" id="${id}"${paa ? ' checked' : ''}><i aria-hidden="true"></i></label>`;
 
+  /* "Gå til indhold": flyt fokus til indholdet uden at skifte side */
+  document.addEventListener('click', e => { const sp = e.target.closest('a.spring'); if (!sp) return; e.preventDefault(); const v = document.getElementById('v'); if (v) { if (!v.hasAttribute('tabindex')) v.setAttribute('tabindex', '-1'); v.focus(); v.scrollIntoView({block: 'start'}); } }, true);
+
   /* ---------- Mine køb ---------- */
   const KOEB_F = [['aktive', 'Aktive bud', ['byder']], ['vundet', 'Vundet', ['vundet', 'betalt']], ['afsendt', 'Afsendt', ['afsendt', 'på vej']], ['modtaget', 'Modtaget', ['modtaget', 'leveret']]];
   const TRIN_K = ['Vundet', 'Betalt', 'Afsendt', 'Leveret'];
