@@ -417,3 +417,9 @@ body.kt-uden-side main,body.kt-uden-side.lille main{margin-left:0}
 .kt-vl-bil svg.i{width:18px;height:18px}
 .kt-vl-navn{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:860px){.kt-galleri{display:contents}.kt-gal-stor{order:1}.kt-vare-info{order:2}.kt-vliste{order:3;margin-top:0}}
+/* Større trykflader på mobil */
+@media (max-width:640px){
+  .st-sek button{height:42px;padding:0 16px}
+  .dk-fl button{min-height:44px}
+  .rp-fod .knap,.rp-slet .knap{min-height:44px}
+}
