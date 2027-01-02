@@ -165,14 +165,16 @@
     return `<div class="rum"><div>
         ${video}
         <div class="rum-info">${av(avN, 'l' + (s ? ' live' : ''))}<div class="navn"><h2>${esc(navn)}</h2><h3>${s ? esc(s.titel) : 'Offline'}</h3><p>${s ? esc(katNavn(s.kategori)) : ''}</p></div>
-          <div class="knapper">${egen ? `<a class="knap kant" href="#kanal-${esc(b)}">Se kanal</a>` : skift('Følg', 'Følger', 'hjerte', true)}<button class="ikon-knap" type="button" aria-label="Del">${ik('del')}</button></div></div>
-        <div class="rum-under">${ogsaa.length ? sek('Også live nu', `<div class="grid-live">${ogsaa.slice(0, 3).map(skort).join('')}</div>`) : `<div class="boks"><h3>Om ${esc(navn)}</h3><p class="mut">${esc(egen ? (mig.om || 'Fortæl, hvad du sælger, og hvornår du plejer at gå live.') : '')}</p></div>`}</div>
+          <div class="knapper">${egen ? `<a class="knap kant" href="#kanal-${esc(b)}">Se kanal</a>` : skift('Følg', 'Følger', 'hjerte', true)}<button class="ikon-knap" type="button" aria-label="Del" data-dk-del="${esc(b)}">${ik('del')}</button></div></div>
+        <div class="rum-under">${ogsaa.length ? sek('Også live nu', `<div class="grid-live">${ogsaa.slice(0, 3).map(skort).join('')}</div>`) : `<div class="boks rum-om"><div><h3>Om ${esc(navn)}</h3><p class="mut">${esc(egen ? (mig.om || 'Fortæl, hvad du sælger, og hvornår du plejer at gå live.') : ((D.saelgere.find(x => x.bruger === b) || {}).om || (naeste ? 'Næste show: ' + tid(naeste.tid) : 'Se kanalen for kommende shows.')))}</p></div><a class="knap kant" href="#kanal-${esc(b)}">Se kanal</a></div>`}</div>
       </div>
       <aside class="panel" aria-label="Bud og chat"><div class="panel-top">Bud og chat</div>
-        <div class="bud"><div class="bud-linje"><div><small>${s ? 'Nuværende bud' : 'Ingen vare under hammeren'}</small><b>${s ? kr(s.bud) : '–'}</b></div><span>${s ? '0:00' : ''}</span></div>
-          <button class="knap acc stor fuld" type="button"${s ? '' : ' disabled style="opacity:.5;cursor:default"'}>Byd</button></div>
+        ${egen && !s ? `<div class="bud bud-egen"><p class="bud-vent">${ik('video')}Her byder dine købere, når du er live. Gør dine varer klar i studiet.</p><a class="knap acc stor" href="#studie">${ik('video')}Åbn studiet</a></div>` : `<div class="bud">${s ? (s.vare ? `<div class="bud-vare"><span class="bud-vbil"${s.vare.billede ? ` style="background-image:url('${esc(s.vare.billede)}')"` : ''}>${s.vare.billede ? '' : ik('billede')}</span><div><small>På auktion nu</small><b>${esc(s.vare.navn)}</b><span>Start ${kr(s.vare.pris || 0)}</span></div></div>` : `<p class="bud-vent">${ik('hammer')}Næste vare kommer frem her, når sælgeren starter auktionen.</p>`) : ''}
+          <div class="bud-linje"><div><small>${s ? (s.bud ? 'Højeste bud' : 'Startbud') : 'Ingen vare under hammeren'}</small><b>${s ? (s.bud ? kr(s.bud) : s.vare ? kr(s.vare.pris || 0) : '–') : '–'}</b></div><span class="bud-ur">${s && s.vare ? (s.sek ? s.sek + ' sek.' : '') : ''}${s && s.sidste ? `<em>${ik('hammer')}Sidste chance</em>` : ''}</span></div>
+          <div class="bud-knapper"><button class="knap acc stor" type="button" data-byd${s && s.vare ? '' : ' disabled'}>${ik('hammer')}${s && s.vare ? 'Byd ' + kr((s.bud || s.vare.pris || 0) + (s.bud ? 10 : 0)) : 'Byd'}</button><button class="knap kant stor" type="button" data-byd-eget${s && s.vare ? '' : ' disabled'}>Eget bud</button></div>
+          <p class="bud-fragt">${ik('pakke')}Fragt ${kr(D.fragt || 39)} pr. sælger pr. dag · Tryg handel</p></div>`}
         <div class="chat">${s ? 'Chatten er stille. Sig hej.' : 'Chatten åbner, når showet starter.'}</div>
-        <form class="chat-felt" onsubmit="return false"><input placeholder="Send en besked" aria-label="Send en besked"${s ? '' : ' disabled'}><button class="knap acc" type="submit"${s ? '' : ' disabled style="opacity:.5"'}>Chat</button></form>
+        <form class="chat-felt" data-chat><input placeholder="Send en besked" aria-label="Send en besked"${s ? '' : ' disabled'}><button class="knap acc" type="submit"${s ? '' : ' disabled'}>Chat</button></form>
       </aside></div>`;
   };
 

@@ -325,6 +325,7 @@ window.BYDR_KONTO = function (U) {
   const fejlVis = (id, t) => { const f = document.getElementById(id + '-f'), i = document.getElementById(id); if (f) { f.hidden = !t; f.querySelector('span').textContent = t || ''; } if (i) i.setAttribute('aria-invalid', t ? 'true' : 'false'); return !t; };
   const mailOk = m => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m);
   document.addEventListener('submit', async e => {
+    if (e.target.closest('[data-chat]')) { e.preventDefault(); return toast('Chatten er ikke slået til endnu.'); }
     const f = e.target.closest('[data-kt-form]'); if (!f) return; e.preventDefault();
     const v = id => (document.getElementById(id) || {}).value || '', c = id => !!(document.getElementById(id) || {}).checked;
     const type = f.dataset.ktForm;
@@ -366,6 +367,7 @@ window.BYDR_KONTO = function (U) {
     }
   });
   document.addEventListener('click', async e => {
+    if (e.target.closest('[data-byd],[data-byd-eget]')) return toast('Bud er ikke slået til endnu.');
     const t = e.target;
     if (t.closest('[data-kt-kort]')) return toast('Betaling er ikke slået til endnu.');
     if (t.closest('[data-kt-alle-ud]')) return toast('Log ud overalt kræver en rigtig konto. Det er ikke slået til endnu.');
