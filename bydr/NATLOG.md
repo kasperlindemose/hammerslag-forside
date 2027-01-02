@@ -1,22 +1,24 @@
 # Natlog: 1.–2. januar 2027 (branch `nat-bygning`)
 
-| Tid (UTC) | Hvad | Beslutning og hvorfor |
+## Første del, ca. 22:30–23:40 UTC
+
+| Nr. | Hvad | Beslutning og hvorfor |
 |---|---|---|
-| 22:50 | Branch `nat-bygning` oprettet fra `main` | Alt arbejde foregår her. `main` er ikke rørt. |
-| 22:55 | Før-billeder af de låste sider (forside, log ind, Hjem, Bliv sælger, Planlæg show) på computer og mobil | Så det kan bevises, at de er uændrede. Ligger i `screenshots/foer`. |
-| 23:00 | Datalag `app/lager.js` | Alt, brugeren selv skriver, går gennem `BYDR_LAGER` (`getProfile`, `saveProfile`, `getSettings`, `saveSettings`, `getShop`, `saveShop`, `getFollowedCategories` …). Når der kommer en server, skiftes kun denne fil. |
-| 23:05 | Fælles sideramme i `app/konto.js` + `app/konto.css` | Venstremenu i tre grupper (Dig, Konto, Hjælp), samme som profilmenuen. Hjælpekort i højre side på sider med lidt indhold. På mobil bliver menuen til vandrette knapper. |
-| 23:10 | Mine køb, Påmindelser, Beskeder | Faneblade, kort med statuspille og tidslinje, tomme tilstande med ikon i pink cirkel. Ingen maskot. |
-| 23:15 | Indstillinger (ny side `#indstillinger`) | Konto, Levering, Betaling, Notifikationer, Privatliv og sikkerhed som chips og kort med hver sin Gem-knap. Menupunktet "Indstillinger" peger nu hertil (samme tekst, ikon og plads). Rediger profil er uændret. |
-| 23:15 | Tryg handel, Hjælp, Regler, Handelsbetingelser, Privatliv, Cookies | Homehold-tone: korte overskrifter med punktum, trin, punkter. Juridisk tekst markeret `[SKAL GENNEMGÅS AF JURIST]`. |
-| 23:20 | Søg/Gennemse, Kategori, Vare | Søgefeltet i topbjælken fører til `#soeg/…` (markup er ikke ændret, kun en lytter). Filtre og sortering virker. |
-| 23:20 | **Start liveshow (studiet)** `#studie/<show>` | Kasper bad om det i nat. Mørkt scenetema, rigtigt kamera via browseren, varekø, tilføj vare undervejs, tid pr. vare (15/30/60 s), nedtælling, næste vare. "Gå live" giver en ærlig besked, fordi selve streamen kræver en server. Ingen falske bud eller seere. |
-| 23:25 | "Start show" og varebilleder på showkortene på Din kanal | Så man kan komme ind i studiet og til varesiden. |
-| 23:25 | 404 og "Ingen forbindelse" | Ukendte adresser viser en pæn 404 i stedet for Hjem. Offline viser en skærm med "Prøv igen". |
-| 23:30 | Test på 375/768/1024/1440 | Ingen fejl i konsollen, ingen vandret scroll. Funktionstest af gem, validering, søgning, kategorifølg, studie. |
-| 23:35 | Rettelser | Profilbilledet blev strakt til en oval på vare-siden og i beskedlisten (rettet). Studiet på mobil fik stående kamera (3:4). |
-| 23:40 | Efter-billeder | Sidefoden var ændret (to nye links), så Bliv sælger-billedet var ikke identisk. Linkene er fjernet igen. Nu er alle 10 billeder pixel-identiske. |
-| 23:45 | Link-tjek | Alle 76 sider/adresser, man kan klikke sig til, er besøgt. Ingen døde links. |
+| 1 | Branch `nat-bygning` oprettet fra `main` | Alt arbejde foregår her. `main` er ikke rørt. |
+| 2 | Før-billeder af de låste sider (forside, log ind, Hjem, Bliv sælger, Planlæg show) på computer og mobil | Så det kan bevises, at de er uændrede. Ligger i `screenshots/foer`. |
+| 3 | Datalag `app/lager.js` | Alt, brugeren selv skriver, går gennem `BYDR_LAGER` (`getProfile`, `saveProfile`, `getSettings`, `saveSettings`, `getShop`, `saveShop`, `getFollowedCategories` …). Når der kommer en server, skiftes kun denne fil. |
+| 4 | Fælles sideramme i `app/konto.js` + `app/konto.css` | Venstremenu i tre grupper (Dig, Konto, Hjælp), samme som profilmenuen. Hjælpekort i højre side på sider med lidt indhold. På mobil bliver menuen til vandrette knapper. |
+| 5 | Mine køb, Påmindelser, Beskeder | Faneblade, kort med statuspille og tidslinje, tomme tilstande med ikon i pink cirkel. Ingen maskot. |
+| 6 | Indstillinger (ny side `#indstillinger`) | Konto, Levering, Betaling, Notifikationer, Privatliv og sikkerhed som chips og kort med hver sin Gem-knap. Menupunktet "Indstillinger" peger nu hertil (samme tekst, ikon og plads). Rediger profil er uændret. |
+| 7 | Tryg handel, Hjælp, Regler, Handelsbetingelser, Privatliv, Cookies | Homehold-tone: korte overskrifter med punktum, trin, punkter. Juridisk tekst markeret `[SKAL GENNEMGÅS AF JURIST]`. |
+| 8 | Søg/Gennemse, Kategori, Vare | Søgefeltet i topbjælken fører til `#soeg/…` (markup er ikke ændret, kun en lytter). Filtre og sortering virker. |
+| 9 | **Start liveshow (studiet)** `#studie/<show>` | Kasper bad om det i nat. Mørkt scenetema, rigtigt kamera via browseren, varekø, tilføj vare undervejs, tid pr. vare (15/30/60 s), nedtælling, næste vare. "Gå live" giver en ærlig besked, fordi selve streamen kræver en server. Ingen falske bud eller seere. |
+| 10 | "Start show" og varebilleder på showkortene på Din kanal | Så man kan komme ind i studiet og til varesiden. |
+| 11 | 404 og "Ingen forbindelse" | Ukendte adresser viser en pæn 404 i stedet for Hjem. Offline viser en skærm med "Prøv igen". |
+| 12 | Test på 375/768/1024/1440 | Ingen fejl i konsollen, ingen vandret scroll. Funktionstest af gem, validering, søgning, kategorifølg, studie. |
+| 13 | Rettelser | Profilbilledet blev strakt til en oval på vare-siden og i beskedlisten (rettet). Studiet på mobil fik stående kamera (3:4). |
+| 14 | Efter-billeder | Sidefoden var ændret (to nye links), så Bliv sælger-billedet var ikke identisk. Linkene er fjernet igen. Nu er alle 10 billeder pixel-identiske. |
+| 15 | Link-tjek | Alle 76 sider/adresser, man kan klikke sig til, er besøgt. Ingen døde links. |
 
 ## Bevidste fravalg (og hvorfor)
 - **Ingen "Butik" og ingen "Køb nu".** Kasper har tidligere besluttet, at man kun køber på auktion i et live show. Derfor har kanalen faneblade Shows og Om, og varesiden viser startbud og showet, varen sælges i.
@@ -24,19 +26,19 @@
 - **Ingen anmeldelser-fane.** Der er ingen rigtige anmeldelser endnu, og vi viser intet falsk indhold.
 - **Ingen maskot i nat**, som bedt om. (Maskotten på de låste sider er ikke rørt.)
 - **Mørkt tema kun i studiet.** Resten af siden efter login er lyst, som Kasper har besluttet.
-| 23:55 | Finpudsning på tablet | Varebilledet var for stort på 768 px (nu 4:3 og højst 420 px højt). Resten så pænt ud på 768 og 1024. |
-| 00:05 | Kontrol af låste sider igen | Én kørsel viste en forskel på log ind (mobil). Filen er ikke ændret, og næste kørsel var pixel-identisk, så det var maskottens øjne, der bevægede sig under billedet. |
+| 16 | Finpudsning på tablet | Varebilledet var for stort på 768 px (nu 4:3 og højst 420 px højt). Resten så pænt ud på 768 og 1024. |
+| 17 | Kontrol af låste sider igen | Én kørsel viste en forskel på log ind (mobil). Filen er ikke ændret, og næste kørsel var pixel-identisk, så det var maskottens øjne, der bevægede sig under billedet. |
 
-## Anden del af natten (efter Kaspers besked: "ikke noget natte tema", "det skal give mening med layout og design og knapper")
-| Tid (UTC) | Hvad | Beslutning og hvorfor |
+## Anden del af natten, ca. 23:50–00:10 UTC (efter Kaspers besked: "ikke noget natte tema", "det skal give mening med layout og design og knapper")
+| Nr. | Hvad | Beslutning og hvorfor |
 |---|---|---|
-| 00:20 | Læst hele chatten igennem igen | Faste ønsker: hvid side (ikke mørk), Noah: "fjern gradients", "ingen tom plads", "footer ikke død", ikke AI-look. Ingen butik. Din kanal er stedet, man sælger fra. |
-| 00:35 | **Studiet er nu lyst** som resten af Bydr | Kasper har sagt "ikke mørkt tema". Alle mørke farver er skiftet til hvid, lyserød og grå. |
-| 00:40 | "Sidste chance" i studiet | Research: Whatnot har "Sudden Death", hvor auktionen slutter præcis ved 0 (help.whatnot.com). "Sidste chance" er allerede Bydrs ord for det, så det er et valg ved uret. |
-| 00:45 | Færre røde knapper i studiet | Kun "Gå live" og "Start auktion" er røde. "Tænd kamera" og "Tilføj til køen" er hvide med kant, så det er tydeligt, hvad der er vigtigst. Nyt hammer-ikon på "Start auktion" og "Aktive bud" (klokken betyder påmindelser). |
-| 00:50 | Alle farveovergange fjernet | Tryg handel, Hjælp, kategori, tomme tilstande, kanalbanner og showkort bruger nu flade farver (Noah). |
-| 01:00 | Din kanal | Varetallet på et show ("2 varer") linker til varerne. Små varebilleder vises kun, når der er billeder (tomme billedbokse lignede fejl). |
-| 01:05 | Søg | Kategorierne står 8 på række (før stod "Legetøj" alene på en ny linje). |
-| 01:15 | Kun én menu på kontosiderne | Når man følger nogen, kom den store sidebjælke frem ved siden af kontomenuen: to menuer. Nu skjules sidebjælken på kontosider, i studiet og på Rediger profil. |
-| 01:25 | **Fejl rettet: live show-kort manglede billedfelt** | Et live show så ud som en lille tekstlinje ved siden af de store tomme pladser. Nu har det et 16:9-felt med LIVE og seertal, samme størrelse som pladserne. Ændrer intet på Hjem, når ingen er live. |
-| 01:30 | Test | Alle sider på 375/768/1024/1440: ingen fejl, ingen vandret scroll. Låste sider: 8 af 10 pixel-identiske; de 2 andre er log ind, hvor kun maskottens animation er forskellig (filen er uændret, se billedsammenligning). |
+| 1 | Læst hele chatten igennem igen | Faste ønsker: hvid side (ikke mørk), Noah: "fjern gradients", "ingen tom plads", "footer ikke død", ikke AI-look. Ingen butik. Din kanal er stedet, man sælger fra. |
+| 2 | **Studiet er nu lyst** som resten af Bydr | Kasper har sagt "ikke mørkt tema". Alle mørke farver er skiftet til hvid, lyserød og grå. |
+| 3 | "Sidste chance" i studiet | Research: Whatnot har "Sudden Death", hvor auktionen slutter præcis ved 0 (help.whatnot.com). "Sidste chance" er allerede Bydrs ord for det, så det er et valg ved uret. |
+| 4 | Færre røde knapper i studiet | Kun "Gå live" og "Start auktion" er røde. "Tænd kamera" og "Tilføj til køen" er hvide med kant, så det er tydeligt, hvad der er vigtigst. Nyt hammer-ikon på "Start auktion" og "Aktive bud" (klokken betyder påmindelser). |
+| 5 | Alle farveovergange fjernet | Tryg handel, Hjælp, kategori, tomme tilstande, kanalbanner og showkort bruger nu flade farver (Noah). |
+| 6 | Din kanal | Varetallet på et show ("2 varer") linker til varerne. Små varebilleder vises kun, når der er billeder (tomme billedbokse lignede fejl). |
+| 7 | Søg | Kategorierne står 8 på række (før stod "Legetøj" alene på en ny linje). |
+| 8 | Kun én menu på kontosiderne | Når man følger nogen, kom den store sidebjælke frem ved siden af kontomenuen: to menuer. Nu skjules sidebjælken på kontosider, i studiet og på Rediger profil. |
+| 9 | **Fejl rettet: live show-kort manglede billedfelt** | Et live show så ud som en lille tekstlinje ved siden af de store tomme pladser. Nu har det et 16:9-felt med LIVE og seertal, samme størrelse som pladserne. Ændrer intet på Hjem, når ingen er live. |
+| 10 | Test | Alle sider på 375/768/1024/1440: ingen fejl, ingen vandret scroll. Låste sider: 8 af 10 pixel-identiske; de 2 andre er log ind, hvor kun maskottens animation er forskellig (filen er uændret, se billedsammenligning). |
